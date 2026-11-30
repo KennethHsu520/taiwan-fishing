@@ -138,6 +138,7 @@ p{margin:8px 0}
 .code{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;color:var(--ink);resize:none;word-break:break-all}
 .intro{text-align:center}.intro canvas{margin:4px auto 0;display:block}.intro p{text-align:left}
 .ver{margin-top:30px}
+.fishwrap,.fishwrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .fishwrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 .fhd{position:relative;grid-template-columns:64px 1fr 64px}
 .sndbtn{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 0;color:var(--mute);justify-self:end;width:64px}
@@ -2120,7 +2121,7 @@ const App = (() => {
       <p class="mute xs center ver">台灣釣魚誌・版本 1.2</p></main>`;
   }
   function after() {
-    if (view.s === 'fish') { initScene(); const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); }
+    if (view.s === 'fish') { initScene(); const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); }
     if (view.s === 'spot') { const cv = $('#hero'); if (cv) try { Scene.still(cv, SPOTMAP[view.p.id], Engine.cond(S.settings)); } catch (e) { } }
     if (view.s === 'dexd') { const sp = SPMAP[view.p.id]; const d = S.dex[sp.id]; $('#dfish').appendChild(fishCanvas(sp, d && d.best ? d.best : defInd(sp), Math.min(360, window.innerWidth - 60), 180)); }
     if (view.s === 'dex') { const q = $('#dq'); if (q) q.addEventListener('input', () => { dexQ = q.value; applyDexQ(); }); applyDexQ(); }
