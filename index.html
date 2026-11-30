@@ -153,6 +153,7 @@ p{margin:8px 0}
 .tens.st{margin-top:8px}.track.thin{height:4px}#sbar{display:block;height:100%;width:100%;background:#6b7f5a;border-radius:4px;transition:width .1s}
 @media (prefers-reduced-motion:reduce){.btn.urgent,.cue.on.warn,.cue.on.big{animation:none}}
 .fishwrap,.fishwrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mainbtn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 .fishwrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 .fhd{position:relative;grid-template-columns:64px 1fr 64px}
 .sndbtn{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 0;color:var(--mute);justify-self:end;width:64px}
@@ -2191,7 +2192,7 @@ const App = (() => {
       <p class="mute xs center ver">台灣釣魚誌・版本 1.2</p></main>`;
   }
   function after() {
-    if (view.s === 'fish') { initScene(); const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); }
+    if (view.s === 'fish') { initScene(); const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); }
     if (view.s === 'spot') { const cv = $('#hero'); if (cv) try { Scene.still(cv, SPOTMAP[view.p.id], Engine.cond(S.settings)); } catch (e) { } }
     if (view.s === 'dexd') { const sp = SPMAP[view.p.id]; const d = S.dex[sp.id]; $('#dfish').appendChild(fishCanvas(sp, d && d.best ? d.best : defInd(sp), Math.min(360, window.innerWidth - 60), 180)); }
     if (view.s === 'dex') { const q = $('#dq'); if (q) q.addEventListener('input', () => { dexQ = q.value; applyDexQ(); }); applyDexQ(); }
