@@ -23,7 +23,7 @@ body.lock{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{opacity:.35;cursor:default}
 main{padding:4px 20px 110px;max-width:560px;margin:0 auto}
-.hd{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;background:rgba(247,245,240,.96);border-bottom:1px solid var(--line)}
+.hd{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;background:#f7f5f0;border-bottom:1px solid var(--line)}
 .hd h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-r{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;line-height:1.35}
 .back{font-size:14px;color:var(--acc);text-align:left}
@@ -222,6 +222,12 @@ h2.sec{margin:22px 0 4px}h2.sec span{font-weight:400}
 .aqinc div{display:flex;flex-direction:column}.aqinc b{font-size:24px;font-weight:500}.aqinc .btn{flex:none;min-width:96px}
 .prog.thin{height:3px}
 .tank{margin:22px 0 6px}
+.nextv{display:flex;flex-direction:column;gap:2px;margin:26px 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nextv b{font-size:18px;font-weight:500}
+.nextv .btn{align-self:flex-start;margin-top:10px}
+.req li.rbig .rq b{font-weight:600}
+.lvd i{flex:none}
+.lvd{flex-wrap:wrap}
 .tankcv{width:100%;height:190px;display:block;border-radius:14px}
 .tk-h{display:flex;flex-direction:column;margin:10px 0 6px}.tk-h b{font-weight:500;font-size:16px}
 .tk-b{display:flex;flex-wrap:wrap;gap:6px}
@@ -983,11 +989,15 @@ cyp|嘉義淡水營業釣池|嘉義縣|23.4800|120.4500|pond|F|S|0|250|carp,nilo
 hlp|花蓮淡水營業釣池|花蓮縣|23.9900|121.6000|pond|F|E|0|250|carp,nilo,crucian|花蓮市郊的釣池，背後就是中央山脈。
 tysh|桃園釣蝦場|桃園市|24.9900|121.3000|shrimp|Q|N|0|350||桃園的大型釣蝦場，烤蝦區一位難求。
 tnsh|臺南釣蝦場|臺南市|23.0000|120.2000|shrimp|Q|S|0|300||臺南的釣蝦場，熱炒和烤蝦是標配。
+bfs|北方三島外海船釣|基隆市|25.6250|122.0750|boat|BRD|N|60|3800|dumerili,lalandi,akaara,bruneus,doederl|搭船約三小時到彭佳嶼周邊海域，紅甘、石斑與深場魚的大物漁場。要有自己的娛樂漁船才去得了。
+qxy|七星岩外海船釣|屏東縣|21.7600|120.8800|boat|BRO|P|60|3500|ignobilis,dumerili,aprion,variola,bohar|鵝鑾鼻東南方的無人礁岩群，潮流湍急，浪人鰺與大型石斑的夢幻場。要有自己的漁船才去得了。
 `;
 const SPOT_TYPES = { port: '漁港垂釣區', rock: '磯釣', beach: '沙灘', estuary: '河口', river: '河川', stream: '溪流', lake: '湖泊水庫', pond: '營業釣池', platform: '釣魚平台', boat: '近海船釣', offshore: '外海', deep: '深場', shrimp: '釣蝦場' };
 const SPOTS = SPOT_RAW.trim().split('\n').map(l => { const [id, name, county, lat, lon, type, hab, reg, rep, fee, sig, note] = l.split('|'); return { id, name, county, lat: +lat, lon: +lon, type, hab, reg, rep: +rep, fee: +fee, sig: sig ? sig.split(',') : [], note }; });
 const DIFF_BASE = { shrimp: 1, pond: 1, platform: 2, port: 2, river: 2, beach: 3, estuary: 3, lake: 3, stream: 3, boat: 3, rock: 4, offshore: 5, deep: 5 };
 SPOTS.forEach(s => { let d = DIFF_BASE[s.type] || 3; if (s.type === 'stream' && s.hab.includes('U')) d++; if (s.rep >= 40 && d < 5) d++; s.diff = Math.min(5, d); });
+const SECRET_BOAT = { bfs: 3, qxy: 2 };
+SPOTS.forEach(s => { if (SECRET_BOAT[s.id]) s.boat = SECRET_BOAT[s.id]; });
 const SPOTMAP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 
 const SCN = {
@@ -1075,6 +1085,8 @@ const SCN = {
   sh: 'island:green,.75,.06,.03,.08 fg:gravel wc:deep',
   cgb: 'mtn:.45,55,1,.35,0,.7,R village:.1,.45,grey,.55,88 lamp:2,88 wc:deep',
   gdo: 'island:green,.4,.3,.18,.35,1 wc:deep',
+  bfs: 'island:flat,.28,.1,.08,.25,1 island:stack,.7,.07,.05,.18 island:dome,.88,.05,.035,.12 wc:deep',
+  qxy: 'island:stack,.42,.09,.05,.12 island:stack,.56,.05,.035,.12 island:peak,.66,.04,.03,.1 mtn:.3,190,.6,.2,0,.5,L wc:trop',
   lyo: 'island:lanyu,.45,.35,.25,.35 wc:deep',
   etd: 'mtn:.4,57,1,.2 lamp:3,89 wc:deep',
   hlh: 'mtn:.75,59,1.2,.3,0,.5,R cranes:.6,.9,3,.45,90 wc:deep bw:LR',
@@ -1349,29 +1361,115 @@ const GEAR = {
   ]
 };
 const TOOLS = [
-  { id: 't8', name: '釘鞋', lv: [{ name: 'Shimano 磯釣釘鞋', price: 2800, note: '去磯釣場必備，礁石不會滑倒' }] },
-  { id: 't9', name: '救生衣', lv: [{ name: 'Daiwa 救生衣', price: 1800, note: '出海船釣必備' }] },
-  { id: 't6', name: '冰箱', lv: [{ name: 'Shimano Fixcel 17L 冰箱', price: 4200, note: '漁獲保鮮，賣價 +8%' }, { name: 'Daiwa Provisor 冰箱', price: 12000, note: '賣價 +15%' }, { name: 'Shimano Absolute Freeze 冰箱', price: 26000, note: '賣價 +22%' }] },
-  { id: 't7', name: '活魚桶', lv: [{ name: '攜帶型活魚桶', price: 1500, note: '每趟可帶 1 條活魚回水族箱' }, { name: '打氣活魚桶', price: 4800, note: '每趟 3 條' }, { name: '大型活魚艙', price: 12000, note: '每趟 6 條' }] },
-  { id: 't10', name: '頭燈', lv: [{ name: '頭燈', price: 900, note: '夜釣看得清楚，提竿時間 +25%' }, { name: 'Petzl 高亮度頭燈', price: 3200, note: '提竿時間 +40%' }] },
-  { id: 't11', name: '竿架', lv: [{ name: '單支竿架', price: 800, note: '多下一支竿，咬口 +12%' }, { name: '三角竿架', price: 2500, note: '咬口 +25%' }] },
-  { id: 't12', name: '電動捲線器電池', lv: [{ name: 'Daiwa Super Lithium 電池', price: 12000, note: '每趟電動收線 90 秒' }, { name: 'Shimano 電力丸 10Ah', price: 18000, note: '每趟 180 秒' }, { name: 'Shimano 電力丸 15Ah', price: 28000, note: '每趟 360 秒' }] },
-  { id: 't1', name: '偏光鏡', lv: [{ name: '偏光鏡', price: 1800, note: '看得穿水面反光，多 1 個魚訊' }, { name: 'Talex 偏光鏡', price: 6800, note: '多 2 個魚訊' }] },
+  { id: 't8', name: '釘鞋', lv: [{ name: 'Shimano 磯釣釘鞋', price: 2800, note: '去磯釣場必備，礁石不會滑倒' }, { name: 'Daiwa 毛氈釘鞋＋護膝', price: 9800, note: '站得更穩，磯釣搏魚臂力消耗 -15%' }] },
+  { id: 't9', name: '救生衣', lv: [{ name: 'Daiwa 救生衣', price: 1800, note: '出海船釣必備' }, { name: 'Shimano 自動充氣救生衣', price: 8800, note: '輕又不悶熱，船上搏魚臂力消耗 -10%' }] },
+  { id: 't6', name: '冰箱', lv: [{ name: 'Shimano Fixcel 17L 冰箱', price: 4200, note: '漁獲保鮮，賣價 +8%' }, { name: 'Daiwa Provisor 冰箱', price: 12000, note: '賣價 +15%' }, { name: 'Shimano Absolute Freeze 冰箱', price: 26000, note: '賣價 +22%' }, { name: 'Igloo Marine Ultra 大型冰箱', price: 68000, note: '賣價 +28%' }, { name: '活締放血工具組', price: 160000, note: '學會日本活締，賣價 +35%' }] },
+  { id: 't7', name: '活魚桶', lv: [{ name: '攜帶型活魚桶', price: 1500, note: '每趟可帶 1 條活魚回水族箱' }, { name: '打氣活魚桶', price: 4800, note: '每趟 3 條' }, { name: '大型活魚艙', price: 12000, note: '每趟 6 條' }, { name: '循環過濾活魚艙', price: 45000, note: '每趟 10 條' }, { name: '活魚運輸車', price: 180000, note: '每趟 16 條，大魚也能活著運回去' }] },
+  { id: 't10', name: '頭燈', lv: [{ name: '頭燈', price: 900, note: '夜釣看得清楚，提竿時間 +25%' }, { name: 'Petzl 高亮度頭燈', price: 3200, note: '提竿時間 +40%' }, { name: 'Ledlenser 釣魚專用頭燈', price: 9800, note: '紅光不嚇魚，提竿時間 +55%' }] },
+  { id: 't11', name: '竿架', lv: [{ name: '單支竿架', price: 800, note: '多下一支竿，咬口 +12%' }, { name: '三角竿架', price: 2500, note: '咬口 +25%' }, { name: '多支竿架組', price: 12000, note: '同時顧三支竿，咬口 +34%' }, { name: '磯釣竿架台', price: 38000, note: '咬口 +40%' }] },
+  { id: 't12', name: '電動捲線器電池', lv: [{ name: 'Daiwa Super Lithium 電池', price: 12000, note: '每趟電動收線 90 秒' }, { name: 'Shimano 電力丸 10Ah', price: 18000, note: '每趟 180 秒' }, { name: 'Shimano 電力丸 15Ah', price: 28000, note: '每趟 360 秒' }, { name: '船用大容量鋰電池', price: 85000, note: '每趟 600 秒' }] },
+  { id: 't1', name: '偏光鏡', lv: [{ name: '偏光鏡', price: 1800, note: '看得穿水面反光，多 1 個魚訊' }, { name: 'Talex 偏光鏡', price: 6800, note: '多 2 個魚訊' }, { name: 'Zeal Optics 偏光鏡', price: 22000, note: '多 3 個魚訊' }] },
   { id: 't2', name: '魚探', lv: [{ name: 'Garmin Striker 4 魚探', price: 6500, note: '船釣多 1 個魚訊，顯示可能是什麼魚' }, { name: 'Garmin Echomap 魚探', price: 22000, note: '船釣多 2 個魚訊' }, { name: 'Lowrance HDS 魚探', price: 60000, note: '船釣多 3 個魚訊' }] },
-  { id: 't3', name: '集魚燈', lv: [{ name: '集魚燈', price: 3500, note: '夜釣時魚來得更快' }, { name: '水下綠光集魚燈', price: 9000, note: '夜釣效果再加強' }] },
-  { id: 't4', name: '前導線', lv: [{ name: '碳纖前導線', price: 1500, note: '耐磨，比較不會被礁石磨斷' }] },
-  { id: 't5', name: '抄網', lv: [{ name: '抄網', price: 2200, note: '魚拉到岸邊就不會脫鉤' }, { name: 'Shimano 大型抄網', price: 6500, note: '更早撈到魚，大魚也穩' }] }
+  { id: 't3', name: '集魚燈', lv: [{ name: '集魚燈', price: 3500, note: '夜釣時魚來得更快' }, { name: '水下綠光集魚燈', price: 9000, note: '夜釣效果再加強' }, { name: '船用大型集魚燈', price: 36000, note: '夜釣魚來得最快，空竿更少' }] },
+  { id: 't4', name: '前導線', lv: [{ name: '碳纖前導線', price: 1500, note: '耐磨，比較不會被礁石磨斷' }, { name: '粗號碳纖前導線', price: 6800, note: '更耐磨，魚也比較少鑽礁成功' }, { name: '尼龍包覆鋼絲前導線', price: 22000, note: '牙齒利的魚也咬不斷，礁石幾乎磨不斷' }] },
+  { id: 't5', name: '抄網', lv: [{ name: '抄網', price: 2200, note: '魚拉到岸邊就不會脫鉤' }, { name: 'Shimano 大型抄網', price: 6500, note: '更早撈到魚，大魚也穩' }, { name: '船用手鉤（魚叉）', price: 26000, note: '大魚 30 公尺內就能鉤上來' }] },
+  { id: 't13', name: '戰鬥腰帶', lv: [{ name: '戰鬥腰帶', price: 8800, note: '竿尾抵在腰帶上，搏魚臂力消耗 -20%' }, { name: '戰鬥背帶（Harness）', price: 32000, note: '用全身的力氣拉，臂力消耗 -40%' }] },
+  { id: 't14', name: '釣魚手套', lv: [{ name: '防滑釣魚手套', price: 1200, note: '握得穩，臂力消耗 -8%' }, { name: 'Shimano 防割釣魚手套', price: 4800, note: '臂力消耗 -15%，休息恢復更快' }] },
+  { id: 't15', name: '浮標', lv: [{ name: '夜光浮標', price: 1600, note: '咬口看得更清楚，提竿時間 +12%' }, { name: '電子浮標', price: 5800, note: '亮燈閃爍，提竿時間 +22%，夜釣再 +10%' }, { name: 'Kizakura 阿波浮標組', price: 16000, note: '磯釣名牌浮標，提竿時間 +30%' }] },
+  { id: 't16', name: '遠投裝備', lv: [{ name: '遠投天秤鉛', price: 2400, note: '最遠拋投距離 +10%' }, { name: 'PE 力線（Shock Leader）', price: 7800, note: '用力甩也不會斷，拋投距離 +20%' }, { name: '遠投專用導環竿套組', price: 26000, note: '拋投距離 +30%' }] },
+  { id: 't17', name: '集魚添加劑', lv: [{ name: '蝦精集魚劑', price: 2800, note: '等待時間 -10%' }, { name: '魚油集魚劑', price: 9800, note: '等待時間 -18%' }, { name: '胺基酸集魚劑', price: 28000, note: '等待時間 -25%' }] },
+  { id: 't18', name: '潮汐與漁況', lv: [{ name: '潮汐表', price: 3200, note: '抓準漲退潮，稀有魚機率 +10%' }, { name: '漁況 App 年費', price: 12000, note: '看得到水溫和潮流，稀有魚 +18%' }, { name: '衛星水溫圖', price: 42000, note: '黑潮、潮界線一清二楚，稀有魚 +25%' }] },
+  { id: 't19', name: '雨衣', lv: [{ name: '輕便釣魚雨衣', price: 2200, note: '下雨天照樣釣，雨天咬口 +15%' }, { name: 'Gore-Tex 釣魚雨衣', price: 16800, note: '雨天、陰天咬口 +20%' }] },
+  { id: 't20', name: '魚夾', lv: [{ name: '控魚夾', price: 1800, note: '放流不傷魚，放流聲望 ×1.3' }, { name: 'Boga Grip 魚秤夾', price: 9800, note: '放流聲望 ×1.6' }] },
+  { id: 't21', name: '撒餌杓', lv: [{ name: '磯釣撒餌杓', price: 2600, note: '誘餌撒得準，每包多 4 次' }, { name: '船釣撒餌籠', price: 9800, note: '每包多 8 次' }] }
 ];
 const TOOLMAP = Object.fromEntries(TOOLS.map(t => [t.id, t]));
 const REEL_TYPE = { spin: '紡車式', bait: '小烏龜（兩軸）', lb: '磯釣手煞車', conv: '鼓式', elec: '電動' };
 const LINE_MAT = { ny: '尼龍', fc: '碳纖', pe: 'PE' };
 const BRANDS = ['Shimano', 'Daiwa', 'Okuma', 'Penn', 'Abu Garcia', 'Major Craft', 'Gamakatsu', 'Owner', 'Sunline', 'YGK', 'Varivas', 'Seaguar', 'DUO', 'Megabass', 'Carpenter', 'Yamashita', 'Ecogear', 'Yo-Zuri', 'Tiemco'];
+GEAR.bait.push(
+  { id: 'sb1', name: '活草蝦（斑節蝦）', price: 420, n: 10, as: 'h', tg: ['coioides','awoara','akaara','fuscogut','malabar2','bruneus','eareol','ebleek','lanceol','maculat','polyphek','variola','varalb','etauv','leopard','laevis','altivel','cephson'], note: '石斑最難抗拒的活蝦，磯釣、船釣都用' },
+  { id: 'sb2', name: '岩蟲（磯沙蠶）', price: 260, n: 15, as: 's', tg: ['sebastisc','schlegel','cirrosa','merra','quoyanus','efascia','miniata','cargus','urodeta','boenak','anyper','diplop','cirrhit','zonatus','poecilop','tenuisp','hortulan','hartzfel','lunare','trimacul','purpur','eoethin','hemigym','multifas','barberin','cyclost','mulloid','upeneus','kmugil','monogram','bilinea'], note: '礁岩縫裡的小石斑、石狗公、海豬魚都愛' },
+  { id: 'sb3', name: '活沙蝦', price: 300, n: 12, as: 'h', tg: ['lateoj','lateom','lates','argentim','johnii','russellii','ehrenb','fulviflam','lobotes','rupestris','megalops','elops'], note: '河口鱸魚、紅槽的經典活餌' },
+  { id: 'sb4', name: '魷魚鬚', price: 180, n: 20, as: 'q', tg: ['myriast','cinereus','undulat','javanicu','plotosus','netuma','arius'], note: '夜釣海鰻、錢鰻、沙毛' },
+  { id: 'sb5', name: '活寄居蟹', price: 380, n: 10, as: 'c', tg: ['azurio','schoenl','perditio','semicos','aygula','trilob','flavimar','viridesc','balisto','aculeat','fraenat','monotaxis','gnathod'], note: '四齒仔、盔魚、炮彈魚咬硬殼餌' },
+  { id: 'sb6', name: '紫菜', price: 160, n: 20, as: 'g', tg: ['girella','mezina','kyphosus','cinerasc','leonina','vaigien'], note: '冬天磯釣黑毛的季節餌' },
+  { id: 'sb7', name: '新鮮石蓴', price: 120, n: 25, as: 'g', tg: ['fuscescens','canalic','guttatus','vermicul','spinus','argenteu','scalprum','triosteg','xanthop','dussum','lituratu','ctenoch','unicorn','ghobban','calotom','rubrovio','hippos','crenila','microcan'], note: '臭肚、粗皮仔、鸚哥魚吃海藻' },
+  { id: 'sb8', name: '白蝦仁', price: 150, n: 30, as: 'k', tg: ['sarba','trilin','argentpo','albiflora','argentata','johnius','cinctus','chaetod','lineatus','gibbosus','vittatus','diagram','nigripin','analis','spinifer','murdjan','rubrum','cruentat','hamrur','macracan','pterois','verruc','orbicul','teira','pemphe','ostorh','henioch','zanclus','auriga','pomasemi','abudefd','sordidus','sexfas2','bengal','harak','obsolet','lentjan'], note: '雞魚、赤翅仔、燕魚，夜釣也好用' },
+  { id: 'sb9', name: '船釣用活大蝦', price: 450, n: 10, as: 'h', tg: ['major','hypsel','cardinal','bleekeri','griseus','nebulosus','olivaceus','erythrac','stellatus','kasmira','fulvus','vitta','monostig','decuss','quinquel','vosmeri','gibbus','rivulatus','macolor','malabar','sebae','erythro','bathybi','virgatus','nipjapo','malakich','aphareus','bohar'], note: '船長推薦的真鯛、紅魚、龍占活蝦' },
+  { id: 'sb10', name: '延繩用整尾魷魚', price: 650, n: 6, as: 'f', tg: ['orientalis','obesus','alalunga','tonggol','gladius','lepidoc','serpens','ruvettus','melanop'], note: '外海鮪魚、劍旗魚的大型餌' },
+  { id: 'sb11', name: '深場螢光仕掛＋魷魚條', price: 520, n: 8, as: 'q', tg: ['doederl','beryx','hyperog','coruscans','multid','filamen','etelisc','septemf','octofasc','zeus','argentat','japonic','hilgend','ostich','chloroph'], note: '電動船釣深場的發光釣組' },
+  { id: 'sb12', name: '活泥鰍', price: 280, n: 12, as: 'f', tg: ['marmorata','catfish','clarias','clariasg','japonica','bicolor','marmorat','ictalur','swamp','ophiocar','eleotris'], note: '鱸鰻、鯰魚、鰻魚的夜釣活餌' },
+  { id: 'sb13', name: '石蠶（石蠶蛾幼蟲）', price: 220, n: 20, as: 'i', tg: ['kuhua','shibin','gaoshen','zacco','evolans','pingtung','kuhlia','brevian','adiposal','sicyop','awaous','redcat','gigas','hemibarbus','distoe','sarcoch','candidia2','giuris'], note: '溪流苦花、石𩼧最自然的餌' },
+  { id: 'sb14', name: '福壽魚飼料（浮水顆粒）', price: 120, n: 30, as: 'b', tg: ['moz','nilo','zillii','aureus','redtil','melanoth','pacu','pangas','redevil','tricho','oscar'], note: '釣池、溪邊吳郭魚一顆一條' },
+  { id: 'sb15', name: '鰱鱅專用酸臭餌', price: 180, n: 20, as: 'p', tg: ['silverc','bighead'], note: '水庫釣大頭鰱的爆炸鉤用餌' },
+  { id: 'sb16', name: '麥香誘魚粉餌', price: 160, n: 30, as: 'p', tg: ['wuchang','pekin','cuvieri','sinibrama','rhodeus','hemiculter','molitor','curricul','chanod','blackcarp','himanteg','puntius','rasbora','qili','bluegill'], note: '鯿魚、鯽魚、小型魚聞到就聚過來' },
+  { id: 'sb17', name: '蝦場特調雞肝', price: 90, n: 30, as: 'm', tg: ['rosenb','monodon','nipponen','lar'], note: '釣蝦場老手的祕方' },
+  { id: 'sb18', name: '蟳籠用秋刀魚', price: 200, n: 15, as: 'f', tg: ['scylla','charyb','portunus','eriochei','clarkii','oratosq'], note: '螃蟹、蝦蛄聞到魚腥就來' },
+  { id: 'sb19', name: '活鰮仔（小沙丁）', price: 300, n: 12, as: 'f', tg: ['olivaceu','arsius','panther','psettod','indicus','undosqu','myops','variegat','uranosc','inimicus','aulosto'], note: '比目魚、牛尾魚、狗母的活餌' },
+  { id: 'sb20', name: '鯖魚切塊', price: 140, n: 20, as: 'q', tg: ['akajei','kuhlii','aetobat','rhinobat','plagiosum','chilopun'], note: '魟魚、鯊魚聞油脂就來' },
+  { id: 'sb21', name: '活白蝦', price: 360, n: 12, as: 'h', tg: ['otolith','diacanth','miiuy','crocea','polyact','collich','redrum'], note: '鮸魚、黃魚、紅牙鰔' },
+  { id: 'sb22', name: '吐司團', price: 60, n: 30, as: 'b', tg: ['chanos','mullet','macrolepis','subviridis','monod','argus','drepane'], note: '烏魚、豆仔魚、虱目魚' },
+  { id: 'sb23', name: '蛤蜊肉', price: 150, n: 25, as: 's', tg: ['cirrhifer','modestus','monocer','scriptus','niphobles','lagocep','lunaris','oblongus','hispidus','nigropun','diodon','abalist','canthider'], note: '剝皮魚、河豚專咬' },
+  { id: 'sb25', name: '蠶蛹粉', price: 140, n: 30, as: 'p', tg: ['carp', 'grass', 'crucian', 'hemibarbus', 'molitor', 'curricul', 'distoe'], note: '老派池釣、湖釣的香味餌' },
+  { id: 'sb26', name: '麵包蟲', price: 160, n: 25, as: 'w', tg: ['xige', 'zacco', 'evolans', 'candidia', 'puntius', 'bluegill', 'tricho'], note: '溪哥、平頜鱲一口咬下' },
+  { id: 'sb27', name: '小石蟹', price: 420, n: 10, as: 'c', tg: ['fasciatus', 'punctatus', 'semicos', 'schoenl'], note: '石鯛、四齒仔的硬殼大餐' },
+  { id: 'sb24', name: '擬餌鉤串（Sabiki）', price: 180, n: 10, as: 'k', tg: ['trachurus','maruadsi','crumeno','leptolep','atule','djedaba','sjaponic','austral','kanagurta','macarell','lemuru','etrumeus','konosir','sajori','intermed','atherin','pony','gerres','oyena'], note: '一串六支小鉤，竹筴、鯖魚一次好幾條' }
+);
+GEAR.lure.push(
+  { id: 'xs1', brand: 'Shimano', name: 'Shimano Coltsniper 岸拋鐵板 40g', price: 520, as: 'J', tg: ['flavicau','sjapon','obtusata','sexfasc','lysan','tol','affinis','thazard','rochei','chrysoph','alectind','dorab','cordyla','ferdau','orthogr','fulvog','baillonii'], note: '堤防、沙灘岸拋青物' },
+  { id: 'xs2', brand: 'Shimano', name: 'Shimano Ocea Stinger Butterfly 慢速鐵板 200g', price: 880, as: 'J', tg: ['dentex','aprion','seriolin','rivoliana','papuens','quinque','lalandi','erythrac','variola','ciliaris','lugubris'], note: '船釣慢速鐵板，紅甘、黃雞' },
+  { id: 'xs3', brand: 'Daiwa', name: 'Daiwa 紅牙 鯛魚釣組', price: 650, as: 'J', tg: ['major','hypsel','cardinal','bleekeri','griseus','nebulosus'], note: '日本人釣真鯛的招牌釣組' },
+  { id: 'xs4', brand: 'Yo-Zuri', name: 'Yo-Zuri 拖釣章魚裙', price: 1400, as: 'X', tg: ['nigricans','equiseli','elagatis','sarda','pelamis','unicolor','ductor','naucrat','lobotes','commerson','niphonius','sinensis'], note: '外海拖釣的章魚裙，鬼頭刀、旗魚' },
+  { id: 'xs5', brand: '台製', name: '鉛筆型水面假餌', price: 380, as: 'L', tg: ['hians','crocodil','anastom','leiura','fistula','jello','barracuda','elops','megalops'], note: '水面拖出波紋，引鶴鱵、梭魚追咬' },
+  { id: 'xs6', brand: 'Smith', name: 'Smith D-Contact 50 溪流米諾', price: 560, as: 'L', tg: ['xige','evolans','zacco','kuhlia','rupestris','mykiss','candidia'], note: '溪流路亞名作' },
+  { id: 'xs7', brand: 'Gary Yamamoto', name: 'Gary Yamamoto Senko 軟蟲', price: 320, as: 'T', tg: ['lmbass','crown','pearl','oscar','redevil','chanod'], note: '大口黑鱸、麗魚最愛的軟蟲' },
+  { id: 'xs9', brand: 'Daiwa', name: 'Daiwa Emeraldas 夜光木蝦 3.0 號', price: 520, as: 'T', tg: ['lessoni', 'cuttle', 'pharaon'], egi: 1, note: '夜釣軟絲的夜光木蝦' },
+  { id: 'xs10', brand: 'Major Craft', name: 'Major Craft Jigpara 微鐵板 20g', price: 260, as: 'J', tg: ['sjapon', 'obtusata', 'sexfasc', 'trachurus', 'atule', 'maruadsi', 'flavicau'], note: '堤防輕量鐵板，小型青物' },
+  { id: 'xs8', brand: 'Shimano', name: 'Shimano Exsence 鱸魚米諾', price: 780, as: 'L', tg: ['lateoj','lateom','lates','argentim','johnii'], note: '河口夜間米諾，七星鱸' }
+);
+for (const g of GEAR.bait) if (g.id === 'x4') g.tg.push('sextarius', 'plebeius', 'aeolus', 'albula', 'pavo', 'latovit');
+for (const g of GEAR.bait) if (g.id === 'x8') g.tg.push('canadum', 'lobotes', 'jello');
 const GEARMAP = {};
 for (const k of Object.keys(GEAR)) for (const g of GEAR[k]) GEARMAP[g.id] = Object.assign({ cat: k }, g);
 const BAIT_IDS = [...GEAR.bait.map(b => b.id), ...GEAR.lure.map(b => b.id)];
 const LURE_SET = new Set(GEAR.lure.map(l => l.id));
 const BOAT_TYPES = ['boat', 'offshore', 'deep'];
 [...GEAR.bait, ...GEAR.lure].forEach(g => { if (g.tg) g.tg = g.tg.filter(id => SPMAP[id]); });
+
+const Prog = (() => {
+  const SKILL_PRICE = [1500, 3000, 5000, 8000, 13000, 20000, 32000, 50000, 80000, 120000];
+  const SKILLS = [
+    { id: 'cast', n: '拋投技巧', where: '拋投練習場課程', d: lv => `準心圈縮放變慢 ${lv * 4}%、最大圈變小 ${lv * 4}%，更容易完美拋投`, k: 1 },
+    { id: 'hook', n: '提竿反應', where: '老釣手一對一指導', d: lv => `咬餌後可以提竿的時間 +${lv * 5}%`, k: 1.1 },
+    { id: 'arm', n: '臂力', where: '健身房體能訓練', d: lv => `搏魚時臂力消耗 -${lv * 5}%，休息恢復 +${lv * 6}%`, k: 1.2 },
+    { id: 'reel', n: '收線技巧', where: '捲線器操作課', d: lv => `收線速度 +${lv * 4}%`, k: 1.2 },
+    { id: 'spot', n: '看魚訊', where: '跟船長學看海', d: lv => `魚訊停留更久 +${lv * 6}%${lv >= 5 ? '，多 ' + (lv >= 10 ? 2 : 1) + ' 個魚訊' : ''}`, k: 1 },
+    { id: 'eye', n: '識大魚', where: '大物釣手的經驗分享', d: lv => `釣到大尺寸的機率 +${lv * 3}%`, k: 1.3 },
+    { id: 'deal', n: '賣魚議價', where: '跟魚販打交道', d: lv => `賣魚價格 +${lv * 2}%`, k: 1.1 }
+  ];
+  const SKMAP = Object.fromEntries(SKILLS.map(s => [s.id, s]));
+  const skPrice = (id, lv) => Math.round(SKILL_PRICE[lv] * (SKMAP[id] ? SKMAP[id].k : 1) / 100) * 100;
+  const BOATS = [
+    { n: '沒有船' },
+    { n: '塑膠管筏', price: 120000, d: '近海船釣船費 -50%，船釣多 1 個魚訊' },
+    { n: '小型漁船', price: 450000, d: '近海船釣免船費、外海與深場船費 -50%，船釣多 1 個魚訊，魚往外衝時船追得更快，可以去七星岩' },
+    { n: '娛樂漁船', price: 1200000, d: '所有出海免船費，船釣多 2 個魚訊，可以去北方三島' },
+    { n: '遠洋遊艇', price: 3000000, d: '所有出海免船費，船釣多 3 個魚訊，船追魚最快，外海、深場稀有魚 +15%' }
+  ];
+  function skLv(S, id) { return (S.sk && S.sk[id]) || 0; }
+  function boatLv(S) { return S.boat || 0; }
+  function feeOf(S, spot) {
+    const b = boatLv(S); if (!spot.fee) return 0;
+    if (!BOAT_TYPES.includes(spot.type)) return spot.fee;
+    if (spot.type === 'boat') return b >= 2 ? 0 : b >= 1 ? Math.round(spot.fee / 2) : spot.fee;
+    return b >= 3 ? 0 : b >= 2 ? Math.round(spot.fee / 2) : spot.fee;
+  }
+  function boatHot(S, spot) { const b = boatLv(S); if (!BOAT_TYPES.includes(spot.type)) return 0; return [0, 1, 1, 2, 3][b]; }
+  function chase(S, spot) { const b = boatLv(S); if (!BOAT_TYPES.includes(spot.type)) return 1; return [1, 1, .85, .8, .7][b]; }
+  function sanitize(o) { const r = {}; if (o && typeof o === 'object') for (const s of SKILLS) { const v = Number(o[s.id]); if (Number.isFinite(v)) r[s.id] = Math.max(0, Math.min(10, Math.floor(v))); } return r; }
+  return { SKILLS, SKMAP, skPrice, BOATS, skLv, boatLv, feeOf, boatHot, chase, sanitize };
+})();
 
 const FishArt = (() => {
   const B = {
@@ -2308,7 +2406,7 @@ const Engine = (() => {
     if (sp.prot) return 1;
     if (sp.grp === 'junk') return sp.flags.includes('db') ? 1 : .08;
     const gb = GEARMAP[bait];
-    if (gb && gb.tg) return gb.tg.includes(sp.id) ? 1.8 : baitMul(sp, gb.as) * .45;
+    if (gb && gb.tg) return gb.tg.includes(sp.id) ? 2.4 : baitMul(sp, gb.as) * .45;
     const i = sp.bait.indexOf(bait);
     if (i >= 0) return [1, .8, .62, .5, .4][Math.min(i, 4)];
     return LURE_SET.has(bait) ? 0 : .035;
@@ -2531,8 +2629,9 @@ const Store = (() => {
     S.comp = o.comp && SPMAP[o.comp.sid] ? { wk: Math.floor(num(o.comp.wk, 0, 1e7, 0)), sid: o.comp.sid, best: num(o.comp.best, 0, 5000, 0), claimed: !!o.comp.claimed } : null;
     S.tl = {}; if (Array.isArray(o.own)) for (const id of o.own) if (TOOLMAP[id]) S.tl[id] = 1;
     if (o.tl && typeof o.tl === 'object') for (const k in o.tl) if (TOOLMAP[k]) S.tl[k] = Math.max(0, Math.min(TOOLMAP[k].lv.length, Math.floor(num(o.tl[k], 0, 9, 0))));
-    S.req = Array.isArray(o.req) ? o.req.filter(q => q && SPMAP[q.sid] && !SPMAP[q.sid].prot).slice(0, 5).map(q => ({ sid: q.sid, minL: num(q.minL, 1, 2000, 10), money: Math.floor(num(q.money, 0, 1e7, 100)), rep: Math.floor(num(q.rep, 0, 1000, 1)), who: ['釣具店老闆', '漁港船長', '溪邊阿伯', '釣池老闆', '餐廳主廚', '水族館研究員'].includes(q.who) ? q.who : '釣具店老闆', spot: SPOTMAP[q.spot] ? q.spot : '' })) : [];
+    S.req = Array.isArray(o.req) ? o.req.filter(q => q && SPMAP[q.sid] && !SPMAP[q.sid].prot).slice(0, 6).map(q => ({ tier: ['n', 'big', 'day'].includes(q.tier) ? q.tier : 'n', p: num(q.p, 0, 1, 0), exp: num(q.exp, 0, 9e15, 0), bait: GEARMAP[q.bait] ? q.bait : '', sid: q.sid, minL: num(q.minL, 1, 2000, 10), money: Math.floor(num(q.money, 0, 1e7, 100)), rep: Math.floor(num(q.rep, 0, 1000, 1)), who: ['釣具店老闆', '漁港船長', '溪邊阿伯', '釣池老闆', '餐廳主廚', '水族館研究員'].includes(q.who) ? q.who : '釣具店老闆', spot: SPOTMAP[q.spot] ? q.spot : '' })) : [];
     S.tip = num(o.tip, 0, 9, 0);
+    S.sk = typeof Prog !== 'undefined' ? Prog.sanitize(o.sk) : {}; S.boat = Math.floor(num(o.boat, 0, 4, 0)); S.reqV = Math.floor(num(o.reqV, 0, 9, 0)); S.news = Math.floor(num(o.news, 0, 99, 0));
     S.g = typeof Goals !== 'undefined' ? Goals.sanitize(o.g) : null;
     if (o.eq && typeof o.eq === 'object') for (const k of ['rod', 'reel', 'line', 'hook', 'bait']) S.eq[k] = GEARMAP[o.eq[k]] ? o.eq[k] : null;
     if (Array.isArray(o.box)) S.box = o.box.map(fish).filter(Boolean).slice(0, 300);
@@ -2815,6 +2914,7 @@ const Scene = (() => {
       const a = hotAlpha(h); if (a <= 0) continue;
       const [x, y, s] = proj(h.dist, h.xn); const R = 24 * s; const p = h.ph;
       ctx.save(); ctx.globalAlpha = a;
+      if (F.aim && F.aim.on) { const Rq = 24 * s + 6; const A = F.aim; const inn = Math.hypot(A.tx - x, (A.ty - y) * 1.8) < Rq * 1.55; ctx.setLineDash([3, 4]); ctx.lineWidth = 1; ctx.strokeStyle = wc + (inn ? .85 : .4) + ')'; ctx.beginPath(); ctx.ellipse(x, y, Rq * 1.55, Rq * 1.55 / 1.8, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = wc + (inn ? .16 : .07) + ')'; ctx.beginPath(); ctx.ellipse(x, y, Rq * .5, Rq * .5 / 1.8, 0, 0, 7); ctx.fill(); }
       if (h.k === 'jump' || h.k === 'aer') {
         for (let i = 0; i < 3; i++) { const u = (p * .55 + i / 3) % 1; ctx.strokeStyle = wc + (.8 * (1 - u)) + ')'; ctx.lineWidth = Math.max(.9, 1.3 * s); ctx.beginPath(); ctx.ellipse(x, y, (3 + u * 20) * s, (1 + u * 6) * s, 0, 0, 7); ctx.stroke(); }
         if (h.k === 'jump') { const c = (p * .5) % 2.4; if (c < .6) { const u = c / .6; ctx.fillStyle = night ? 'rgba(170,180,190,.6)' : 'rgba(55,65,70,.8)'; ctx.save(); ctx.translate(x - 8 * s + u * 16 * s, y - Math.sin(u * Math.PI) * 16 * s); ctx.rotate(-.8 + u * 1.6); ctx.beginPath(); ctx.ellipse(0, 0, 6 * s, 1.8 * s, 0, 0, 7); ctx.fill(); ctx.restore(); } }
@@ -2859,7 +2959,7 @@ const Scene = (() => {
     ctx.strokeStyle = night ? 'rgba(240,242,245,.95)' : '#ffffff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.ellipse(A.tx, A.ty, A.r, A.r * .55, 0, 0, 7); ctx.stroke();
     ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(A.tx - 5, A.ty); ctx.lineTo(A.tx + 5, A.ty); ctx.moveTo(A.tx, A.ty - 3); ctx.lineTo(A.tx, A.ty + 3); ctx.stroke();
-    if (A.good) { ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(A.tx, A.ty, A.r + 4, (A.r + 4) * .55, 0, 0, 7); ctx.stroke(); }
+    if (A.good) { ctx.strokeStyle = A.perfect ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.55)'; ctx.lineWidth = A.perfect ? 2 : 1; ctx.beginPath(); ctx.ellipse(A.tx, A.ty, A.r + 4, (A.r + 4) * .55, 0, 0, 7); ctx.stroke(); if (A.perfect) { ctx.font = '600 11px -apple-system,"PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = night ? 'rgba(235,238,240,.95)' : '#ffffff'; ctx.textAlign = 'left'; ctx.fillText('完美', A.tx + A.r + 10, A.ty + 4); } }
     if (A.maxed) { ctx.font = '500 11px -apple-system,"PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = night ? 'rgba(235,238,240,.9)' : 'rgba(255,255,255,.95)'; ctx.fillText('這支竿最遠到這裡', A.tx, A.ty - A.r * .55 - 8); }
     ctx.restore();
   }
@@ -3341,38 +3441,86 @@ const Aqua = (() => {
     { n: '3 尺缸', cap: 32, slots: 4, price: [9000, 15000] },
     { n: '4 尺缸', cap: 45, slots: 6, price: [20000, 32000] },
     { n: '6 尺缸', cap: 70, slots: 8, price: [45000, 70000] },
-    { n: '展示大缸', cap: 160, slots: 12, price: [150000, 220000] }
+    { n: '展示大缸', cap: 160, slots: 12, price: [150000, 220000] },
+    { n: '隧道缸', cap: 260, slots: 16, price: [420000, 580000], v: 4 },
+    { n: '海洋大缸', cap: 600, slots: 20, price: [0, 1400000], v: 5, big: 1, seaOnly: 1 }
   ];
-  const LIGHT = [{ n: '無', mul: 1 }, { n: '水族燈', mul: 1.2, price: 3000 }, { n: '專業 LED 燈', mul: 1.45, price: 12000 }];
-  const DECO = [{ n: '無', mul: 1 }, { n: ['沉木水草造景', '活石造景'], mul: 1.15, price: 2500 }, { n: ['南美水草造景', '珊瑚造景'], mul: 1.35, price: 10000 }];
+  const VENUE = [
+    { n: '自家客廳', slots: 4, mul: 1, price: 0, d: '自己家裡，放幾個缸給朋友參觀' },
+    { n: '老街水族小店', slots: 3, mul: 1.1, price: 150000, d: '在老街租一間小店面，觀光客路過就會進來看' },
+    { n: '活海鮮餐廳', slots: 3, mul: 1.2, price: 450000, d: '漁港邊的海鮮餐廳，客人邊吃邊看魚' },
+    { n: '海景民宿大廳', slots: 4, mul: 1.3, price: 1000000, d: '民宿大廳擺缸，住客最愛拍照' },
+    { n: '小型水族館', slots: 5, mul: 1.45, price: 2200000, d: '可以放隧道缸，開始收門票' },
+    { n: '觀光水族館', slots: 6, mul: 1.6, price: 4500000, d: '可以放海洋大缸，連鮪魚、鯊魚都能養' }
+  ];
+  const EQ = {
+    light: { n: '燈光', lv: [{ n: '無', m: 1 }, { n: '水族燈', m: 1.2, p: 3000 }, { n: '專業 LED 燈', m: 1.45, p: 12000 }, { n: 'Kessil 智能 LED', m: 1.55, p: 48000 }] },
+    deco: { n: '造景', lv: [{ n: '無', m: 1 }, { n: ['沉木水草造景', '活石造景'], m: 1.15, p: 2500 }, { n: ['南美水草造景', '珊瑚造景'], m: 1.35, p: 10000 }, { n: ['大型水草造景', '珊瑚礁大造景'], m: 1.45, p: 42000 }] },
+    filt: { n: '過濾', lv: [{ n: '無', m: 1, g: 1 }, { n: '外掛過濾器', m: 1.03, g: 1.1, p: 4000 }, { n: '圓桶過濾器', m: 1.06, g: 1.2, p: 15000 }, { n: '滴流底部過濾', m: 1.1, g: 1.3, p: 52000 }] },
+    temp: { n: '溫控', lv: [{ n: '無', m: 1, g: 1 }, { n: ['加溫棒', '冷水機'], m: 1.03, g: 1.15, p: 8000 }, { n: '智慧溫控系統', m: 1.06, g: 1.3, p: 30000 }] },
+    wq: { n: '水質', lv: [{ n: '無', m: 1 }, { n: ['CO2 系統', '蛋白除沫器'], m: 1.04, p: 9000 }, { n: ['CO2 自動控制', '大型蛋白除沫器'], m: 1.08, p: 36000 }] },
+    auto: { n: '餵食', lv: [{ n: '無', kb: .05 }, { n: '自動餵食器', kb: .1, p: 6000 }, { n: '定時投餵系統', kb: .16, p: 22000 }] }
+  };
+  const EQ_KEYS = Object.keys(EQ);
+  const MG = {
+    tk: { n: '售票系統', lv: [{ n: '自己顧', h: 12 }, { n: '自動售票機', h: 18, p: 60000 }, { n: '線上購票系統', h: 24, p: 180000 }, { n: '年票會員制度', h: 36, p: 450000 }, { n: '旅行社合作', h: 48, p: 1100000 }], d: x => `收入最多累積 ${x.h} 小時` },
+    guide: { n: '導覽解說', lv: [{ n: '無', m: 1 }, { n: '兼職導覽員', m: 1.05, p: 80000 }, { n: '專業解說員', m: 1.1, p: 240000 }, { n: '語音導覽系統', m: 1.15, p: 600000 }], d: x => `門票收入 ×${x.m}` },
+    ad: { n: '廣告宣傳', lv: [{ n: '無', m: 1 }, { n: '社群粉專經營', m: 1.04, p: 30000 }, { n: '網紅合作', m: 1.08, p: 120000 }, { n: '電視廣告', m: 1.12, p: 400000 }], d: x => `門票收入 ×${x.m}` },
+    shop: { n: '紀念品店', lv: [{ n: '無', m: 1 }, { n: '紀念品櫃', m: 1.05, p: 150000 }, { n: '海洋主題商店', m: 1.1, p: 500000 }], d: x => `門票收入 ×${x.m}` },
+    park: { n: '停車場', lv: [{ n: '無', m: 1 }, { n: '小型停車場', m: 1.03, p: 100000 }, { n: '遊覽車停車場', m: 1.06, p: 350000 }], d: x => `門票收入 ×${x.m}` }
+  };
+  const MG_KEYS = Object.keys(MG);
+  const LIGHT = EQ.light.lv, DECO = EQ.deco.lv;
   const NO_TPL = ['tuna', 'tunabig', 'marlin', 'sailfish', 'swordfish', 'whaleshark', 'wahoo', 'dolphin', 'mackerel'];
-  const MAX_TANKS = 4, CAP_H = 12, DAY = 86400e3;
+  const DAY = 86400e3;
   const FRESHH = 'LMUKFQ';
   const fresh = sp => [...sp.hab].every(h => FRESHH.includes(h) || h === 'E') && [...sp.hab].some(h => FRESHH.includes(h));
   const salty = sp => [...sp.hab].some(h => !FRESHH.includes(h));
-  function eligible(sp) { if (!sp || sp.prot || sp.grp === 'junk' || NO_TPL.includes(sp.tpl) || sp.id === 'physal' || sp.id === 'aurelia') return false; return true; }
-  function tankFits(t, sp, f) { if (t.sea ? !salty(sp) : !fresh(sp)) return t.sea ? '這是淡水生物，要放淡水缸' : '這是海水生物，要放海水缸'; if (t.fish.length >= TANK[t.size].slots) return '這個缸已經滿了'; return ''; }
+  const isBig = sp => NO_TPL.includes(sp.tpl);
+  const maxTanks = aq => VENUE.slice(0, Math.max(1, (aq && aq.vn) || 1)).reduce((a, v) => a + v.slots, 0);
+  const venueFree = (aq, v) => VENUE[v].slots - aq.tanks.filter(t => (t.v || 0) === v).length;
+  function eligible(sp, big) { if (!sp || sp.prot || sp.grp === 'junk' || sp.id === 'physal' || sp.id === 'aurelia') return false; if (isBig(sp) && !big) return false; return true; }
+  function tankFits(t, sp, f) { if (t.sea ? !salty(sp) : !fresh(sp)) return t.sea ? '這是淡水生物，要放淡水缸' : '這是海水生物，要放海水缸'; if (isBig(sp) && !TANK[t.size].big) return '這種大魚只能放海洋大缸'; if (t.fish.length >= TANK[t.size].slots) return '這個缸已經滿了'; return ''; }
   function lmax(t, sp) { return Math.max(sp.min, sp.max * .95); }
+  const eqv = (t, k) => EQ[k].lv[Math.min(EQ[k].lv.length - 1, t[k] || 0)];
+  const eqName = (t, k, lv) => { const n = EQ[k].lv[lv].n; return Array.isArray(n) ? n[t.sea ? 1 : 0] : n; };
+  const eqPrice = (t, k, lv) => Math.round(EQ[k].lv[lv].p * (1 + t.size * .6) / 100) * 100;
+  const gMul = t => eqv(t, 'filt').g * eqv(t, 'temp').g;
   function grow(S, now = Date.now()) {
     const aq = S.aq; if (!aq) return;
-    for (const t of aq.tanks) for (const f of t.fish) {
+    for (const t of aq.tanks) { const gm = gMul(t), kb = eqv(t, 'auto').kb; for (const f of t.fish) {
       const sp = SPMAP[f.sid]; if (!sp) continue; const from = f.upd || now; if (now <= from) continue;
       const fedEnd = (f.fedAt || 0) + 12 * 3600e3; const fedMs = Math.max(0, Math.min(now, fedEnd) - from), allMs = now - from;
-      const kFed = f.fedK || .18, kBase = .05; const days = (fedMs * kFed + (allMs - fedMs) * kBase) / DAY;
+      const kFed = Math.max(f.fedK || .18, kb), kBase = kb; const days = (fedMs * kFed + (allMs - fedMs) * kBase) * gm / DAY;
       const Lm = lmax(t, sp); if (f.L < Lm) { f.L = Math.round((f.L + (Lm - f.L) * (1 - Math.exp(-days))) * 10) / 10; f.W = Math.round(FishArt.weightCoef(sp.tpl) * Math.pow(f.L, 3) / 1000 * (f.fat || 1) * 1000) / 1000; f.giant = f.L >= sp.com + (sp.max - sp.com) * .7; }
       f.upd = now;
-    }
+    } }
   }
-  function fishRate(f) { const sp = SPMAP[f.sid]; if (!sp) return 0; return 40 + 20 * Math.pow(sp.rar || 1, 1.6) + Engine.value(f) * .06; }
-  function rateOf(t) { let r = 0; for (const f of t.fish) r += fishRate(f); return Math.round(r * LIGHT[t.light || 0].mul * DECO[t.deco || 0].mul); }
-  function rate(S) { return S.aq ? S.aq.tanks.reduce((a, t) => a + rateOf(t), 0) : 0; }
-  function accrue(S, now = Date.now()) { const aq = S.aq; if (!aq) return; const r = rate(S); const hrs = Math.max(0, (now - (aq.last || now)) / 3600e3); aq.bank = Math.min(r * CAP_H, (aq.bank || 0) + r * hrs); aq.last = now; }
+  function fishRate(f) { const sp = SPMAP[f.sid]; if (!sp) return 0; const v = Engine.value(f) * .06; return 40 + 20 * Math.pow(sp.rar || 1, 1.6) + (v <= 1200 ? v : 1200 * (1 + Math.log(v / 1200))); }
+  const tankMul = (t, aq) => EQ_KEYS.filter(k => k !== 'auto').reduce((a, k) => a * (eqv(t, k).m || 1), 1) * VENUE[Math.min(VENUE.length - 1, t.v || 0)].mul;
+  const mgv = (aq, k) => MG[k].lv[Math.min(MG[k].lv.length - 1, (aq && aq.mg && aq.mg[k]) || 0)];
+  const mgMul = aq => MG_KEYS.filter(k => k !== 'tk').reduce((a, k) => a * mgv(aq, k).m, 1);
+  const capH = aq => mgv(aq, 'tk').h;
+  function rateOf(t, aq) { let r = 0; for (const f of t.fish) r += fishRate(f); return Math.round(r * tankMul(t, aq)); }
+  function rate(S) { return S.aq ? Math.round(S.aq.tanks.reduce((a, t) => a + rateOf(t, S.aq), 0) * mgMul(S.aq)) : 0; }
+  function accrue(S, now = Date.now()) { const aq = S.aq; if (!aq) return; const r = rate(S); const hrs = Math.max(0, (now - (aq.last || now)) / 3600e3); aq.bank = Math.min(r * capH(aq), (aq.bank || 0) + r * hrs); aq.last = now; }
   function sellValue(f) { return Math.round(Engine.value(f) * 1.3); }
   function sanitize(o) {
     if (!o || typeof o !== 'object' || !Array.isArray(o.tanks)) return null;
     const n = (v, a, b, d) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; };
-    const tanks = o.tanks.slice(0, MAX_TANKS).map((t, i) => ({ id: 'k' + i, sea: t.sea ? 1 : 0, size: Math.floor(n(t.size, 0, TANK.length - 1, 0)), light: Math.floor(n(t.light, 0, 2, 0)), deco: Math.floor(n(t.deco, 0, 2, 0)), fish: Array.isArray(t.fish) ? t.fish.filter(f => f && SPMAP[f.sid] && eligible(SPMAP[f.sid])).slice(0, 12).map(f => ({ id: String(f.id || '').slice(0, 30) || 'a' + Math.random().toString(36).slice(2, 9), sid: f.sid, seed: n(f.seed, 0, 4294967295, 1) >>> 0, L: n(f.L, 1, 2000, 10), W: n(f.W, 0, 100000, .1), fat: n(f.fat, .5, 1.5, 1), mut: Engine.MUT_INFO[f.mut] ? f.mut : null, inj: Array.isArray(f.inj) ? f.inj.filter(j => j && Engine.INJ_INFO[j.k]).slice(0, 3).map(j => ({ k: j.k, a: n(j.a, 0, 1, .5), b: n(j.b, 0, 1, .5), where: ['tail', 'dors', 'anal'].includes(j.where) ? j.where : 'tail' })) : [], jit: { h: n(f.jit && f.jit.h, -20, 20, 0), s: n(f.jit && f.jit.s, -.3, .3, 0), l: n(f.jit && f.jit.l, -.2, .2, 0) }, giant: !!f.giant, born: n(f.born, 0, 9e15, Date.now()), upd: n(f.upd, 0, 9e15, Date.now()), fedAt: n(f.fedAt, 0, 9e15, 0), fedK: n(f.fedK, 0, .4, .18), L0: n(f.L0, 1, 2000, f.L || 10) })) : [] }));
-    return { tanks, last: n(o.last, 0, 9e15, Date.now()), bank: n(o.bank, 0, 1e9, 0), earned: n(o.earned, 0, 1e12, 0) };
+    const vn = Math.floor(n(o.vn, 1, VENUE.length, 1));
+    const mg = {}; for (const k of MG_KEYS) mg[k] = Math.floor(n(o.mg && o.mg[k], 0, MG[k].lv.length - 1, 0));
+    const used = VENUE.map(() => 0);
+    const tanks = o.tanks.slice(0, maxTanks({ vn })).map((t, i) => {
+      let v = Math.floor(n(t.v, 0, vn - 1, 0)); if (used[v] >= VENUE[v].slots) { v = used.findIndex((u, j) => j < vn && u < VENUE[j].slots); if (v < 0) return null; } used[v]++;
+      const sea = t.sea ? 1 : 0; let size = Math.floor(n(t.size, 0, TANK.length - 1, 0)); while (size > 0 && ((TANK[size].v || 0) > v || (TANK[size].seaOnly && !sea))) size--;
+      const big = !!TANK[size].big;
+      const r = { id: 'k' + i, v, sea, size, fish: [] };
+      for (const k of EQ_KEYS) r[k] = Math.floor(n(t[k], 0, EQ[k].lv.length - 1, 0));
+      r.fish = Array.isArray(t.fish) ? t.fish.filter(f => f && SPMAP[f.sid] && eligible(SPMAP[f.sid], big)).slice(0, TANK[size].slots).map(f => ({ id: String(f.id || '').slice(0, 30) || 'a' + Math.random().toString(36).slice(2, 9), sid: f.sid, seed: n(f.seed, 0, 4294967295, 1) >>> 0, L: n(f.L, 1, 2000, 10), W: n(f.W, 0, 100000, .1), fat: n(f.fat, .5, 1.5, 1), mut: Engine.MUT_INFO[f.mut] ? f.mut : null, inj: Array.isArray(f.inj) ? f.inj.filter(j => j && Engine.INJ_INFO[j.k]).slice(0, 3).map(j => ({ k: j.k, a: n(j.a, 0, 1, .5), b: n(j.b, 0, 1, .5), where: ['tail', 'dors', 'anal'].includes(j.where) ? j.where : 'tail' })) : [], jit: { h: n(f.jit && f.jit.h, -20, 20, 0), s: n(f.jit && f.jit.s, -.3, .3, 0), l: n(f.jit && f.jit.l, -.2, .2, 0) }, giant: !!f.giant, born: n(f.born, 0, 9e15, Date.now()), upd: n(f.upd, 0, 9e15, Date.now()), fedAt: n(f.fedAt, 0, 9e15, 0), fedK: n(f.fedK, 0, .4, .18), L0: n(f.L0, 1, 2000, f.L || 10) })) : [];
+      return r;
+    }).filter(Boolean);
+    return { tanks, vn, mg, last: n(o.last, 0, 9e15, Date.now()), bank: n(o.bank, 0, 1e10, 0), earned: n(o.earned, 0, 1e13, 0) };
   }
   const imgCache = new Map();
   function fishImg(f) { const k = f.id + ':' + Math.round(f.L); if (imgCache.has(k)) return imgCache.get(k); const c = document.createElement('canvas'); c.width = 200; c.height = 100; FishArt.draw(c, SPMAP[f.sid], f, { style: 'real' }); imgCache.set(k, c); return c; }
@@ -3411,7 +3559,7 @@ const Aqua = (() => {
     for (const b of bb) { b.y -= dt * (20 + (b.x * 7 % 15)); if (b.y < 0) { b.y = H * .9; b.x = W * (.85 + Math.random() * .1); } c.beginPath(); c.arc(b.x + Math.sin(b.y * .1) * 2, b.y, 1.6, 0, 7); c.fill(); }
     const gl = c.createLinearGradient(0, 0, 0, H * .08); gl.addColorStop(0, 'rgba(255,255,255,.25)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H * .08);
   }
-  return { TANK, LIGHT, DECO, MAX_TANKS, CAP_H, eligible, tankFits, grow, fishRate, rateOf, rate, accrue, sellValue, sanitize, drawTank, fresh, salty, lmax };
+  return { TANK, VENUE, EQ, EQ_KEYS, MG, MG_KEYS, LIGHT, DECO, maxTanks, venueFree, eqv, eqName, eqPrice, mgv, mgMul, capH, tankMul, isBig, eligible, tankFits, grow, fishRate, rateOf, rate, accrue, sellValue, sanitize, drawTank, fresh, salty, lmax };
 })();
 
 const Legend = (() => {
@@ -3641,6 +3789,7 @@ const Goals = (() => {
   const dexCount = (S, f) => Object.keys(S.dex).filter(k => SPMAP[k] && f(SPMAP[k])).length;
   const FISH_TOTAL = () => SPECIES.filter(s => s.grp === 'fish' && !s.prot).length;
   const spotsDone = S => SPOTS.filter(s => spotProg(S, s).tier >= 3).length;
+  const skT = S => Object.values(S.sk || {}).reduce((a, b) => a + b, 0);
   const ACH = [
     { id: 'c1', n: '初次中魚', d: '釣到第一條魚', m: 500, p: S => [S.stats.caught, 1] },
     { id: 'c100', n: '百尾釣手', d: '累計釣到 100 條', m: 5000, p: S => [S.stats.caught, 100] },
@@ -3680,7 +3829,18 @@ const Goals = (() => {
     { id: 'login7', n: '每日釣客', d: '連續登入 7 天', m: 7000, p: S => [Math.min(7, S.g.login.best), 7] },
     { id: 'login30', n: '風雨無阻', d: '連續登入 30 天', m: 50000, p: S => [Math.min(30, S.g.login.best), 30] },
     { id: 'daily30', n: '勤勞的釣手', d: '完成 30 天的每日任務', m: 30000, p: S => [S.g.st.daily, 30] },
-    { id: 'rich', n: '百萬釣手', d: '累計收入 NT$ 1,000,000', m: 50000, p: S => [Math.floor(Math.min(1e6, S.stats.earned)), 1e6] }
+    { id: 'rich', n: '百萬釣手', d: '累計收入 NT$ 1,000,000', m: 50000, p: S => [Math.floor(Math.min(1e6, S.stats.earned)), 1e6] },
+    { id: 'rich10', n: '千萬釣手', d: '累計收入 NT$ 10,000,000', m: 300000, p: S => [Math.floor(Math.min(1e7, S.stats.earned)), 1e7] },
+    { id: 'sk20', n: '認真練習', d: '訓練總等級達到 20', m: 15000, p: S => [skT(S), 20] },
+    { id: 'sk50', n: '苦練有成', d: '訓練總等級達到 50', m: 80000, p: S => [skT(S), 50] },
+    { id: 'sk70', n: '全能釣手', d: '七種訓練全部練滿', m: 250000, p: S => [skT(S), 70] },
+    { id: 'boat1', n: '有船一族', d: '買下自己的船', m: 20000, p: S => [Math.min(1, S.boat || 0), 1] },
+    { id: 'boat4', n: '遊艇船長', d: '擁有遠洋遊艇', m: 300000, p: S => [S.boat || 0, 4] },
+    { id: 'secret', n: '祕密漁場', d: '在兩個祕密漁場都釣到魚', m: 60000, p: S => { const f = fishedSpots(S); return [SPOTS.filter(s => s.boat && f.has(s.id)).length, 2]; } },
+    { id: 'aqv3', n: '展店達人', d: '擁有 3 個擺缸的地方', m: 50000, p: S => [S.aq ? S.aq.vn || 1 : 0, 3] },
+    { id: 'aqv6', n: '觀光水族館長', d: '開一間觀光水族館', m: 500000, p: S => [S.aq ? S.aq.vn || 1 : 0, 6] },
+    { id: 'aq1m', n: '水族館大亨', d: '水族箱門票累積收入 NT$ 1,000,000', m: 100000, p: S => [Math.floor(Math.min(1e6, S.g.st.aq)), 1e6] },
+    { id: 'tools', n: '裝備控', d: '道具總等級達到 40', m: 60000, p: S => [Object.values(S.tl || {}).reduce((a, b) => a + b, 0), 40] }
   ];
   const ACHMAP = Object.fromEntries(ACH.map(a => [a.id, a]));
   function check(S) {
@@ -3735,8 +3895,8 @@ const App = (() => {
   const proj = (lat, lon) => lon < 118.6 ? [(lon - 118.18) * 100 * C * 1.6 + 6, (24.58 - lat) * 160 + 100] : lat > 25.8 ? [(lon - 119.85) * 100 * C * 1.6 + 6, (26.42 - lat) * 160 + 8] : [(lon - 119.25) * 100 * C + 8, (25.42 - lat) * 100 + 6];
 
   let S;
-  const fresh = () => ({ g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, intel: null, comp: null });
-  function load() { const raw = Store.readLocal(); if (raw) { S = Store.sanitize(raw, fresh()) || fresh(); S.intro = raw.intro ? 1 : 0; } else S = fresh(); if (!S.log) S.log = []; if (!S.chum) S.chum = {}; if (!S.req) S.req = []; if (!S.tl) S.tl = {}; if (!S.feed) S.feed = {}; if (!S.g) S.g = Goals.fresh(); }
+  const fresh = () => ({ g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, intel: null, comp: null, sk: {}, boat: 0, reqV: 2, news: 2 });
+  function load() { const raw = Store.readLocal(); if (raw) { S = Store.sanitize(raw, fresh()) || fresh(); S.intro = raw.intro ? 1 : 0; } else S = fresh(); if (!S.log) S.log = []; if (!S.chum) S.chum = {}; if (!S.req) S.req = []; if (!S.tl) S.tl = {}; if (!S.feed) S.feed = {}; if (!S.g) S.g = Goals.fresh(); if (!S.sk) S.sk = {}; if (!S.boat) S.boat = 0; if (S.reqV !== 2) { S.req = []; S.reqV = 2; } }
   const LV = [[0, '新手'], [10, '入門釣手'], [25, '熟練釣手'], [50, '老手'], [100, '達人'], [200, '名人'], [400, '傳奇釣手']];
   const lvOf = r => { let i = 0; while (i + 1 < LV.length && r >= LV[i + 1][0]) i++; return i; };
   const discOf = l => Math.min(.12, l * .02);
@@ -3745,6 +3905,12 @@ const App = (() => {
   const slotsOf = l => 2 + (l >= 2 ? 1 : 0) + (l >= 4 ? 1 : 0);
   const has = id => S.own.includes(id);
   const tlv = id => (S.tl && S.tl[id]) || 0;
+  const sk = id => Prog.skLv(S, id);
+  const LIVE_N = [0, 1, 3, 6, 10, 16];
+  const LAMP = [1, .75, .62, .52];
+  const reachOf = rod => rod ? Math.round(rod.reach * [1, 1.1, 1.2, 1.3][tlv('t16')]) : 20;
+  const feeOf = s => Prog.feeOf(S, s);
+  const boatOk = s => !s.boat || Prog.boatLv(S) >= s.boat;
   const isBoat = s => BOAT_TYPES.includes(s.type);
   const REQ_TOOL = s => s.type === 'rock' ? 't8' : isBoat(s) ? 't9' : null;
   const lenLabel = sp => ({ crab: '甲寬', mitten: '甲寬', swimcrab: '甲寬', squid: '胴長', calamari: '胴長', cuttle: '胴長', jelly: '傘徑', physalia: '浮囊長', star: '直徑', cushion: '直徑', urchin: '殼徑', diadema: '殼徑', turtle: '背甲長', softshell: '背甲長', seaturtle: '背甲長', snail: '殼高' }[sp.tpl] || (sp.grp === 'junk' ? '長度' : '全長'));
@@ -3801,6 +3967,7 @@ const App = (() => {
     after();
   }
 
+  const mp = s => { const [x, y] = proj(s.lat, s.lon); return [Math.min(264, Math.max(6, x)), Math.min(364, Math.max(6, y))]; };
   function viewMap(c) {
     const types = ['all', 'port', 'rock', 'beach', 'estuary', 'river', 'stream', 'lake', 'pond', 'shrimp', 'boat', 'offshore', 'deep'];
     const list = SPOTS.filter(s => (filt.type === 'all' || s.type === filt.type || (filt.type === 'port' && s.type === 'platform')) && (filt.county === 'all' || s.county === filt.county));
@@ -3809,11 +3976,11 @@ const App = (() => {
     let svg = `<svg class="map" viewBox="0 0 270 370" role="img" aria-label="台灣釣點地圖">`;
     for (const k in MAP) svg += `<path d="${MAP[k]}" class="cty${filt.county === k ? ' sel' : ''}" data-act="county:${k}"/>`;
     svg += `<line x1="4" y1="92" x2="70" y2="92" class="ins"/><line x1="70" y1="0" x2="70" y2="160" class="ins"/><text x="8" y="16" class="mlab">馬祖</text><text x="8" y="106" class="mlab">金門</text>`;
-    for (const s of SPOTS) { const [x, y] = proj(s.lat, s.lon); const show = list.includes(s); const on = sel && sel.id === s.id; svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 4.2 : show ? 2.6 : 1.4}" class="dot ${FRESH.has(s.hab[0]) ? 'fw' : ''} ${show ? '' : 'dim'} ${S.rep < s.rep ? 'lock' : ''} ${on ? 'on' : ''}"/>`; }
-    for (const s of SPOTS) { if (!list.includes(s)) continue; const [x, y] = proj(s.lat, s.lon); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" class="hit" data-act="pv:${s.id}"/>`; }
+    for (const s of SPOTS) { const [x, y] = mp(s); const show = list.includes(s); const on = sel && sel.id === s.id; svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 4.2 : show ? 2.6 : 1.4}" class="dot ${FRESH.has(s.hab[0]) ? 'fw' : ''} ${show ? '' : 'dim'} ${S.rep < s.rep || !boatOk(s) ? 'lock' : ''} ${on ? 'on' : ''}"/>`; }
+    for (const s of SPOTS) { if (!list.includes(s)) continue; const [x, y] = mp(s); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" class="hit" data-act="pv:${s.id}"/>`; }
     svg += '</svg>';
     const got = SPECIES.filter(sp => S.dex[sp.id]).length;
-    const pv = sel ? (() => { const pr = Goals.spotProg(S, sel); const n = pr.n, tot = pr.tot; const lock = S.rep < sel.rep; return `<div class="pv"><div class="pvt"><b>${esc(sel.name)}</b><span class="mute small">${sel.county}・${SPOT_TYPES[sel.type]}・收集 ${n} / ${tot} 種${lock ? '・聲望 ' + sel.rep + ' 解鎖' : sel.fee ? '・旅費 ' + money(sel.fee) : ''}</span></div><button class="btn pri pvb" data-act="spot:${sel.id}">前往</button></div>`; })() : `<div class="pv empty"><span class="mute small">點地圖上的釣點看看，或從下方列表挑一個。</span></div>`;
+    const pv = sel ? (() => { const pr = Goals.spotProg(S, sel); const n = pr.n, tot = pr.tot; const lock = S.rep < sel.rep; return `<div class="pv"><div class="pvt"><b>${esc(sel.name)}</b><span class="mute small">${sel.county}・${SPOT_TYPES[sel.type]}・收集 ${n} / ${tot} 種${lock ? '・聲望 ' + sel.rep + ' 解鎖' : !boatOk(sel) ? '・需要' + Prog.BOATS[sel.boat].n : feeOf(sel) ? '・旅費 ' + money(feeOf(sel)) : ''}</span></div><button class="btn pri pvb" data-act="spot:${sel.id}">前往</button></div>`; })() : `<div class="pv empty"><span class="mute small">點地圖上的釣點看看，或從下方列表挑一個。</span></div>`;
     return header('台灣釣魚誌') + `<main>
       <div class="summary"><span>${c.label}${S.settings.mode === 'manual' ? '（自訂）' : ''}</span><span>圖鑑 ${got} / ${SPECIES.length}</span></div>
       <div class="mapwrap">${svg}<div class="legend"><span><i class="lg"></i>海水</span><span><i class="lg fw"></i>淡水</span><span><i class="lg lk"></i>未解鎖</span></div></div>
@@ -3823,28 +3990,59 @@ const App = (() => {
       ${reqList()}
       <div class="chips">${types.map(t => `<button class="chip ${filt.type === t ? 'on' : ''}" data-act="ft:${t}">${t === 'all' ? '全部' : SPOT_TYPES[t]}</button>`).join('')}</div>
       <div class="row-between"><select data-act="fc" class="sel" aria-label="縣市"><option value="all">所有縣市</option>${counties.map(k => `<option ${filt.county === k ? 'selected' : ''}>${k}</option>`).join('')}</select><span class="mute small">${list.length} 個釣點</span></div>
-      <ul class="list">${list.map(s => { const lock = S.rep < s.rep; const pr = Goals.spotProg(S, s); return `<li data-act="spot:${s.id}"><div><b>${esc(s.name)}</b><span class="mute small">${s.county}・${SPOT_TYPES[s.type]}・難度 ${s.diff}${Legend.forSpot(s).length ? '・有傳說' : ''}</span></div><div class="r small mute">${lock ? '聲望 ' + s.rep : `${tierDots(pr.tier)}<span class="mini"><i style="width:${pr.tot ? pr.n / pr.tot * 100 : 0}%"></i></span>${pr.n} / ${pr.tot}`}</div></li>`; }).join('')}</ul>
+      <ul class="list">${list.map(s => { const lock = S.rep < s.rep || !boatOk(s); const pr = Goals.spotProg(S, s); return `<li data-act="spot:${s.id}"><div><b>${esc(s.name)}</b><span class="mute small">${s.county}・${SPOT_TYPES[s.type]}・難度 ${s.diff}${Legend.forSpot(s).length ? '・有傳說' : ''}${s.boat ? '・祕密漁場' : ''}</span></div><div class="r small mute">${lock ? (S.rep < s.rep ? '聲望 ' + s.rep : '需要' + Prog.BOATS[s.boat].n) : `${tierDots(pr.tier)}<span class="mini"><i style="width:${pr.tot ? pr.n / pr.tot * 100 : 0}%"></i></span>${pr.n} / ${pr.tot}`}</div></li>`; }).join('')}</ul>
     </main>`;
   }
   const WHO_SEA = ['釣具店老闆', '漁港船長', '餐廳主廚'], WHO_FR = ['溪邊阿伯', '釣池老闆', '水族館研究員'];
-  function genReq() {
-    const l = lvOf(S.rep); const maxR = l >= 4 ? 4 : l >= 2 ? 3 : 2;
-    const taken = new Set(S.req.map(q => q.sid)); const cand = new Map();
-    for (const s of SPOTS) { if (s.rep > S.rep) continue; for (const sp of Engine.candidates(s)) { if (sp.prot || sp.grp === 'junk' || sp.price === 0 || sp.rar > maxR || taken.has(sp.id)) continue; if (!cand.has(sp.id)) cand.set(sp.id, { sp, spots: [] }); cand.get(sp.id).spots.push(s); } }
-    const arr = [...cand.values()]; if (!arr.length) return null;
-    const ws = arr.map(x => [0, 1, 1.3, 1, .55, .25][x.sp.rar] * (x.sp.rar >= 3 && l < 1 ? .4 : 1));
-    let k = Math.random() * ws.reduce((a, b) => a + b, 0), x = arr[0]; for (let i = 0; i < arr.length; i++) { if (k < ws[i]) { x = arr[i]; break; } k -= ws[i]; }
-    const sp = x.sp; const minL = Math.max(sp.min, Math.round(Math.min(sp.max * .85, sp.com * (1 + Math.random() * .15))));
-    const typW = FishArt.weightCoef(sp.tpl) * Math.pow(minL, 3) / 1000;
-    const m = Math.round((sp.price * Math.max(typW, .1) * 4 + 260 * sp.rar) * (1 + .1 * l) / 10) * 10;
-    const whoL = isFreshSp(sp) ? WHO_FR : WHO_SEA; const who = whoL[Math.floor(Math.random() * whoL.length)];
-    const best = x.spots.slice().sort((a, b) => (b.sig.includes(sp.id) ? 1 : 0) - (a.sig.includes(sp.id) ? 1 : 0) || a.diff - b.diff || (a.fee || 0) - (b.fee || 0))[0];
-    return { sid: sp.id, minL, money: m, rep: 1 + sp.rar * 2, who, spot: best.id };
+  const TOD_HINT = { D: '白天', T: '清晨黃昏', N: '夜晚' };
+  const REQ_TIER = { n: '', big: '大尺寸指名・', day: '今日限定・' };
+  let reqCache = { k: '', m: null };
+  function reqTable() {
+    const c = Engine.cond(S.settings); const lv = lvOf(S.rep); const maxR = lv >= 4 ? 4 : lv >= 2 ? 3 : 2;
+    const key = [c.todKey, c.season, new Date().toDateString(), lv, Prog.boatLv(S), Math.floor(S.rep / 5)].join('|');
+    if (reqCache.k === key) return reqCache.m;
+    const m = new Map(); const NW = Engine.NONE_W;
+    for (const s of SPOTS) {
+      if (s.rep > S.rep || !boatOk(s) || Events.closed(s)) continue;
+      const cands = Engine.candidates(s).map(sp => [sp, Engine.baseW(sp, s, c)]).filter(x => x[1] > 0);
+      for (const b of BAIT_IDS) {
+        let tot = 0; const ws = cands.map(([sp, w]) => { const v = w * Engine.baitMul(sp, b); tot += v; return v; });
+        const den = tot + NW;
+        for (let i = 0; i < cands.length; i++) { const sp = cands[i][0]; if (!ws[i] || sp.prot || sp.grp === 'junk' || sp.price === 0 || sp.rar > maxR) continue; const p = ws[i] / den; const cur = m.get(sp.id); if (!cur || p > cur.p) m.set(sp.id, { sp, spot: s, bait: b, p }); }
+      }
+    }
+    reqCache = { k: key, m }; return m;
   }
-  function fillReq() { let ch = false; while (S.req.length < slotsOf(lvOf(S.rep))) { const q = genReq(); if (!q) break; S.req.push(q); ch = true; } if (ch) save(); }
+  function genReq(tier) {
+    const l = lvOf(S.rep);
+    const taken = new Set(S.req.map(q => q.sid));
+    if (!tier) { const r0 = Math.random(); tier = l >= 2 && r0 < .2 ? 'big' : r0 < .42 ? 'day' : 'n'; if (!S.req.some(q => q.tier === 'n' || !q.tier)) tier = 'n'; }
+    const need = tier === 'big' ? .08 : tier === 'day' ? .06 : .05;
+    const arr = [...reqTable().values()].filter(x => x.p >= need && !taken.has(x.sp.id) && (tier !== 'big' || x.sp.max - x.sp.com >= 4));
+    if (!arr.length) return tier !== 'n' ? genReq('n') : null;
+    const ws = arr.map(x => [0, 1, 1.3, 1, .55, .25][x.sp.rar] * (x.sp.rar >= 3 && l < 1 ? .4 : 1) * (specFor(x.sp).length ? 1.5 : 1));
+    let k = Math.random() * ws.reduce((a, b) => a + b, 0), x = arr[0]; for (let i = 0; i < arr.length; i++) { if (k < ws[i]) { x = arr[i]; break; } k -= ws[i]; }
+    const sp = x.sp;
+    const minL = tier === 'big' ? Math.round(sp.com + (sp.max - sp.com) * (.18 + Math.random() * .06)) : Math.max(sp.min, Math.round(Math.min(sp.max * .85, sp.com * (1 + Math.random() * .12))));
+    const typW = FishArt.weightCoef(sp.tpl) * Math.pow(minL, 3) / 1000;
+    const hard = Math.min(1.8, .8 + .03 / x.p);
+    const m = Math.round((sp.price * Math.max(typW, .1) * 4 + 260 * sp.rar) * (1 + .1 * l) * hard * (tier === 'big' ? 3 : tier === 'day' ? 1.6 : 1) / 10) * 10;
+    const whoL = isFreshSp(sp) ? WHO_FR : WHO_SEA; const who = whoL[Math.floor(Math.random() * whoL.length)];
+    const end = new Date(); end.setHours(23, 59, 59, 999);
+    return { sid: sp.id, minL, money: m, rep: (1 + sp.rar * 2) * (tier === 'big' ? 2 : 1), who, spot: x.spot.id, bait: x.bait, tier, exp: tier === 'day' ? end.getTime() : 0, p: Math.round(x.p * 1000) / 1000 };
+  }
+  function fillReq() { let ch = false; const now = Date.now(); const n0 = S.req.length; S.req = S.req.filter(q => !q.exp || q.exp > now); if (S.req.length !== n0) ch = true; while (S.req.length < slotsOf(lvOf(S.rep))) { const q = genReq(); if (!q) break; S.req.push(q); ch = true; } if (ch) save(); }
   function reqList() {
     fillReq(); if (!S.req.length) return '';
-    return `<h2 class="sec">委託 <span class="mute small">釣到指定的魚就能領獎金和聲望</span></h2><ul class="req">${S.req.map((q, i) => { const sp = SPMAP[q.sid]; const sb = specFor(sp)[0]; const s = SPOTMAP[q.spot]; return `<li><div class="rq"><span class="mute small">${q.who}</span><b>${q.minL} 公分以上的${esc(sp.zh)}</b><span class="small mute">${s ? '可以去' + esc(s.name) : ''}${sb ? '・專攻餌：' + esc(sb.name) : ''}</span></div><div class="rr"><span class="small">${money(q.money)}</span><span class="small mute">聲望 +${q.rep}</span><div class="rb">${s ? `<button class="sm" data-act="spot:${s.id}">前往</button>` : ''}<button class="sm" data-act="reqx:${i}">換一個</button></div></div></li>`; }).join('')}</ul>`;
+    return `<h2 class="sec">委託 <span class="mute small">釣到指定的魚就能領獎金和聲望</span></h2><ul class="req">${S.req.map((q, i) => { const sp = SPMAP[q.sid]; const bt = GEARMAP[q.bait] || specFor(sp)[0]; const s = SPOTMAP[q.spot]; const own = bt && (LURE_SET.has(bt.id) ? (S.lures[bt.id] || 0) > 0 : (S.baits[bt.id] || 0) > 0); const tm = sp.time.length >= 3 ? '整天都' : [...sp.time].map(t => TOD_HINT[t]).join('、');
+      return `<li class="${q.tier === 'big' ? 'rbig' : ''}"><div class="rq"><span class="mute small">${REQ_TIER[q.tier || 'n']}${q.who}${q.exp ? '・今天 24 點前' : ''}</span><b>${q.minL} 公分以上的${esc(sp.zh)}</b><span class="small mute">${s ? '去' + esc(s.name) : ''}${bt ? '・用' + esc(bt.name) : ''}・${tm}活躍${q.p ? '・每竿約 ' + Math.max(1, Math.round(q.p * 100)) + '% 是牠' : ''}</span></div><div class="rr"><span class="small">${money(q.money)}</span><span class="small mute">聲望 +${q.rep}</span><div class="rb">${s ? `<button class="sm" data-act="reqgo:${i}">${bt && !own ? '買餌並前往' : '前往'}</button>` : ''}<button class="sm" data-act="reqx:${i}">換一個</button></div></div></li>`; }).join('')}</ul>`;
+  }
+  function reqGo(i) {
+    const q = S.req[+i]; if (!q) return; const s = SPOTMAP[q.spot]; if (!s) return; const bt = GEARMAP[q.bait] || specFor(SPMAP[q.sid])[0];
+    if (bt) { const lure = LURE_SET.has(bt.id); const own = lure ? (S.lures[bt.id] || 0) > 0 : (S.baits[bt.id] || 0) > 0;
+      if (!own) { const pr = priceOf(bt); if (S.money >= pr) { S.money -= pr; if (lure) S.lures[bt.id] = (S.lures[bt.id] || 0) + 1; else S.baits[bt.id] = (S.baits[bt.id] || 0) + bt.n; toast('買了' + bt.name + '並裝上'); } else toast('錢不夠買' + bt.name); }
+      if (lure ? (S.lures[bt.id] || 0) > 0 : (S.baits[bt.id] || 0) > 0) { S.eq.bait = bt.id; if (!lure && !S.eq.hook && S.own.includes('h2')) S.eq.hook = 'h2'; } save(); }
+    go('spot', { id: s.id });
   }
   function reqSwap(i) {
     i = +i; if (!S.req[i]) return;
@@ -3867,7 +4065,7 @@ const App = (() => {
   function gearLine() {
     const e = S.eq; const rod = GEARMAP[e.rod], reel = GEARMAP[e.reel], line = GEARMAP[e.line], hook = GEARMAP[e.hook], bait = GEARMAP[e.bait];
     const cnt = e.bait ? (LURE_SET.has(e.bait) ? (S.lures[e.bait] ? '' : '（未擁有）') : '（剩 ' + (S.baits[e.bait] || 0) + '）') : '';
-    return `<dl class="gear"><dt>釣竿</dt><dd>${rod ? rod.name : '未裝備'}</dd><dt>捲線器</dt><dd>${rod && rod.hand ? '手竿不需要' : reel ? reel.name : '未裝備'}</dd><dt>釣線</dt><dd>${line ? line.name : '未裝備'}</dd><dt>魚鉤</dt><dd>${bait && LURE_SET.has(bait.id) ? '假餌自帶' : hook ? hook.name : '未裝備'}</dd><dt>餌</dt><dd>${bait ? bait.name + cnt : '未裝備'}</dd><dt>釣線強度</dt><dd>${Engine.lineBreak(e).toFixed(1)} 公斤（含打結損耗）</dd><dt>洩力上限</dt><dd>${Engine.dragOf(e).toFixed(1)} 公斤</dd>${rod ? `<dt>最遠拋投</dt><dd>${rod.reach} 公尺</dd>` : ''}${TOOLS.some(t => tlv(t.id)) ? `<dt>道具</dt><dd>${TOOLS.filter(t => tlv(t.id)).map(t => t.lv[tlv(t.id) - 1].name).join('、')}</dd>` : ''}</dl>`;
+    return `<dl class="gear"><dt>釣竿</dt><dd>${rod ? rod.name : '未裝備'}</dd><dt>捲線器</dt><dd>${rod && rod.hand ? '手竿不需要' : reel ? reel.name : '未裝備'}</dd><dt>釣線</dt><dd>${line ? line.name : '未裝備'}</dd><dt>魚鉤</dt><dd>${bait && LURE_SET.has(bait.id) ? '假餌自帶' : hook ? hook.name : '未裝備'}</dd><dt>餌</dt><dd>${bait ? bait.name + cnt : '未裝備'}</dd><dt>釣線強度</dt><dd>${Engine.lineBreak(e).toFixed(1)} 公斤（含打結損耗）</dd><dt>洩力上限</dt><dd>${Engine.dragOf(e).toFixed(1)} 公斤</dd>${rod ? `<dt>最遠拋投</dt><dd>${reachOf(rod)} 公尺</dd>` : ''}${TOOLS.some(t => tlv(t.id)) ? `<dt>道具</dt><dd>${TOOLS.filter(t => tlv(t.id)).length} 種・總等級 ${TOOLS.reduce((a, t) => a + tlv(t.id), 0)}</dd>` : ''}${Prog.boatLv(S) ? `<dt>船</dt><dd>${Prog.BOATS[Prog.boatLv(S)].n}</dd>` : ''}</dl>`;
   }
 
   function viewSpot(c) {
@@ -3885,7 +4083,7 @@ const App = (() => {
       ${Events.runFor(s, c).map(r => `<p class="done small">${r.name}：${esc(r.note)}</p>`).join('')}
       ${REQ_TOOL(s) && !tlv(REQ_TOOL(s)) ? `<p class="warn small">${s.type === 'rock' ? '磯釣場要穿釘鞋' : '出海要穿救生衣'}，按「開始釣魚」可以直接買。</p>` : ''}
       <div class="btns"><button class="btn" data-act="rec:${s.id}">推薦釣組</button>
-      ${lock ? `<button class="btn" disabled>需要聲望 ${s.rep}</button>` : `<button class="btn pri" data-act="start:${s.id}">${s.fee && !paid ? '出發（' + money(s.fee) + '）' : '開始釣魚'}</button>`}</div>
+      ${lock ? `<button class="btn" disabled>需要聲望 ${s.rep}</button>` : !boatOk(s) ? `<button class="btn" data-act="goboat">需要自己的${Prog.BOATS[s.boat].n}</button>` : `<button class="btn pri" data-act="start:${s.id}">${feeOf(s) && !paid ? '出發（' + money(feeOf(s)) + '）' : '開始釣魚'}</button>`}</div>
       ${okRod ? '' : '<p class="warn">這支釣竿不適合這種釣場，咬口會大幅下降。按「推薦釣組」換一套。</p>'}
       <h2>目前釣組</h2>${gearLine()}
       <h2>釣點收集 <span class="mute small">${n} / ${pr.tot}</span></h2>
@@ -3929,6 +4127,7 @@ const App = (() => {
   function startFishing(id) {
     const s = SPOTMAP[id];
     if (S.rep < s.rep) return toast('聲望不足');
+    if (!boatOk(s)) return toast('要有自己的' + Prog.BOATS[s.boat].n + '才去得了');
     if (Events.closed(s)) return toast(Events.closed(s));
     gearSheet(id, 'start');
   }
@@ -3937,7 +4136,8 @@ const App = (() => {
     const need = REQ_TOOL(s); if (need && !tlv(need)) return toast('需要' + TOOLMAP[need].name);
     const reel = GEARMAP[S.eq.reel], rod = GEARMAP[S.eq.rod];
     if (rod && !rod.hand && reel && reel.type === 'elec' && !isBoat(s)) return toast('電動捲線器只能在船上用');
-    if (s.fee && !S.paid[id]) { if (S.money < s.fee) return toast('旅費不夠'); S.money -= s.fee; S.paid = {}; S.paid[id] = 1; save(); }
+    if (!boatOk(s)) return toast('要有自己的' + Prog.BOATS[s.boat].n + '才去得了');
+    { const fee = feeOf(s); if (fee && !S.paid[id]) { if (S.money < fee) return toast('旅費不夠'); S.money -= fee; S.paid = {}; S.paid[id] = 1; save(); } }
     closeSheet(); go('fish', { id });
   }
   function ownedOf(cat) {
@@ -3968,9 +4168,9 @@ const App = (() => {
       ${reqHtml}
       ${r ? `<div class="recbox"><div class="chips"><button class="chip ${gearSheet.rm !== 'sig' ? 'on' : ''}" data-act="gsm:">最容易上鉤</button><button class="chip ${gearSheet.rm === 'sig' ? 'on' : ''}" data-act="gsm:sig">挑戰大物</button></div><p class="small">${recTxt}</p><button class="btn" data-act="gsrec" ${cost > S.money ? 'disabled' : ''}>${cost ? '套用推薦（買缺的 ' + money(cost) + '）' : '套用推薦'}</button></div>` : ''}
       ${slot('rod', '釣竿')}${slot('reel', '捲線器')}${slot('line', '釣線')}${slot('hook', '魚鉤')}${slot('bait', '餌與假餌')}
-      <p class="mute small">釣線強度 ${Engine.lineBreak(S.eq).toFixed(1)} 公斤・洩力 ${Engine.dragOf(S.eq).toFixed(1)} 公斤${rodE ? '・最遠拋 ' + rodE.reach + ' 公尺' : ''}</p>
+      <p class="mute small">釣線強度 ${Engine.lineBreak(S.eq).toFixed(1)} 公斤・洩力 ${Engine.dragOf(S.eq).toFixed(1)} 公斤${rodE ? '・最遠拋 ' + reachOf(rodE) + ' 公尺' : ''}</p>
       ${elecBad ? '<p class="warn small">電動捲線器只能在船釣、外海、深場使用，請換一個捲線器。</p>' : ''}
-      <div class="btns col">${mode === 'fish' ? '<button class="btn pri" data-act="gsback">回去釣魚</button>' : `<button class="btn pri" data-act="depart:${id}">${s.fee && !S.paid[id] ? '出發（旅費 ' + money(s.fee) + '）' : '出發'}</button>`}<button class="btn ghost" data-act="${mode === 'fish' ? 'gsback' : 'close'}">${mode === 'fish' ? '關閉' : '取消'}</button></div>`);
+      <div class="btns col">${mode === 'fish' ? '<button class="btn pri" data-act="gsback">回去釣魚</button>' : `<button class="btn pri" data-act="depart:${id}">${feeOf(s) && !S.paid[id] ? '出發（旅費 ' + money(feeOf(s)) + '）' : '出發'}</button>`}<button class="btn ghost" data-act="${mode === 'fish' ? 'gsback' : 'close'}">${mode === 'fish' ? '關閉' : '取消'}</button></div>`);
   }
   function gsEquip(id) { const g = GEARMAP[id]; if (!g) return; if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = id; save(); const x = gearSheet.ctx; gearSheet(x.id, x.mode); fishSub(); }
   function gsRec() { recSheet.last = gearSheet.rec; applyRec(true, true); const x = gearSheet.ctx; gearSheet(x.id, x.mode); fishSub(); }
@@ -3996,7 +4196,7 @@ const App = (() => {
     const s = SPOTMAP[view.p.id]; const c = Engine.cond(S.settings);
     Scene.init(cv, s, c);
     const boatT = ['boat', 'offshore', 'deep'].includes(s.type);
-    F = { st: 'idle', t: 0, spot: s, c, tension: 0, dist: 0, stam: 1, over: 0, slack: 0, surge: 0, reel: false, fish: null, trip: { n: 0, v: 0 }, hot: [], aim: null, chum: 0, lamp: c.todKey === 'N' && tlv('t3') > 0, lampLv: tlv('t3'), sonar: boatT && tlv('t2') > 0, arm: 1, bat: [0, 90, 180, 360][tlv('t12')], batMax: [0, 90, 180, 360][tlv('t12')], ra: 0, live: 0, seaW: !FRESH.has(s.hab[0]) };
+    F = { st: 'idle', t: 0, spot: s, c, tension: 0, dist: 0, stam: 1, over: 0, slack: 0, surge: 0, reel: false, fish: null, trip: { n: 0, v: 0 }, hot: [], aim: null, chum: 0, lamp: c.todKey === 'N' && tlv('t3') > 0, lampLv: Math.min(3, tlv('t3')), sonar: boatT && tlv('t2') > 0, arm: 1, bat: [0, 90, 180, 360, 600][tlv('t12')], batMax: [0, 90, 180, 360, 600][tlv('t12')], ra: 0, live: 0, seaW: !FRESH.has(s.hab[0]) };
     for (let i = 0; i < hotTarget(); i++) spawnHot(true);
     fxUpdate();
     { const lgs = Legend.forSpot(s).filter(l => (S.g.clue[l.id] || S.g.leg[l.id]) && Legend.envOk(l, s, c)); if (lgs.length) setTimeout(() => { if (F && F.st === 'idle') cue('今天的條件和「' + lgs[0].nick + '」的傳說吻合', 'big', 2.6); }, 3400); }
@@ -4019,7 +4219,7 @@ const App = (() => {
     const b = document.querySelector('.sndbtn'); if (b) b.textContent = S.settings.sound ? '聲音 開' : '聲音 關';
     if (on && !ok) toast('這個瀏覽器無法播放聲音');
   }
-  function hotTarget() { return Math.min(6, 2 + tlv('t1') + (F.sonar ? tlv('t2') : 0)); }
+  function hotTarget() { return Math.min(9, 2 + tlv('t1') + (F.sonar ? tlv('t2') : 0) + Prog.boatHot(S, F.spot) + (sk('spot') >= 5 ? 1 : 0) + (sk('spot') >= 10 ? 1 : 0)); }
   function spawnHot(initial) {
     const kinds = Engine.HOT_KINDS[F.spot.type] || ['jump']; const rg = Engine.HOT_RANGE[F.spot.type] || [6, 40];
     for (let tries = 0; tries < 14; tries++) {
@@ -4028,7 +4228,7 @@ const App = (() => {
       if (x < sz.W * .08 || x > sz.W * .92) continue;
       if (F.hot.some(h => { const [hx, hy] = Scene.proj(h.dist, h.xn); return Math.abs(hx - x) < 96 && Math.abs(hy - y) < 34; })) continue;
       const k = kinds[Math.floor(Math.random() * kinds.length)]; const still = ['reef', 'tetra', 'weed', 'log', 'pool', 'rapid', 'aer'].includes(k);
-      const life = still ? 55 + Math.random() * 50 : 26 + Math.random() * 34;
+      const life = (still ? 55 + Math.random() * 50 : 26 + Math.random() * 34) * (1 + .06 * sk('spot'));
       F.hot.push({ k, dist, xn, life, max: life, age: initial ? 1 + Math.random() * 1.5 : 0, ph: Math.random() * 6, sonar: F.sonar, vx: k === 'bird' ? (Math.random() - .5) * .05 : 0 });
       return true;
     }
@@ -4048,7 +4248,7 @@ const App = (() => {
   function useChum() {
     if (!F) return; if (!['idle', 'idle2'].includes(F.st)) return toast('收線後再撒誘餌');
     const id = F.seaW ? 'c1' : 'c2'; if (!(S.chum[id] > 0)) return toast('沒有' + GEARMAP[id].name + '了');
-    S.chum[id]--; F.chum = GEARMAP[id].n; save();
+    S.chum[id]--; F.chum = GEARMAP[id].n + [0, 4, 8][tlv('t21')]; save();
     const h = F.hot.slice().sort((a, b) => a.dist - b.dist)[0];
     Scene.ev('chum', { dist: h ? h.dist : 12, xn: h ? h.xn : 0, sea: F.seaW }); cue('撒下誘餌，魚會聚過來', 'go', 1.4); fxUpdate();
   }
@@ -4060,7 +4260,7 @@ const App = (() => {
   }
   function aimMove(e) { if (!F || !F.aim) return; const p = aimPt(e); F.aim.cx = p.x; F.aim.cy = p.y; aimCalc(); }
   function aimCalc() {
-    const A = F.aim, sz = Scene.size(), rod = GEARMAP[S.eq.rod]; const reach = rod ? rod.reach : 20;
+    const A = F.aim, sz = Scene.size(), rod = GEARMAP[S.eq.rod]; const reach = reachOf(rod);
     const dy = A.cy - A.sy, dx = A.cx - A.sx;
     const was = A.on; A.on = dy > 12; if (A.on && !was) A.t0 = F.t;
     if (!A.on) return;
@@ -4072,18 +4272,18 @@ const App = (() => {
   }
   function aimTick() {
     const A = F.aim; if (!A || !A.on) return;
-    const d = F.spot.diff || 3; const rMin = 3, rMax = 14 + 5 * d; const w = 2.4 + .45 * d;
+    const d = F.spot.diff || 3; const k = 1 - .04 * sk('cast'); const rMin = 3, rMax = (14 + 5 * d) * k; const w = (2.4 + .45 * d) * k;
     A.r = rMin + (rMax - rMin) * (.5 + .5 * Math.cos((F.t - A.t0) * w));
-    A.good = A.r < rMin + (rMax - rMin) * .2;
+    A.good = A.r < rMin + (rMax - rMin) * .2; A.perfect = A.r < rMin + (rMax - rMin) * (.08 + .006 * sk('cast'));
   }
   function aimEnd() {
     if (!F || !F.aim) return; const A = F.aim; F.aim = null;
     if (!A.on) { if (Math.hypot(A.cx - A.sx, A.cy - A.sy) > 16) cue('往自己的方向拉才會拋出去', '', 1.3); return; }
     const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * A.r;
     let [dist, xn] = Scene.unproj(A.tx + Math.cos(a) * rr, A.ty + Math.sin(a) * rr * .55);
-    const rod = GEARMAP[S.eq.rod]; dist = Math.max(2, Math.min((rod ? rod.reach : 20) * 1.05, dist)); xn = Math.max(-1.2, Math.min(1.2, xn));
+    const rod = GEARMAP[S.eq.rod]; dist = Math.max(2, Math.min(reachOf(rod) * 1.05, dist)); xn = Math.max(-1.2, Math.min(1.2, xn));
     if (S.tip < 2) { S.tip = (S.tip || 0) + 1; }
-    cast({ dist, xn, aimed: true, good: A.good });
+    cast({ dist, xn, aimed: true, good: A.good, perfect: A.perfect });
   }
   function setMsg(m, sub) { const e = $('#msg'); if (e) e.textContent = m; if (sub !== undefined) { const s2 = $('#sub'); if (s2) s2.textContent = sub; } }
   const fastTap = { t: 0 };
@@ -4106,23 +4306,28 @@ const App = (() => {
     S.stats.casts++; save();
     const s = F.spot, c = F.c;
     const r = Engine.rng(++S.seedc * 2654435761);
-    if (!aim) { const minD = rod.hand ? 2 : 4; aim = { dist: minD + (rod.reach * .75 - minD) * (.25 + .75 * r()), xn: (r() - .5) * 1.1 }; }
+    if (!aim) { const minD = rod.hand ? 2 : 4; aim = { dist: minD + (reachOf(rod) * .75 - minD) * (.25 + .75 * r()), xn: (r() - .5) * 1.1 }; }
     let hk = null, q = 0; for (const h of F.hot) { const v = hotQ(h, aim.dist, aim.xn); if (v > q) { q = v; hk = h; } }
-    const pl = Engine.pool(s, c, e.bait).map(x => ({ ...x, w: x.w * (Engine.rodSuits(rod, s) ? 1 : .3) * Engine.deepPenalty(x.sp, rod) * Engine.hotMul(x.sp, hk && hk.k, q) * (F.lamp && x.sp.time.includes('N') && x.sp.rar >= 2 ? 1.3 : 1) }));
+    const rareK = (aim.perfect ? 1.25 : 1) * (F.seaW ? [1, 1.1, 1.18, 1.25][tlv('t18')] : 1) * (Prog.boatLv(S) >= 4 && ['offshore', 'deep'].includes(s.type) ? 1.15 : 1);
+    const pl = Engine.pool(s, c, e.bait).map(x => ({ ...x, w: x.w * (Engine.rodSuits(rod, s) ? 1 : .3) * Engine.deepPenalty(x.sp, rod) * Engine.hotMul(x.sp, hk && hk.k, q) * (F.lamp && x.sp.time.includes('N') && x.sp.rar >= 2 ? [1, 1.3, 1.4, 1.5][F.lampLv] : 1) * (x.sp.rar >= 3 ? rareK : 1) }));
     const tot = pl.reduce((a, x) => a + x.w, 0);
     const chumOn = F.chum > 0; if (chumOn) F.chum--;
-    const noneW = Engine.NONE_W * (1 - .5 * q) * (chumOn ? .45 : 1) * (F.lamp ? (F.lampLv > 1 ? .62 : .75) : 1) * [1, .88, .75][tlv('t11')];
+    const wx = Events.weather(s.reg).k; const pf = aim.perfect ? 1 : 0;
+    const noneW = Engine.NONE_W * (1 - .5 * q) * (chumOn ? .45 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .88, .75, .66, .6][tlv('t11')] * (pf ? .8 : 1) * (wx === 'rain' ? [1, .87, .83][tlv('t19')] : wx === 'cloud' && tlv('t19') >= 2 ? .9 : 1);
     F.st = 'wait'; F.fish = null; F.lure = lure;
     F.castDist = aim.dist;
     Scene.ev('cast', { dist: aim.dist, xn: aim.xn, lure, aimed: !!aim.aimed }); Snd.cast();
     setBtn('提竿', 'hook'); setMsg('等待中…', GEARMAP[e.bait].name + (lure ? '' : '・剩 ' + S.baits[e.bait]));
     fxUpdate();
     const hit = r() < tot / (tot + noneW) * (lure ? .95 : 1);
-    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? (F.lampLv > 1 ? .62 : .75) : 1);
+    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1);
     const leg = hit ? Legend.roll(S, s, c, e.bait, r) : null;
-    F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: .3 * q, leg };
-    if (q > .25 && hk) { const nm = Engine.HOT[hk.k].n; setTimeout(() => { if (F && F.st === 'wait') cue(q > .7 ? '正中' + nm + '！' : '靠近' + nm, q > .7 ? 'go' : '', 1.1); }, 780); }
-    else if (aim.aimed && aim.good === false && F.hot.length) setTimeout(() => { if (F && F.st === 'wait') cue('偏掉了', '', .8); }, 780);
+    F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: Math.min(.55, .3 * q + (aim.perfect ? .15 : 0) + .03 * sk('eye')), leg };
+    { const nm = hk ? Engine.HOT[hk.k].n : ''; const mx = (1 + 1.5 * q) * rareK; let txt = '', kind = '';
+      if (q > .25 && hk) { txt = (q > .7 ? '正中' + nm : '靠近' + nm) + (aim.perfect ? '・完美拋投' : '') + '　稀有魚 ×' + mx.toFixed(1); kind = q > .7 || aim.perfect ? 'go' : ''; }
+      else if (aim.perfect) { txt = '完美拋投・咬口更快' + (rareK > 1.01 ? '　稀有魚 ×' + rareK.toFixed(2) : ''); kind = 'go'; }
+      else if (aim.aimed && F.hot.length) txt = aim.good ? '落在一般水域' : '偏掉了・一般水域';
+      if (txt) setTimeout(() => { if (F && F.st === 'wait') cue(txt, kind, 1.7); }, 780); }
     F.timer = 0; F.phase = 'wait';
   }
   function step(dt) {
@@ -4141,7 +4346,7 @@ const App = (() => {
     Reel.draw(cv, g, { a: F.ra, out: Math.min(1, Math.max(0, F.dist) / F.maxD), run: F.reel ? 0 : F.run, depth: Math.max(0, F.dist), bat: F.bat, batMax: F.batMax, auto: F.auto, lever: F.lb, drag: Math.min(1, F.tension), bend: Math.min(1.2, F.tension), label: '' });
   }
   function clearUrgent() { const b = $('#mainbtn'); if (b) b.classList.remove('urgent'); }
-  function biteWindow(sp) { const d = F.spot.diff || 3; const r = sp ? sp.rar : 1; const rod = GEARMAP[S.eq.rod], line = GEARMAP[S.eq.line], hk = GEARMAP[S.eq.hook]; const k = (rod ? .85 + (rod.sens || .5) * .3 : 1) * (line && line.mat === 'pe' ? 1.12 : 1) * (hk && hk.sharp ? 1 + hk.sharp * .1 : 1) * (F.c.todKey === 'N' ? [1, 1.25, 1.4][tlv('t10')] : 1); return Math.max(.7, 1.5 / (.72 + .13 * d + .14 * (r - 1)) * k); }
+  function biteWindow(sp) { const d = F.spot.diff || 3; const r = sp ? sp.rar : 1; const rod = GEARMAP[S.eq.rod], line = GEARMAP[S.eq.line], hk = GEARMAP[S.eq.hook]; const k = (rod ? .85 + (rod.sens || .5) * .3 : 1) * (line && line.mat === 'pe' ? 1.12 : 1) * (hk && hk.sharp ? 1 + hk.sharp * .1 : 1) * (F.c.todKey === 'N' ? [1, 1.25, 1.4, 1.55][tlv('t10')] : 1) * [1, 1.12, 1.22, 1.3][tlv('t15')] * (tlv('t15') === 2 && F.c.todKey === 'N' ? 1.1 : 1) * (1 + .05 * sk('hook')); return Math.max(.7, 1.5 / (.72 + .13 * d + .14 * (r - 1)) * k); }
   function fishDiff(sp, fish) { const sz = Math.max(0, Math.min(1, (fish.L - sp.com) / Math.max(1, sp.max - sp.com))); return 1 + (sp.rar - 1) * .17 + sz * .45 + ((F.spot.diff || 3) - 3) * .08; }
   function hook() {
     if (F.st !== 'wait') return;
@@ -4166,7 +4371,7 @@ const App = (() => {
     const fs = $('#fsize'); if (fs) fs.textContent = fish.leg ? '傳說' : big ? '大物' : fish.W > 2 ? '手感很沉' : fish.W < .3 ? '小魚' : '';
     const b = $('#mainbtn'); b.textContent = '按住收線'; b.dataset.act = 'noop';
     const rodE = GEARMAP[e.rod], reelE = rodE && rodE.hand ? null : GEARMAP[e.reel];
-    F.reelG = reelE; F.auto = false; F.lb = false; F.ra = 0; F.arm = Math.max(F.arm, .6);
+    F.reelG = reelE; F.chase = Prog.chase(S, F.spot); { const sp0 = F.spot; F.armK = (1 - .05 * sk('arm')) * [1, .8, .6][tlv('t13')] * [1, .92, .85][tlv('t14')] * (sp0.type === 'rock' && tlv('t8') >= 2 ? .85 : 1) * (isBoat(sp0) && tlv('t9') >= 2 ? .9 : 1); F.armR = (1 + .06 * sk('arm')) * (tlv('t14') >= 2 ? 1.2 : 1); } F.auto = false; F.lb = false; F.ra = 0; F.arm = Math.max(F.arm, .6);
     F.elec = !!(reelE && reelE.type === 'elec' && F.bat > 0);
     b.classList.add('hide'); $('#reelbox').classList.remove('hide'); $('.fishwrap').classList.add('fight'); $('#armrow').classList.toggle('hide', F.elec);
     $('#lbbtn').classList.toggle('hide', !(reelE && reelE.type === 'lb'));
@@ -4181,9 +4386,9 @@ const App = (() => {
     if (f.elec) { if (f.auto) { f.bat -= dt; if (f.bat <= 0) { f.bat = 0; f.auto = false; f.elec = false; cue('電池沒電了，改用手搖', 'warn', 1.4); const ar = $('#armrow'); if (ar) ar.classList.remove('hide'); const h = $('#reelhint'); if (h) h.textContent = '按住捲線器收線'; } } f.reel = f.auto; }
     const spd = rg ? Math.min(3, rg.spd) : 1;
     f.armMul = 1;
-    if (!f.elec) { if (f.reel) f.arm = Math.max(0, f.arm - dt * (.022 + f.tension * .065) * (rg ? rg.wt : .8) * (rg && rg.type === 'conv' && BOAT_TYPES.includes(f.spot.type) ? .5 : 1)); else f.arm = Math.min(1, f.arm + dt * .12); f.armMul = f.arm < .4 ? .3 + f.arm * 1.75 : 1; if (f.arm < .2 && !f.armCue) { f.armCue = 1; cue('手痠了，放開休息一下', 'warn', 1.2); } else if (f.arm > .5) f.armCue = 0; const ab = $('#abar'); if (ab) ab.style.width = (f.arm * 100).toFixed(1) + '%'; }
+    if (!f.elec) { if (f.reel) f.arm = Math.max(0, f.arm - dt * (.022 + f.tension * .065) * (rg ? rg.wt : .8) * (rg && rg.type === 'conv' && BOAT_TYPES.includes(f.spot.type) ? .5 : 1) * f.armK); else f.arm = Math.min(1, f.arm + dt * .12 * f.armR); f.armMul = f.arm < .4 ? .3 + f.arm * 1.75 : 1; if (f.arm < .2 && !f.armCue) { f.armCue = 1; cue('手痠了，放開休息一下', 'warn', 1.2); } else if (f.arm > .5) f.armCue = 0; const ab = $('#abar'); if (ab) ab.style.width = (f.arm * 100).toFixed(1) + '%'; }
     const noiseK = (1 - (rg ? rg.smooth : .3) * .3) * (line ? { ny: .8, fc: 1, pe: 1.15 }[line.mat] || 1 : 1) * (f.elec && f.auto && f.surge ? 1.25 : 1);
-    const abr = (line ? ({ ny: 1, fc: 1.5, pe: .75 }[line.mat] || 1) * Math.max(.6, Math.min(2.5, Math.sqrt(line.kg / 8))) * (line.brand === '台製' ? .7 : 1) : 1) * (tlv('t4') ? 1.8 : 1);
+    const abr = (line ? ({ ny: 1, fc: 1.5, pe: .75 }[line.mat] || 1) * Math.max(.6, Math.min(2.5, Math.sqrt(line.kg / 8))) * (line.brand === '台製' ? .7 : 1) : 1) * [1, 1.8, 2.4, 3.2][tlv('t4')];
     f.surgeT -= dt;
     if (f.surgeT <= 0) {
       const was = f.surge;
@@ -4206,12 +4411,12 @@ const App = (() => {
     if (f.lb) { force = Math.min(pull, Gd * .3); f.tension += (force / Gb - f.tension) * Math.min(1, dt * 8); f.dist += dt * Math.max(0, ratio - .15) * 9; f.slack = 0; }
     else {
       force = f.reel ? pull * 1.15 + Gd * .1 : pull * .5;
-      if (force > Gd) { const slip = force - Gd; force = Gd + slip * f.stick; f.dist += dt * Math.min(3, slip / Gd) * 8 * (BOAT_TYPES.includes(f.spot.type) ? .4 : 1); f.stam = Math.max(0, f.stam - dt * Math.min(2, slip / Gd) * .03 / Math.max(1, Math.pow(f.fish.W, .25) * .5)); }
+      if (force > Gd) { const slip = force - Gd; force = Gd + slip * f.stick; f.dist += dt * Math.min(3, slip / Gd) * 8 * (BOAT_TYPES.includes(f.spot.type) ? .4 * f.chase : 1); f.stam = Math.max(0, f.stam - dt * Math.min(2, slip / Gd) * .03 / Math.max(1, Math.pow(f.fish.W, .25) * .5)); }
       f.tension += (force / Gb + .04 - f.tension) * Math.min(1, dt * (f.reel ? 6 : 5));
-      if (f.reel) f.dist -= dt * (tired ? 6.5 : 5) * Math.max(0, 1 - ratio * .85) / slow * spd * f.armMul;
-      else f.dist += dt * Math.max(0, ratio - .4) * 5 * (BOAT_TYPES.includes(f.spot.type) ? .4 : 1);
+      if (f.reel) f.dist -= dt * (tired ? 6.5 : 5) * Math.max(0, 1 - ratio * .85) / slow * spd * f.armMul * (1 + .04 * sk('reel'));
+      else f.dist += dt * Math.max(0, ratio - .4) * 5 * (BOAT_TYPES.includes(f.spot.type) ? .4 * f.chase : 1);
     }
-    f.dist += dt * f.surge * (2.5 + 1.5 * fd) * (.4 + .6 * f.stam) * (f.reel ? .5 : 1) * (BOAT_TYPES.includes(f.spot.type) ? .45 : 1) * Math.min(1, 1.6 * pull / Math.max(pull, Gd));
+    f.dist += dt * f.surge * (2.5 + 1.5 * fd) * (.4 + .6 * f.stam) * (f.reel ? .5 : 1) * (BOAT_TYPES.includes(f.spot.type) ? .45 * f.chase : 1) * Math.min(1, 1.6 * pull / Math.max(pull, Gd));
     f.tension += (r() - .5) * .06 * fd * (f.surge ? 2 : 1) * Math.min(1, dt * 30) * noiseK * Math.min(1, Gd / Gb * 1.25);
     if (f.elec && f.auto && f.surge > .9 && f.tension > .95) f.over += dt * .2;
     f.run = Math.max(0, (f.dist - d0) / dt);
@@ -4219,7 +4424,7 @@ const App = (() => {
     if (tired && !f.tired) { f.tired = true; cue('魚沒力了，快收！', 'go', 1.2); setMsg('魚沒力了，一口氣收上來'); }
     if (f.dist < 6 && !f.shore) { f.shore = true; cue('快到了！', 'go', .9); Scene.ev('shore'); }
     const reefy = 'RD'.includes(f.spot.hab[0]) && f.sp.fight >= 3;
-    if (reefy && !f.reef && !f.reel && f.dist < 50 && r() < dt * .22 * fd * (tlv('t4') ? .6 : 1)) { f.reef = 2.4; f.reefCut = 0; cue('魚往礁石鑽！快收線', 'warn', 1.4); setMsg('魚鑽礁了，持續收線把牠拉出來'); }
+    if (reefy && !f.reef && !f.reel && f.dist < 50 && r() < dt * .22 * fd * [1, .6, .45, .35][tlv('t4')]) { f.reef = 2.4; f.reefCut = 0; cue('魚往礁石鑽！快收線', 'warn', 1.4); setMsg('魚鑽礁了，持續收線把牠拉出來'); }
     if (f.reef > 0) { if (f.reel) { f.reef -= dt * 1.4; if (f.reef <= 0) { f.reef = 0; cue('拉出來了！', 'go', .8); setMsg('按住收線，張力太高就放開'); } } else { f.reefCut += dt; if (f.reefCut > 1.8 * abr) return lost('線被礁石磨斷了'); } }
     if (f.tension > .9 && !f.dangerCue) { f.dangerCue = 1; cue('張力太高！', 'warn', .7); } else if (f.tension < .7) f.dangerCue = 0;
     const tb = $('#tbar'); if (tb) { tb.style.width = Math.min(100, f.tension * 100) + '%'; tb.className = f.tension > .85 ? 'hot' : ''; }
@@ -4227,7 +4432,7 @@ const App = (() => {
     const dd = $('#dist'); if (dd) dd.textContent = '距離 ' + Math.max(0, f.dist).toFixed(1) + ' 公尺' + (f.reef > 0 ? '・鑽礁中' : f.run > .5 ? '・出線中' : '');
     if (f.over > .35) return lost(f.Gb < pull * .9 ? '斷線了！釣線太細，撐不住這條魚' : '斷線了！張力太高');
     if (f.dist > f.maxD) return lost('線被拉光，魚跑了');
-    if (f.slack > 2.5 && r() < dt * .6 * (hk && hk.circle ? .4 : 1) && !(tlv('t5') && f.dist < [0, 12, 20][tlv('t5')])) return lost('線太鬆，魚脫鉤了');
+    if (f.slack > 2.5 && r() < dt * .6 * (hk && hk.circle ? .4 : 1) && !(tlv('t5') && f.dist < [0, 12, 20, 30][tlv('t5')])) return lost('線太鬆，魚脫鉤了');
     if (f.tension < .1 && !f.reel && !f.lb) f.slack += dt; else f.slack = 0;
     if (f.tension > 1) f.over += dt; else f.over = Math.max(0, f.over - dt * 2);
     if (f.dist <= 0) return landed();
@@ -4282,13 +4487,13 @@ const App = (() => {
     const extra = (done ? `<p class="done">完成${done.who}的委託・獎金 ${money(done.money)}・聲望 +${done.rep}</p>` : near ? `<p class="mute small">${near.who}的委託要 ${near.minL} 公分以上，這條差 ${(near.minL - f.L).toFixed(1)} 公分。</p>` : '') + (sb && !sp.prot ? `<p class="mute small">想多釣${esc(sp.zh)}：釣具店的專攻餌「${esc(sb.name)}」最有效。</p>` : '');
     const head = lg ? '傳說魚' : isNew ? (pb.bonus ? '圖鑑新增・獎金 ' + money(pb.bonus) : '首次釣到・圖鑑新增') : pb.L ? '個人最長紀錄' : pb.W ? '個人最重紀錄' : '';
     const junk = sp.grp === 'junk', inv = sp.flags.includes('i') && sp.price === 0, free = !sp.prot && !junk && sp.price === 0;
-    const aqOk = !sp.prot && Aqua.eligible(sp) && tlv('t7') > 0 && S.aq && S.aq.tanks.length && F && F.live < [0, 1, 3, 6][tlv('t7')];
+    const aqOk = !sp.prot && Aqua.eligible(sp, !!(S.aq && S.aq.tanks.some(t => Aqua.TANK[t.size].big))) && tlv('t7') > 0 && S.aq && S.aq.tanks.length && F && F.live < LIVE_N[tlv('t7')];
     const cmp = S.comp && S.comp.wk === Events.week() && S.comp.sid === sp.id ? `<p class="done">本週比賽目標魚！你的最佳紀錄 ${S.comp.best.toFixed(1)} 公分・目前第 ${Events.rank(S.comp.wk, S.comp.best)} 名</p>` : '';
     const btns = junk ? (sp.flags.includes('db') ? `<button class="btn pri" data-act="bottle">打開漂流瓶</button>` : sp.tpl === 'lostlure' ? `<button class="btn pri" data-act="junk:lure">收下假餌</button>` : `<button class="btn pri" data-act="junk:bin">帶回去丟垃圾桶（聲望 +1）</button>`)
       : sp.prot ? `<button class="btn pri" data-act="release">放流</button>`
       : inv ? `<button class="btn pri" data-act="junk:inv">外來種，帶回去處理（聲望 +2）</button>`
       : free ? `${aqOk ? '<button class="btn pri" data-act="toaq">放進水族箱</button>' : ''}<button class="btn ${aqOk ? '' : 'pri'}" data-act="release">放回去（聲望 +1）</button>`
-      : `<button class="btn pri" data-act="keep">放進漁獲箱</button>${aqOk ? '<button class="btn" data-act="toaq">活著帶回水族箱</button>' : ''}<button class="btn" data-act="release">放流（聲望 +${sp.rar * sp.rar}）</button>`;
+      : `<button class="btn pri" data-act="keep">放進漁獲箱</button>${aqOk ? '<button class="btn" data-act="toaq">活著帶回水族箱</button>' : ''}<button class="btn" data-act="release">放流（聲望 +${Math.round(sp.rar * sp.rar * [1, 1.3, 1.6][tlv('t20')])}）</button>`;
     const warnTxt = sp.prot ? '<p class="warn small">這是保育類，依法不得捕捉，必須立刻放流。放流會獲得大量聲望。</p>' : sp.id === 'hapaloch' ? '<p class="warn small">藍紋章魚有劇毒，千萬不要用手碰，小心放回海裡。</p>' : sp.id === 'physal' ? '<p class="warn small">僧帽水母的觸手會螫人，很痛，小心處理。</p>' : sp.id === 'diadema' ? '<p class="warn small">刺冠海膽的刺很脆，扎到會斷在肉裡。</p>' : '';
     sheet(`<div class="ch"><span class="rar r${lg ? 5 : sp.prot ? 'p' : sp.rar}">${lg ? '傳說級' : sp.prot ? '保育類' : RAR[sp.rar]}</span>${head && !lg ? `<span class="new">${head}</span>` : ''}</div>
       <h2 class="fname">${lg ? esc(lg.nick) : esc(sp.zh)}</h2>
@@ -4319,7 +4524,7 @@ const App = (() => {
     sheet(`<h2>漂流瓶裡的紙條</h2><p class="lead">「最近在${esc(s.name)}，有人看到很大的${esc(sp.zh)}，你也去試試吧。」</p><p class="mute small">接下來 24 小時，${esc(s.name)}釣到${esc(sp.zh)}的機會大幅提高。</p><div class="btns col"><button class="btn pri" data-act="close">記住了</button></div>`);
   }
   function keep() { const f = catchSheet.cur; if (!f) return; if (S.box.length >= 300) { toast('漁獲箱滿了，先去賣一些'); return; } S.box.unshift(f); markLog(f, 'k'); save(); closeSheet(); toast('已放進漁獲箱'); catchSheet.cur = null; }
-  function release() { const f = catchSheet.cur; if (!f) return; const sp = SPMAP[f.sid]; const g = sp.prot ? 30 : sp.price === 0 ? 1 : sp.rar * sp.rar; S.rep += g; S.stats.released++; markLog(f, 'r'); const nm = Goals.ev(S, 'release').concat(Goals.check(S)); save(); closeSheet(); toast('放流成功，聲望 +' + g); catchSheet.cur = null; setTimeout(() => notes(nm), 2500); }
+  function release() { const f = catchSheet.cur; if (!f) return; const sp = SPMAP[f.sid]; const g = Math.round((sp.prot ? 30 : sp.price === 0 ? 1 : sp.rar * sp.rar) * [1, 1.3, 1.6][tlv('t20')]); S.rep += g; S.stats.released++; markLog(f, 'r'); const nm = Goals.ev(S, 'release').concat(Goals.check(S)); save(); closeSheet(); toast('放流成功，聲望 +' + g); catchSheet.cur = null; setTimeout(() => notes(nm), 2500); }
 
   function gyotaku(f, date) {
     const sp = SPMAP[f.sid]; const W = 360, H = 480; const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -4400,34 +4605,55 @@ const App = (() => {
   function viewAqua() {
     const aq = S.aq;
     if (!aq || !aq.tanks.length) return header('水族箱') + `<main><p class="lead">把釣到的漂亮魚活著帶回家養。魚會慢慢長大，越養越值錢；開放參觀還能賺門票，關掉 App 也會累積。</p>
-      <ol class="steps"><li>到釣具店的「道具」買活魚桶</li><li>在這裡買一個淡水缸或海水缸</li><li>釣到魚時按「活著帶回水族箱」</li></ol>
-      <div class="btns col"><button class="btn pri" data-act="aqbuy:0">買淡水缸（${money(Aqua.TANK[0].price[0])}）</button><button class="btn" data-act="aqbuy:1">買海水缸（${money(Aqua.TANK[0].price[1])}）</button></div>
+      <ol class="steps"><li>到釣具店的「道具」買活魚桶</li><li>在這裡買一個淡水缸或海水缸</li><li>釣到魚時按「活著帶回水族箱」</li><li>之後可以開店、開餐廳、開水族館，擺更多缸</li></ol>
+      <div class="btns col"><button class="btn pri" data-act="aqbuy:0.0">買淡水缸（${money(Aqua.TANK[0].price[0])}）</button><button class="btn" data-act="aqbuy:0.1">買海水缸（${money(Aqua.TANK[0].price[1])}）</button></div>
       ${tlv('t7') ? '' : '<p class="mute small">還沒有活魚桶，釣到的魚沒辦法活著帶回來。</p>'}</main>`;
     Aqua.grow(S); Aqua.accrue(S); save();
-    const r = Aqua.rate(S), bank = Math.floor(aq.bank), cap = r * Aqua.CAP_H;
+    const r = Aqua.rate(S), bank = Math.floor(aq.bank), ch = Aqua.capH(aq), cap = r * ch;
     const feedN = id => S.feed[id] || 0;
+    const nextV = Aqua.VENUE[aq.vn || 1];
+    const tankHtml = (t, i) => { const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const nxOk = nx && (nx.v || 0) <= (t.v || 0) && !(nx.seaOnly && !t.sea);
+      const eqLeft = Aqua.EQ_KEYS.filter(k => (t[k] || 0) < Aqua.EQ[k].lv.length - 1).length;
+      return `<section class="tank"><canvas class="tankcv" data-t="${i}"></canvas>
+        <div class="tk-h"><b>${t.sea ? '海水' : '淡水'}・${T.n}</b><span class="mute small">${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
+        <div class="tk-b"><button class="sm" data-act="aqfeed:${i}" ${t.fish.length ? '' : 'disabled'}>${Aqua.eqv(t, 'auto').kb > .05 ? '加餵' : '餵食'}</button><button class="sm" data-act="aqeqs:${i}">設備${eqLeft ? '・可升級 ' + eqLeft + ' 項' : '・已滿級'}</button>${nxOk ? `<button class="sm" data-act="aqup:${i}">換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<span class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</span>` : ''}</div>
+        ${t.fish.length ? `<ul class="aql">${t.fish.map(f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分（剛來 ${f.L0.toFixed(1)}）・${Engine.fmtW(f.W)}・${fed ? '吃得飽，長得快' : '可以餵了'}・每小時 ${money(Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, aq) * Aqua.mgMul(aq)))}${f.L >= lm - .2 ? '・已經長到最大' : ''}</span></div><div class="sb2"><span class="small">${money(Aqua.sellValue(f))}</span><button class="sm" data-act="aqsell:${i}.${f.id}">賣給水族館</button></div></li>`; }).join('')}</ul>` : '<p class="mute small">這個缸還是空的。</p>'}
+        </section>`; };
+    const venues = Aqua.VENUE.slice(0, aq.vn || 1).map((V, v) => { const ts = aq.tanks.map((t, i) => [t, i]).filter(([t]) => (t.v || 0) === v); const free = V.slots - ts.length;
+      return `<h2 class="sec">${V.n} <span class="mute small">${ts.length} / ${V.slots} 缸${V.mul > 1 ? '・門票 ×' + V.mul : ''}</span></h2>${ts.map(([t, i]) => tankHtml(t, i)).join('')}${free > 0 ? `<div class="btns"><button class="btn" data-act="aqbuy:${v}.0">加淡水缸 ${money(Aqua.TANK[0].price[0])}</button><button class="btn" data-act="aqbuy:${v}.1">加海水缸 ${money(Aqua.TANK[0].price[1])}</button></div>` : ''}`; }).join('');
     return header('水族箱') + `<main>
-      <div class="aqinc"><div><span class="mute small">門票收入</span><b>${money(bank)}</b><span class="mute xs">每小時 ${money(r)}・最多累積 ${Aqua.CAP_H} 小時</span></div><button class="btn ${bank >= 1 ? 'pri' : ''}" data-act="aqcollect" ${bank >= 1 ? '' : 'disabled'}>領取</button></div>
+      <div class="aqinc"><div><span class="mute small">門票收入</span><b>${money(bank)}</b><span class="mute xs">每小時 ${money(r)}・最多累積 ${ch} 小時</span></div><button class="btn ${bank >= 1 ? 'pri' : ''}" data-act="aqcollect" ${bank >= 1 ? '' : 'disabled'}>領取</button></div>
       <div class="prog thin"><i style="width:${cap ? Math.min(100, bank / cap * 100).toFixed(0) : 0}%"></i></div>
+      <div class="btns"><button class="btn" data-act="aqmg">經營與展店</button></div>
       <p class="mute xs">飼料：淡水 ${feedN('fd1')} 次・海水 ${feedN('fd2')} 次・豐年蝦 ${feedN('fd3')} 次</p>
-      ${aq.tanks.map((t, i) => { const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const L = Aqua.LIGHT[(t.light || 0) + 1], D = Aqua.DECO[(t.deco || 0) + 1];
-        return `<section class="tank"><canvas class="tankcv" data-t="${i}"></canvas>
-        <div class="tk-h"><b>${t.sea ? '海水' : '淡水'}・${T.n}</b><span class="mute small">${t.fish.length} / ${T.slots} 隻・每小時 ${money(Aqua.rateOf(t))}</span></div>
-        <div class="tk-b"><button class="sm" data-act="aqfeed:${i}" ${t.fish.length ? '' : 'disabled'}>餵食</button>${nx ? `<button class="sm" data-act="aqup:${i}">換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : ''}${L ? `<button class="sm" data-act="aqlight:${i}">${L.n}・${money(L.price)}</button>` : ''}${D ? `<button class="sm" data-act="aqdeco:${i}">${D.n[t.sea]}・${money(D.price)}</button>` : ''}</div>
-        ${t.fish.length ? `<ul class="aql">${t.fish.map(f => { const sp = SPMAP[f.sid]; const fed = f.fedAt && Date.now() - f.fedAt < 12 * 3600e3; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分（剛來 ${f.L0.toFixed(1)}）・${Engine.fmtW(f.W)}・${fed ? '剛吃飽，長得快' : '可以餵了'}・每小時 ${money(Math.round(Aqua.fishRate(f) * Aqua.LIGHT[t.light || 0].mul * Aqua.DECO[t.deco || 0].mul))}${f.L >= lm - .2 ? '・已經長到最大' : ''}</span></div><div class="sb2"><span class="small">${money(Aqua.sellValue(f))}</span><button class="sm" data-act="aqsell:${i}.${f.id}">賣給水族館</button></div></li>`; }).join('')}</ul>` : '<p class="mute small">這個缸還是空的。</p>'}
-        </section>`; }).join('')}
-      ${aq.tanks.length < Aqua.MAX_TANKS ? `<div class="btns"><button class="btn" data-act="aqbuy:0">淡水缸 ${money(Aqua.TANK[0].price[0])}</button><button class="btn" data-act="aqbuy:1">海水缸 ${money(Aqua.TANK[0].price[1])}</button></div>` : ''}
-      <p class="mute small note">魚不會死，也不會變瘦。餵食後 12 小時內長得比較快，不餵也會慢慢長大，長到這種魚的最大體型就停。賣給水族館的價格是市價的 1.3 倍。</p></main>`;
+      ${venues}
+      ${nextV ? `<section class="nextv"><span class="mute small">下一個地方</span><b>${nextV.n}</b><span class="small mute">${nextV.d}・可以放 ${nextV.slots} 缸・門票 ×${nextV.mul}</span><button class="btn" data-act="aqven" ${S.money < nextV.price ? 'disabled' : ''}>${money(nextV.price)} 買下</button></section>` : ''}
+      <p class="mute small note">魚不會死，也不會變瘦。餵食後 12 小時內長得比較快；裝了自動餵食器就不用自己餵。不餵也會慢慢長大，長到這種魚的最大體型就停。賣給水族館的價格是市價的 1.3 倍。</p></main>`;
   }
+  function aqEqSheet(i) {
+    const t = S.aq && S.aq.tanks[+i]; if (!t) return; aqEqSheet.i = +i;
+    const eff = (k, x) => k === 'auto' ? (x.kb > .12 ? '不用餵，長得幾乎跟餵過一樣快' : x.kb > .05 ? '不用餵也會長得比較快' : '') : [x.m > 1 ? `收入 ×${x.m}` : '', x.g > 1 ? `成長 ×${x.g}` : ''].filter(Boolean).join('・');
+    sheet(`<p class="mute small">${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${Aqua.TANK[t.size].n}</p><h2>缸的設備</h2><p class="mute xs">缸越大，設備越貴。</p>
+      <ul class="shop">${Aqua.EQ_KEYS.map(k => { const lv = t[k] || 0, L = Aqua.EQ[k].lv, nx = L[lv + 1]; const pr = nx ? Aqua.eqPrice(t, k, lv + 1) : 0; return `<li><div><b>${Aqua.EQ[k].n}<span class="mute small">　${lv ? Aqua.eqName(t, k, lv) : '還沒有'}</span></b><span class="small mute">${lv ? eff(k, L[lv]) : ''}${nx ? (lv ? '・' : '') + '下一級：' + Aqua.eqName(t, k, lv + 1) + '，' + eff(k, nx) : '已經是最好的'}</span><span class="lvd">${L.slice(1).map((_, j) => `<i class="${j < lv ? 'on' : ''}"></i>`).join('')}</span></div><div class="sb2">${nx ? `<span class="small">${money(pr)}</span><button class="sm" data-act="aqeq:${i}.${k}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '安裝'}</button>` : '<span class="small mute">滿級</span>'}</div></li>`; }).join('')}</ul>
+      <div class="btns col"><button class="btn ghost" data-act="close">完成</button></div>`);
+  }
+  function aqEq(a) { const [i, k] = String(a).split('.'); const t = S.aq && S.aq.tanks[+i]; if (!t || !Aqua.EQ[k]) return; const lv = t[k] || 0; if (!Aqua.EQ[k].lv[lv + 1]) return; const pr = Aqua.eqPrice(t, k, lv + 1); if (S.money < pr) return toast('錢不夠'); Aqua.grow(S); Aqua.accrue(S); S.money -= pr; t[k] = lv + 1; save(); render(); aqEqSheet(i); toast('裝好' + Aqua.eqName(t, k, lv + 1)); }
+  function aqMgSheet() {
+    const aq = S.aq; if (!aq) return; const vn = aq.vn || 1;
+    sheet(`<h2>經營與展店</h2><p class="mute small">展店可以擺更多缸，經營升級讓所有缸的門票收入都提高。</p>
+      <h3>展店</h3><ul class="shop">${Aqua.VENUE.map((V, v) => `<li><div><b>${V.n}</b><span class="small mute">${V.d}・${V.slots} 缸・門票 ×${V.mul}</span></div><div class="sb2">${v < vn ? '<span class="small mute">已擁有</span>' : v === vn ? `<span class="small">${money(V.price)}</span><button class="sm" data-act="aqven" ${S.money < V.price ? 'disabled' : ''}>買下</button>` : '<span class="small mute">要先買前一間</span>'}</div></li>`).join('')}</ul>
+      <h3>經營</h3><ul class="shop">${Aqua.MG_KEYS.map(k => { const M = Aqua.MG[k], lv = (aq.mg && aq.mg[k]) || 0, nx = M.lv[lv + 1]; return `<li><div><b>${M.n}<span class="mute small">　${lv ? M.lv[lv].n : '還沒有'}</span></b><span class="small mute">${lv ? M.d(M.lv[lv]) : k === 'tk' ? M.d(M.lv[0]) : ''}${nx ? (lv || k === 'tk' ? '・' : '') + '下一級：' + nx.n + '，' + M.d(nx) : '・已經是最好的'}</span><span class="lvd">${M.lv.slice(1).map((_, j) => `<i class="${j < lv ? 'on' : ''}"></i>`).join('')}</span></div><div class="sb2">${nx ? `<span class="small">${money(nx.p)}</span><button class="sm" data-act="aqmgb:${k}" ${S.money < nx.p ? 'disabled' : ''}>升級</button>` : '<span class="small mute">滿級</span>'}</div></li>`; }).join('')}</ul>
+      <div class="btns col"><button class="btn ghost" data-act="close">完成</button></div>`);
+  }
+  function aqMgBuy(k) { const aq = S.aq; if (!aq || !Aqua.MG[k]) return; if (!aq.mg) aq.mg = {}; const lv = aq.mg[k] || 0, nx = Aqua.MG[k].lv[lv + 1]; if (!nx) return; if (S.money < nx.p) return toast('錢不夠'); Aqua.accrue(S); S.money -= nx.p; aq.mg[k] = lv + 1; const nm = Goals.check(S); save(); render(); aqMgSheet(); toast('完成：' + nx.n); setTimeout(() => notes(nm), 2500); }
+  function aqVenue() { const aq = S.aq; if (!aq) return; const vn = aq.vn || 1; const V = Aqua.VENUE[vn]; if (!V) return; if (S.money < V.price) return toast('錢不夠'); Aqua.accrue(S); S.money -= V.price; aq.vn = vn + 1; const nm = Goals.check(S); save(); closeSheet(); render(); toast('買下' + V.n + '，可以多放 ' + V.slots + ' 缸'); setTimeout(() => notes(nm), 2500); }
   function aqLoop() {
     let last = performance.now();
     const tick = n => { const dt = Math.min(.05, (n - last) / 1000); last = n; if (view.s !== 'aq' || !S.aq) { aqAnim = 0; return; } document.querySelectorAll('.tankcv').forEach(cv => { const t = S.aq.tanks[+cv.dataset.t]; if (t) Aqua.drawTank(cv, t, n / 1000, dt); }); aqAnim = requestAnimationFrame(tick); };
     aqAnim = requestAnimationFrame(tick);
   }
-  function aqBuy(sea) { sea = +sea ? 1 : 0; if (!S.aq) S.aq = { tanks: [], last: Date.now(), bank: 0, earned: 0 }; if (S.aq.tanks.length >= Aqua.MAX_TANKS) return toast('最多 ' + Aqua.MAX_TANKS + ' 個缸'); const p = Aqua.TANK[0].price[sea]; if (S.money < p) return toast('錢不夠'); Aqua.accrue(S); S.money -= p; S.aq.tanks.push({ id: 'k' + S.aq.tanks.length, sea, size: 0, light: 0, deco: 0, fish: [] }); save(); render(); toast('買了一個' + (sea ? '海水' : '淡水') + '缸'); }
-  function aqUp(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); Aqua.grow(S); Aqua.accrue(S); S.money -= nx.price[t.sea]; t.size++; save(); render(); toast('換成' + nx.n); }
-  function aqLight(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const L = Aqua.LIGHT[(t.light || 0) + 1]; if (!L) return; if (S.money < L.price) return toast('錢不夠'); Aqua.accrue(S); S.money -= L.price; t.light = (t.light || 0) + 1; save(); render(); toast('裝上' + L.n + '，門票收入提高'); }
-  function aqDeco(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const D = Aqua.DECO[(t.deco || 0) + 1]; if (!D) return; if (S.money < D.price) return toast('錢不夠'); Aqua.accrue(S); S.money -= D.price; t.deco = (t.deco || 0) + 1; save(); render(); toast('完成' + D.n[t.sea]); }
+  function aqBuy(a) { const [v0, s0] = String(a).split('.'); const v = Math.max(0, +v0 || 0), sea = +s0 ? 1 : 0; if (!S.aq) S.aq = { tanks: [], vn: 1, mg: {}, last: Date.now(), bank: 0, earned: 0 }; if (v >= (S.aq.vn || 1)) return; if (Aqua.venueFree(S.aq, v) <= 0) return toast('這裡的缸位滿了，去「經營與展店」開新的地方'); const p = Aqua.TANK[0].price[sea]; if (S.money < p) return toast('錢不夠'); Aqua.accrue(S); S.money -= p; S.aq.tanks.push({ id: 'k' + S.aq.tanks.length, v, sea, size: 0, light: 0, deco: 0, filt: 0, temp: 0, wq: 0, auto: 0, fish: [] }); save(); render(); toast('在' + Aqua.VENUE[v].n + '加了一個' + (sea ? '海水' : '淡水') + '缸'); }
+  function aqUp(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); Aqua.grow(S); Aqua.accrue(S); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); toast('換成' + nx.n); setTimeout(() => notes(nm), 2500); }
   function aqFeed(i) {
     const t = S.aq && S.aq.tanks[+i]; if (!t || !t.fish.length) return;
     const id = (S.feed.fd3 || 0) >= t.fish.length ? 'fd3' : (S.feed[t.sea ? 'fd2' : 'fd1'] || 0) >= t.fish.length ? (t.sea ? 'fd2' : 'fd1') : null;
@@ -4439,7 +4665,7 @@ const App = (() => {
   function aqCollect() { if (!S.aq) return; Aqua.accrue(S); const v = Math.floor(S.aq.bank); if (v < 1) return; S.aq.bank -= v; S.aq.earned = (S.aq.earned || 0) + v; S.money += v; S.stats.earned += v; S.g.st.aq += v; const nm = Goals.check(S); save(); render(); toast('領到門票收入 ' + money(v)); setTimeout(() => notes(nm), 2500); }
   function aqAddSheet() {
     const f = catchSheet.cur; if (!f || !S.aq) return; const sp = SPMAP[f.sid];
-    const rows = S.aq.tanks.map((t, i) => { const why = Aqua.tankFits(t, sp, f); return `<li><div><b>${t.sea ? '海水' : '淡水'}${Aqua.TANK[t.size].n}</b><span class="small mute">${why || t.fish.length + ' / ' + Aqua.TANK[t.size].slots + ' 隻'}</span></div>${why ? '' : `<button class="sm" data-act="aqin:${i}">放這裡</button>`}</li>`; }).join('');
+    const rows = S.aq.tanks.map((t, i) => { const why = Aqua.tankFits(t, sp, f); return `<li><div><b>${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${Aqua.TANK[t.size].n}</b><span class="small mute">${why || t.fish.length + ' / ' + Aqua.TANK[t.size].slots + ' 隻'}</span></div>${why ? '' : `<button class="sm" data-act="aqin:${i}">放這裡</button>`}</li>`; }).join('');
     sheet(`<h2>放進哪個缸？</h2><p class="mute small">${esc(sp.zh)}・${f.L.toFixed(1)} 公分</p><ul class="aql">${rows}</ul><div class="btns col"><button class="btn ghost" data-act="backcatch">返回</button></div>`);
   }
   function aqAdd(i) {
@@ -4521,6 +4747,11 @@ const App = (() => {
       <div class="btns col"><button class="btn pri" data-act="loginok">領取</button></div>`);
   }
   function loginCheck() { if (!S.intro || view.s === 'fish' || $('#sheet').classList.contains('on')) return; Goals.ensureDay(S); if (Goals.login(S)) { save(); loginSheet(); } }
+  function newsCheck() {
+    if ((S.news || 0) >= 2) return false; S.news = 2; S.req = []; fillReq(); save();
+    sheet(`<p class="mute small">版本 2.0</p><h2>新內容上線</h2><ul class="steps"><li>拋竿：瞄準時看得到魚訊的範圍，圈縮到最小放手是「完美拋投」，落水後會告訴你這竿的加成</li><li>委託重做：只出現在現在真的釣得到的魚，寫清楚去哪裡、用什麼餌，還有今日限定和大尺寸指名</li><li>專攻餌增加到 52 種</li><li>釣具店新增「訓練」：7 種能力，每種 10 級</li><li>道具加到 21 種，大部分可以升好幾級</li><li>自己的船：4 種船，還有兩個祕密漁場</li><li>水族箱：6 個地方可以展店、每個缸 6 種設備、經營升級、隧道缸和海洋大缸</li><li>新成就 12 個</li></ul><p class="mute small">你的進度和買過的東西都保留著。舊的委託已經換成新的。</p><div class="btns col"><button class="btn pri" data-act="newsok">開始玩</button></div>`);
+    return true;
+  }
   function syncCheck() {
     if (S.g.sync) return false; S.g.sync = 1; const r = Goals.syncAll(S); save();
     if (!r.msgs.length) return false;
@@ -4528,10 +4759,10 @@ const App = (() => {
     return true;
   }
   function viewShop() {
-    const tabs = [['rod', '釣竿'], ['reel', '捲線器'], ['line', '釣線'], ['hook', '魚鉤'], ['bait', '餌'], ['spec', '專攻餌'], ['lure', '假餌'], ['chum', '誘餌'], ['tool', '道具'], ['feed', '飼料']];
-    const items = shopTab === 'tool' ? [] : shopTab === 'spec' ? [...GEAR.bait, ...GEAR.lure].filter(g => g.tg) : shopTab === 'bait' || shopTab === 'lure' ? GEAR[shopTab].filter(g => !g.tg) : GEAR[shopTab];
+    const tabs = [['rod', '釣竿'], ['reel', '捲線器'], ['line', '釣線'], ['hook', '魚鉤'], ['bait', '餌'], ['spec', '專攻餌'], ['lure', '假餌'], ['chum', '誘餌'], ['tool', '道具'], ['train', '訓練'], ['boat', '船'], ['feed', '飼料']];
+    const items = ['tool', 'train', 'boat'].includes(shopTab) ? [] : shopTab === 'spec' ? [...GEAR.bait, ...GEAR.lure].filter(g => g.tg) : shopTab === 'bait' || shopTab === 'lure' ? GEAR[shopTab].filter(g => !g.tg) : GEAR[shopTab];
     const itemsC = items.map(g => GEARMAP[g.id]);
-    const intro = { spec: '每一包專攻一種或一類魚。用對了，目標魚上鉤的機率大幅提高，其他魚會變少。', chum: '在釣點撒下誘餌，接下來 8 次拋竿魚來得更快、更常咬。釣魚畫面會出現「撒誘餌」按鈕。', tool: '買一次永久有效，帶著就有效果。大部分道具可以一級一級升級。', reel: '紡車式萬用；小烏龜拋投準、收線有力；磯釣手煞車可以在魚衝時放線；鼓式適合大物；電動捲線器只能在船上用，按一下就自動收線，但要電池。', line: '尼龍有彈性不易斷；碳纖耐磨；PE 不延展、咬口感最清楚，但怕礁石。', feed: '水族箱的魚每次餵食會長得比較快。' }[shopTab] || '自己組釣組：拉力上限取釣竿、捲線器、釣線三者中最弱的那個。';
+    const intro = { spec: '每一包專攻一種或一類魚。用對了，目標魚上鉤的機率大幅提高，其他魚會變少。', chum: '在釣點撒下誘餌，接下來 8 次拋竿魚來得更快、更常咬。釣魚畫面會出現「撒誘餌」按鈕。', tool: '買一次永久有效，帶著就有效果。大部分道具可以一級一級升級。', train: '花錢上課、找人指導，提升你自己的能力。每種能力 10 級，效果永久，越後面越貴。', boat: '有自己的船，出海不用付船費，船釣魚訊更多，還能去一般船班到不了的祕密漁場。', reel: '紡車式萬用；小烏龜拋投準、收線有力；磯釣手煞車可以在魚衝時放線；鼓式適合大物；電動捲線器只能在船上用，按一下就自動收線，但要電池。', line: '尼龍有彈性不易斷；碳纖耐磨；PE 不延展、咬口感最清楚，但怕礁石。', feed: '水族箱的魚每次餵食會長得比較快。' }[shopTab] || '自己組釣組：拉力上限取釣竿、捲線器、釣線三者中最弱的那個。';
     const dc = disc();
     return header('釣具店') + `<main><p class="cond">${intro}</p>${dc ? `<p class="mute small">${LV[lvOf(S.rep)][1]}折扣 ${Math.round(dc * 100)}%，已算進價格。</p>` : ''}
       <div class="chips">${tabs.map(([k, n]) => `<button class="chip ${shopTab === k ? 'on' : ''}" data-act="st:${k}">${n}</button>`).join('')}</div>
@@ -4546,8 +4777,12 @@ const App = (() => {
         return `<li><div><b>${g.name}</b><span class="small mute">${spec}${g.note ? '・' + g.note : ''}</span>${capv ? `<span class="cap"><i style="width:${Math.max(4, Math.sqrt(capv) * 100).toFixed(0)}%"></i></span>` : ''}</div><div class="sb2"><span class="small">${money(priceOf(g))}</span>${(!consum && owned) ? '' : `<button class="sm" data-act="buy:${g.id}" ${S.money < priceOf(g) ? 'disabled' : ''}>購買</button>`}${owned && g.cat !== 'feed' && g.cat !== 'chum' ? `<button class="sm ${eqd ? 'on' : ''}" data-act="equip:${g.id}">${eqd ? '使用中' : '裝備'}</button>` : ''}</div></li>`;
       }).join('')}</ul>
       ${shopTab === 'tool' ? `<ul class="shop">${TOOLS.map(t => { const lv = tlv(t.id), nx = t.lv[lv]; const pr = nx ? Math.round(nx.price * (1 - disc())) : 0; return `<li><div><b>${t.name}${lv ? `<span class="mute small">　${t.lv[lv - 1].name}</span>` : ''}</b><span class="small mute">${lv ? t.lv[lv - 1].note : t.lv[0].note}${nx && lv ? '・下一級：' + nx.note : ''}</span>${t.lv.length > 1 ? `<span class="lvd">${t.lv.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div><div class="sb2">${nx ? `<span class="small">${money(pr)}</span><button class="sm" data-act="buytool:${t.id}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '購買'}</button>` : '<span class="small mute">已擁有</span>'}</div></li>`; }).join('')}</ul>` : ''}
+      ${shopTab === 'train' ? `<ul class="shop">${Prog.SKILLS.map(k => { const lv = sk(k.id), mx = lv >= 10; const pr = mx ? 0 : Math.round(Prog.skPrice(k.id, lv) * (1 - disc())); return `<li><div><b>${k.n}<span class="mute small">　${lv ? 'Lv ' + lv : '還沒學'}</span></b><span class="small mute">${lv ? k.d(lv) : ''}${mx ? '' : (lv ? '・' : '') + '下一級：' + k.d(lv + 1) + '・' + k.where}</span><span class="lvd">${Array.from({ length: 10 }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span></div><div class="sb2">${mx ? '<span class="small mute">滿級</span>' : `<span class="small">${money(pr)}</span><button class="sm" data-act="train:${k.id}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '學習'}</button>`}</div></li>`; }).join('')}</ul><p class="mute small">訓練總等級 ${Prog.SKILLS.reduce((a, k) => a + sk(k.id), 0)} / ${Prog.SKILLS.length * 10}</p>` : ''}
+      ${shopTab === 'boat' ? `<ul class="shop">${Prog.BOATS.slice(1).map((b, i) => { const lv = i + 1, own = Prog.boatLv(S) >= lv, nxt = Prog.boatLv(S) === lv - 1; const pr = Math.round(b.price * (1 - disc())); return `<li><div><b>${b.n}</b><span class="small mute">${b.d}</span></div><div class="sb2">${own ? `<span class="small mute">${Prog.boatLv(S) === lv ? '目前的船' : '已升級'}</span>` : nxt ? `<span class="small">${money(pr)}</span><button class="sm" data-act="buyboat" ${S.money < pr ? 'disabled' : ''}>${lv > 1 ? '換船' : '購買'}</button>` : `<span class="small">${money(pr)}</span><span class="xs mute">先買上一級</span>`}</div></li>`; }).join('')}</ul><p class="mute small">換新船時，舊船會直接折抵掉，不另外退錢。祕密漁場：七星岩（小型漁船以上）、北方三島（娛樂漁船以上）。</p>` : ''}
       <h2>目前釣組</h2>${gearLine()}</main>`;
   }
+  function train(id) { const k = Prog.SKMAP[id]; if (!k) return; const lv = sk(id); if (lv >= 10) return; const pr = Math.round(Prog.skPrice(id, lv) * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; if (!S.sk) S.sk = {}; S.sk[id] = lv + 1; const nm = Goals.check(S); save(); render(); toast(k.n + ' 提升到 Lv ' + (lv + 1)); setTimeout(() => notes(nm), 2500); }
+  function buyBoat() { const lv = Prog.boatLv(S) + 1; const b = Prog.BOATS[lv]; if (!b) return; const pr = Math.round(b.price * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; S.boat = lv; const nm = Goals.check(S); save(); render(); toast('買了' + b.n + '！'); setTimeout(() => notes(nm), 2500); }
   function viewSet(c) {
     const st = S.settings; const standalone = window.matchMedia && matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     return header('設定') + `<main>
@@ -4561,7 +4796,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 1.9</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.0</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -4588,7 +4823,7 @@ const App = (() => {
     save(); render(); toast('已購買 ' + g.name);
   }
   function equip(id) { const g = GEARMAP[id]; const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = id; save(); render(); }
-  const saleMul = () => [1, 1.08, 1.15, 1.22][tlv('t6')];
+  const saleMul = () => [1, 1.08, 1.15, 1.22, 1.28, 1.35][tlv('t6')] * (1 + .02 * sk('deal'));
   const saleOf = f => Math.round(priceNow(f) * saleMul());
   function afterSell(v) { S.money += v; S.stats.earned += v; const nm = Goals.ev(S, 'sell', { v }).concat(Goals.check(S)); save(); render(); toast('賣出 ' + money(v)); setTimeout(() => notes(nm), 2500); }
   function sell(id) { const i = S.box.findIndex(f => f.id === id); if (i < 0) return; const v = saleOf(S.box[i]); S.box.splice(i, 1); afterSell(v); }
@@ -4639,8 +4874,11 @@ const App = (() => {
       case 'aqin': aqAdd(a); break;
       case 'aqbuy': aqBuy(a); break;
       case 'aqup': aqUp(a); break;
-      case 'aqlight': aqLight(a); break;
-      case 'aqdeco': aqDeco(a); break;
+      case 'aqeqs': aqEqSheet(a); break;
+      case 'aqeq': aqEq(a); break;
+      case 'aqmg': aqMgSheet(); break;
+      case 'aqmgb': aqMgBuy(a); break;
+      case 'aqven': aqVenue(); break;
       case 'aqfeed': aqFeed(a); break;
       case 'aqsell': aqSell(a); break;
       case 'aqsell2': aqSell2(a); break;
@@ -4648,12 +4886,17 @@ const App = (() => {
       case 'contest': contestSheet(); break;
       case 'claim': claimPrize(); break;
       case 'buytool': buyTool(a); break;
+      case 'reqgo': reqGo(a); break;
+      case 'train': train(a); break;
+      case 'buyboat': buyBoat(); break;
+      case 'goboat': shopTab = 'boat'; go('shop'); break;
       case 'leave': stopAnim(); F = null; go('spot', { id: view.p.id }); break;
       case 'snd': toggleSound(); break;
       case 'rep': repSheet(); break;
       case 'repinfo': repSheet(); break;
       case 'lgd': legSheet(a); break;
       case 'title': S.g.title = S.g.title === a ? '' : (S.g.ach[a] ? a : ''); save(); render(); break;
+      case 'newsok': closeSheet(); render(); setTimeout(loginCheck, 200); break;
       case 'loginok': { const t = Goals.loginClaim(S); const nm = Goals.check(S); save(); closeSheet(); render(); toast('領到 ' + t); setTimeout(() => notes(nm), 2500); break; }
       case 'syncok': closeSheet(); render(); setTimeout(loginCheck, 400); break;
       case 'reqx': reqSwap(a); break;
@@ -4698,7 +4941,7 @@ const App = (() => {
     document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } });
     $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !catchSheet.cur) closeSheet(); });
     render();
-    if (S.intro) setTimeout(() => { if (!syncCheck()) loginCheck(); }, 300);
+    if (S.intro) setTimeout(() => { if (!syncCheck() && !newsCheck()) loginCheck(); }, 300);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && view.s !== 'fish') { if (view.s === 'map') render(); loginCheck(); } });
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
