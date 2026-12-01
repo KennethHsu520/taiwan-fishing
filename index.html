@@ -760,11 +760,11 @@ const SPECIES = (() => {
 const SPMAP = Object.fromEntries(SPECIES.map(s => [s.id, s]));
 
 const SPOT_RAW = `
-bdz|八斗子漁港觀景平台|基隆市|25.1425|121.7935|port|PR|N|0|0|hairtail,schlegelii,sjaponic,marmorata|夜釣白帶魚的經典地點，公告垂釣區在觀景平台一帶。
+bdz|八斗子漁港觀景平台|基隆市|25.1425|121.7935|port|PR|N|0|0|hairtail,schlegelii,sjaponic|夜釣白帶魚的經典地點，公告垂釣區在觀景平台一帶。
 whx|望海巷漁港|基隆市|25.1365|121.8065|port|PR|N|0|0|schlegelii,girella,fuscescens|港小水清，堤邊常見黑鯛、臭肚。
 wms|外木山漁港|基隆市|25.1615|121.7105|port|PR|N|0|0|girella,sebastisc,cirrhifer|北海岸礁岩多，石狗公、剝皮魚常見。
 dwl|大武崙漁港|基隆市|25.1590|121.7230|port|PR|N|0|0|schlegelii,sebastisc,tenuisp|小漁港公告垂釣區，適合輕型釣組。
-cti|長潭里漁港|基隆市|25.1450|121.8000|port|PR|N|0|0|schlegelii,microcan|東岸小港，北風季浪大要注意。
+cti|長潭里漁港|基隆市|25.1450|121.8000|port|PR|N|0|0|schlegelii,microcan,sebastisc|東岸小港，北風季浪大要注意。
 klh|基隆港東岸防波堤|基隆市|25.1550|121.7660|port|PB|N|0|0|sjaponic,trachurus,hairtail|商港公告垂釣區，鯖魚、巴攏成群時很熱鬧。
 kly|基隆嶼磯釣島礁|基隆市|25.1910|121.7830|rock|RB|N|15|900|fasciatus,punctatus,girella,kyphosus,dumerili|搭船登島磯釣，18 個公告釣場，石鯛與黑毛的夢幻場。
 ylu|野柳漁港|新北市|25.2075|121.6900|port|PR|N|0|0|schlegelii,girella,hairtail|北海岸大港，港內外都有公告區段。
@@ -772,8 +772,8 @@ ghs|龜吼日出亭|新北市|25.1990|121.6860|rock|R|N|0|0|girella,sebastisc,po
 lsb|麟山鼻漁港|新北市|25.2845|121.5110|port|PR|N|0|0|schlegelii,lateoj,girella|石門附近的小港，冬季黑毛季。
 ts2|淡水第二漁港（漁人碼頭）|新北市|25.1830|121.4140|port|PE|N|0|0|lateom,lateoj,mullet,schlegelii|河口與海交會，七星鱸、烏魚的熱門地。
 lkc|六塊厝漁港|新北市|25.2350|121.4400|port|PS|N|0|0|sihama,schlegelii,jarbua|沙岸型小港，沙鮻與花身仔。
-hct|後厝漁港|新北市|25.2620|121.4800|port|PR|N|0|0|schlegelii,girella|三芝的小漁港。
-shw|水尾漁港|新北市|25.2350|121.6350|port|PR|N|0|0|schlegelii,sebastisc|金山的小港。
+hct|後厝漁港|新北市|25.2620|121.4800|port|PR|N|0|0|schlegelii,girella,sebastisc|三芝的小漁港。
+shw|水尾漁港|新北市|25.2350|121.6350|port|PR|N|0|0|schlegelii,sebastisc,sarba|金山的小港。
 cli|草里漁港|新北市|25.2770|121.5470|port|PR|N|0|0|girella,schlegelii,cirrhifer|石門草里，三處公告釣點。
 sao|深澳漁港|新北市|25.1305|121.8175|port|PR|Y|0|0|hairtail,schlegelii,sjaponic|曾獲十大魅力漁港，夜釣熱門。
 snd|水湳洞漁港|新北市|25.1205|121.8620|port|PR|Y|0|0|girella,kyphosus,schlegelii|陰陽海旁的小港。
@@ -787,7 +787,7 @@ zw|竹圍漁港|桃園市|25.1160|121.2400|port|PSE|N|0|0|lateom,schlegelii,mull
 xzh|新竹漁港（南寮）|新竹市|24.8470|120.9240|port|PS|N|0|0|schlegelii,sihama,argentata|新竹唯一公告漁港垂釣區。
 tqx|頭前溪|新竹縣|24.8160|121.0320|river|LM|N|0|0|xige,hemibarbus,carp,moz|查無禁釣公告的主流河段，隆恩堰附近除外。
 fsx|鳳山溪（關西段）|新竹縣|24.7920|121.1750|stream|M|N|0|0|xige,shibin,candidia,kuhua|淺瀨與深潭交錯，溪哥、石賓的家。
-klr|基隆河（臺北河濱）|臺北市|25.0800|121.5300|river|L|N|0|0|moz,nilo,carp,striata,pleco,mullet|臺北市所轄河濱公園開放，濕地、碼頭周邊除外。
+klr|基隆河（臺北河濱）|臺北市|25.0800|121.5300|river|L|N|0|0|moz,nilo,carp,striata,mullet|臺北市所轄河濱公園開放，濕地、碼頭周邊除外。
 jmx|景美溪（道南河濱）|臺北市|24.9900|121.5700|river|LM|N|0|0|xige,shibin,carp,moz|文山區河濱公園段開放。
 dhp|大湖公園|臺北市|25.0840|121.6020|lake|K|N|0|0|carp,crucian,moz,lmbass|九曲橋到錦帶橋間湖岸為公告垂釣區。
 npf|北部淡水營業釣池|桃園市|24.9500|121.2000|pond|F|N|0|200|carp,grass,redtil,ictalur,pacu|營業釣魚池，入場費入池，魚況穩定。
@@ -795,12 +795,12 @@ ws|烏石漁港|宜蘭縣|24.8720|121.8390|port|PRS|Y|0|0|schlegelii,hairtail,sj
 fsl|蕃薯寮漁港|宜蘭縣|24.9480|121.8880|port|PR|Y|0|0|girella,kyphosus,schlegelii|頭城北邊的小港。
 scp|石城海蝕平台|宜蘭縣|24.9790|121.9500|rock|R|Y|0|0|girella,fasciatus,kyphosus|自由釣點，海蝕平台磯釣。
 dlp|大里海蝕平台|宜蘭縣|24.9670|121.9230|rock|R|Y|0|0|girella,kyphosus,azurio|自由釣點，東北季風季浪大要注意安全。
-bla|白來分沙灘|宜蘭縣|24.8100|121.8300|beach|S|Y|0|0|sihama,sjaponica,schlegelii|自由釣點，沙灘投釣。
+bla|白來分沙灘|宜蘭縣|24.8100|121.8300|beach|S|Y|0|0|sihama,sjaponica,sarba|自由釣點，沙灘投釣。
 lyx|蘭陽溪出海口|宜蘭縣|24.7150|121.8300|estuary|ESL|Y|0|0|lateoj,mullet,schlegelii,japonica|自由釣點，河海交界。
-tpk|桶盤堀漁港|宜蘭縣|24.6000|121.8650|port|PR|Y|0|0|schlegelii,girella|蘇澳附近的公告小港。
+tpk|桶盤堀漁港|宜蘭縣|24.6000|121.8650|port|PR|Y|0|0|schlegelii,girella,sebastisc|蘇澳附近的公告小港。
 nan|南澳漁港|宜蘭縣|24.4660|121.8070|port|PR|Y|0|0|schlegelii,girella,kyphosus|宜蘭最南的公告漁港垂釣區。
 wsb|烏石港出海船釣|宜蘭縣|24.8720|121.8390|boat|BO|Y|10|1800|hippurus,dumerili,hairtail,commerson,major|搭娛樂漁船出海，夏季鬼頭刀、紅甘。
-gsd|龜山島外海深場船釣|宜蘭縣|24.8400|121.9800|deep|DB|Y|40|3200|doederl,japonic,coruscans,hilgend,septemf|電動捲線器深場，紅喉、馬頭魚。
+gsd|龜山島外海深場船釣|宜蘭縣|24.8400|121.9800|deep|DB|Y|40|3200|doederl,japonic,hilgend,septemf|電動捲線器深場，紅喉、馬頭魚。
 ypf|宜蘭淡水營業釣池|宜蘭縣|24.7500|121.7500|pond|F|Y|0|200|carp,grass,redtil,crucian|營業釣魚池。
 wp|外埔漁港|苗栗縣|24.6520|120.7720|port|PS|C|0|0|schlegelii,latus,sihama|苗栗公告垂釣漁港之一。
 lf|龍鳳漁港|苗栗縣|24.6950|120.8630|port|PS|C|0|0|latus,sihama,jarbua|竹南的觀光漁港。
@@ -826,9 +826,9 @@ kg1|高雄港第一港口北防波堤|高雄市|22.6170|120.2630|port|PBR|S|0|0|
 md|彌陀漁港|高雄市|22.7800|120.2300|port|PS|S|0|0|latus,mullet,sihama|北內防波堤部分區域。
 zy|中芸漁港|高雄市|22.5450|120.3500|port|PSE|S|0|0|latus,mullet,argus|東防波堤 440 至 565 公尺內側。
 fbt|鳳鼻頭漁港|高雄市|22.5250|120.3300|port|PR|S|0|0|latus,sarba,argentim|西防波堤公告釣魚區。
-lct|蓮池潭|高雄市|22.6830|120.2950|lake|K|S|0|0|nilo,moz,crown,pearl,striata,carp|A、B、C 三區 24 小時開放。
+lct|蓮池潭|高雄市|22.6830|120.2950|lake|K|S|0|0|nilo,moz,crown,striata,carp|A、B、C 三區 24 小時開放。
 gpx|高屏溪下游|高雄市|22.4950|120.4300|river|LE|S|0|0|nilo,carp,striata,lates,mullet,argentim|下游河段；部分河段封溪護魚，遊戲以可釣河段為準。
-kbt|高雄外海船釣|高雄市|22.5500|120.3000|boat|BO|S|10|1500|commerson,erythro,malabar,hippurus,affinis|一年四季都能出海的南部船釣。
+kbt|高雄外海船釣|高雄市|22.5500|120.3000|boat|BO|S|10|1500|erythro,malabar,hairtail|一年四季都能出海的南部船釣。
 dgy|東港鹽埔漁港|屏東縣|22.4630|120.4440|port|PE|P|0|0|latus,mullet,argentim,jarbua|東港的公告垂釣區。
 fl2|枋寮漁港|屏東縣|22.3700|120.5900|port|PS|P|0|0|latus,mullet,tol|兩處公告垂釣區。
 fg|楓港漁港|屏東縣|22.1900|120.6850|port|PR|P|0|0|latus,fuscescens,abudefd|南迴公路旁的小港。
@@ -837,47 +837,376 @@ hw|墾丁後灣|屏東縣|22.0450|120.7000|rock|RS|P|0|0|fuscescens,abudefd,kmug
 qws|墾丁青蛙石|屏東縣|21.9450|120.7950|rock|R|P|0|0|kyphosus,fuscescens,ignobilis,harak|南側周圍海岸約 600 公尺。
 jls|佳樂水|屏東縣|21.9950|120.8600|rock|R|P|5|0|kyphosus,mezina,ignobilis,cinerasc|停車場以北到軍艦岩以南約 2,200 公尺。
 xw|小灣至船帆石|屏東縣|21.9600|120.8200|beach|RS|P|0|0|fuscescens,kmugil,sordidus,bengal|沙灘與礁岩交錯，約 1,300 公尺。
-gkx|港口溪口至興海|屏東縣|22.0150|120.8400|estuary|SE|P|0|0|mullet,ignobilis,kmugil,sexfasc|沙灘海岸約 800 公尺。
+gkx|港口溪口至興海|屏東縣|22.0150|120.8400|estuary|SE|P|0|0|mullet,kmugil,latus|沙灘海岸約 800 公尺。
 dgt|東港外海黑鮪船釣|屏東縣|22.3000|120.3500|offshore|O|P|60|6000|orientalis,albacares,hippurus,pelamis|春季黑鮪季，遇到一尾就是傳說。
-zbs|知本海灘|臺東縣|22.7000|121.0600|beach|S|E|0|0|tol,sihama,kmugil|自由釣點。
-jl|金崙海灘|臺東縣|22.5300|120.9700|beach|SE|E|0|0|kmugil,mullet,ignobilis|金崙溪口旁的自由釣點。
-sh|三和海灘|臺東縣|22.6100|121.0200|beach|S|E|0|0|tol,kmugil,sihama|自由釣點。
+zbs|知本海灘|臺東縣|22.7000|121.0600|beach|S|E|0|0|sihama,kmugil,sarba|自由釣點。
+jl|金崙海灘|臺東縣|22.5300|120.9700|beach|SE|E|0|0|kmugil,mullet,sarba|金崙溪口旁的自由釣點。
+sh|三和海灘|臺東縣|22.6100|121.0200|beach|S|E|0|0|kmugil,sihama,sarba|自由釣點。
 cgb|成功漁港出海船釣|臺東縣|23.1000|121.3800|boat|BO|E|15|1800|hippurus,platypt,dumerili,albacares,aprion|黑潮流經，鬼頭刀與旗魚的故鄉。
 gdo|綠島外海拖釣|臺東縣|22.6600|121.4900|offshore|OB|I|40|3500|albacares,hippurus,ignobilis,solandri,unicolor|綠島出海拖釣鮪魚。
 lyo|蘭嶼外海船釣|臺東縣|22.0500|121.5500|offshore|OB|I|50|4000|albacares,hippurus,solandri,unicolor,melampyg|黑潮主流上的離島外海。
 etd|東部深場船釣|臺東縣|22.8000|121.3000|deep|DB|E|50|3500|coruscans,filamen,multid,ostich,beryx|深場紅鑽、紫魚。
-hlh|花蓮漁港垂釣區|花蓮縣|23.9800|121.6250|port|PR|E|0|0|kyphosus,fuscescens,latus|延長試辦的公告垂釣區。
-qxt|七星潭|花蓮縣|24.0300|121.6300|beach|SR|E|0|0|kmugil,tol,ignobilis|礫石灘自由釣點，浪大坡陡。
-hlx|花蓮溪出海口|花蓮縣|23.9500|121.6000|estuary|ES|E|0|0|mullet,ignobilis,kmugil,marmorata|自由釣點。
+hlh|花蓮漁港垂釣區|花蓮縣|23.9800|121.6250|port|PR|E|0|0|kyphosus,fuscescens,sarba|延長試辦的公告垂釣區。
+qxt|七星潭|花蓮縣|24.0300|121.6300|beach|SR|E|0|0|kmugil,ignobilis,sarba|礫石灘自由釣點，浪大坡陡。
+hlx|花蓮溪出海口|花蓮縣|23.9500|121.6000|estuary|ES|E|0|0|mullet,kmugil,sarba|自由釣點。
 lwx|立霧溪出海口|花蓮縣|24.1350|121.6600|estuary|ES|E|0|0|mullet,kmugil,kuhlia|自由釣點。
-ylh|鹽寮蔚藍海岸|花蓮縣|23.9100|121.6050|beach|S|E|0|0|tol,kmugil,sihama|自由釣點。
+ylh|鹽寮蔚藍海岸|花蓮縣|23.9100|121.6050|beach|S|E|0|0|kmugil,sihama,sarba|自由釣點。
 xgl|秀姑巒溪（瑞穗段）|花蓮縣|23.5000|121.3700|stream|ML|E|0|0|gaoshen,hollandi,marmorata,xige,gigas|東部大河的中游；部分河段封溪護魚，遊戲以可釣河段為準。
 lyt|花蓮鯉魚潭|花蓮縣|23.9300|121.5100|lake|K|E|0|0|carp,nilo,lmbass,crucian|公共設施周邊為禁釣區，其餘水岸可釣。
 stg|石梯港出海船釣|花蓮縣|23.4900|121.5100|boat|BO|E|15|1800|hippurus,dumerili,aprion,affinis|東海岸船釣，夏季魚況佳。
 mg|馬公港垂釣區|澎湖縣|23.5650|119.5700|port|PB|H|10|1500|latus,sarba,lepturus,trachurus|商港公告垂釣區，含交通費。
 lmj|龍門尖山碼頭|澎湖縣|23.5700|119.6750|port|PR|H|10|1500|latus,sarba,fuscescens|1,000 公尺商港公告垂釣區。
-fgd|風櫃洞|澎湖縣|23.5450|119.5500|rock|R|H|10|1500|kyphosus,girella,trachurus|原則開放自由釣點。
+fgd|風櫃洞|澎湖縣|23.5450|119.5500|rock|R|H|10|1500|kyphosus,girella,sebastisc|原則開放自由釣點。
 wa|外垵三仙|澎湖縣|23.5600|119.4750|rock|R|H|10|1500|kyphosus,fuscescens,sarba|西嶼最西端的自由釣點。
 ssy|山水野場|澎湖縣|23.5150|119.5850|rock|RS|H|10|1500|fuscescens,sarba,kmugil|自由釣點。
-phb|澎湖出海船釣|澎湖縣|23.5500|119.6000|boat|B|H|20|2500|commerson,major,coioides,sarba,trachurus|夏夜出海，台灣海峽的豐富漁場。
-stp|金門水頭港北防波堤|金門縣|24.4100|118.2900|port|PE|K|15|1800|lateom,latus,albiflora,mullet|商港公告垂釣區，含交通費。
+phb|澎湖出海船釣|澎湖縣|23.5500|119.6000|boat|B|H|20|2500|commerson,major,coioides,trachurus|夏夜出海，台灣海峽的豐富漁場。
+stp|金門水頭港北防波堤|金門縣|24.4100|118.2900|port|PE|K|15|1800|lateom,albiflora,mullet|商港公告垂釣區，含交通費。
 xhu|新湖漁港|金門縣|24.4300|118.3150|port|PR|K|15|1800|schlegelii,lateom,albiflora|兩處公告釣點。
 fgdn|復國墩漁港|金門縣|24.4500|118.4300|port|PR|K|15|1800|schlegelii,akaara,lateom|兩處公告釣點。
 lc|羅厝漁港|金門縣|24.4300|118.3850|port|PE|K|15|1800|lateom,mullet,albiflora|烈嶼的公告漁港。
 thd|塘后道沙灘|連江縣|26.1550|119.9500|beach|SR|M|20|2200|lateoj,schlegelii,girella|南竿的自由釣點，含交通費。
 blb|坂里沙灘|連江縣|26.2200|120.0000|beach|SR|M|20|2200|lateoj,schlegelii,sihama|北竿的自由釣點。
-mzb|馬祖出海船釣|連江縣|26.1500|119.9800|boat|B|M|25|2800|miiuy,crocea,lateoj,niphonius,fasciatus|閩江口外的漁場，鮸魚與黃魚的海。
+mzb|馬祖出海船釣|連江縣|26.1500|119.9800|boat|B|M|25|2800|miiuy,crocea,niphonius|閩江口外的漁場，鮸魚與黃魚的海。
 fz|福正沙灘|連江縣|25.9700|119.9800|beach|SR|M|20|2200|schlegelii,girella,schlegel|東莒的自由釣點。
 npsh|北部釣蝦場（新北）|新北市|25.0330|121.4570|shrimp|Q|N|0|350||室內釣蝦場，泰國蝦現釣現烤，台灣特有的釣蝦文化。
 ylsh|宜蘭釣蝦場|宜蘭縣|24.7560|121.7530|shrimp|Q|Y|0|350||雨天也能釣，公蝦螯長、母蝦抱卵。
 tcsh|中部釣蝦場（台中）|臺中市|24.1500|120.6800|shrimp|Q|C|0|300||大型釣蝦場，夜釣通宵營業。
 khsh|南部釣蝦場（高雄）|高雄市|22.6400|120.3300|shrimp|Q|S|0|300||南部天氣熱，蝦子活力足。
+bsb|碧砂漁港夜釣小管船|基隆市|25.1452|121.7905|boat|B|N|5|800|uroteu,edulis,hairtail|基隆鎖管季的出發地，傍晚出港，集魚燈一亮小管就上來。
+sab|深澳娛樂漁船|新北市|25.1310|121.8190|boat|B|Y|5|800|hairtail,uroteu,sjaponic,trachurus|全台娛樂漁船最多的漁港，夜釣白帶與小卷的大本營。
+hpd|和平島礁岸|基隆市|25.1610|121.7660|rock|R|N|5|0|girella,sebastisc,kyphosus|基隆港口外的海蝕地形，豆腐岩與萬人堆一帶的礁岸。
+lmb|老梅石槽（富貴角）|新北市|25.2930|121.5330|rock|R|N|5|0|girella,sebastisc,schlegelii|台灣最北端，綠色石槽外的礁岸，冬季東北季風浪大。
+smd|石門洞礁岸|新北市|25.2920|121.5680|rock|R|N|5|0|girella,cirrhifer,sebastisc|海蝕拱門旁的礁石區，北海岸經典釣點。
+tsh|跳石海岸|新北市|25.2700|121.5870|rock|RS|N|5|0|schlegelii,girella,sihama|大小圓石鋪滿海岸，退潮時可走到外側礁石。
+zjw|中角灣礁岸|新北市|25.2330|121.6330|rock|RS|N|5|0|girella,schlegelii,kyphosus|衝浪勝地旁的礁石，遠眺燭台雙嶼。
+nya|南雅奇岩|新北市|25.1170|121.8800|rock|R|Y|10|0|girella,kyphosus,fasciatus|風化砂岩奇形怪狀，礁岸外水深流急。
+btj|鼻頭角|新北市|25.1265|121.9195|rock|R|Y|15|0|girella,fasciatus,kyphosus,punctatus|東北角磯釣名場，燈塔下的礁台，黑毛與石鯛常客。
+lgd|龍洞岬|新北市|25.1095|121.9225|rock|R|Y|15|0|girella,fasciatus,punctatus,kyphosus|四億年砂岩海崖，攀岩與磯釣的聖地。
+mys|美艷山|新北市|25.0985|121.9265|rock|R|Y|20|0|girella,fasciatus,kyphosus,dumerili|東北角老釣手的私房礁，要走一段山路下到海邊。
+mgr|馬崗潮間帶|新北市|25.0130|121.9965|rock|R|Y|10|0|girella,sebastisc,cirrhifer|海女文化的漁村，石頭屋前就是廣闊的潮間帶。
+sdj|三貂角|新北市|25.0068|122.0010|rock|R|Y|20|0|girella,fasciatus,kyphosus|台灣本島最東點，白色燈塔下的礁岸。
+blz|八里左岸（挖子尾）|新北市|25.1630|121.4130|estuary|E|N|0|0|lateom,mullet,lateoj|淡水河出海口南岸，對岸就是漁人碼頭，背後是觀音山。
+gdh|關渡（淡水河）|臺北市|25.1185|121.4620|river|LE|N|0|0|lateom,mullet,carp|紅色關渡大橋下，河海交會的半淡鹹水。
+btn|碧潭（新店溪）|新北市|24.9560|121.5370|river|L|N|0|0|carp,nilo,xige,distoe|吊橋與天鵝船，新店溪上的老釣點。
+dhr|大漢溪（浮洲河濱）|新北市|25.0060|121.4470|river|L|N|0|0|carp,nilo,crucian,catfish|河濱公園長堤，假日滿是垂釣的人。
+bhp|碧湖公園|臺北市|25.0785|121.5880|lake|K|N|0|0|nilo,carp,crucian,lmbass|臺北市公告開放指定區域垂釣，幫忙移除外來種。
+ngp|南港公園|臺北市|25.0440|121.5850|lake|K|N|0|0|nilo,carp,crucian|市區湖畔的開放釣魚區，看得到 101。
+bsh|北勢溪（坪林）|新北市|24.9370|121.7130|stream|M|N|10|0|xige,candidia,kuhua,zacco|部分溪段只開放垂釣，茶園環繞的清澈溪流。
+xcg|許厝港濕地|桃園市|25.0870|121.1860|estuary|E|N|0|0|mullet,lateom,jarbua|老街溪出海口的濕地，旁邊就是桃園機場的航道。
+bsj|白沙岬（觀音）|桃園市|25.0370|121.0700|beach|S|N|0|0|sihama,sarba,upeneus|白色燈塔與防風林，桃園海岸的沙灘釣點。
+kjs|蚵間石滬（新屋）|桃園市|24.9970|121.0330|rock|RS|N|5|0|schlegelii,mullet,sihama|全台最大的石滬群之一，退潮時石滬露出水面。
+nlb|南寮出海船釣|新竹市|24.8490|120.9260|boat|B|N|10|1500|sjaponic,trachurus,hairtail|新竹外海的船釣，遠方是一整排風力發電機。
+hpj|和平島外海船釣|基隆市|25.1600|121.7700|boat|B|N|15|1800|sjaponic,hairtail,trachurus|基隆港外海，回頭就是基隆嶼與港口吊車。
+dxm|大溪蜜月灣|宜蘭縣|24.9390|121.8990|beach|S|Y|5|0|sihama,sarba,upeneus|弧形沙灘正對龜山島，衝浪客與釣客各據一方。
+bgh|北關海潮公園|宜蘭縣|24.9040|121.8740|rock|R|Y|10|0|girella,kyphosus,schlegelii|單面山岩層一片片斜插入海，礁岸外就是龜山島。
+wab|外澳沙灘|宜蘭縣|24.8740|121.8430|beach|S|Y|0|0|sihama,mullet,sarba|飛行傘從山上降落的沙灘，正前方就是龜山島。
+zah|竹安河口|宜蘭縣|24.8550|121.8270|estuary|E|Y|0|0|lateoj,mullet,schlegelii|頭城的河口，冬天鱸魚季的熱門地。
+nfa|南方澳內埤海灘|宜蘭縣|24.5950|121.8650|beach|S|Y|5|0|sihama,sarba,upeneus|情人灣的礫石海灘，背後是南方澳漁港的山。
+nfo|南方澳外海鬼頭刀船|宜蘭縣|24.5850|121.8700|offshore|O|Y|30|3500|hippurus,affinis,thazard|黑潮邊緣拖釣鬼頭刀，南方澳是全台鬼頭刀最大的漁港。
+fnl|粉鳥林|宜蘭縣|24.5110|121.8450|rock|RS|Y|15|0|girella,kyphosus,fasciatus|東澳灣的祕境小漁港，海水藍得像東部。
+dsh|冬山河下游|宜蘭縣|24.6950|121.8180|river|L|Y|0|0|carp,nilo,mullet|親水公園外的河段，平緩的水面倒映蘭陽平原。
+nnx|南澳南溪|宜蘭縣|24.4420|121.7350|stream|M|Y|15|0|xige,kuhua,candidia|山谷裡的清溪，遠處是中央山脈。
+gfb|梗枋出海船釣|宜蘭縣|24.9130|121.8660|boat|B|Y|15|1800|sjaponic,hairtail,trachurus|梗枋漁港出發，船繞龜山島周邊的漁場。
+qdh|崎頂海灘|苗栗縣|24.7240|120.8700|beach|S|C|0|0|sihama,sarba,upeneus|子母隧道旁的沙灘，遠方是一整排風車。
+hlk|後龍溪口|苗栗縣|24.6260|120.7520|estuary|E|C|0|0|mullet,lateom,scylla|苗栗的大河口，好望角的風車就在山丘上。
+bst|白沙屯海灘|苗栗縣|24.5650|120.6970|beach|S|C|0|0|sihama,sarba,upeneus|媽祖進香起點的漁村，海邊有防風林與風車。
+mdr|明德水庫|苗栗縣|24.5880|120.8800|lake|K|C|5|0|carp,nilo,culter,lmbass|湖畔的釣魚台民宿就以釣魚命名，日新島的吊橋很美。
+dar|大安溪（卓蘭）|苗栗縣|24.3230|120.8300|stream|M|C|10|0|xige,kuhua,candidia|寬闊的礫石河床，兩岸是水果園。
+wqp|梧棲漁港北堤|臺中市|24.2970|120.5230|port|P|C|0|0|sjaponic,trachurus,hairtail,schlegelii|臺中港旁的漁港，北堤釣客多，看得到火力發電廠的煙囪。
+dab|大安濱海沙灘|臺中市|24.3870|120.5800|beach|S|C|0|0|sihama,sarba,upeneus|臺中唯一的海水浴場旁，沙灘後面是防風林與風車。
+djk|大甲溪出海口|臺中市|24.2920|120.5570|estuary|E|C|0|0|mullet,lateom,scylla|大甲溪入海處，南邊就是臺中港的吊車。
+fzx|筏子溪|臺中市|24.1500|120.6200|river|L|C|0|0|nilo,carp,catfish|臺中市區的河，河堤步道邊常見垂釣的人。
+lwb|崙尾灣（彰濱）|彰化縣|24.1180|120.4180|port|P|C|0|0|schlegelii,mullet,sjaponic|彰濱工業區的海堤，外海就是離岸風場。
+wgg|王功漁港|彰化縣|23.9680|120.3260|port|PE|C|0|0|mullet,schlegelii,scylla|黑白條紋的芳苑燈塔與蚵車，退潮時看得到蚵田。
+lyp|埔里鯉魚潭|南投縣|23.9480|120.9200|lake|K|C|5|0|carp,nilo,culter|埔里盆地邊的小湖，四周都是山。
+bgx|北港溪（國姓）|南投縣|24.0350|120.8600|stream|M|C|10|0|xige,kuhua,candidia|糯米橋附近的溪段，國姓山區的清溪。
+zss|濁水溪（集集）|南投縣|23.8250|120.7600|river|L|C|5|0|carp,distoe,xige|集集攔河堰下游，寬闊的灰色河床。
+dsg|東石漁人碼頭|嘉義縣|23.4560|120.1460|port|PE|S|0|0|mullet,scylla,latus|白色地標建築與蚵棚，嘉義海線的漁港。
+bdg|布袋漁港|嘉義縣|23.3780|120.1360|port|P|S|0|0|mullet,latus,sarba|往澎湖的船從這裡出發，港邊有大型的海景公園。
+zwr|曾文水庫釣魚平台|嘉義縣|23.2500|120.5300|lake|K|S|10|200|carp,nilo,lmbass|全國第一座公營水上釣魚平台，台灣最大的水庫。
+dtz|頂頭額沙洲|臺南市|23.1000|120.0400|beach|S|S|5|0|sihama,mullet,scylla|七股潟湖外的沙洲，台灣西南最孤寂的海岸。
+zwk|曾文溪口|臺南市|23.0480|120.0750|estuary|E|S|0|0|mullet,chanos,latus|黑面琵鷺過冬的河口，冬天水鳥滿天。
+tny|臺南運河|臺南市|22.9930|120.1880|river|LE|S|0|0|mullet,nilo,latus|安平到市區的運河，兩岸是老城區的燈火。
+htp|虎頭埤|臺南市|23.0340|120.3430|lake|K|S|5|100|nilo,carp,lmbass|台灣第一座水庫，東岸設有釣魚區，常辦移除外來種的釣魚比賽。
+mtb|彌陀海濱|高雄市|22.7820|120.2250|beach|S|S|0|0|sihama,mullet,sarba|高雄市公告的釣點，海堤邊夕陽很美。
+dbs|典寶溪滯洪池|高雄市|22.7735|120.2818|lake|K|S|0|0|nilo,carp,lmbass|高雄市水利局公告開放垂釣的滯洪池。
+sls|獅龍溪滯洪池|高雄市|22.6938|120.3590|lake|K|S|0|0|nilo,carp,striata|仁武的滯洪池，開放垂釣，晚上也能釣。
+kg2|高雄港第一港口南護岸（旗津）|高雄市|22.6159|120.2658|port|P|S|0|0|latus,sarba,hairtail|旗津燈塔對面，看著大船進出高雄港。
+kg3|高雄港第二港口北防波堤|高雄市|22.5575|120.3072|port|P|S|5|0|latus,sarba,hairtail|港務公司公告的釣點，背後是港區吊車。
+tdh|台電灰塘防波堤|高雄市|22.5265|120.3296|port|P|S|5|0|mullet,latus,sarba|大林蒲外的防波堤，旁邊就是發電廠的煙囪。
+csn|柴山礁岸|高雄市|22.6550|120.2620|rock|R|S|10|0|kyphosus,latus,sarba|珊瑚礁隆起的海岸，柴山小漁村旁的礁岩。
+qjb|旗津海岸|高雄市|22.6000|120.2700|beach|S|S|0|0|sihama,jarbua,sarba|風車公園旁的長沙灘，看得到高雄港的大船。
+lgx|荖濃溪（六龜）|高雄市|22.9900|120.6300|stream|M|S|10|0|xige,redcat,puntius|十八羅漢山下的溪流，台灣南部的溪釣名所。
+kzb|蚵仔寮出海船釣|高雄市|22.7270|120.2480|boat|B|S|10|1500|hairtail,lepturus,nipjapo|梓官蚵仔寮漁港出發，南部一年四季都能出海。
+wfg|塭豐漁港|屏東縣|22.4200|120.5500|port|P|P|0|0|mullet,latus,sarba|屏東縣政府公告的漁港垂釣區，遠方是大武山。
+xlq|小琉球礁岸|屏東縣|22.3400|120.3700|rock|R|P|20|600|kyphosus,coioides,latus|珊瑚礁島，花瓶岩與海龜，搭船過來的磯釣場。
+dpw|大鵬灣|屏東縣|22.4500|120.4700|estuary|E|P|5|0|mullet,scylla,latus|台灣最大的內灣潟湖，鵬灣跨海大橋橫在灣口。
+hks|海口沙灘|屏東縣|22.0950|120.7080|beach|S|P|10|0|sihama,jarbua,sarba|車城的白沙灘，可以看到恆春半島的山。
+jps|九棚沙灘|屏東縣|22.1470|120.8800|beach|S|P|15|0|sihama,sarba,aeolus|台灣唯一的沙漠地形，東海岸的大浪沙灘。
+szx|四重溪|屏東縣|22.0900|120.7600|stream|M|P|10|0|xige,kuhlia,puntius|溫泉鄉旁的溪流，往牡丹的山路邊。
+hbh|後壁湖出海船釣|屏東縣|21.9450|120.7450|boat|B|P|20|2500|coioides,lepturus,nipjapo|墾丁最南的遊艇港出發，水色清澈。
+xyl|小野柳|臺東縣|22.7930|121.1960|rock|R|E|10|0|kyphosus,sarba,merra|奇岩怪石的海岸，遠眺綠島。
+jll|加路蘭|臺東縣|22.8180|121.2020|rock|RS|E|10|0|kyphosus,ignobilis,sarba|漂流木裝置藝術的海岸，台東經典的礁岸釣點。
+syb|杉原海灘|臺東縣|22.8300|121.1950|beach|S|E|5|0|sihama,sarba,jarbua|台東最長的沙灘之一，近海有珊瑚礁。
+sxt|三仙台|臺東縣|23.1230|121.4120|rock|R|E|20|0|kyphosus,ignobilis,sarba|八拱跨海步橋連著三仙台離島，東海岸代表性的礁岸。
+jzn|金樽|臺東縣|22.9960|121.3200|beach|S|E|10|0|sihama,sarba,jarbua|金樽陸連島與弧形海灣，東海岸最美的衝浪浪點。
+wsb2|烏石鼻|臺東縣|23.3460|121.4660|rock|R|E|25|0|kyphosus,sarba,merra|長濱伸入海中的岬角，被稱為東海岸最好的磯釣場之一。
+xgk|秀姑巒溪出海口|花蓮縣|23.4650|121.5050|estuary|ES|E|10|0|mullet,sarba,sihama|靜浦部落阿美族人釣魚的礫石灘，奚卜蘭島就在河口。
+stp2|石梯坪|花蓮縣|23.4870|121.5100|rock|R|E|15|0|kyphosus,sarba,merra|壺穴與海蝕平台，東海岸最壯觀的礁岸之一。
+jqb|磯崎海灘|花蓮縣|23.7000|121.5530|beach|S|E|10|0|sihama,sarba,jarbua|山與海之間的弧形沙灘，花東海岸的釣點。
+nsh|牛山海灘|花蓮縣|23.8550|121.5520|beach|S|E|10|0|sihama,sarba,jarbua|呼庭的草原與礫石海灘，海岸山脈直落太平洋。
+nbp|南濱公園|花蓮縣|23.9650|121.6120|beach|S|E|0|0|sihama,sarba,jarbua|花蓮市區的海岸，看得到花蓮港與中央山脈。
+cdb|崇德海灘（清水斷崖）|花蓮縣|24.1600|121.6600|beach|S|E|15|0|sihama,sarba,jarbua|千米斷崖直落海中，台灣最壯闊的海岸景色。
+hpx|和平溪口|花蓮縣|24.3060|121.7650|estuary|ES|E|10|0|mullet,sarba,sihama|宜花交界的河口，背後是和平工業港與高山。
+bnx|卑南溪口|臺東縣|22.7520|121.1620|estuary|ES|E|5|0|mullet,sarba,sihama|台東市旁的寬闊河口，遠方是都蘭山。
+tml|太麻里海灘|臺東縣|22.6150|121.0100|beach|S|E|5|0|sihama,sarba,jarbua|千禧曙光的海岸，金針山就在背後。
+lyx2|鹿野溪|臺東縣|22.9200|121.1300|stream|M|E|10|0|xige,kuhlia,puntius|縱谷裡的溪流，天上有鹿野高台的熱氣球。
+ckg|赤崁漁港|澎湖縣|23.6650|119.5980|port|P|H|20|0|schlegelii,sjaponic,lessoni|往吉貝的船從這裡出發，港邊曬滿了丁香魚。
+jbr|吉貝嶼|澎湖縣|23.7400|119.6000|rock|RS|H|25|800|lessoni,girella,sebastisc|白色沙尾與石滬，北海的離島磯釣。
+qmr|七美嶼|澎湖縣|23.2100|119.4300|rock|R|H|35|1200|girella,coioides,sebastisc|雙心石滬所在的島，南海最遠的釣點。
+war|望安嶼|澎湖縣|23.3600|119.5000|rock|R|H|30|900|girella,coioides,kyphosus|花宅聚落與綠蠵龜的島，礁岸水色清澈。
+dgy2|大菓葉玄武岩|澎湖縣|23.6200|119.5600|rock|R|H|20|0|girella,kyphosus,schlegelii|教科書上的玄武岩柱，西嶼的礁岸。
+slb|嵵裡沙灘|澎湖縣|23.5280|119.5690|beach|S|H|15|0|sihama,jarbua,sarba|馬公南邊的貝殼沙灘，夏天夕陽很美。
+kbs|奎壁山|澎湖縣|23.6650|119.6490|rock|RS|H|20|0|girella,lessoni,octopus|退潮時出現摩西分海的步道，通往赤嶼。
+llw|料羅灣|金門縣|24.4130|118.4300|port|PS|K|20|0|schlegelii,mullet,lateoj|金門最大的港灣，面對廣闊的料羅灣沙岸。
+hhb|后湖海濱|金門縣|24.4180|118.2750|beach|S|K|20|0|sihama,sarba,upeneus|金門西南的海濱公園，看得到廈門的高樓。
+jgm|烈嶼九宮碼頭|金門縣|24.4370|118.2390|port|P|K|25|0|schlegelii,lateoj,sjaponic|小金門的門戶，旁邊就是金門大橋。
+chu|慈湖|金門縣|24.4680|118.3000|estuary|E|K|20|0|mullet,lateom,schlegelii|海堤圍起的鹹水湖，冬天鸕鷀成群，對岸就是廈門。
+fag|南竿福澳港|連江縣|26.1600|119.9530|port|P|M|25|0|schlegelii,sjaponic,lateoj|馬祖的門戶，山坡上是巨大的媽祖神像。
+bsg|北竿白沙港|連江縣|26.2240|119.9850|port|P|M|25|0|schlegelii,sjaponic,sebastisc|往南竿的小港，對面的芹壁村是石頭屋聚落。
+dyn|東引島|連江縣|26.3730|120.5050|rock|R|M|40|1500|girella,fasciatus,punctatus|國之北疆，白色燈塔下的峭壁，台灣磯釣客的夢幻島。
+xjr|西莒島|連江縣|25.9700|119.9350|rock|R|M|35|1000|girella,schlegelii,fasciatus|莒光的離島，花崗岩海崖與藍眼淚。
+yzh|綠島柚子湖|臺東縣|22.6740|121.5000|rock|R|I|30|1000|kyphosus,ignobilis,sarba|綠島東北角的海蝕洞與礁岸，海水清澈見底。
+kyg|蘭嶼開元港|臺東縣|22.0560|121.5100|rock|RP|I|35|1200|ignobilis,sarba,merra|拼板舟停在港邊，背後是蘭嶼陡峭的山。
+cyp|嘉義淡水營業釣池|嘉義縣|23.4800|120.4500|pond|F|S|0|250|carp,nilo,crucian|南部的老字號釣池，有遮陽棚和茶水。
+hlp|花蓮淡水營業釣池|花蓮縣|23.9900|121.6000|pond|F|E|0|250|carp,nilo,crucian|花蓮市郊的釣池，背後就是中央山脈。
+tysh|桃園釣蝦場|桃園市|24.9900|121.3000|shrimp|Q|N|0|350||桃園的大型釣蝦場，烤蝦區一位難求。
+tnsh|臺南釣蝦場|臺南市|23.0000|120.2000|shrimp|Q|S|0|300||臺南的釣蝦場，熱炒和烤蝦是標配。
 `;
 const SPOT_TYPES = { port: '漁港垂釣區', rock: '磯釣', beach: '沙灘', estuary: '河口', river: '河川', stream: '溪流', lake: '湖泊水庫', pond: '營業釣池', platform: '釣魚平台', boat: '近海船釣', offshore: '外海', deep: '深場', shrimp: '釣蝦場' };
 const SPOTS = SPOT_RAW.trim().split('\n').map(l => { const [id, name, county, lat, lon, type, hab, reg, rep, fee, sig, note] = l.split('|'); return { id, name, county, lat: +lat, lon: +lon, type, hab, reg, rep: +rep, fee: +fee, sig: sig ? sig.split(',') : [], note }; });
 const DIFF_BASE = { shrimp: 1, pond: 1, platform: 2, port: 2, river: 2, beach: 3, estuary: 3, lake: 3, stream: 3, boat: 3, rock: 4, offshore: 5, deep: 5 };
 SPOTS.forEach(s => { let d = DIFF_BASE[s.type] || 3; if (s.type === 'stream' && s.hab.includes('U')) d++; if (s.rep >= 40 && d < 5) d++; s.diff = Math.min(5, d); });
 const SPOTMAP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
+
+const SCN = {
+  bdz: 'cape:L,.3,.3,.6,11 island:kly,.7,.1,.16,.15,1 lh:.24,white,.6,.24 lamp:5,3 fg:platform wc:clear bw:none',
+  whx: 'cape:L,.16,.2,.62,3 island:kly,.55,.12,.2,.18,1 cape:R,.82,.3,.55,7 boats:.05,.28,3,60,fish,4 wc:clear bw:LR',
+  wms: 'cape:L,.24,.22,.58,5 hills:.2,9,.5,.6,1,L chimney:.74,4,.4,.42 wc:clear bw:L',
+  dwl: 'cape:L,.2,.2,.62,4 cape:R,.7,.32,.55,13 village:.76,.96,grey,.55,7,.2 wc:clear bw:L',
+  cti: 'island:kly,.34,.1,.16,.18,1 cape:R,.74,.26,.6,8 boats:.62,.92,3,55,fish,9 wc:clear bw:LR',
+  klh: 'hills:.38,3,.42 city:.04,.62,.13,.55,1.2,12 cranes:.62,.98,4,.5,13 boats:.1,.5,2,90,fish,5 fg:seawall bw:none',
+  kly: 'mtn:.38,4,1,.22 city:.22,.7,.06,.3,1,14 chimney:.14,4,.3,.2 wc:clear',
+  ylu: 'hills:.3,5,.45,0,.5,R cape:R,.56,.18,.55,21 mush:.6,3,.5,7 wc:clear bw:L',
+  ghs: 'cape:L,.36,.2,.5,15 mush:.24,2,.5,9 village:.72,.96,grey,.6,15 rocks:5,16,14,60 fg:reef wc:clear',
+  lsb: 'cape:L,.24,.15,.6,17 hills:.25,7,.5,.4,1,L wind:.58,.95,5,.45,.36,17 wc:clear bw:L',
+  ts2: 'mtn:.55,17,.8,.3,0,.62,R city:.62,.96,.08,.45,1,18 bridge:cable,.56,.9,.6,.12,#f2efe8 fg:seawall wc:murky bw:none',
+  lkc: 'mtn:.3,17,.8,.18,0,.4,R trees:.42,1,pine,.5,.08,19 wc:murky bw:L',
+  hct: 'hills:.3,6,.45 trees:.2,.9,pine,.55,.06,20 wind:.76,.96,2,.4,.3,20 wc:clear bw:L',
+  shw: 'hills:.3,8,.45,0,.45,R island:stack,.64,.08,.1,.25 village:.04,.3,grey,.6,21 wc:clear bw:L',
+  cli: 'hills:.25,9,.5 cape:R,.76,.12,.6,22 lh:.82,bw,.8,.1 wc:clear bw:L',
+  sao: 'island:kly,.24,.08,.12,.15,1 cape:R,.7,.2,.55,23 mush:.74,1,.5,23 boats:.3,.6,4,60,fish,23 wc:clear bw:LR',
+  snd: 'mtn:.5,25,.6,.32,0,.62,R island:peak,.3,.26,.55,.48 village:.18,.5,grey,.62,25,.25 wc:jade bw:L',
+  yg: 'cape:L,.2,.26,.65,29 cape:R,.64,.22,.5,27 lh:.76,white,.6,.18 rocks:6,30,10,50 wc:clear',
+  hme: 'cape:L,.36,.32,.6,31 cape:R,.82,.2,.55,32 boats:.5,.8,3,60,fish,31 wc:clear bw:L',
+  ozi: 'village:0,.35,grey,.6,33 cape:R,.6,.15,.4,33 lh:.66,white,.5,.12 wc:clear bw:LR',
+  llp: 'cape:L,.3,.26,.6,34 island:turtleL,.74,.18,.14,.16 fg:reef wc:clear',
+  fl: 'hills:.4,35,.5 bridge:sus,.55,.85,.55,.05,#d8743a village:.08,.4,grey,.6,35 wc:clear bw:L',
+  yan: 'wind:0,.4,5,.45,.35,36 trees:.4,1,pine,.55,.06,36 bridge:cable,.56,.86,.6,.08,#f2efe8 wc:murky bw:LR',
+  zw: 'trees:0,1,pine,.55,.06,37 city:.1,.4,.05,.5,1,37 wind:.55,1,4,.4,.35,37 plane:.3,.35 wc:murky bw:L',
+  xzh: 'wind:0,.5,6,.45,.4,38 city:.55,1,.06,.45,1,38 fg:seawall wc:murky bw:LR',
+  tqx: 'hills:.2,3,.4,.55,1 city:.04,.6,.08,.4,1,39 bridge:beam,0,1,.5,.1 fg:grass',
+  fsx: 'mtn:.55,5,1,.3 hills:.35,7,.55 bridge:truss,.55,.95,.6,.08 rocks:5,40,10,60',
+  klr: 'city:0,1,.18,.45,1.3,41 t101:.62,1,.4 bridge:beam,0,.5,.55,.08 fg:grass',
+  jmx: 'mtn:.6,11,1,.25 hills:.45,9,.45 city:0,.5,.06,.55,1,42 bridge:beam,.4,1,.6,.08 fg:grass',
+  dhp: 'hills:.5,13,.5 trees:0,1,round,.6,.08,43 pav:.3,1,.6 bridge:arch,.46,.8,.65,.06,#ece6da fg:grass wc:lake',
+  npf: 'hills:.3,3,.4 trees:0,1,round,.6,.1,44 village:.62,.9,tin,.65,44',
+  ws: 'city:0,.25,.05,.6,1,45 island:turtle,.62,.2,.16,.2 boats:.05,.3,3,70,fish,45 wc:clear bw:LR',
+  fsl: 'cape:L,.25,.26,.6,46 island:turtle,.56,.16,.14,.2 wc:clear bw:L',
+  scp: 'cape:L,.35,.3,.6,47 island:turtle,.7,.18,.14,.2 rocks:5,47,10,40 fg:reef wc:clear',
+  dlp: 'hills:.45,14,.5,0,.3,R temple:.12,.9,.6 island:turtle,.56,.2,.15,.2 fg:reef wc:clear',
+  bla: 'trees:0,1,pine,.55,.06,48 island:turtle,.5,.16,.12,.2 wc:clear',
+  lyx: 'trees:0,.35,pine,.55,.05,49 island:turtle,.7,.16,.12,.2 fg:gravel wc:clear',
+  tpk: 'cape:L,.22,.26,.6,50 island:turtle,.6,.18,.14,.2 wc:clear bw:L',
+  nan: 'mtn:.5,19,1,.4,0,.5,R cape:L,.3,.3,.6,51 wc:clear bw:L',
+  wsb: 'mtn:.42,15,1,.3,0,.62,R city:.1,.5,.04,.4,1,52 island:turtle,.82,.25,.2,.26 wc:clear',
+  gsd: 'island:turtle,.35,.3,.24,.3 lamp:3,53 wc:deep',
+  ypf: 'mtn:.5,7,1,.25 trees:0,1,round,.6,.1,54 village:.62,.9,tin,.65,54',
+  wp: 'trees:0,1,pine,.55,.05,55 wind:.05,.95,8,.4,.4,55 wc:murky bw:L',
+  lf: 'wind:0,.5,5,.4,.35,56 statue:.76,1.6,.5 trees:.5,1,pine,.55,.05,56 wc:murky bw:L',
+  yli: 'trees:0,1,pine,.55,.05,57 wind:0,1,7,.45,.42,57 wc:murky bw:L',
+  tcg: 'wind:.05,.5,6,.45,.4,58 cranes:.55,.95,5,.5,58 tetra:.0,.3,24,58 fg:tetra wc:murky bw:none',
+  tcd: 'factory:0,1,.45,59 cranes:.1,.9,6,.55,59 boats:.2,.6,1,80,fish,59 fg:seawall wc:murky bw:none',
+  gg: 'mtn:.85,21,1.4,.25 mtn:.6,23,1.2,.45 bridge:sus,.5,.95,.6,.1,#c4473a rocks:6,60,10,70',
+  smt: 'mtn:.55,27,1,.28 hills:.35,29,.5 pagoda:.72,1,.8,.4 island:dome,.4,.08,.05,.6 pav:.4,.5,.6 boats:.6,.9,2,90,raft,61 fg:pier wc:jade',
+  tsr: 'hills:.5,31,.5 trees:0,1,round,.6,.1,62 bridge:sus,.3,.6,.6,.05 fg:pier wc:lake',
+  ctf: 'mtn:.4,33,1,.25 trees:0,1,round,.6,.1,63 village:.6,.9,tin,.65,63',
+  stl: 'factory:0,.3,.25,64 chimney:.12,3,.25,.3 wind:.4,1,6,.4,.38,64 wc:murky bw:L',
+  bzl: 'wind:.2,1,6,.4,.38,65 oyster:.1,.9,3,65 wc:murky bw:L',
+  txc: 'factory:.55,1,.3,66 wind:0,.5,5,.4,.38,66 fg:platform wc:murky',
+  jhl: 'wind:0,1,6,.4,.38,67 trees:.62,1,mangrove,.6,.06,67 fg:platform wc:murky',
+  jj: 'salt:.76,1 wind:0,.4,4,.4,.35,68 boats:.4,.7,3,70,raft,68 wc:murky bw:L',
+  apn: 'city:0,.6,.08,.45,1,69 lh:.76,red,.8 boats:.1,.5,4,70,fish,69 wc:murky bw:LR',
+  apb: 'city:0,.4,.06,.4,1,70 cranes:.5,.8,3,.45,70 fg:tetra wc:murky bw:none',
+  hjc: 'trees:0,1,pine,.55,.05,71 fg:sand wc:murky',
+  scs: 'trees:0,1,mangrove,.6,.07,72 fg:sand wc:murky',
+  tjn: 'trees:0,.6,mangrove,.6,.06,73 oyster:.3,.9,2,73 fg:grass wc:murky',
+  tnw: 'trees:0,1,round,.6,.08,74 village:.1,.9,tin,.6,74',
+  kg1: 'hills:.25,5,.5,0,.35,R lh:.2,white,.8,.2 city:.4,1,.12,.45,1,75 t85:.7,1,.4 boats:.4,.6,1,90,fish,75 fg:tetra bw:none',
+  md: 'trees:0,1,pine,.55,.05,76 village:.6,.95,grey,.6,76 wc:murky bw:L',
+  zy: 'factory:.4,1,.35,77 chimney:.6,3,.35,.3 wc:murky bw:L',
+  fbt: 'hills:.3,9,.5,0,.4,R factory:.6,1,.35,78 wc:murky bw:L',
+  lct: 'mtn:.35,37,.6,.3,0,.5,R city:.6,1,.06,.5,1,79 temple:.25,.8,.55 pagoda:.55,2,1,.5 pav:.82,.9,.55 fg:seawall wc:lake',
+  gpx: 'mtn:.3,39,1,.2 bridge:truss,.05,.6,.55,.08 fg:grass',
+  kbt: 'city:.2,.8,.08,.3,1,80 t85:.5,1,.25 lamp:4,80',
+  dgy: 'island:flat,.3,.2,.06,.2 boats:.55,.95,5,50,fish,81 wc:murky bw:LR',
+  fl2: 'island:flat,.15,.12,.04,.15 mtn:.35,41,1,.35,.6,1,L wc:murky bw:L',
+  fg: 'mtn:.45,43,1,.4,.5,1,L wc:clear bw:L',
+  xh: 'mtn:.5,45,1,.45,0,.6,R wc:clear bw:L',
+  hw: 'village:0,.3,white,.6,82 hills:.3,47,.5,.6,1,L fg:coral wc:trop',
+  qws: 'mtn:.5,49,.8,.35,0,.4,R island:peak,.25,.12,.25,.45 rocks:5,83,10,40 fg:coral wc:trop',
+  jls: 'cape:L,.3,.2,.55,84 rocks:6,84,10,50,#8a7a5c fg:coral wc:trop',
+  xw: 'island:peak,.62,.06,.14,.45 trees:0,.3,palm,.6,.12,85 fg:sand wc:trop',
+  gkx: 'mtn:.4,51,1,.4,.6,1,L trees:0,.4,palm,.6,.1,86 fg:sand wc:trop',
+  dgt: 'island:flat,.6,.15,.05,.15 lamp:3,87 wc:deep',
+  zbs: 'island:green,.7,.08,.04,.08 fg:gravel wc:deep',
+  jl: 'mtn:.4,53,1,.4,0,.25,R island:green,.8,.06,.03,.08 fg:gravel wc:deep',
+  sh: 'island:green,.75,.06,.03,.08 fg:gravel wc:deep',
+  cgb: 'mtn:.45,55,1,.35,0,.7,R village:.1,.45,grey,.55,88 lamp:2,88 wc:deep',
+  gdo: 'island:green,.4,.3,.18,.35,1 wc:deep',
+  lyo: 'island:lanyu,.45,.35,.25,.35 wc:deep',
+  etd: 'mtn:.4,57,1,.2 lamp:3,89 wc:deep',
+  hlh: 'mtn:.75,59,1.2,.3,0,.5,R cranes:.6,.9,3,.45,90 wc:deep bw:LR',
+  qxt: 'mtn:.7,61,1.2,.3,0,.45,R fg:gravel wc:deep',
+  hlx: 'mtn:.6,63,1,.35,.6,1,L bridge:beam,0,.5,.55,.08 fg:gravel wc:deep',
+  lwx: 'mtn:.85,65,1.3,.35,0,.6,R fg:gravel wc:deep',
+  ylh: 'mtn:.55,67,1,.4,0,.4,R fg:gravel wc:deep',
+  xgl: 'mtn:.7,69,1.2,.3 hills:.4,71,.5 rocks:6,91,10,70',
+  lyt: 'mtn:.6,73,1,.3 hills:.35,75,.5 boats:.5,.8,2,80,raft,92 fg:pier wc:jade',
+  stg: 'mtn:.45,77,1,.35,0,.6,R village:.1,.4,grey,.55,93 wc:deep',
+  mg: 'city:0,.7,.06,.5,1,94 temple:.8,.9,.55 bridge:rainbow,.34,.66,.6,.03 fg:seawall wc:clear bw:none',
+  lmj: 'village:0,.4,white,.6,95 basalt:.6,.9,.08,.6,95 wc:trop bw:L',
+  fgd: 'basalt:0,.4,.2,.6,96 village:.6,.9,white,.6,96 fg:basalt wc:trop',
+  wa: 'basalt:0,.35,.18,.6,97 village:.4,.7,white,.6,97 lh:.76,white,.8 fg:basalt wc:trop',
+  ssy: 'island:flat,.6,.18,.04,.25 rocks:5,98,10,40 fg:coral wc:trop',
+  phb: 'island:flat,.3,.25,.05,.25 island:flat,.75,.15,.04,.2 lamp:3,99 wc:trop',
+  stp: 'city:.1,.9,.1,.15,1.2,100 wc:murky bw:L',
+  xhu: 'village:0,.4,red,.6,101 city:.5,1,.06,.15,1,101 wc:murky bw:L',
+  fgdn: 'mtn:.4,79,.8,.35,0,.4,R village:0,.35,red,.6,102 wc:murky bw:L',
+  lc: 'city:0,.6,.1,.15,1.2,103 bridge:cable,.6,1,.4,.1,#f2efe8 wc:murky bw:L',
+  thd: 'hills:.35,81,.5 village:.1,.5,stone,.6,104,.2 fg:sand wc:clear',
+  blb: 'village:.05,.4,stone,.6,105,.25 island:dome,.75,.1,.08,.3 fg:sand wc:clear',
+  mzb: 'island:dome,.3,.2,.1,.25 island:dome,.7,.15,.08,.2 lamp:3,106 wc:clear',
+  fz: 'hills:.25,83,.5,.5,1,L lh:.8,white,.8,.15 fg:sand wc:clear',
+  bsb: 'mtn:.3,4,1,.25,0,.6,R city:.1,.55,.05,.3,1,107 island:kly,.8,.12,.18,.2,1 lamp:5,107 wc:clear',
+  sab: 'mtn:.4,25,.8,.3,0,.5,R island:kly,.66,.1,.15,.2,1 lamp:4,108 wc:clear',
+  hpd: 'cranes:.05,.3,3,.45,109 cape:R,.7,.12,.55,109 island:kly,.82,.08,.12,.18,1 rocks:6,109,10,40 fg:reef wc:clear',
+  lmb: 'hills:.22,110,.5,0,.4,R lh:.22,bw,.7,.12 rocks:7,110,8,40 fg:reef wc:clear',
+  smd: 'cape:L,.3,.18,.55,111 mush:.3,1,.5,111 hills:.25,111,.5,.6,1,L rocks:5,111,10,40 wc:clear',
+  tsh: 'hills:.3,112,.5 rocks:8,112,8,50 fg:gravel wc:clear',
+  zjw: 'island:stack,.58,.07,.1,.25 hills:.3,113,.5,0,.4,R village:.7,.95,grey,.6,113 rocks:5,113,10,40 wc:clear',
+  nya: 'cape:R,.7,.2,.55,114 rocks:6,114,8,40,#8a7a5c fg:reef wc:clear',
+  btj: 'cape:R,.6,.26,.55,115 lh:.72,white,.7,.22 rocks:5,115,10,40 wc:clear',
+  lgd: 'cape:L,.3,.34,.6,116 cape:R,.78,.2,.5,116 rocks:5,116,10,40 wc:clear',
+  mys: 'cape:L,.24,.3,.62,117 cape:R,.7,.24,.55,117 rocks:6,117,8,40 wc:clear',
+  mgr: 'village:0,.3,stone,.62,118 cape:R,.62,.18,.5,118 lh:.7,white,.6,.16 fg:reef wc:clear',
+  sdj: 'lh:.3,white,.9,.2 cape:L,.36,.22,.6,119 island:turtleL,.8,.12,.08,.12 rocks:6,119,8,40 wc:clear',
+  blz: 'mtn:.6,17,.8,.4,.5,1,L city:0,.5,.08,.35,1,120 bridge:cable,.05,.35,.4,.1,#f2efe8 trees:.5,1,mangrove,.6,.06,120 fg:grass wc:murky',
+  gdh: 'mtn:.55,17,.8,.3,0,.4,R bridge:arch,.3,.85,.55,.12 city:.8,1,.07,.5,1,121 trees:0,.3,mangrove,.6,.06,121 fg:grass wc:murky',
+  btn: 'hills:.5,122,.5 bridge:sus,.25,.75,.55,.12,#ece6da city:.75,1,.08,.55,1,122 boats:.3,.6,3,60,raft,122 fg:pier wc:lake',
+  dhr: 'city:0,1,.12,.45,1,123 bridge:beam,.1,.9,.55,.1 fg:grass',
+  bhp: 'hills:.55,124,.5 city:.6,1,.06,.55,1,124 trees:0,1,round,.6,.08,124 pav:.3,.9,.6 fg:pier wc:lake',
+  ngp: 'city:0,1,.12,.45,1,125 t101:.35,.9,.4 trees:0,1,round,.6,.07,125 pav:.75,.9,.6 fg:grass wc:lake',
+  bsh: 'mtn:.7,126,1.1,.3 hills:.45,127,.55 trees:0,1,round,.6,.08,126 bridge:sus,.55,.9,.6,.08 rocks:6,126,8,60',
+  xcg: 'trees:0,1,mangrove,.6,.06,128 plane:.4,.25 wind:.6,1,3,.4,.35,128 fg:grass wc:murky',
+  bsj: 'trees:0,.6,pine,.55,.07,129 lh:.7,white,.8 wind:.75,1,3,.4,.35,129 fg:sand wc:murky',
+  kjs: 'wind:.2,.9,5,.4,.38,130 trees:0,1,pine,.55,.05,130 trap:.4,16,0 trap:.72,32,0 fg:gravel wc:murky',
+  nlb: 'wind:.05,.95,9,.3,.3,131 city:.35,.75,.05,.3,1,131 lamp:2,131 wc:murky',
+  hpj: 'mtn:.4,3,1,.3 city:.15,.6,.08,.35,1,132 cranes:.6,.9,4,.35,132 island:kly,.9,.1,.14,.25,1 wc:clear',
+  dxm: 'hills:.45,133,.5,.65,1,L island:turtle,.45,.2,.16,.2 fg:sand wc:clear',
+  bgh: 'cape:L,.34,.24,.6,134 island:turtle,.66,.18,.14,.2 rocks:6,134,8,40 fg:reef wc:clear',
+  wab: 'mtn:.45,135,1,.4,0,.25,R island:turtle,.55,.2,.16,.22 fg:sand wc:clear',
+  zah: 'trees:0,.4,pine,.55,.06,136 island:turtle,.66,.18,.14,.2 fg:gravel wc:clear',
+  nfa: 'hills:.45,137,.55,0,.35,R church:.18,.8,.6 village:.04,.3,grey,.6,137 cape:R,.75,.22,.55,137 fg:gravel wc:clear',
+  nfo: 'mtn:.5,138,1,.3,0,.5,R village:.1,.4,grey,.4,138 wc:deep',
+  fnl: 'cape:L,.3,.34,.6,139 cape:R,.78,.28,.55,139 boats:.4,.6,2,70,raft,139 wc:trop',
+  dsh: 'mtn:.45,140,1,.2 trees:0,1,round,.6,.07,140 bridge:beam,.5,1,.55,.08 fg:grass wc:lake',
+  nnx: 'mtn:.85,141,1.4,.25 mtn:.55,142,1.2,.45 rocks:7,141,8,70',
+  gfb: 'mtn:.5,143,1,.3,0,.7,R island:turtle,.8,.22,.18,.24 wc:clear',
+  qdh: 'wind:.0,1,8,.4,.4,144 trees:0,1,pine,.55,.05,144 fg:sand wc:murky',
+  hlk: 'hills:.25,145,.5,.5,1,L wind:.55,.95,4,.45,.4,145 fg:gravel wc:murky',
+  bst: 'temple:.2,.9,.55 trees:.3,1,pine,.55,.05,146 wind:.4,1,5,.4,.38,146 fg:sand wc:murky',
+  mdr: 'hills:.5,147,.5 trees:0,1,round,.6,.08,147 island:dome,.55,.08,.06,.6 bridge:sus,.45,.75,.6,.05,#c4473a fg:pier wc:jade',
+  dar: 'mtn:.6,148,1.1,.28 hills:.35,149,.5 bridge:beam,.1,.9,.55,.06 rocks:7,148,8,70',
+  wqp: 'chimney:.62,4,.35,.42 cranes:.1,.4,3,.45,150 wind:.0,.2,2,.4,.35,150 wc:murky bw:L',
+  dab: 'trees:0,1,pine,.55,.06,151 wind:.1,.9,6,.4,.4,151 fg:sand wc:murky',
+  djk: 'cranes:.65,.95,4,.4,152 wind:.0,.5,5,.4,.38,152 fg:gravel wc:murky',
+  fzx: 'city:0,1,.12,.5,1,153 bridge:beam,.2,.8,.55,.08 trees:0,1,round,.6,.06,153 fg:grass',
+  lwb: 'factory:0,.5,.4,154 wind:.0,1,10,.2,.25,154 tetra:.0,.25,24,154 fg:tetra wc:murky bw:none',
+  wgg: 'lh:.7,bw,.9 wind:.0,.5,6,.4,.35,155 oyster:.1,.9,3,155 boats:.2,.5,2,60,raft,155 wc:murky bw:L',
+  lyp: 'mtn:.7,156,1.1,.3 hills:.4,157,.5 village:.6,.9,grey,.6,156 fg:pier wc:jade',
+  bgx: 'mtn:.75,158,1.2,.3 hills:.45,159,.55 bridge:arch,.4,.75,.6,.06,#bdb8ad rocks:7,158,8,70',
+  zss: 'mtn:.6,160,1,.3 dam:.15,.85,.5,.1 rocks:8,160,8,80,#8a8a84 fg:gravel',
+  dsg: 'village:.05,.4,white,.6,161 oyster:.2,.95,3,161 boats:.1,.4,2,70,raft,161 wc:murky bw:L',
+  bdg: 'city:0,.5,.06,.5,1,162 boats:.5,.95,4,60,fish,162 wc:murky bw:LR',
+  zwr: 'mtn:.75,163,1.2,.3 hills:.45,164,.5 dam:.62,.98,.55,.1 boats:.2,.5,2,90,raft,163 fg:platform wc:jade',
+  dtz: 'trees:.7,1,round,.6,.05,165 oyster:.0,.6,2,165 fg:sand wc:murky',
+  zwk: 'trees:0,.5,mangrove,.6,.06,166 fg:gravel wc:murky',
+  tny: 'city:0,1,.1,.5,1,167 bridge:beam,.3,.7,.6,.06 boats:.1,.4,3,60,raft,167 fg:seawall wc:murky',
+  htp: 'hills:.4,168,.5 trees:0,1,round,.6,.09,168 pav:.65,.9,.6 bridge:sus,.2,.5,.6,.05 fg:pier wc:lake',
+  mtb: 'trees:0,1,pine,.55,.05,169 village:.7,1,grey,.6,169 fg:seawall wc:murky',
+  dbs: 'city:.0,1,.06,.5,1,170 trees:0,1,round,.6,.06,170 fg:grass wc:lake',
+  sls: 'hills:.25,171,.5 city:0,1,.06,.5,1,171 fg:grass wc:lake',
+  kg2: 'hills:.25,172,.5,.6,1,L lh:.7,white,.7,.2 city:0,.6,.12,.45,1,172 t85:.3,1,.4 boats:.2,.5,1,90,fish,172 fg:seawall bw:none',
+  kg3: 'cranes:.0,.7,7,.5,173 city:.0,.7,.06,.4,1,173 fg:tetra bw:none',
+  tdh: 'chimney:.3,4,.45,.45 factory:.0,.6,.4,174 fg:tetra bw:none',
+  csn: 'hills:.4,175,.55,0,.4,R village:.0,.25,grey,.6,175 rocks:7,175,8,40,#8a8478 fg:coral wc:clear',
+  qjb: 'wind:.0,.25,3,.5,.3,176 city:.6,1,.1,.3,1,176 t85:.8,.9,.3 boats:.3,.6,1,120,fish,176 fg:sand wc:murky',
+  lgx: 'mtn:.85,177,1.4,.25 mtn:.6,178,1.3,.45 rocks:7,177,8,70',
+  kzb: 'city:.0,.6,.05,.3,1,179 lamp:3,179 wc:murky',
+  wfg: 'mtn:.45,180,1,.25,.4,1,L boats:.0,.4,3,60,fish,180 wc:murky bw:L',
+  xlq: 'island:stack,.6,.06,.12,.6 rocks:6,181,8,40,#8a8478 fg:coral wc:trop',
+  dpw: 'bridge:cable,.25,.75,.5,.1,#f2efe8 trees:0,1,mangrove,.6,.05,182 boats:.1,.3,2,70,raft,182 fg:grass wc:murky',
+  hks: 'mtn:.45,183,1,.35,.5,1,L trees:0,.4,palm,.6,.1,183 fg:sand wc:trop',
+  jps: 'hills:.35,184,.5,.5,1,L fg:sand wc:deep',
+  szx: 'mtn:.7,185,1.2,.3 hills:.45,186,.55 rocks:7,185,8,70',
+  hbh: 'mtn:.4,187,.8,.3,0,.6,R island:peak,.25,.08,.2,.4 village:.0,.3,white,.4,187 wc:trop',
+  xyl: 'island:green,.7,.1,.05,.12 rocks:7,188,8,40,#7a6e58 fg:reef wc:deep',
+  jll: 'mtn:.5,189,1,.35,0,.35,R island:green,.75,.1,.05,.12 rocks:6,189,8,40 fg:gravel wc:deep',
+  syb: 'mtn:.45,190,1,.35,0,.3,R fg:sand wc:deep',
+  sxt: 'island:stack,.62,.24,.16,.45 bridge:waves,.36,.6,.55,.04 rocks:6,191,8,40 fg:coral wc:deep',
+  jzn: 'hills:.3,192,.5,.0,.4,R island:dome,.6,.12,.08,.45 fg:sand wc:deep',
+  wsb2: 'cape:R,.62,.2,.55,193 mtn:.5,193,1,.3,0,.3,R rocks:7,193,8,40 fg:reef wc:deep',
+  xgk: 'mtn:.6,194,1.1,.35,0,.4,R island:dome,.5,.06,.08,.45 bridge:arch,.0,.35,.5,.12 fg:black wc:deep',
+  stp2: 'mtn:.55,195,1,.32,0,.4,R rocks:7,195,8,40 fg:reef wc:deep',
+  jqb: 'mtn:.6,196,1,.35,0,.4,R cape:R,.7,.25,.55,196 fg:sand wc:deep',
+  nsh: 'mtn:.65,197,1.1,.35,0,.5,R fg:gravel wc:deep',
+  nbp: 'mtn:.8,198,1.2,.25,0,.5,R cranes:.6,.9,3,.4,198 fg:gravel wc:deep',
+  cdb: 'mtn:1,199,1.5,.35,0,.65,R fg:gravel wc:deep',
+  hpx: 'mtn:.85,200,1.3,.3,0,.6,R factory:.0,.25,.45,200 chimney:.15,2,.45,.3 fg:gravel wc:deep',
+  bnx: 'mtn:.6,201,1,.3,0,.5,R island:green,.8,.08,.04,.1 fg:gravel wc:deep',
+  tml: 'mtn:.6,202,1,.35,0,.4,R fg:gravel wc:deep',
+  lyx2: 'mtn:.7,203,1.1,.3 hills:.4,204,.5 rocks:7,203,8,70',
+  ckg: 'village:0,.5,white,.6,205 boats:.5,.95,4,60,fish,205 wc:trop bw:L',
+  jbr: 'trap:.35,16,0 trap:.72,30,0 island:flat,.3,.2,.04,.25 fg:sand wc:trop',
+  qmr: 'trap:.5,18,1 cape:L,.3,.2,.6,207 lh:.24,white,.6,.18 fg:basalt wc:trop',
+  war: 'village:.0,.35,stone,.6,208 basalt:.6,.9,.1,.6,208 fg:basalt wc:trop',
+  dgy2: 'basalt:0,.5,.25,.65,209 island:flat,.75,.15,.03,.2 fg:basalt wc:trop',
+  slb: 'island:flat,.6,.15,.03,.2 fg:sand wc:trop',
+  kbs: 'island:flat,.6,.12,.06,.4 trap:.5,20,0 fg:reef wc:trop',
+  llw: 'village:0,.3,red,.6,212 cranes:.6,.85,2,.45,212 fg:sand wc:murky bw:L',
+  hhb: 'city:.1,.9,.1,.15,1.2,213 trees:0,.2,round,.6,.06,213 fg:sand wc:murky',
+  jgm: 'bridge:cable,.0,.55,.5,.1,#f2efe8 city:.55,1,.1,.15,1.2,214 wc:murky bw:L',
+  chu: 'city:.1,.9,.1,.15,1.2,215 trees:0,.2,round,.6,.06,215 fg:grass wc:murky',
+  fag: 'hills:.45,216,.55 statue:.35,1.5,.6 village:.5,.9,stone,.6,216,.2 wc:clear bw:L',
+  bsg: 'hills:.4,217,.5 village:.1,.5,stone,.6,217,.3 island:dome,.8,.12,.08,.3 wc:clear bw:L',
+  dyn: 'lh:.7,white,.9,.3 cape:R,.62,.32,.55,218 rocks:6,218,8,40 wc:deep',
+  xjr: 'cape:L,.34,.26,.6,219 island:dome,.75,.12,.08,.25 rocks:6,219,8,40 wc:clear',
+  yzh: 'cape:L,.3,.26,.6,220 rocks:7,220,8,40,#8a8576 fg:coral wc:trop',
+  kyg: 'mtn:.75,221,1.4,.3 boats:.0,.4,3,40,raft,221 fg:coral wc:trop',
+  cyp: 'hills:.3,222,.4 trees:0,1,round,.6,.09,222 village:.6,.9,tin,.65,222',
+  hlp: 'mtn:.8,223,1.2,.25 trees:0,1,round,.6,.08,223 village:.6,.9,tin,.65,223'
+};
 
 const GEAR = {
   rod: [
@@ -2225,8 +2554,159 @@ const Store = (() => {
   return { readLocal, readIdb, save, flush, persist, sanitize, exportCode, importCode };
 })();
 
+const Scenery = (() => {
+  let g, W, H, HZ, P, night, tod, fresh, R, mix, seedBase;
+  const hexOf = c => { if (c[0] === '#') return c; const m = c.match(/\d+/g); return '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join(''); };
+  function base() { return night ? '#0a1018' : tod === 'T2' ? '#3d3843' : tod === 'T1' ? '#56606a' : fresh ? '#3f5244' : '#475860'; }
+  function atm(d) { return mix(hexOf(P.sky[2]), base(), .28 + .72 * Math.max(0, Math.min(1, d))); }
+  function green(d) { if (night) return atm(d); const b = tod === 'T2' ? '#4a4638' : '#4c6448'; return mix(hexOf(P.sky[2]), b, .3 + .7 * d); }
+  const lit = (a) => `rgba(255,214,150,${a})`;
+
+  function noiseLine(x0, x1, base0, amp, seed, rough, taper) {
+    const r = R(seed); const ph = [r() * 9, r() * 9, r() * 9, r() * 9]; const pts = [];
+    for (let x = x0; x <= x1 + .1; x += 3) {
+      const u = (x - x0) / Math.max(1, x1 - x0);
+      let k = .55 + .25 * Math.sin(x * .006 + ph[0]) + .14 * Math.sin(x * .017 + ph[1]) + .06 * Math.sin(x * .05 + ph[2]) * rough + .03 * Math.sin(x * .13 + ph[3]) * rough;
+      if (taper === 'L') k *= Math.min(1, u * 3.5); else if (taper === 'R') k *= Math.min(1, (1 - u) * 3.5); else if (taper === 'B') k *= Math.min(1, u * 3.5, (1 - u) * 3.5);
+      pts.push([x, base0 - amp * k]);
+    }
+    return pts;
+  }
+  function fillPts(pts, y, col) { g.fillStyle = col; g.beginPath(); g.moveTo(pts[0][0], y); for (const p of pts) g.lineTo(p[0], p[1]); g.lineTo(pts[pts.length - 1][0], y); g.closePath(); g.fill(); }
+
+  function mtn(a) {
+    const [amp = .5, seed = 3, rough = 1, d = .2, x0 = 0, x1 = 1, tap = ''] = a; const pts = noiseLine(W * x0, W * x1, HZ, HZ * amp, seed, rough, tap);
+    let top = HZ; for (const p of pts) top = Math.min(top, p[1]);
+    const gr = g.createLinearGradient(0, top, 0, HZ); gr.addColorStop(0, atm(d + .08)); gr.addColorStop(1, atm(Math.max(0, d - .14))); fillPts(pts, HZ + 2, gr);
+    const inner = noiseLine(W * x0, W * x1, HZ, HZ * amp * .62, seed + 5, rough * 1.3, tap); fillPts(inner, HZ + 2, night ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.06)');
+  }
+  function hills(a) { const [amp = .25, seed = 5, d = .5, x0 = 0, x1 = 1, tap = ''] = a; const pts = noiseLine(W * x0, W * x1, HZ, HZ * amp, seed, .6, tap); fillPts(pts, HZ + 2, green(d)); if (!night) { const r = R(seed + 7); g.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 40; i++) { const p = pts[Math.floor(r() * pts.length)]; g.beginPath(); g.arc(p[0], p[1] + 3 + r() * HZ * amp * .5, 3 + r() * 5, 0, 7); g.fill(); } } }
+  function cape(a) {
+    const [side = 'L', x = .3, h = .25, d = .55, seed = 11, cliff = 1] = a; const xe = W * x; const r = R(seed);
+    const pts = []; const n = 28;
+    for (let i = 0; i <= n; i++) { const u = i / n; const k = side === 'L' ? u : 1 - u; const px = side === 'L' ? u * xe : W - u * (W - xe); const shape = Math.pow(1 - k, .7) * (.85 + .15 * Math.sin(u * 13 + seed)) + r() * .05; pts.push([px, HZ - HZ * h * shape * (k > .86 ? Math.max(0, (1 - k) / .14) : 1)]); }
+    if (side === 'R') pts.reverse();
+    fillPts(pts, HZ + 2, atm(d));
+    if (cliff && !night) { g.fillStyle = 'rgba(255,255,255,.06)'; const tip = side === 'L' ? pts[pts.length - 2] : pts[1]; g.beginPath(); g.moveTo(tip[0], tip[1]); g.lineTo(tip[0] + (side === 'L' ? 6 : -6), HZ); g.lineTo(tip[0] - (side === 'L' ? 10 : -10), HZ); g.fill(); }
+    g.fillStyle = night ? 'rgba(255,255,255,.08)' : 'rgba(255,255,255,.35)'; for (let i = 0; i < 5; i++) { const px = side === 'L' ? xe - i * 7 : xe + i * 7; g.fillRect(px - 3, HZ - 1, 6 + r() * 6, 1); }
+  }
+  const ISL = {
+    kly: [[0, 0], [.12, .18], [.3, .55], [.42, 1], [.5, .92], [.62, .62], [.8, .3], [1, 0]],
+    turtle: [[0, 0], [.04, .1], [.1, .22], [.16, .2], [.2, .3], [.3, .62], [.45, .9], [.58, 1], [.7, .86], [.82, .55], [.92, .25], [1, 0]],
+    turtleL: [[0, 0], [.08, .25], [.18, .55], [.3, .86], [.42, 1], [.55, .9], [.7, .62], [.8, .3], [.84, .2], [.9, .22], [.96, .1], [1, 0]],
+    green: [[0, 0], [.08, .2], [.25, .5], [.45, .85], [.55, 1], [.7, .7], [.86, .35], [1, 0]],
+    lanyu: [[0, 0], [.06, .3], [.14, .55], [.2, .5], [.3, .85], [.36, .72], [.46, 1], [.56, .78], [.62, .9], [.72, .6], [.82, .55], [.92, .25], [1, 0]],
+    flat: [[0, 0], [.04, .7], [.12, .95], [.5, 1], [.88, .92], [.96, .65], [1, 0]],
+    peak: [[0, 0], [.2, .35], [.45, 1], [.6, .8], [.8, .35], [1, 0]],
+    stack: [[0, 0], [.1, .6], [.2, .9], [.35, 1], [.45, .7], [.5, .35], [.6, .55], [.75, .85], [.85, .6], [1, 0]],
+    dome: [[0, 0], [.1, .4], [.3, .85], [.5, 1], [.7, .85], [.9, .4], [1, 0]]
+  };
+  function island(a) {
+    const [shape = 'peak', x = .5, w = .2, h = .14, d = .2, lh = 0] = a; const s = ISL[shape] || ISL.peak; const x0 = W * (x - w / 2), ww = W * w, hh = HZ * h * 1.3;
+    g.fillStyle = atm(d); g.beginPath(); g.moveTo(x0, HZ + 1); for (const [u, v] of s) g.lineTo(x0 + u * ww, HZ - v * hh); g.lineTo(x0 + ww, HZ + 1); g.closePath(); g.fill();
+    if (!night) { g.fillStyle = 'rgba(255,255,255,.07)'; g.beginPath(); g.moveTo(x0, HZ + 1); for (const [u, v] of s) { if (u > .55) break; g.lineTo(x0 + u * ww, HZ - v * hh); } g.lineTo(x0 + ww * .5, HZ + 1); g.fill(); }
+    if (lh) { let top = s[0]; for (const p of s) if (p[1] > top[1]) top = p; const tx = x0 + top[0] * ww, ty = HZ - top[1] * hh; g.fillStyle = night ? '#d8d2c0' : '#f4f1ea'; g.fillRect(tx - 1, ty - 5, 2.2, 5); if (night) { g.fillStyle = lit(.9); g.fillRect(tx - .5, ty - 6, 1.4, 1.4); } }
+  }
+  function lighthouse(a) {
+    const [x = .8, st = 'white', sz = 1, yb = 0] = a; const bx = W * x, by = HZ - HZ * yb; const h = 30 * sz, w = 8 * sz;
+    const cols = { white: ['#f2efe8', '#f2efe8'], bw: ['#f2efe8', '#2a2a2a'], rw: ['#f2efe8', '#c4473a'], red: ['#c4473a', '#c4473a'], green: ['#4f8a5a', '#4f8a5a'], black: ['#2b2b2b', '#2b2b2b'] }[st] || ['#f2efe8', '#f2efe8'];
+    const dim = night ? .35 : 1;
+    g.save(); g.globalAlpha = night ? .9 : 1;
+    g.fillStyle = cols[0]; g.beginPath(); g.moveTo(bx - w / 2, by); g.lineTo(bx - w * .38, by - h); g.lineTo(bx + w * .38, by - h); g.lineTo(bx + w / 2, by); g.fill();
+    if (cols[1] !== cols[0]) { g.fillStyle = cols[1]; for (let i = 0; i < 4; i++) { const y0 = by - h * (i * .25 + .06), y1 = y0 - h * .1; g.fillRect(bx - w * .46 + i * .2, y1, w * .92 - i * .4, y0 - y1); } }
+    g.fillStyle = night ? '#1a1d22' : '#3a3d40'; g.fillRect(bx - w * .48, by - h - 2, w * .96, 2);
+    g.fillStyle = night ? lit(1) : '#e8e2cf'; g.fillRect(bx - w * .3, by - h - 6, w * .6, 4);
+    g.fillStyle = night ? '#1a1d22' : '#c4473a'; g.beginPath(); g.moveTo(bx - w * .38, by - h - 6); g.lineTo(bx, by - h - 10); g.lineTo(bx + w * .38, by - h - 6); g.fill();
+    if (night) { const gl = g.createRadialGradient(bx, by - h - 4, 0, bx, by - h - 4, 30 * sz); gl.addColorStop(0, 'rgba(255,225,170,.5)'); gl.addColorStop(1, 'rgba(255,225,170,0)'); g.fillStyle = gl; g.fillRect(bx - 40, by - h - 40, 80, 80); }
+    g.restore(); void dim;
+  }
+  function city(a) {
+    const [x0 = 0, x1 = 1, h = .12, d = .3, dens = 1, seed = 31] = a; const r = R(seed); const col = atm(d);
+    for (let x = W * x0; x < W * x1;) { const bw = 5 + r() * 10, bh = HZ * h * (.3 + r() * .9) * (r() < .1 ? 1.6 : 1); if (r() < .85 * dens) { g.fillStyle = col; g.fillRect(x, HZ - bh, bw, bh + 1); if (night) { for (let yy = HZ - bh + 3; yy < HZ - 2; yy += 4) for (let xx = x + 1.5; xx < x + bw - 1; xx += 3) if (r() < .35) { g.fillStyle = lit(.5 + r() * .4); g.fillRect(xx, yy, 1.1, 1.3); } } } x += bw + r() * 3; }
+  }
+  function t101(a) { const [x = .5, sc = 1, d = .25] = a; const bx = W * x, h = HZ * .62 * sc, w = 9 * sc; g.fillStyle = atm(d); const seg = 8; let y = HZ; g.fillRect(bx - w * .7, HZ - h * .14, w * 1.4, h * .14); y = HZ - h * .14; for (let i = 0; i < seg; i++) { const sh = h * .085; g.beginPath(); g.moveTo(bx - w * .42, y); g.lineTo(bx - w * .58, y - sh); g.lineTo(bx + w * .58, y - sh); g.lineTo(bx + w * .42, y); g.fill(); y -= sh; } g.fillRect(bx - w * .3, y - h * .06, w * .6, h * .06); g.fillRect(bx - .8, y - h * .12, 1.6, h * .07); if (night) { g.fillStyle = 'rgba(255,230,190,.8)'; for (let i = 0; i < 8; i++) g.fillRect(bx - w * .4, HZ - h * .14 - i * h * .085 - 2, w * .8, .8); } }
+  function t85(a) { const [x = .5, sc = 1, d = .3] = a; const bx = W * x, h = HZ * .5 * sc; g.fillStyle = atm(d); g.fillRect(bx - 14 * sc, HZ - h * .55, 9 * sc, h * .55); g.fillRect(bx + 5 * sc, HZ - h * .55, 9 * sc, h * .55); g.fillRect(bx - 6 * sc, HZ - h * .9, 12 * sc, h * .9); g.fillRect(bx - 14 * sc, HZ - h * .62, 28 * sc, 4 * sc); g.fillRect(bx - .8, HZ - h, 1.6, h * .12); if (night) { g.fillStyle = lit(.7); for (let i = 0; i < 18; i++) g.fillRect(bx - 5 * sc + (i % 3) * 4 * sc, HZ - h * .85 + Math.floor(i / 3) * 8, 1.2, 1.4); } }
+  function cranes(a) { const [x0 = .6, x1 = .95, n = 3, d = .35, seed = 41] = a; const r = R(seed); const col = night ? '#141a20' : mix(atm(d), '#a8513c', .25); for (let i = 0; i < n; i++) { const x = W * (x0 + (x1 - x0) * (i + .5) / n) + (r() - .5) * 8, h = HZ * (.18 + r() * .08); g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - 6, HZ); g.lineTo(x - 4, HZ - h); g.moveTo(x + 6, HZ); g.lineTo(x + 4, HZ - h); g.moveTo(x - 4, HZ - h * .6); g.lineTo(x + 4, HZ - h * .6); g.stroke(); g.lineWidth = 2; g.beginPath(); g.moveTo(x - 12, HZ - h); g.lineTo(x + 18, HZ - h); g.stroke(); g.lineWidth = 1; g.beginPath(); g.moveTo(x + 18, HZ - h); g.lineTo(x + 2, HZ - h - 7); g.lineTo(x - 12, HZ - h); g.stroke(); if (night) { g.fillStyle = 'rgba(255,90,70,.9)'; g.fillRect(x + 1.5, HZ - h - 8, 1.6, 1.6); } } }
+  function chimney(a) { const [x = .7, n = 4, d = .35, h = .38] = a; for (let i = 0; i < n; i++) { const bx = W * x + i * 9, hh = HZ * h * (1 - i * .03); g.fillStyle = night ? '#1a2028' : '#e9e4da'; g.fillRect(bx - 2.2, HZ - hh, 4.4, hh); g.fillStyle = night ? '#3a1e1e' : '#c4473a'; for (let k = 0; k < 4; k++) g.fillRect(bx - 2.3, HZ - hh + k * hh * .12, 4.6, hh * .055); if (night) { g.fillStyle = 'rgba(255,70,60,.9)'; g.fillRect(bx - .8, HZ - hh - 2, 1.6, 1.6); } else { g.fillStyle = 'rgba(240,240,240,.35)'; g.beginPath(); g.ellipse(bx + 8, HZ - hh - 6, 9, 4, -.3, 0, 7); g.fill(); } } g.fillStyle = atm(d); g.fillRect(W * x - 14, HZ - HZ * .08, n * 9 + 26, HZ * .08); }
+  function factory(a) { const [x0 = .5, x1 = .9, d = .35, seed = 51] = a; const r = R(seed); const col = atm(d); for (let x = W * x0; x < W * x1;) { const bw = 10 + r() * 18, bh = HZ * (.04 + r() * .07); g.fillStyle = col; g.fillRect(x, HZ - bh, bw, bh + 1); if (r() < .4) { const th = HZ * (.12 + r() * .12); g.fillRect(x + bw * .4, HZ - th, 2.4, th); if (night) { g.fillStyle = 'rgba(255,150,80,.85)'; g.fillRect(x + bw * .4 - .5, HZ - th - 3, 3.4, 3); } } if (r() < .3) { g.fillStyle = col; g.beginPath(); g.ellipse(x + bw / 2, HZ - bh, bw * .45, bw * .3, 0, Math.PI, 0); g.fill(); } if (night) for (let k = 0; k < 4; k++) { g.fillStyle = lit(.7); g.fillRect(x + r() * bw, HZ - r() * bh, 1.2, 1.2); } x += bw + 2 + r() * 8; } }
+  function temple(a) {
+    const [x = .3, sc = 1, d = .5] = a; const bx = W * x, s = sc; const wall = night ? '#2a1c1a' : '#b8574a', roof = night ? '#1c1414' : '#7a4a36', trim = night ? '#4a3a2a' : '#d9b46a';
+    g.fillStyle = wall; g.fillRect(bx - 20 * s, HZ - 12 * s, 40 * s, 12 * s);
+    const roofL = (y, hw) => { g.fillStyle = roof; g.beginPath(); g.moveTo(bx - hw - 6 * s, y - 4 * s); g.quadraticCurveTo(bx - hw * .6, y + 1 * s, bx, y); g.quadraticCurveTo(bx + hw * .6, y + 1 * s, bx + hw + 6 * s, y - 4 * s); g.lineTo(bx + hw, y + 2 * s); g.lineTo(bx - hw, y + 2 * s); g.fill(); g.strokeStyle = trim; g.lineWidth = 1; g.beginPath(); g.moveTo(bx - hw * .7, y - 1 * s); g.lineTo(bx + hw * .7, y - 1 * s); g.stroke(); };
+    roofL(HZ - 14 * s, 24 * s); g.fillStyle = wall; g.fillRect(bx - 10 * s, HZ - 22 * s, 20 * s, 8 * s); roofL(HZ - 23 * s, 14 * s);
+    g.fillStyle = trim; g.beginPath(); g.arc(bx, HZ - 27 * s, 1.8 * s, 0, 7); g.fill();
+    if (night) { g.fillStyle = 'rgba(255,120,80,.85)'; for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(bx + i * 7 * s, HZ - 10 * s, 1.4, 0, 7); g.fill(); } }
+  }
+  function pagoda(a) { const [x = .5, n = 2, sc = 1, d = .4] = a; for (let k = 0; k < n; k++) { const bx = W * x + k * 26 * sc, s = sc; const tiers = 7; let y = HZ; for (let i = 0; i < tiers; i++) { const hw = (8 - i * .7) * s, th = 6 * s; g.fillStyle = night ? '#2a1a18' : (i % 2 ? '#e8c46a' : '#c4473a'); g.fillRect(bx - hw * .7, y - th, hw * 1.4, th); g.fillStyle = night ? '#1a1212' : '#2f5a4a'; g.beginPath(); g.moveTo(bx - hw - 2 * s, y - th); g.lineTo(bx + hw + 2 * s, y - th); g.lineTo(bx + hw * .6, y - th - 2.4 * s); g.lineTo(bx - hw * .6, y - th - 2.4 * s); g.fill(); y -= th + 2.4 * s; } g.fillStyle = night ? '#2a2a20' : '#d9b46a'; g.fillRect(bx - .8, y - 5 * s, 1.6, 5 * s); } }
+  function church(a) { const [x = .6, sc = 1, d = .45] = a; const bx = W * x, s = sc; g.fillStyle = night ? '#1e2228' : '#ece8e0'; g.fillRect(bx - 12 * s, HZ - 16 * s, 24 * s, 16 * s); g.fillRect(bx - 4 * s, HZ - 34 * s, 8 * s, 18 * s); g.fillStyle = night ? '#141820' : '#5a6a7a'; g.beginPath(); g.moveTo(bx - 5 * s, HZ - 34 * s); g.lineTo(bx, HZ - 44 * s); g.lineTo(bx + 5 * s, HZ - 34 * s); g.fill(); g.beginPath(); g.moveTo(bx - 13 * s, HZ - 16 * s); g.lineTo(bx, HZ - 22 * s); g.lineTo(bx + 13 * s, HZ - 16 * s); g.fill(); g.fillStyle = night ? lit(.9) : '#e8c46a'; g.fillRect(bx - .6, HZ - 50 * s, 1.2, 6 * s); g.fillRect(bx - 2.2, HZ - 48 * s, 4.4, 1.2); }
+  function village(a) {
+    const [x0 = .2, x1 = .6, st = 'grey', d = .5, seed = 61, rise = 0] = a; const r = R(seed);
+    const pal0 = 0; const pal = { grey: ['#d8d4cc', '#a8a39a', '#8a857c'], red: ['#c7765a', '#a8573f', '#8a4632'], stone: ['#b8b2a6', '#9c968a', '#7f796e'], white: ['#f0ede6', '#e2ddd2', '#c9c2b4'], tin: ['#9fb3b8', '#c9c3b6', '#7f8f90'] }[st] || ['#d8d4cc', '#a8a39a', '#8a857c'];
+    const hillY = x => HZ - (rise ? HZ * rise * Math.sin(Math.PI * Math.max(0, Math.min(1, (x - W * x0) / Math.max(1, W * (x1 - x0))))) : 0); if (rise) { g.fillStyle = green(d * .9); g.beginPath(); g.moveTo(W * x0 - 10, HZ + 1); for (let x = W * x0 - 10; x <= W * x1 + 10; x += 4) g.lineTo(x, hillY(x) + 4); g.lineTo(W * x1 + 10, HZ + 1); g.fill(); }
+    for (let x = W * x0; x < W * x1;) { const bw = 8 + r() * 12, bh = 6 + r() * 9; const yb = hillY(x + bw / 2) + (rise ? 3 + r() * 6 : 0); g.fillStyle = night ? '#141a20' : mix(hexOf(P.sky[2]), pal[Math.floor(r() * 2)], .55 + .4 * d); g.fillRect(x, yb - bh, bw, bh + 1); if (st === 'red' || st === 'stone') { g.fillStyle = night ? '#101418' : mix(hexOf(P.sky[2]), pal[2], .6 + .4 * d); g.beginPath(); g.moveTo(x - 1.5, yb - bh); g.lineTo(x + bw / 2, yb - bh - 4 - r() * 3); g.lineTo(x + bw + 1.5, yb - bh); g.fill(); } if (night && r() < .7) { g.fillStyle = lit(.75); g.fillRect(x + 2 + r() * (bw - 5), yb - bh + 2 + r() * (bh - 4), 1.6, 1.6); } x += bw + 1 + r() * 4; }
+  }
+  function wind(a) { const [x0 = .5, x1 = 1, n = 5, d = .35, h = .4, seed = 71] = a; const r = R(seed); for (let i = 0; i < n; i++) { const x = W * (x0 + (x1 - x0) * (n === 1 ? .5 : i / (n - 1))), hh = HZ * h * (.75 + r() * .35) * (1 - d * .2); const col = night ? '#1c242c' : mix(hexOf(P.sky[2]), '#f4f2ec', .5 + .3 * d); g.strokeStyle = col; g.lineWidth = 1.6 * (.6 + d); g.beginPath(); g.moveTo(x, HZ); g.lineTo(x, HZ - hh); g.stroke(); const an = r() * 6.28, bl = hh * .38; g.lineWidth = 1.2 * (.6 + d); for (let k = 0; k < 3; k++) { const aa = an + k * 2.094; g.beginPath(); g.moveTo(x, HZ - hh); g.lineTo(x + Math.cos(aa) * bl, HZ - hh + Math.sin(aa) * bl); g.stroke(); } if (night) { g.fillStyle = 'rgba(255,60,50,.9)'; g.fillRect(x - .8, HZ - hh - 1.6, 1.6, 1.6); } } }
+  function trees(a) { const [x0 = 0, x1 = 1, st = 'pine', d = .55, h = .1, seed = 81] = a; const r = R(seed); const col = green(d); g.fillStyle = col;
+    for (let x = W * x0; x < W * x1; x += 4 + r() * 6) { const th = HZ * h * (.6 + r() * .6);
+      if (st === 'pine') { g.beginPath(); g.ellipse(x, HZ - th * .6, 3 + r() * 3, th * .55, 0, 0, 7); g.fill(); g.fillRect(x - .5, HZ - th * .3, 1, th * .3); }
+      else if (st === 'palm') { g.strokeStyle = col; g.lineWidth = 1.2; const lean = (r() - .5) * 6; g.beginPath(); g.moveTo(x, HZ); g.quadraticCurveTo(x + lean, HZ - th * .5, x + lean * 1.3, HZ - th); g.stroke(); for (let k = 0; k < 6; k++) { const aa = Math.PI * (1.05 + k * .18); g.beginPath(); g.moveTo(x + lean * 1.3, HZ - th); g.quadraticCurveTo(x + lean * 1.3 + Math.cos(aa) * 6, HZ - th + Math.sin(aa) * 4, x + lean * 1.3 + Math.cos(aa) * 9, HZ - th + 3); g.stroke(); } x += 8; }
+      else if (st === 'mangrove') { g.beginPath(); g.ellipse(x, HZ - th * .55, 5 + r() * 5, th * .45, 0, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = .8; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x - 3 + k * 3, HZ); g.lineTo(x - 1 + k, HZ - th * .3); g.stroke(); } }
+      else { g.beginPath(); g.ellipse(x, HZ - th * .55, 5 + r() * 6, th * .55, 0, 0, 7); g.fill(); }
+    } }
+  function bridge(a) {
+    const [type = 'beam', x0 = .3, x1 = .9, d = .45, hgt = .14, colr = ''] = a; const L = W * x0, Rr = W * x1, yb = HZ - HZ * hgt; const col = night ? '#1a222a' : colr || mix(hexOf(P.sky[2]), '#8b8f90', .5 + .4 * d);
+    g.strokeStyle = col; g.fillStyle = col;
+    if (type === 'arch') { const ac = night ? '#3a1e1e' : colr || '#b8483a'; g.fillStyle = col; g.fillRect(L, yb, Rr - L, 2.4); g.strokeStyle = ac; g.lineWidth = 2.2; g.beginPath(); g.moveTo(L + (Rr - L) * .12, yb + 2); g.quadraticCurveTo((L + Rr) / 2, yb - HZ * .3, Rr - (Rr - L) * .12, yb + 2); g.stroke(); g.lineWidth = .7; for (let i = 1; i < 12; i++) { const u = i / 12; const x = L + (Rr - L) * (.12 + .76 * u); const y = yb + 2 - (HZ * .3) * 2 * u * (1 - u) * 1.0; g.beginPath(); g.moveTo(x, y); g.lineTo(x, yb); g.stroke(); } g.strokeStyle = col; g.lineWidth = 2; for (const u of [.12, .88]) { g.beginPath(); g.moveTo(L + (Rr - L) * u, yb); g.lineTo(L + (Rr - L) * u, HZ + 1); g.stroke(); } }
+    else if (type === 'cable') { const px = L + (Rr - L) * .45, top = yb - HZ * .32; g.fillRect(L, yb, Rr - L, 2.2); g.lineWidth = 2.6; g.beginPath(); g.moveTo(px - 2, yb + 2); g.lineTo(px + 4, top); g.stroke(); g.lineWidth = .6; for (let i = 1; i <= 7; i++) { g.beginPath(); g.moveTo(px + 4 - i * .4, top + i * 2.2); g.lineTo(px - (px - L) * i / 7.5, yb); g.moveTo(px + 4 - i * .4, top + i * 2.2); g.lineTo(px + (Rr - px) * i / 7.5, yb); g.stroke(); } g.lineWidth = 1.6; g.beginPath(); g.moveTo(L + 4, yb); g.lineTo(L + 4, HZ + 1); g.moveTo(Rr - 4, yb); g.lineTo(Rr - 4, HZ + 1); g.stroke(); }
+    else if (type === 'sus') { const t1 = L + (Rr - L) * .12, t2 = Rr - (Rr - L) * .12, top = yb - HZ * .12; g.lineWidth = 2; g.beginPath(); g.moveTo(t1, HZ); g.lineTo(t1, top); g.moveTo(t2, HZ); g.lineTo(t2, top); g.stroke(); g.lineWidth = .9; g.beginPath(); g.moveTo(L, yb + 6); g.lineTo(t1, top); g.quadraticCurveTo((t1 + t2) / 2, yb + 10, t2, top); g.lineTo(Rr, yb + 6); g.stroke(); g.lineWidth = 1.6; g.beginPath(); g.moveTo(L, yb + 4); g.quadraticCurveTo((L + Rr) / 2, yb + 8, Rr, yb + 4); g.stroke(); g.lineWidth = .5; for (let i = 1; i < 14; i++) { const u = i / 14; const x = t1 + (t2 - t1) * u; g.beginPath(); g.moveTo(x, top + (yb + 6 - top) * (1 - Math.pow(2 * u - 1, 2)) * .9); g.lineTo(x, yb + 4 + 4 * (1 - Math.pow(2 * u - 1, 2))); g.stroke(); } }
+    else if (type === 'truss') { g.fillRect(L, yb, Rr - L, 2); g.lineWidth = .8; const n = 10; for (let i = 0; i < n; i++) { const xa = L + (Rr - L) * i / n, xb = L + (Rr - L) * (i + 1) / n; g.beginPath(); g.moveTo(xa, yb); g.lineTo((xa + xb) / 2, yb - 8); g.lineTo(xb, yb); g.stroke(); } g.beginPath(); g.moveTo(L + (Rr - L) / (2 * n), yb - 8); g.lineTo(Rr - (Rr - L) / (2 * n), yb - 8); g.stroke(); g.lineWidth = 2; for (let i = 0; i <= 4; i++) { const x = L + (Rr - L) * i / 4; g.beginPath(); g.moveTo(x, yb); g.lineTo(x, HZ + 1); g.stroke(); } }
+    else if (type === 'waves') { g.lineWidth = 2; g.strokeStyle = night ? '#2a2a30' : colr || '#e9e3d6'; g.beginPath(); const n = 8; for (let i = 0; i <= n * 10; i++) { const u = i / (n * 10); const x = L + (Rr - L) * u; const y = yb + 6 - Math.abs(Math.sin(u * n * Math.PI)) * HZ * .08; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.lineWidth = 1.4; g.beginPath(); g.moveTo(L, yb + 6); g.lineTo(Rr, yb + 6); g.stroke(); }
+    else if (type === 'rainbow') { const cs = ['#c4473a', '#e8a33a', '#e8d24a', '#5a9a5a', '#3a6aa8']; for (let k = 0; k < 5; k++) { g.strokeStyle = night ? `rgba(255,${120 + k * 20},${120 + k * 10},.6)` : cs[k]; g.lineWidth = 1.2; g.beginPath(); g.moveTo(L, yb + 4 + k); g.quadraticCurveTo((L + Rr) / 2, yb - HZ * .12 + k, Rr, yb + 4 + k); g.stroke(); } }
+    else { g.fillRect(L, yb, Rr - L, 2.6); g.lineWidth = 2; const n = Math.max(3, Math.round((Rr - L) / 30)); for (let i = 0; i <= n; i++) { const x = L + (Rr - L) * i / n; g.beginPath(); g.moveTo(x, yb + 2); g.lineTo(x, HZ + 1); g.stroke(); } }
+    if (night) { g.fillStyle = lit(.85); for (let x = L; x < Rr; x += 9) g.fillRect(x, yb - 2, 1.3, 1.3); }
+  }
+  function dam(a) { const [x0 = .3, x1 = .7, d = .4, h = .14] = a; const L = W * x0, Rr = W * x1, top = HZ - HZ * h; g.fillStyle = night ? '#1a2026' : mix(hexOf(P.sky[2]), '#c9c4ba', .6 + .3 * d); g.beginPath(); g.moveTo(L, HZ + 1); g.lineTo(L + 6, top); g.lineTo(Rr - 6, top); g.lineTo(Rr, HZ + 1); g.fill(); g.fillStyle = night ? '#10161c' : 'rgba(0,0,0,.12)'; for (let x = L + 12; x < Rr - 12; x += 14) g.fillRect(x, top + 2, 2, HZ - top - 2); g.fillStyle = night ? lit(.8) : '#8a857c'; for (let x = L + 8; x < Rr - 8; x += 10) g.fillRect(x, top - 3, 1.2, 3); }
+  function pavilion(a) { const [x = .5, sc = 1, d = .5, roofc = ''] = a; const bx = W * x, s = sc; const c = night ? '#1a1414' : roofc || '#a8483a'; g.fillStyle = night ? '#222' : '#e8e2d6'; g.fillRect(bx - 7 * s, HZ - 10 * s, 1.6 * s, 10 * s); g.fillRect(bx + 5.4 * s, HZ - 10 * s, 1.6 * s, 10 * s); g.fillStyle = c; g.beginPath(); g.moveTo(bx - 12 * s, HZ - 9 * s); g.quadraticCurveTo(bx - 4 * s, HZ - 12 * s, bx, HZ - 18 * s); g.quadraticCurveTo(bx + 4 * s, HZ - 12 * s, bx + 12 * s, HZ - 9 * s); g.fill(); }
+  function basalt(a) {
+    const [x0 = .6, x1 = 1, h = .2, d = .6, seed = 91] = a; const r = R(seed); const L = W * x0, Rr = W * x1; const top = [];
+    for (let x = L; x <= Rr; x += 3) { const u = (x - L) / (Rr - L); top.push([x, HZ - HZ * h * (Math.sin(Math.PI * Math.min(1, .15 + u * 1.1)) * .75 + .25) * (.94 + r() * .06)]); }
+    const c0 = atm(d), c1 = mix(atm(d), night ? '#05070a' : '#3a3632', .35);
+    g.fillStyle = c0; g.beginPath(); g.moveTo(L, HZ + 1); for (const p of top) g.lineTo(p[0], p[1] + HZ * h * .12); g.lineTo(Rr, HZ + 1); g.fill();
+    for (let i = 0; i < top.length - 1; i += 2) { const [x, y] = top[i]; const hh = HZ - y; g.fillStyle = i % 4 ? c0 : c1; g.globalAlpha = .55; g.fillRect(x, y + hh * .14, 2.2, hh * .86); g.globalAlpha = 1; }
+    if (!night) { g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = .6; for (let i = 0; i < top.length - 1; i += 3) { const [x, y] = top[i]; g.beginPath(); g.moveTo(x, y + (HZ - y) * .18); g.lineTo(x, HZ - 2); g.stroke(); } }
+    g.fillStyle = green(Math.min(1, d + .05)); g.beginPath(); g.moveTo(top[0][0], top[0][1] + 4); for (const p of top) g.lineTo(p[0], p[1]); for (let i = top.length - 1; i >= 0; i--) g.lineTo(top[i][0], top[i][1] + 3 + (i % 5)); g.fill();
+  }
+  function mushroom(a) { const [x = .4, n = 3, d = .5, seed = 95] = a; const r = R(seed); for (let i = 0; i < n; i++) { const bx = W * x + i * 13 + r() * 6, h = 5 + r() * 4, hw = 3.4 + r() * 1.6; const c = night ? '#1c2228' : mix(hexOf(P.sky[2]), '#a08a64', .55 + .35 * d); g.fillStyle = c; g.beginPath(); g.moveTo(bx - hw * .45, HZ + 1); g.quadraticCurveTo(bx - hw * .25, HZ - h * .5, bx - hw * .35, HZ - h); g.lineTo(bx + hw * .35, HZ - h); g.quadraticCurveTo(bx + hw * .25, HZ - h * .5, bx + hw * .45, HZ + 1); g.fill(); g.beginPath(); g.ellipse(bx, HZ - h - 1.6, hw, 2.6, 0, 0, 7); g.fill(); if (!night) { g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(bx + hw * .2, HZ - h - .6, hw * .8, 1.2, 0, 0, 7); g.fill(); } } }
+  function lampboats(a) { const [n = 6, seed = 101] = a; const r = R(seed); for (let i = 0; i < n; i++) { const x = W * (.1 + r() * .8), y = HZ - 1; if (night) { const gl = g.createRadialGradient(x, y - 2, 0, x, y - 2, 16); gl.addColorStop(0, 'rgba(190,255,210,.75)'); gl.addColorStop(1, 'rgba(190,255,210,0)'); g.fillStyle = gl; g.fillRect(x - 18, y - 18, 36, 24); g.fillStyle = 'rgba(230,255,235,1)'; g.fillRect(x - 3, y - 3, 6, 1.4); } else { g.fillStyle = atm(.25); g.fillRect(x - 5, y - 2.4, 10, 2.4); g.fillRect(x - 1, y - 5, 3, 3); } } }
+  function radar(a) { const [x = .5, d = .45] = a; const bx = W * x; g.fillStyle = night ? '#1a2026' : mix(hexOf(P.sky[2]), '#ecebe6', .7); g.beginPath(); g.arc(bx, HZ - 12, 6, Math.PI, 0); g.fill(); g.fillRect(bx - 4, HZ - 12, 8, 12); void d; }
+  function statue(a) { const [x = .5, sc = 1, d = .4] = a; const bx = W * x, s = sc; g.fillStyle = night ? '#2a3038' : mix(hexOf(P.sky[2]), '#ece6da', .75); g.fillRect(bx - 4 * s, HZ - 6 * s, 8 * s, 6 * s); g.beginPath(); g.moveTo(bx - 3 * s, HZ - 6 * s); g.lineTo(bx - 2 * s, HZ - 24 * s); g.lineTo(bx + 2 * s, HZ - 24 * s); g.lineTo(bx + 3 * s, HZ - 6 * s); g.fill(); g.beginPath(); g.arc(bx, HZ - 26 * s, 2.4 * s, 0, 7); g.fill(); }
+  function salt(a) { const [x = .7, sc = 1] = a; const bx = W * x, w = 60 * sc, h = HZ * .22 * sc; g.fillStyle = night ? '#2a3038' : mix(hexOf(P.sky[2]), '#fbfaf6', .85); g.beginPath(); g.moveTo(bx - w, HZ + 1); g.quadraticCurveTo(bx - w * .3, HZ - h * 1.1, bx, HZ - h); g.quadraticCurveTo(bx + w * .4, HZ - h * .9, bx + w, HZ + 1); g.fill(); if (!night) { g.fillStyle = 'rgba(0,0,0,.06)'; g.beginPath(); g.moveTo(bx, HZ - h); g.quadraticCurveTo(bx + w * .4, HZ - h * .9, bx + w, HZ + 1); g.lineTo(bx + w * .2, HZ + 1); g.fill(); } }
+  function plane(a) { const [x = .4, y = .3] = a; const px = W * x, py = HZ * y; g.fillStyle = night ? 'rgba(255,255,255,.8)' : 'rgba(80,88,96,.75)'; g.fillRect(px - 9, py - 1, 18, 2.4); g.beginPath(); g.moveTo(px - 1, py); g.lineTo(px - 5, py + 6); g.lineTo(px + 1, py + 6); g.lineTo(px + 4, py); g.fill(); g.fillRect(px + 7, py - 4, 2, 4); }
+  function stupa(a) { temple(a); }
+  const BG = { mtn, hills, cape, island, lh: lighthouse, city, t101, t85, cranes, chimney, factory, temple, pagoda, church, village, wind, trees, bridge, dam, pav: pavilion, basalt, mush: mushroom, lamp: lampboats, radar, statue, stupa, salt, plane };
+
+  function proj(dist, xn) { const s = 12 / (Math.max(0, dist) + 12); const y = HZ + (H - HZ) * (.05 + .88 * s); const x = W * (.52 + xn * .42 * (.45 + .55 * s)); return [x, y, s]; }
+  function boats(a) { const [x0 = .1, x1 = .5, n = 4, dist = 70, st = 'fish', seed = 111] = a; const r = R(seed); for (let i = 0; i < n; i++) { const xn = -1 + 2 * (x0 + (x1 - x0) * (n === 1 ? .5 : i / (n - 1))); const [x, y, s] = proj(dist + r() * 15, xn); const L = (st === 'raft' ? 16 : 24) * s * 1.5, hh = 5 * s * 1.5; const hull = night ? '#1a2028' : st === 'raft' ? '#3a6aa8' : ['#3a6aa8', '#c4473a', '#2f7a5a', '#e8e2d6'][Math.floor(r() * 4)]; g.fillStyle = hull; g.beginPath(); g.moveTo(x - L / 2, y - hh); g.lineTo(x + L / 2 + 3 * s, y - hh * 1.3); g.lineTo(x + L * .4, y); g.lineTo(x - L * .42, y); g.fill(); if (st !== 'raft') { g.fillStyle = night ? '#141a20' : '#f2efe8'; g.fillRect(x - L * .15, y - hh * 2.4, L * .3, hh * 1.2); g.strokeStyle = night ? '#232a32' : '#5a5a58'; g.lineWidth = .8; g.beginPath(); g.moveTo(x, y - hh * 2.4); g.lineTo(x, y - hh * 4.5); g.stroke(); if (!night) { g.fillStyle = ['#c4473a', '#e8c46a', '#3a6aa8'][Math.floor(r() * 3)]; g.fillRect(x, y - hh * 4.5, 4 * s, 2.4 * s); } else { g.fillStyle = 'rgba(190,255,210,.9)'; g.fillRect(x - 1, y - hh * 4.6, 2, 1.6); } } g.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.12)'; g.fillRect(x - L * .42, y + 1, L * .84, 1.2); } }
+  function oyster(a) { const [x0 = .1, x1 = .9, rows = 4, seed = 121] = a; const r = R(seed); for (let k = 0; k < rows; k++) { const dist = 30 + k * 22; for (let xn = -1 + 2 * x0; xn < -1 + 2 * x1; xn += .06 + r() * .04) { const [x, y, s] = proj(dist, xn); g.fillStyle = night ? 'rgba(200,210,220,.25)' : 'rgba(245,245,240,.85)'; g.beginPath(); g.ellipse(x, y, 2.4 * s + .6, 1.1 * s + .4, 0, 0, 7); g.fill(); if (r() < .3) { g.strokeStyle = night ? 'rgba(160,160,160,.3)' : 'rgba(80,70,60,.6)'; g.lineWidth = .7; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 7 * s); g.stroke(); } } } }
+  function stonetrap(a) { const [x = .5, dist = 40, heart = 1] = a; const [cx, cy, s] = proj(dist, (x - .5) * 2); g.strokeStyle = night ? 'rgba(90,100,110,.7)' : 'rgba(60,55,48,.85)'; g.lineWidth = 3 * s + 1; const w = 110 * s, hgt = 22 * s; const heartPath = (ox, sc) => { g.beginPath(); g.moveTo(ox, cy + hgt * .5 * sc); g.bezierCurveTo(ox - w * .5 * sc, cy, ox - w * .35 * sc, cy - hgt * sc, ox, cy - hgt * .35 * sc); g.bezierCurveTo(ox + w * .35 * sc, cy - hgt * sc, ox + w * .5 * sc, cy, ox, cy + hgt * .5 * sc); g.stroke(); }; if (heart) { heartPath(cx - w * .28, 1); heartPath(cx + w * .28, 1); } else { g.beginPath(); g.ellipse(cx, cy, w * .6, hgt * .7, 0, Math.PI * .1, Math.PI * 1.9); g.stroke(); } }
+  function tetra(a) { const [x0 = .2, x1 = .5, dist = 26, seed = 131] = a; const r = R(seed); for (let xn = -1 + 2 * x0; xn < -1 + 2 * x1; xn += .05) { const [x, y, s] = proj(dist + r() * 6, xn); const sz = 7 * s + 2; const c = night ? '#2a3036' : ['#a8a69e', '#9a978e', '#b8b5ac'][Math.floor(r() * 3)]; g.fillStyle = c; g.beginPath(); g.moveTo(x - sz, y); g.lineTo(x - sz * .3, y - sz * 1.2); g.lineTo(x + sz * .2, y - sz * .5); g.lineTo(x + sz, y - sz * 1.1); g.lineTo(x + sz * .8, y); g.fill(); g.fillStyle = 'rgba(0,0,0,.15)'; g.beginPath(); g.moveTo(x + sz * .2, y - sz * .5); g.lineTo(x + sz, y - sz * 1.1); g.lineTo(x + sz * .8, y); g.fill(); } }
+  function rocks(a) { const [n = 6, seed = 141, dmin = 12, dmax = 80, col = ''] = a; const r = R(seed); for (let i = 0; i < n; i++) { const [x, y, s] = proj(dmin + r() * (dmax - dmin), (r() - .5) * 2.2); const sz = (6 + r() * 10) * s + 1; const base0 = night ? '#1a2026' : col || ['#4a4a44', '#3e4240', '#5a5650'][Math.floor(r() * 3)]; g.fillStyle = base0; g.beginPath(); g.moveTo(x - sz * 1.4, y + 1); g.quadraticCurveTo(x - sz * 1.1, y - sz * .7, x - sz * .3, y - sz * (.8 + r() * .3)); g.quadraticCurveTo(x + sz * .5, y - sz * (.9 + r() * .3), x + sz * 1.4, y + 1); g.fill(); g.fillStyle = night ? 'rgba(0,0,0,.25)' : 'rgba(0,0,0,.22)'; g.beginPath(); g.moveTo(x, y + 1); g.quadraticCurveTo(x + sz * .4, y - sz * .8, x + sz * .6, y - sz * .7); g.quadraticCurveTo(x + sz, y - sz * .4, x + sz * 1.4, y + 1); g.fill(); g.strokeStyle = night ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - sz * 1.5, y + 1); g.lineTo(x + sz * 1.5, y + 1); g.stroke(); } }
+  function cages(a) { const [x0 = .2, x1 = .7, dist = 60, seed = 151] = a; const r = R(seed); for (let xn = -1 + 2 * x0; xn < -1 + 2 * x1; xn += .18 + r() * .1) { const [x, y, s] = proj(dist + r() * 20, xn); g.strokeStyle = night ? 'rgba(160,170,180,.35)' : 'rgba(240,238,230,.9)'; g.lineWidth = 1.4 * s + .4; g.beginPath(); g.ellipse(x, y, 16 * s, 3.5 * s, 0, 0, 7); g.stroke(); } }
+  function pier(a) { const [x = .25, dist0 = 6, dist1 = 40] = a; const xn = (x - .5) * 2; const [x0, y0, s0] = proj(dist0, xn), [x1, y1, s1] = proj(dist1, xn); const c = night ? '#1c1814' : '#8a6a4a'; g.fillStyle = c; g.beginPath(); g.moveTo(x0 - 26 * s0, y0 - 6 * s0); g.lineTo(x1 - 26 * s1, y1 - 6 * s1); g.lineTo(x1 + 26 * s1, y1 - 6 * s1); g.lineTo(x0 + 26 * s0, y0 - 6 * s0); g.fill(); g.strokeStyle = night ? '#141210' : '#5a4430'; g.lineWidth = 1; for (let k = 0; k <= 10; k++) { const u = k / 10; const s = s0 + (s1 - s0) * u, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u; g.beginPath(); g.moveTo(x - 26 * s, y - 6 * s); g.lineTo(x - 26 * s, y + 6 * s); g.moveTo(x + 26 * s, y - 6 * s); g.lineTo(x + 26 * s, y + 6 * s); g.stroke(); } }
+  function farshore(a) { const [x0 = 0, x1 = 1, dist = 120, st = 'grass'] = a; const pts = []; for (let xn = -1.2 + 2.4 * x0; xn <= -1.2 + 2.4 * x1 + .01; xn += .05) pts.push(proj(dist, xn)); if (!pts.length) return; const col = night ? '#10161a' : st === 'sand' ? '#cfc4ac' : st === 'mud' ? '#8a8270' : '#7d8a62'; g.fillStyle = col; g.beginPath(); g.moveTo(pts[0][0], pts[0][1] + 2); for (const p of pts) g.lineTo(p[0], p[1] - 3 * p[2] - 2); g.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1] + 2); g.fill(); }
+  const MID = { boats, oyster, trap: stonetrap, tetra, rocks, cages, pier, shore: farshore };
+
+  function parse(str) { return (str || '').trim().split(/\s+/).filter(Boolean).map(tok => { const i = tok.indexOf(':'); const k = i < 0 ? tok : tok.slice(0, i); const args = i < 0 ? [] : tok.slice(i + 1).split(',').map(v => v === '' ? undefined : isNaN(+v) ? v : +v); return [k, args]; }); }
+  function cfg(spot) { return (typeof SCN !== 'undefined' && SCN[spot.id]) || ''; }
+  function opts(spot) { const o = {}; for (const [k, a] of parse(cfg(spot))) if (k === 'fg' || k === 'wc' || k === 'bw' || k === 'hz') o[k] = a; return o; }
+  function setup(env) { ({ g, W, H, HZ, P, night, tod, fresh, R, mix } = env); seedBase = 1; }
+  function drawBg(env, spot) { setup(env); const list = parse(cfg(spot)).filter(([k]) => BG[k]); if (!list.length) return false; for (const [k, a] of list) { try { BG[k](a); } catch (e) { } } return true; }
+  function drawMid(env, spot) { setup(env); for (const [k, a] of parse(cfg(spot))) if (MID[k]) { try { MID[k](a); } catch (e) { } } }
+  return { drawBg, drawMid, opts, parse };
+})();
+
 const Scene = (() => {
-  let cv, ctx, W, H, HZ, spot, cond, kind, t = 0, bg, rr, dpr;
+  let cv, ctx, W, H, HZ, spot, cond, kind, t = 0, bg, mid, rr, dpr, SO = {};
   let V = {};
   const PAL = {
     T1: { sky: ['#b9c6d2', '#e3d8cf', '#f1dcc6'], sun: '#fbefdc', sunR: 16, sunY: .86, sunX: .22, sea: ['#b9c3c4', '#7c96a0', '#3f5f6c'], fresh: ['#b8c2b0', '#7d9180', '#3f5546'], mist: .5, line: 'rgba(40,40,40,.5)', far: '#a9b0b3', amb: 'rgba(255,236,214,.08)' },
@@ -2246,13 +2726,17 @@ const Scene = (() => {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    HZ = H * ({ stream: .3, river: .36, lake: .4, pond: .42, seapond: .42, beach: .42, boat: .42, offshore: .44, deep: .44 }[kind] || .4);
+    SO = Scenery.opts(sp);
+    HZ = SO.hz ? H * SO.hz[0] : H * ({ stream: .3, river: .36, lake: .4, pond: .42, seapond: .42, beach: .42, boat: .42, offshore: .44, deep: .44 }[kind] || .4);
     P = PAL[c.todKey] || PAL.D; t = 0; rr = R(sp.id.split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7));
     V = { shake: 0, trail: [], dirT: 0, dirX: 0, roll: 0, flash: 0, st: 'idle', fl: null, parts: [], rings: [], amb: [], nextAmb: 3 + rr() * 4, tip: null, bend: 0, flash: 0, rock: 0, fishImg: null, jump: null, land: null, snap: null, ex: 0, ey: 0, xn: 0, leaves: [] };
-    bg = buildBg();
+    bg = buildBg(); mid = buildMid();
   }
   const isFresh = () => FRESHT.includes(kind) && kind !== 'seapond';
-  const water = () => isFresh() ? P.fresh : P.sea;
+  const WC = { trop: ['#7fd0c8', '#2f9aa0', '#105a6a'], clear: ['#9cc8cc', '#3f8494', '#163e52'], murky: ['#b8b8a4', '#7d8a78', '#46523e'], deep: ['#8ab0c8', '#2a5a80', '#0c2a46'], lake: ['#a9c2a6', '#5f8a6a', '#24402e'], jade: ['#a8c8b8', '#5a9a88', '#1f4a44'] };
+  const water = () => { const b = isFresh() ? P.fresh : P.sea; const w = SO.wc && WC[SO.wc[0]]; if (!w) return b; const k = cond.todKey === 'N' ? .18 : cond.todKey === 'T2' ? .35 : .6; return b.map((c, i) => mix(c, w[i], k)); };
+  const env = g => ({ g, W, H, HZ, P, night: cond.todKey === 'N', tod: cond.todKey, fresh: isFresh(), R, mix });
+  function buildMid() { const c = document.createElement('canvas'); c.width = W * dpr; c.height = H * dpr; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); Scenery.drawMid(env(g), spot); return c; }
 
   function ridge(c2, base, amp, seed, col, rough) {
     const r = R(seed); const ph = [r() * 9, r() * 9, r() * 9, r() * 9];
@@ -2271,8 +2755,10 @@ const Scene = (() => {
     g.fillStyle = P.sun; g.beginPath(); g.arc(sx, sy, P.sunR, 0, 7); g.fill();
     if (cond.todKey === 'N') { g.fillStyle = 'rgba(10,17,27,.9)'; g.beginPath(); g.arc(sx + P.sunR * .45, sy - P.sunR * .2, P.sunR * .92, 0, 7); g.fill(); }
     const far = P.far, farB = mix(far, P.sky[2], .45);
+    const custom = spot.type !== 'shrimp' && Scenery.drawBg(env(g), spot);
     const land = cond.todKey === 'N' ? ['#121a24', '#0d141c', '#090e14'] : cond.todKey === 'T2' ? ['#6d6672', '#4f4b55', '#35333b'] : isFresh() ? ['#8e9c96', '#6c7f72', '#4a5d4f'] : ['#9aa6ab', '#7d8a8f', '#5d6a70'];
-    if (kind === 'stream') { ridge(g, HZ, HZ * .75, 3, farB, 1); ridge(g, HZ, HZ * .55, 5, land[0], 1); ridge(g, HZ, HZ * .32, 8, land[1], 1.5); }
+    if (custom) { }
+    else if (kind === 'stream') { ridge(g, HZ, HZ * .75, 3, farB, 1); ridge(g, HZ, HZ * .55, 5, land[0], 1); ridge(g, HZ, HZ * .32, 8, land[1], 1.5); }
     else if (kind === 'lake') { ridge(g, HZ, HZ * .42, 4, farB, 1); ridge(g, HZ, HZ * .24, 6, land[0], 1); }
     else if (kind === 'river') { ridge(g, HZ, HZ * .25, 4, farB, .6); g.fillStyle = land[1]; const r = R(12); for (let x = 0; x < W; x += 7 + r() * 9) { const bh = 6 + r() * 22; if (r() < .7) g.fillRect(x, HZ - bh, 5 + r() * 8, bh); } ridge(g, HZ, 6, 3, land[1], 2); drawBridge(g); }
     else if (kind === 'pond' || kind === 'seapond') { ridge(g, HZ, HZ * .2, 4, farB, .8); trees(g, HZ, land[1], land[2]); g.fillStyle = land[2]; g.fillRect(W * .62, HZ - 26, 70, 24); g.fillStyle = cond.todKey === 'N' ? '#1e252b' : '#8a8279'; g.beginPath(); g.moveTo(W * .62 - 6, HZ - 24); g.lineTo(W * .62 + 35, HZ - 36); g.lineTo(W * .62 + 76, HZ - 24); g.fill(); }
@@ -2294,14 +2780,18 @@ const Scene = (() => {
   function trees(g, base, c1, c2) { const r = R(21); for (let x = -10; x < W + 10; x += 9 + r() * 10) { const th = 14 + r() * 22; g.fillStyle = r() < .5 ? c1 : c2; g.beginPath(); g.ellipse(x, base - th * .6, 8 + r() * 7, th * .6, 0, 0, 7); g.fill(); } }
   function drawBridge(g) { const y = HZ - 18; g.strokeStyle = cond.todKey === 'N' ? 'rgba(30,40,50,1)' : 'rgba(110,116,118,.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(W * .5, y); g.lineTo(W * 1.05, y - 4); g.stroke(); g.lineWidth = 2; for (let i = 0; i < 6; i++) { const x = W * .55 + i * W * .09; g.beginPath(); g.moveTo(x, y - i * .7); g.lineTo(x, HZ + 2); g.stroke(); } if (cond.todKey === 'N') { for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,214,150,.8)'; g.fillRect(W * .52 + i * W * .038, y - 3 - i * .3, 1.4, 1.4); } } }
   function drawBreakwater(g) {
-    const y = HZ + (H - HZ) * .06; const night = cond.todKey === 'N';
-    g.fillStyle = night ? '#1a222c' : '#b7b3aa'; g.beginPath(); g.moveTo(-5, y + 8); g.lineTo(W * .58, y - 1); g.lineTo(W * .58, y + 5); g.lineTo(-5, y + 16); g.fill();
-    g.fillStyle = night ? '#131921' : '#9c978d'; const r = R(5); for (let x = 0; x < W * .58; x += 6) { const yy = lerp(y + 12, y + 3, x / (W * .58)); g.beginPath(); g.moveTo(x, yy); g.lineTo(x + 3, yy - 3 - r() * 2); g.lineTo(x + 7, yy); g.fill(); }
-    const lx = W * .58 - 8, ly = y - 1;
-    g.fillStyle = night ? '#4a2a2a' : '#c4473a'; g.fillRect(lx, ly - 30, 9, 30); g.fillStyle = night ? '#5a5a5a' : '#f2efe8'; for (let i = 0; i < 3; i++) g.fillRect(lx, ly - 30 + i * 10 + 5, 9, 4);
-    g.fillStyle = night ? '#2a2a2a' : '#3a3a3a'; g.fillRect(lx - 1, ly - 35, 11, 5); V.light = [lx + 4.5, ly - 32];
+    const y = HZ + (H - HZ) * .06; const night = cond.todKey === 'N'; const m = SO.bw ? SO.bw[0] : 'L';
+    const seg = (x0, x1, yL, yR, tower, col) => {
+      g.fillStyle = night ? '#1a222c' : '#b7b3aa'; g.beginPath(); g.moveTo(x0, yL + 8); g.lineTo(x1, yR - 1); g.lineTo(x1, yR + 5); g.lineTo(x0, yL + 16); g.fill();
+      g.fillStyle = night ? '#131921' : '#9c978d'; const r = R(5 + (x0 | 0)); for (let x = Math.min(x0, x1); x < Math.max(x0, x1); x += 6) { const yy = lerp(yL + 12, yR + 3, (x - x0) / (x1 - x0)); g.beginPath(); g.moveTo(x, yy); g.lineTo(x + 3, yy - 3 - r() * 2); g.lineTo(x + 7, yy); g.fill(); }
+      if (!tower) return; const lx = x1 + (x1 > x0 ? -8 : -1), ly = yR - 1; const c = col === 'g' ? (night ? '#1e3a28' : '#4f8a5a') : (night ? '#4a2a2a' : '#c4473a');
+      g.fillStyle = c; g.fillRect(lx, ly - 30, 9, 30); g.fillStyle = night ? '#5a5a5a' : '#f2efe8'; for (let i = 0; i < 3; i++) g.fillRect(lx, ly - 30 + i * 10 + 5, 9, 2.4);
+      g.fillStyle = night ? '#2a2a2a' : '#3a3a3a'; g.fillRect(lx - 1, ly - 35, 11, 5); V.light = [lx + 4.5, ly - 32]; V.lightC = col;
+    };
+    if (m === 'R') seg(W + 5, W * .42, y + 4, y - 2, 1, 'r');
+    else if (m === 'LR') { seg(-5, W * .4, y, y - 2, 1, 'g'); seg(W + 5, W * .64, y + 2, y - 3, 1, 'r'); }
+    else seg(-5, W * .58, y, y - 1, 1, 'g');
   }
-
   function proj(dist, xn) { const s = 12 / (Math.max(0, dist) + 12); const y = HZ + (H - HZ) * (.05 + .88 * s); const x = W * (.52 + xn * .42 * (.45 + .55 * s)); return [x, y, .3 + 1.25 * s]; }
   function unproj(x, y) { const k = (y - HZ) / (H - HZ); const s = Math.max(.02, (k - .05) / .88); const dist = Math.max(0, 12 / s - 12); const xn = (x / W - .52) / (.42 * (.45 + .55 * s)); return [dist, xn]; }
   function hotAlpha(h) { return Math.max(0, Math.min(1, h.age / 1.5, h.life / 3)); }
@@ -2390,10 +2880,11 @@ const Scene = (() => {
         if (f > .3) { ctx.strokeStyle = `rgba(0,0,0,${.05 + f * .05})`; ctx.beginPath(); ctx.moveTo(x + len * .2, yy + sc * 2.2); ctx.lineTo(x + len * .9, yy + sc * 2.2); ctx.stroke(); }
       }
     }
-    if (cond.todKey === 'N' && V.light) { const a = (Math.sin(t * 1.2) + 1) / 2; ctx.fillStyle = `rgba(255,220,160,${.15 + .25 * a})`; ctx.fillRect(V.light[0] - 1.5, HZ + 4, 3, (H - HZ) * .2); }
+    if (cond.todKey === 'N' && V.light) { const a = (Math.sin(t * 1.2) + 1) / 2; ctx.fillStyle = V.lightC === 'g' ? `rgba(150,255,170,${.15 + .25 * a})` : `rgba(255,150,130,${.15 + .25 * a})`; ctx.fillRect(V.light[0] - 1.5, HZ + 4, 3, (H - HZ) * .2); }
   }
   function drawForeground() {
     const night = cond.todKey === 'N';
+    if (SO.fg && fgVariant(SO.fg[0])) return;
     if (kind === 'rock') {
       rockShape(-10, H * .76, W * .34, H * .28, 41, night);
       rockShape(W * .64, H * .8, W * .42, H * .24, 57, night);
@@ -2421,6 +2912,40 @@ const Scene = (() => {
     }
   }
 
+  function fgVariant(v) {
+    const night = cond.todKey === 'N'; const r = R(707);
+    if (v === 'tetra') {
+      const pile = (cx, cy, n, sp) => { const rr2 = R(cx | 0); for (let i = 0; i < n; i++) { const x = cx + (rr2() - .5) * sp, y = cy + rr2() * H * .1, sz = 16 + rr2() * 14; const c = night ? ['#1e242a', '#262c32'][i % 2] : ['#b5b2a9', '#a3a097', '#c4c1b8'][i % 3]; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x - sz, y + sz * .4); ctx.lineTo(x - sz * .5, y - sz * .9); ctx.lineTo(x - sz * .1, y - sz * .2); ctx.lineTo(x + sz * .6, y - sz); ctx.lineTo(x + sz, y + sz * .3); ctx.lineTo(x + sz * .2, y + sz * .7); ctx.closePath(); ctx.fill(); ctx.fillStyle = night ? 'rgba(0,0,0,.25)' : 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.moveTo(x - sz * .1, y - sz * .2); ctx.lineTo(x + sz * .6, y - sz); ctx.lineTo(x + sz, y + sz * .3); ctx.lineTo(x + sz * .2, y + sz * .7); ctx.fill(); ctx.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.moveTo(x - sz, y + sz * .4); ctx.lineTo(x - sz * .5, y - sz * .9); ctx.lineTo(x - sz * .1, y - sz * .2); ctx.fill(); } };
+      pile(W * .14, H * .86, 9, W * .3); pile(W * .86, H * .87, 9, W * .3); pile(W * .5, H * .95, 6, W * .5);
+      const ph = (t % 7) / 7; V.front = true; if (ph < .1 && rr() < .5) for (let i = 0; i < 3; i++) spawn(W * (.3 + rr() * .4), H * .86, (rr() - .5) * 40, -60 - rr() * 70, 1 + rr() * 1.6, .8); V.front = false;
+    } else if (v === 'seawall' || v === 'platform') {
+      const top = H * .875; ctx.fillStyle = night ? '#161c22' : '#bdb8ad'; ctx.fillRect(0, top, W, H - top); ctx.fillStyle = night ? '#0f1418' : '#a29d92'; ctx.fillRect(0, top, W, 4); ctx.fillStyle = night ? '#1c232a' : '#d2cdc2'; ctx.fillRect(0, top + 4, W, 2);
+      ctx.strokeStyle = night ? '#2a323a' : (v === 'platform' ? '#5a6a72' : '#8a8478'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, top - 14); ctx.lineTo(W, top - 14); ctx.moveTo(0, top - 7); ctx.lineTo(W, top - 7); ctx.stroke(); for (let x = 10; x < W; x += 34) { ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top - 16); ctx.stroke(); }
+      if (v === 'platform') { for (const x of [W * .18, W * .7]) { ctx.strokeStyle = night ? '#2a323a' : '#4a555c'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top - 70); ctx.lineTo(x + 10, top - 74); ctx.stroke(); if (night) { const gl = ctx.createRadialGradient(x + 10, top - 72, 0, x + 10, top - 72, 70); gl.addColorStop(0, 'rgba(255,230,180,.35)'); gl.addColorStop(1, 'rgba(255,230,180,0)'); ctx.fillStyle = gl; ctx.fillRect(x - 70, top - 140, 160, 160); ctx.fillStyle = '#ffe9b8'; ctx.fillRect(x + 7, top - 73, 7, 3); } } }
+    } else if (v === 'pier') {
+      const top = H * .88; ctx.fillStyle = night ? '#1a1612' : '#9a7a58'; ctx.fillRect(0, top, W, H - top); ctx.strokeStyle = night ? '#120f0c' : '#7a5c40'; ctx.lineWidth = 1; for (let y = top + 6; y < H; y += 7) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); } ctx.fillStyle = night ? '#120f0c' : '#6a4e36'; for (let x = 16; x < W; x += 48) { ctx.fillRect(x, top - 18, 4, 18); } ctx.fillRect(0, top - 18, W, 3);
+    } else if (v === 'reef') {
+      const y0 = H * .86; ctx.fillStyle = night ? '#141a1e' : '#8a8576'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, y0 + 4); for (let x = 0; x <= W; x += 12) ctx.lineTo(x, y0 + Math.sin(x * .05) * 3 + r() * 3); ctx.lineTo(W, H); ctx.fill();
+      ctx.fillStyle = night ? '#0e1316' : '#6e6a5e'; for (let i = 0; i < 9; i++) { const x = r() * W, y = y0 + 12 + r() * (H - y0 - 16); ctx.beginPath(); ctx.ellipse(x, y, 10 + r() * 22, 3 + r() * 4, 0, 0, 7); ctx.fill(); }
+      const wc = water(); ctx.fillStyle = night ? 'rgba(60,80,100,.4)' : wc[1]; for (let i = 0; i < 5; i++) { const x = r() * W, y = y0 + 14 + r() * (H - y0 - 20); ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(x, y, 8 + r() * 14, 2.4 + r() * 2.4, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = night ? 'rgba(220,230,240,.3)' : 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.6; const k = (Math.sin(t * .7) + 1) / 2; ctx.beginPath(); for (let x = 0; x <= W; x += 6) { const y = y0 - 1 + k * 3 + Math.sin(x * .05 + t * 1.6) * 1.5; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    } else if (v === 'coral') {
+      const sh = (x0, y0, w, h, seed) => { const q = R(seed); const pts = []; for (let i = 0; i <= 12; i++) pts.push([x0 + w * i / 12, y0 - q() * h * .4 + Math.pow(Math.abs(i / 12 - .5), 2) * h]); ctx.fillStyle = night ? '#1c2024' : '#a39d8e'; ctx.beginPath(); ctx.moveTo(x0, H + 4); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(x0 + w, H + 4); ctx.fill(); ctx.fillStyle = night ? 'rgba(0,0,0,.3)' : 'rgba(60,55,45,.35)'; for (let i = 0; i < 40; i++) { const x = x0 + q() * w, y = y0 + q() * h; ctx.beginPath(); ctx.arc(x, y, .8 + q() * 2, 0, 7); ctx.fill(); } ctx.strokeStyle = night ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.4)'; ctx.lineWidth = 1; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1] + 1) : ctx.moveTo(p[0], p[1] + 1)); ctx.stroke(); };
+      sh(-10, H * .8, W * .38, H * .22, 3); sh(W * .66, H * .83, W * .4, H * .2, 5);
+    } else if (v === 'gravel' || v === 'black') {
+      const sandY = H * .86; const k = (Math.sin(t * .55) + 1) / 2; ctx.fillStyle = night ? '#141414' : v === 'black' ? '#4a4846' : '#8f8b84'; ctx.fillRect(0, sandY, W, H - sandY);
+      for (let i = 0; i < 160; i++) { const x = r() * W, y = sandY + 6 + r() * (H - sandY); ctx.fillStyle = night ? 'rgba(255,255,255,.04)' : v === 'black' ? ['#5a5754', '#3a3836', '#6a6662'][i % 3] : ['#a8a39a', '#7a766f', '#bdb8ae', '#6a665f'][i % 4]; ctx.beginPath(); ctx.ellipse(x, y, 1.5 + r() * 3.5 * (y - sandY) / (H - sandY) + 1, 1 + r() * 2, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = night ? 'rgba(80,90,100,.25)' : 'rgba(60,70,75,.25)'; ctx.beginPath(); ctx.moveTo(0, sandY); for (let x = 0; x <= W; x += 8) ctx.lineTo(x, sandY + 5 + k * 9 + Math.sin(x * .03 + t) * 2); ctx.lineTo(W, sandY); ctx.fill();
+      ctx.strokeStyle = night ? 'rgba(220,230,240,.35)' : 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= W; x += 6) { const y = sandY - 2 + k * 11 + Math.sin(x * .04 + t * 1.3) * 2.5; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    } else if (v === 'basalt') {
+      const y0 = H * .865; ctx.fillStyle = night ? '#0e1114' : '#3e3f40'; ctx.fillRect(0, y0 + 4, W, H - y0);
+      for (let row = 0; row < 3; row++) { const yy = y0 + row * 18; for (let x = -10 + (row % 2) * 12; x < W + 20; x += 24) { const dy = (r() - .5) * 5, w2 = 11 + r() * 2; const top = night ? '#1c2024' : ['#6a6b6c', '#5e5f60', '#757677'][Math.floor(r() * 3)]; ctx.fillStyle = night ? '#0a0c0e' : '#2c2d2e'; ctx.fillRect(x - w2, yy + dy, w2 * 2, 22); ctx.fillStyle = top; ctx.beginPath(); ctx.moveTo(x - w2, yy + dy); ctx.lineTo(x - w2 * .5, yy + dy - 5); ctx.lineTo(x + w2 * .5, yy + dy - 5); ctx.lineTo(x + w2, yy + dy); ctx.lineTo(x + w2 * .5, yy + dy + 5); ctx.lineTo(x - w2 * .5, yy + dy + 5); ctx.closePath(); ctx.fill(); ctx.strokeStyle = night ? 'rgba(0,0,0,.4)' : 'rgba(30,30,30,.35)'; ctx.lineWidth = .8; ctx.stroke(); } }
+      ctx.strokeStyle = night ? 'rgba(220,230,240,.3)' : 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); for (let x = 0; x <= W; x += 6) { const y = y0 - 6 + Math.sin(x * .05 + t * 1.6) * 1.5 + (Math.sin(t * .7) + 1); x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+    } else if (v === 'grass') {
+      const y0 = H * .9; ctx.fillStyle = night ? '#0e140f' : '#6f8a58'; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, y0); for (let x = 0; x <= W; x += 10) ctx.lineTo(x, y0 + Math.sin(x * .03) * 2); ctx.lineTo(W, H); ctx.fill(); ctx.strokeStyle = night ? '#18221a' : '#86a06a'; ctx.lineWidth = 1; for (let i = 0; i < 70; i++) { const x = r() * W, hh = 6 + r() * 14; ctx.beginPath(); ctx.moveTo(x, y0 + 2); ctx.quadraticCurveTo(x + Math.sin(t + i) * 2, y0 - hh * .5, x + Math.sin(t * .8 + i) * 4, y0 - hh); ctx.stroke(); }
+    } else return false;
+    return true;
+  }
   function rockShape(x0, y0, w, h, seed, night) {
     const r = R(seed); const pts = []; const n = 9;
     for (let i = 0; i <= n; i++) pts.push([x0 + w * i / n, y0 + (i === 0 || i === n ? h * .25 : 0) - r() * h * .35 + Math.pow(Math.abs(i / n - .45), 2) * h * .9]);
@@ -2512,6 +3037,7 @@ const Scene = (() => {
     return len;
   }
   const FG_TOP = { port: .865, boat: .83, offshore: .83, deep: .83, beach: .85, lake: .89, pond: .89, seapond: .89, river: .89, estuary: .89 };
+  const FGV_TOP = { tetra: .82, seawall: .86, platform: .86, pier: .87, reef: .85, gravel: .85, black: .85, basalt: .84, grass: .89 };
   function streamStones(pass, oy) {
     if (kind !== 'stream') return; const night = cond.todKey === 'N';
     const r = R(77); for (let i = 0; i < 6; i++) { const x = r() * W, y = HZ + (H - HZ) * (.25 + r() * .7), s = (.4 + (y - HZ) / (H - HZ)) * (10 + r() * 14); if ((pass === 0) !== (y < oy)) continue; ctx.fillStyle = night ? '#141a17' : '#7d7a70'; ctx.beginPath(); ctx.ellipse(x, y, s * 1.6, s * .7, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(x - s * .3, y - s * .35, s * .7, s * .2, 0, 0, 7); ctx.fill(); ctx.strokeStyle = `rgba(255,255,255,${night ? .15 : .55})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x - s * 1.6, y + 1); ctx.quadraticCurveTo(x, y + 3 + Math.sin(t * 6 + i) * 1.5, x + s * 1.9, y + 1); ctx.stroke(); }
@@ -2526,6 +3052,7 @@ const Scene = (() => {
     ctx.save(); ctx.translate(W / 2 + shx, H / 2 + shy); ctx.rotate(rock); ctx.translate(-W / 2, -H / 2 + Math.sin(t * .8 + 1) * (rock ? 3 : 0)); const pad = amp > .5 ? 1.03 : 1; if (pad > 1) { ctx.translate(W / 2, H / 2); ctx.scale(pad, pad); ctx.translate(-W / 2, -H / 2); }
     if (rock) ctx.drawImage(bg, -14, -8, W + 28, H + 16); else ctx.drawImage(bg, 0, 0, W, H);
     drawWater();
+    ctx.drawImage(mid, 0, 0, W, H);
     if (F && F.lamp) drawLamp();
     ambient(dt);
     const night = cond.todKey === 'N';
@@ -2543,7 +3070,7 @@ const Scene = (() => {
       V.dirT -= dt; const wander = Math.sin(t * .7) * .45 + Math.sin(t * 1.9) * .18;
       const target = V.dirT > 0 ? V.dirX : wander + (F.surge > 0 ? Math.sin(t * 6) * .4 : 0);
       V.xn = lerp(V.xn, Math.max(-1.1, Math.min(1.1, target)), dt * (F.surge > 0 ? 3 : 1.4));
-      let [x, y, s] = proj(Math.max(0, F.dist), V.xn); if (FG_TOP[kind]) y = Math.min(y, H * FG_TOP[kind] - 6 * s); V.ex = x; V.ey = y; V.es = s; oy = y;
+      let [x, y, s] = proj(Math.max(0, F.dist), V.xn); { const ft = SO.fg ? FGV_TOP[SO.fg[0]] : FG_TOP[kind]; if (ft) y = Math.min(y, H * ft - 6 * s); } V.ex = x; V.ey = y; V.es = s; oy = y;
     } else if (fl) oy = fl.y;
     streamStones(0, oy);
     drawHot(F);
@@ -2596,7 +3123,7 @@ const Scene = (() => {
     if (V.st === 'lost' && V.snap) { V.lt += dt; const k = Math.min(1, V.lt / .7); tip = [tip[0] + Math.sin(V.lt * 30) * 12 * (1 - k), tip[1] - 20 * (1 - k)]; deferSnap = k; if (k >= 1) { V.st = 'idle'; V.snap = null; V.fl = null; } }
     drawParts(dt, 0);
     streamStones(1, oy);
-    if (kind === 'port') drawBreakwater(ctx);
+    if (kind === 'port' && !(SO.bw && SO.bw[0] === 'none')) drawBreakwater(ctx);
     if (deferJump && V.fishImg) { const { jx, jy, uu, s2, jh, j } = deferJump; const fw = Math.min(160, (50 + Math.pow(V.fishW, .4) * 32)) * s2; const fh = fw / 2; const vx = 30 * s2, vy = -Math.cos(uu * Math.PI) * Math.PI * jh; const ang = Math.atan2(-vy, -vx) + Math.sin(j.t * 30) * .12; fishAt(V.fishImg, jx, jy, ang, fw, fh, 1, Math.cos(ang) < 0 ? -1 : 1); for (let i = 0; i < 3; i++) spawn(jx + Math.cos(ang) * fw * .5 + (rr() - .5) * fw * .3, jy + Math.sin(ang) * fw * .5, (rr() - .5) * 40, 10 + rr() * 30, .9 * s2, .5); }
     drawForeground();
     for (const [b, sag, T] of lines) drawLine(tip, b, sag, T);
@@ -4012,7 +4539,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 1.7</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 1.8</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
