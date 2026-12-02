@@ -144,7 +144,11 @@ p{margin:8px 0}
 .ver{margin-top:30px}
 .cue{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) scale(.9);background:rgba(29,28,26,.86);color:#f7f5f0;font-size:20px;font-weight:600;letter-spacing:.04em;padding:10px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;white-space:nowrap}
 .cue.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.cue{max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.cue{white-space:normal;width:max-content;max-width:calc(100vw - 40px);text-align:center;line-height:1.35;border-radius:26px}
+.cue .c1,.cue .c2{display:block;color:inherit}
+.cue .c1{font-size:inherit;font-weight:inherit}
+.cue .c2{font-size:15px;font-weight:500;letter-spacing:.02em;opacity:.9;margin-top:3px}
+.cue.big .c2{font-size:17px}
 .cue.go{background:rgba(31,78,107,.92)}.cue.warn{background:rgba(166,70,47,.92)}.cue.big{background:rgba(29,28,26,.92);font-size:26px;padding:12px 28px}
 .cue.on.warn,.cue.on.big{animation:cuehit .32s ease-out}
 @keyframes cuehit{0%{transform:translate(-50%,-50%) scale(1.25)}60%{transform:translate(-50%,-50%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1)}}
@@ -4838,7 +4842,7 @@ const App = (() => {
   function autoBait() {
     if (!F) return; const info = baitInfo(F.spot, F.c); if (!info.length) return;
     const cur = info.find(i => i.g.id === S.eq.bait); const top = info[0];
-    if (!cur || cur.left <= 0 || (!cur.tg.length && cur.match < .2 && top.match >= .4)) { if (top.hit < .01 || top.g.id === S.eq.bait) return; S.eq.bait = top.g.id; save(); fishSub(); setTimeout(() => { if (F && F.st === 'idle') cue('換成這裡適合的餌：' + shortName(top.g).replace(/（.*?）/g, ''), 'go', 2.4); }, 1700); }
+    if (!cur || cur.left <= 0 || (!cur.tg.length && cur.match < .2 && top.match >= .4)) { if (top.hit < .01 || top.g.id === S.eq.bait) return; S.eq.bait = top.g.id; save(); fishSub(); setTimeout(() => { if (F && F.st === 'idle') cue('換成這裡適合的餌\n' + shortName(top.g), 'go', 2.4); }, 1700); }
   }
   function quickBait(id) { if (!F || !['idle', 'idle2'].includes(F.st)) return toast('收線後再換餌'); S.eq.bait = id; save(); fishSub(); toast('換成 ' + GEARMAP[id].name); }
   const sndKind = s => s.type === 'stream' || s.type === 'river' ? 'stream' : ['lake', 'pond', 'shrimp'].includes(s.type) ? 'calm' : 'sea';
@@ -4853,7 +4857,7 @@ const App = (() => {
   }
   const tierDots = t => '<span class="tier">' + [1, 2, 3].map(i => `<i class="${i <= t ? 'on' : ''}"></i>`).join('') + '</span>';
   const stars = n => '<span class="stars">' + [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('') + '</span>';
-  function cue(text, kind, dur) { const el = $('#cue'); if (!el) return; el.textContent = text; el.className = 'cue on ' + (kind || ''); clearTimeout(cue._t); cue._t = setTimeout(() => { el.className = 'cue'; }, (dur || 1.3) * 1000); }
+  function cue(text, kind, dur) { const el = $('#cue'); if (!el) return; const [l1, l2] = String(text).split('\n'); el.textContent = ''; const s1 = document.createElement('span'); s1.className = 'c1'; s1.textContent = l1; el.appendChild(s1); if (l2) { const s2 = document.createElement('span'); s2.className = 'c2'; s2.textContent = l2; el.appendChild(s2); } el.className = 'cue on ' + (kind || ''); clearTimeout(cue._t); cue._t = setTimeout(() => { el.className = 'cue'; }, (dur || 1.3) * 1000); }
   function initScene() {
     const cv = $('#scene'); if (!cv) return;
     const s = SPOTMAP[view.p.id]; const c = Engine.cond(S.settings);
@@ -4863,7 +4867,7 @@ const App = (() => {
     for (let i = 0; i < hotTarget(); i++) spawnHot(true);
     fxUpdate();
     autoBait(); fishSub();
-    { const lgs = Legend.forSpot(s).filter(l => (S.g.clue[l.id] || S.g.leg[l.id]) && Legend.envOk(l, s, c)); if (lgs.length) setTimeout(() => { if (F && F.st === 'idle') cue('今天的條件和「' + lgs[0].nick + '」的傳說吻合', 'big', 2.6); }, 3400); }
+    { const lgs = Legend.forSpot(s).filter(l => (S.g.clue[l.id] || S.g.leg[l.id]) && Legend.envOk(l, s, c)); if (lgs.length) setTimeout(() => { if (F && F.st === 'idle') cue('今天的條件吻合\n「' + lgs[0].nick + '」的傳說', 'big', 2.6); }, 3400); }
     if ((S.tip || 0) < 2) setTimeout(() => { if (F && F.st === 'idle') cue('往下拉瞄準魚訊', 'go', 2.2); }, 900);
     if (S.settings.sound) Snd.enable(true, sndKind(s), c.todKey === 'N');
     let last = performance.now();
@@ -4988,8 +4992,8 @@ const App = (() => {
     const leg = hit ? Legend.roll(S, s, c, e.bait, r) : null;
     F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: Math.min(.55, .3 * q + (aim.perfect ? .15 : 0) + .03 * sk('eye')), leg };
     { const nm = hk ? Engine.HOT[hk.k].n : ''; const mx = (1 + 1.5 * q) * rareK; let txt = '', kind = '';
-      if (q > .25 && hk) { txt = (q > .7 ? '正中' + nm : '靠近' + nm) + (aim.perfect ? '・完美拋投' : '') + '　稀有魚 ×' + mx.toFixed(1); kind = q > .7 || aim.perfect ? 'go' : ''; }
-      else if (aim.perfect) { txt = '完美拋投・咬口更快' + (rareK > 1.01 ? '　稀有魚 ×' + rareK.toFixed(2) : ''); kind = 'go'; }
+      if (q > .25 && hk) { txt = (q > .7 ? '正中' + nm : '靠近' + nm) + (aim.perfect ? '・完美拋投' : '') + '\n稀有魚 ×' + mx.toFixed(1); kind = q > .7 || aim.perfect ? 'go' : ''; }
+      else if (aim.perfect) { txt = '完美拋投・咬口更快' + (rareK > 1.01 ? '\n稀有魚 ×' + rareK.toFixed(2) : ''); kind = 'go'; }
       else if (aim.aimed && F.hot.length) txt = aim.good ? '落在一般水域' : '偏掉了・一般水域';
       if (txt) setTimeout(() => { if (F && F.st === 'wait') cue(txt, kind, 1.7); }, 780); }
     F.timer = 0; F.phase = 'wait';
@@ -5549,7 +5553,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.2</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.2.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -5722,7 +5726,7 @@ const App = (() => {
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
   }
-  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
+  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _cue: (t, k, d) => cue(t, k, d), _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
 })();
 </script>
 <script>App.init();</script>
