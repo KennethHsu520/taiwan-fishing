@@ -1525,7 +1525,7 @@ const TOOLS = [
   { id: 't15', name: '浮標', lv: [{ name: '夜光浮標', price: 1600, note: '咬口看得更清楚，提竿時間 +12%' }, { name: '電子浮標', price: 5800, note: '亮燈閃爍，提竿時間 +22%，夜釣再 +10%' }, { name: 'Kizakura 阿波浮標組', price: 16000, note: '磯釣名牌浮標，提竿時間 +30%' }] },
   { id: 't16', name: '遠投裝備', lv: [{ name: '遠投天秤鉛', price: 2400, note: '最遠拋投距離 +10%' }, { name: 'PE 力線（Shock Leader）', price: 7800, note: '用力甩也不會斷，拋投距離 +20%' }, { name: '遠投專用導環竿套組', price: 26000, note: '拋投距離 +30%' }] },
   { id: 't17', name: '集魚添加劑', lv: [{ name: '蝦精集魚劑', price: 2800, note: '等待時間 -10%' }, { name: '魚油集魚劑', price: 9800, note: '等待時間 -18%' }, { name: '胺基酸集魚劑', price: 28000, note: '等待時間 -25%' }] },
-  { id: 't18', name: '潮汐與漁況', lv: [{ name: '潮汐表', price: 3200, note: '抓準漲退潮，稀有魚機率 +10%' }, { name: '漁況 App 年費', price: 12000, note: '看得到水溫和潮流，稀有魚 +18%' }, { name: '衛星水溫圖', price: 42000, note: '黑潮、潮界線一清二楚，稀有魚 +25%' }] },
+  { id: 't18', name: '潮汐與漁況', lv: [{ name: '潮汐表', price: 3200, note: '抓準漲退潮，稀有以上的魚 +10%' }, { name: '漁況 App 年費', price: 12000, note: '看得到水溫和潮流，稀有以上的魚 +18%' }, { name: '衛星水溫圖', price: 42000, note: '黑潮、潮界線一清二楚，稀有以上的魚 +25%' }] },
   { id: 't19', name: '雨衣', lv: [{ name: '輕便釣魚雨衣', price: 2200, note: '下雨天照樣釣，雨天咬口 +15%' }, { name: 'Gore-Tex 釣魚雨衣', price: 16800, note: '雨天、陰天咬口 +20%' }] },
   { id: 't20', name: '魚夾', lv: [{ name: '控魚夾', price: 1800, note: '放流不傷魚，放流聲望 ×1.3' }, { name: 'Boga Grip 魚秤夾', price: 9800, note: '放流聲望 ×1.6' }] },
   { id: 't21', name: '撒餌杓', lv: [{ name: '磯釣撒餌杓', price: 2600, note: '誘餌撒得準，每包多 4 次' }, { name: '船釣撒餌籠', price: 9800, note: '每包多 8 次' }] }
@@ -4792,16 +4792,26 @@ const App = (() => {
   function buyTool(id) { const t = TOOLMAP[id]; if (!t) return; const lv = tlv(id); if (lv >= t.lv.length) return toast('已經是最高等級'); const pr = Math.round(t.lv[lv].price * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; S.tl[id] = lv + 1; save(); toast((lv ? '升級為 ' : '已購買 ') + t.lv[lv].name); if (gearSheet.ctx && $('#sheet.on')) { const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); } else render(); }
   function fishSub() { const el = $('#sub'); if (el) el.textContent = (GEARMAP[S.eq.bait] ? GEARMAP[S.eq.bait].name : '沒有餌') + (S.eq.bait && !LURE_SET.has(S.eq.bait) ? '・剩 ' + (S.baits[S.eq.bait] || 0) : ''); const br = $('#baitrow'); if (br) { const sl = br.scrollLeft; br.innerHTML = baitChips(); br.scrollLeft = sl; } }
   const shortName = g => g.name.replace(/^[A-Za-z-]+ /, '');
+  function odds(s, c, bait, o) {
+    o = o || {}; const rod = GEARMAP[S.eq.rod]; const here = !!(F && F.spot === s);
+    const lampOn = here ? !!F.lamp : c.todKey === 'N' && tlv('t3') > 0, lampLv = lampOn ? (here ? F.lampLv : Math.min(3, tlv('t3'))) : 0;
+    const q = o.q || 0, hk = o.hk || null;
+    const rk = (o.perfect ? 1.25 : 1) * (!FRESH.has(s.hab[0]) ? [1, 1.1, 1.18, 1.25][tlv('t18')] : 1) * (Prog.boatLv(S) >= 4 && ['offshore', 'deep'].includes(s.type) ? 1.15 : 1);
+    const suit = rod ? (Engine.rodSuits(rod, s) ? 1 : .3) : 1;
+    const pl = Engine.pool(s, c, bait).map(x => ({ ...x, w: x.w * suit * (rod ? Engine.deepPenalty(x.sp, rod) : 1) * Engine.hotMul(x.sp, hk && hk.k, q) * (lampOn && x.sp.time.includes('N') && x.sp.rar >= 2 ? [1, 1.3, 1.4, 1.5][lampLv] : 1) * (x.sp.rar >= 3 ? rk : 1) }));
+    const tot = pl.reduce((a, x) => a + x.w, 0);
+    const wx = Events.weather(s.reg).k;
+    const noneW = Engine.NONE_W * (1 - .5 * q) * (o.chum ? .45 : 1) * (lampOn ? LAMP[lampLv] : 1) * [1, .88, .75, .66, .6][tlv('t11')] * (o.perfect ? .8 : 1) * (wx === 'rain' ? [1, .87, .83][tlv('t19')] : wx === 'cloud' && tlv('t19') >= 2 ? .9 : 1);
+    return { pl, tot, noneW, lf: LURE_SET.has(bait) ? .95 : 1 };
+  }
+  function oddsAt(O, k) { let a = 0; for (const x of O.pl) if (x.sp.rar >= k && !x.sp.prot && x.sp.grp !== 'junk') a += x.w; return a / (O.tot + O.noneW) * O.lf; }
+  const rarUp = k => k >= 5 ? RAR[5] : k > 1 ? RAR[k] + '以上' : '上魚';
+  function oddsLine(s, c, bait, O) { const B = odds(s, c, bait); let k = 3; while (k > 1 && oddsAt(B, k) < .005) k--; const b = oddsAt(B, k), n = oddsAt(O, k); return n > b * 1.04 && n - b >= .001 ? rarUp(k) + ' ' + pct(b) + ' → ' + pct(n) : ''; }
   function baitInfo(s, c, pool) {
-    const rod = GEARMAP[S.eq.rod]; const suit = rod ? (Engine.rodSuits(rod, s) ? 1 : .3) : 1;
-    const lampOn = !!(F && F.spot === s && F.lamp), lampLv = lampOn ? F.lampLv : 0;
-    const noneW = Engine.NONE_W * (lampOn ? LAMP[lampLv] : 1) * [1, .88, .75, .66, .6][tlv('t11')];
     const cands = new Set(Engine.candidates(s).map(x => x.id));
     return (pool || ownedOf('bait')).map(g => {
-      const raw = Engine.pool(s, c, g.id); let tot = 0, mw = 0; const by = [0, 0, 0, 0, 0, 0], real = [0, 0, 0, 0, 0, 0], ps = new Map();
-      for (const x of raw) { x.w2 = x.w * suit * (rod ? Engine.deepPenalty(x.sp, rod) : 1) * (lampOn && x.sp.time.includes('N') && x.sp.rar >= 2 ? [1, 1.3, 1.4, 1.5][lampLv] : 1); tot += x.w2; }
-      const all = tot + noneW;
-      for (const x of raw) { if (x.sp.prot || x.sp.grp === 'junk') continue; const p = x.w2 / all; by[x.sp.rar] += p; ps.set(x.sp.id, p); const likes = Engine.baitMul(x.sp, g.id) >= .4; if (likes) mw += x.w2; if (p >= .0005 && likes) real[x.sp.rar] = 1; }
+      const O = odds(s, c, g.id); const tot = O.tot, all = tot + O.noneW; let mw = 0; const by = [0, 0, 0, 0, 0, 0], real = [0, 0, 0, 0, 0, 0], ps = new Map();
+      for (const x of O.pl) { if (x.sp.prot || x.sp.grp === 'junk') continue; const p = x.w / all * O.lf; by[x.sp.rar] += p; ps.set(x.sp.id, p); const likes = Engine.baitMul(x.sp, g.id) >= .4; if (likes) mw += x.w; if (p >= .0005 && likes) real[x.sp.rar] = 1; }
       const hit = by.reduce((a, v) => a + v, 0), match = tot > 0 ? mw / tot : 0;
       const ks = [1, 2, 3, 4, 5].filter(k => by[k] >= .002 || (real[k] && by[k] >= .0005));
       const score = by.reduce((a, v, k) => a + v * [0, 1, 1.7, 3, 5, 8][k], 0) * (.3 + .7 * match);
@@ -4816,7 +4826,7 @@ const App = (() => {
     if (!F) return '';
     const info = baitInfo(F.spot, F.c); const cur = info.find(i => i.g.id === S.eq.bait); const T = baitTier(info);
     let list = info.filter(i => i.hit >= .01).slice(0, 8); if (cur && !list.includes(cur)) list = [cur, ...list.slice(0, 7)];
-    return `<button class="chip bsel" data-act="bsheet">選餌</button>` + list.map(i => `<button class="chip bc ${S.eq.bait === i.g.id ? 'on' : ''}" data-act="qb:${i.g.id}"><b>${esc(shortName(i.g))}</b><span>${T > 1 ? RAR[T] + '以上 ' + pct(upTo(i, T)) : '上魚 ' + pct(i.hit)}</span></button>`).join('') + '<button class="chip" data-act="gear">換裝</button>';
+    return `<button class="chip bsel" data-act="bsheet">選餌</button>` + list.map(i => `<button class="chip bc ${S.eq.bait === i.g.id ? 'on' : ''}" data-act="qb:${i.g.id}"><b>${esc(shortName(i.g))}</b><span>${rarUp(T) + ' ' + pct(upTo(i, T))}</span></button>`).join('') + '<button class="chip" data-act="gear">換裝</button>';
   }
   function baitSheet() {
     if (!F) return; const s = F.spot, c = F.c; const info = baitInfo(s, c);
@@ -4976,12 +4986,9 @@ const App = (() => {
     const r = Engine.rng(++S.seedc * 2654435761);
     if (!aim) { const minD = rod.hand ? 2 : 4; aim = { dist: minD + (reachOf(rod) * .75 - minD) * (.25 + .75 * r()), xn: (r() - .5) * 1.1 }; }
     let hk = null, q = 0; for (const h of F.hot) { const v = hotQ(h, aim.dist, aim.xn); if (v > q) { q = v; hk = h; } }
-    const rareK = (aim.perfect ? 1.25 : 1) * (F.seaW ? [1, 1.1, 1.18, 1.25][tlv('t18')] : 1) * (Prog.boatLv(S) >= 4 && ['offshore', 'deep'].includes(s.type) ? 1.15 : 1);
-    const pl = Engine.pool(s, c, e.bait).map(x => ({ ...x, w: x.w * (Engine.rodSuits(rod, s) ? 1 : .3) * Engine.deepPenalty(x.sp, rod) * Engine.hotMul(x.sp, hk && hk.k, q) * (F.lamp && x.sp.time.includes('N') && x.sp.rar >= 2 ? [1, 1.3, 1.4, 1.5][F.lampLv] : 1) * (x.sp.rar >= 3 ? rareK : 1) }));
-    const tot = pl.reduce((a, x) => a + x.w, 0);
-    const chumOn = F.chum > 0; if (chumOn) F.chum--;
-    const wx = Events.weather(s.reg).k; const pf = aim.perfect ? 1 : 0;
-    const noneW = Engine.NONE_W * (1 - .5 * q) * (chumOn ? .45 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .88, .75, .66, .6][tlv('t11')] * (pf ? .8 : 1) * (wx === 'rain' ? [1, .87, .83][tlv('t19')] : wx === 'cloud' && tlv('t19') >= 2 ? .9 : 1);
+    const chumOn = F.chum > 0; const pf = aim.perfect ? 1 : 0;
+    const O = odds(s, c, e.bait, { hk, q, perfect: pf, chum: chumOn }); const pl = O.pl, tot = O.tot, noneW = O.noneW;
+    if (chumOn) F.chum--;
     F.st = 'wait'; F.fish = null; F.lure = lure;
     F.castDist = aim.dist;
     Scene.ev('cast', { dist: aim.dist, xn: aim.xn, lure, aimed: !!aim.aimed }); Snd.cast();
@@ -4991,9 +4998,9 @@ const App = (() => {
     const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1);
     const leg = hit ? Legend.roll(S, s, c, e.bait, r) : null;
     F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: Math.min(.55, .3 * q + (aim.perfect ? .15 : 0) + .03 * sk('eye')), leg };
-    { const nm = hk ? Engine.HOT[hk.k].n : ''; const mx = (1 + 1.5 * q) * rareK; let txt = '', kind = '';
-      if (q > .25 && hk) { txt = (q > .7 ? '正中' + nm : '靠近' + nm) + (aim.perfect ? '・完美拋投' : '') + '\n稀有魚 ×' + mx.toFixed(1); kind = q > .7 || aim.perfect ? 'go' : ''; }
-      else if (aim.perfect) { txt = '完美拋投・咬口更快' + (rareK > 1.01 ? '\n稀有魚 ×' + rareK.toFixed(2) : ''); kind = 'go'; }
+    { const nm = hk ? Engine.HOT[hk.k].n : ''; let txt = '', kind = ''; const ol = (q > .25 && hk) || aim.perfect ? oddsLine(s, c, e.bait, O) : ''; F.oddsTxt = ol;
+      if (q > .25 && hk) { txt = (q > .7 ? '正中' + nm : '靠近' + nm) + (aim.perfect ? '・完美拋投' : '') + (ol ? '\n' + ol : ''); kind = q > .7 || aim.perfect ? 'go' : ''; }
+      else if (aim.perfect) { txt = '完美拋投・咬口更快' + (ol ? '\n' + ol : ''); kind = 'go'; }
       else if (aim.aimed && F.hot.length) txt = aim.good ? '落在一般水域' : '偏掉了・一般水域';
       if (txt) setTimeout(() => { if (F && F.st === 'wait') cue(txt, kind, 1.7); }, 780); }
     F.timer = 0; F.phase = 'wait';
@@ -5553,7 +5560,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.2.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.2.2</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -5726,7 +5733,7 @@ const App = (() => {
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
   }
-  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _cue: (t, k, d) => cue(t, k, d), _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
+  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _cue: (t, k, d) => cue(t, k, d), _cast: a => cast(a), _odds: (b, o) => F ? odds(F.spot, F.c, b, o) : null, _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
 })();
 </script>
 <script>App.init();</script>
