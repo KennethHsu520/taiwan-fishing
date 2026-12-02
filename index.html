@@ -144,6 +144,7 @@ p{margin:8px 0}
 .ver{margin-top:30px}
 .cue{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) scale(.9);background:rgba(29,28,26,.86);color:#f7f5f0;font-size:20px;font-weight:600;letter-spacing:.04em;padding:10px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;white-space:nowrap}
 .cue.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cue{max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 .cue.go{background:rgba(31,78,107,.92)}.cue.warn{background:rgba(166,70,47,.92)}.cue.big{background:rgba(29,28,26,.92);font-size:26px;padding:12px 28px}
 .cue.on.warn,.cue.on.big{animation:cuehit .32s ease-out}
 @keyframes cuehit{0%{transform:translate(-50%,-50%) scale(1.25)}60%{transform:translate(-50%,-50%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1)}}
@@ -360,6 +361,50 @@ main.enter{animation:vin .34s var(--ease) both}
 .cell .ck{position:absolute;top:8px;right:8px;width:15px;height:15px;border-radius:50%;background:var(--acc)}
 .cell .ck::after{content:'';position:absolute;left:5px;top:2.5px;width:3.5px;height:6.5px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 .sgrid{margin-top:10px}
+
+.baitrow .chip.bc{display:inline-flex;align-items:baseline;gap:6px}
+.baitrow .chip.bc b{font-weight:500}
+.baitrow .chip.bc span{font-size:11px;opacity:.62}
+.baitrow .chip.bsel{border-style:dashed}
+.gls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.gl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;background:var(--paper);color:var(--ink);min-width:0}
+.gl b{font-size:14px;font-weight:600;line-height:1.3;word-break:break-all}
+.gl .small{color:var(--acc)}
+.btabs{border-top:1px solid var(--line);margin-top:4px}
+.btab{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--nc,5),46px);align-items:center;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.btab.bh{padding:8px 0;font-size:11px;color:var(--mute)}
+.btab .bn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-width:0}
+.btab .bn b{font-weight:500;font-size:14px;line-height:1.3}
+.btab .bn i{font-style:normal}
+.btab span.top{color:var(--acc);font-weight:600}
+.btab.cur{background:rgba(0,0,0,.03)}
+.btab.dim>span:not(.bn){opacity:.45}
+.list.tgl li{cursor:default;gap:10px}
+.list.tgl .tgb{display:flex;flex-direction:column;gap:6px;flex:none}
+.list.tgl .tgb .btn{white-space:nowrap;min-width:86px}
+.list.tgl li>div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.list.tgl .rar{font-size:11px;font-weight:400}
+.row-between select[data-act="fs"]{margin:0 auto 0 8px;max-width:52%;text-overflow:ellipsis}
+
+.aqtools{flex-wrap:nowrap}
+.aqtools .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
+.aqfb{display:flex;gap:6px;justify-content:flex-end}
+.eqall{border-top:1px solid var(--line);padding:14px 0 12px}
+.eah{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.eag{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.eqc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:13px;text-align:left;min-width:0}
+.eqc:disabled{opacity:1;color:var(--ink)}
+.eqc:disabled .xs{color:var(--mute)}
+.eqc .lvd{margin:0}
+.eqall .sm2{margin-top:10px}
+.btn.wide{width:100%}
+
+.aql li .sm,.aql li .sb2 .sm{white-space:nowrap;flex:none}
+.aql li>div:first-child{min-width:0}
+.cmp{display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cmp>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.cmp b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp>i{font-style:normal;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <script>window.__APP_BUILD=true;if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script><div id="app"></div><div id="sheet"></div><div id="toast"></div>
@@ -2950,18 +2995,31 @@ const Engine = (() => {
     const primR = GEAR.rod.filter(g => g.suits.includes(prim) && !g.shrimp === (prim !== 'Q'));
     const suitR = GEAR.rod.filter(g => rodSuits(g, spot));
     let rodPool = primR.filter(g => !owned || isOwn(g)).length ? primR : suitR.filter(g => !owned || isOwn(g)).length ? suitR : GEAR.rod;
-    const rod = pick(rodPool, g => g.power >= needR, g => g.power >= needR * .7) || pick(GEAR.rod, g => g.power >= needR, g => true);
+    const strong = owned;
+    let rod = strong ? rodPool.filter(isOwn).sort((a, b) => b.power - a.power || (b.sens || 0) - (a.sens || 0) || b.reach - a.reach)[0] || null : null;
+    if (!rod) rod = pick(rodPool, g => g.power >= needR, g => g.power >= needR * .7) || pick(GEAR.rod, g => g.power >= needR, g => true);
     if (!rod) return null;
     const lk = g => g.kg * (KNOT[g.mat] || .9);
     const lcap = rod.hand ? rod.power * 1.4 : rod.power * 1.8;
     const lineList = GEAR.line.filter(g => (isOwn(g) || g.brand !== '台製') && (!rod.hand || g.mat !== 'pe') && (prim !== 'D' || g.mat === 'pe') && lk(g) <= Math.max(lcap * 2.2, minK * 1.5));
     const reelList = GEAR.reel.filter(g => reelFits(rod, g, spot));
-    const reel = rod.hand ? null : pick(reelList, g => g.drag >= Math.min(Math.max(need * 1.5, minK * .25), rod.power), g => g.drag >= Math.min(need, rod.power) * .7);
-    const lineL = owned && !lineList.some(isOwn) ? GEAR.line.filter(g => isOwn(g) && (!rod.hand || g.mat !== 'pe')) : lineList;
-    const line = pick(lineL.length ? lineL : GEAR.line, g => lk(g) >= Math.min(Math.max(need * 2.4, minK), lcap), g => lk(g) >= Math.min(Math.max(need * 1.6, minK * .7), lcap));
-    const hook = LURE_SET.has(best.bait) ? null : pick(GEAR.hook.filter(g => prim === 'Q' ? g.id === 'h9' : g.id !== 'h9'), g => typW >= g.lo && typW <= g.hi, g => typW <= g.hi * 1.5);
+    let reel = null;
+    if (!rod.hand) { const byDrag = (a, b) => b.drag - a.drag || (b.smooth || 0) - (a.smooth || 0) || (b.spd || 0) - (a.spd || 0); if (strong) reel = reelList.filter(isOwn).sort(byDrag)[0] || null; if (!reel) reel = pick(reelList, g => g.drag >= Math.min(Math.max(need * 1.5, minK * .25), rod.power), g => g.drag >= Math.min(need, rod.power) * .7); if (!reel && strong) reel = GEAR.reel.filter(g => isOwn(g) && (g.type !== 'elec' || BOAT_TYPES.includes(spot.type))).sort(byDrag)[0] || null; }
+    let line = strong ? GEAR.line.filter(g => isOwn(g) && (!rod.hand || g.mat !== 'pe') && (prim !== 'D' || g.mat === 'pe')).sort((a, b) => lk(b) - lk(a) || (b.mat === 'pe') - (a.mat === 'pe'))[0] || null : null;
+    if (!line) { const lineL = owned && !lineList.some(isOwn) ? GEAR.line.filter(g => isOwn(g) && (!rod.hand || g.mat !== 'pe')) : lineList; line = pick(lineL.length ? lineL : GEAR.line, g => lk(g) >= Math.min(Math.max(need * 2.4, minK), lcap), g => lk(g) >= Math.min(Math.max(need * 1.6, minK * .7), lcap)); }
+    const hookList = GEAR.hook.filter(g => prim === 'Q' ? g.id === 'h9' : g.id !== 'h9');
+    let hook = null;
+    if (!LURE_SET.has(best.bait)) {
+      if (strong) {
+        const fw = []; if (tgt) fw.push([typW, 1, (tgt.price || 1) * typW]); else for (const x of pl) { const wc = FishArt.weightCoef(x.sp.tpl); const w0 = wc * Math.pow(x.sp.com, 3) / 1000, w1 = wc * Math.pow(x.sp.com + (x.sp.max - x.sp.com) * .5, 3) / 1000; fw.push([w0, x.w * .7, x.sp.price * w0], [w1, x.w * .3, x.sp.price * w1]); }
+        const sc = h => fw.reduce((a, [w0, ww, v]) => a + ww * (mode === 'sig' ? v : Math.sqrt(Math.max(v, 1))) * (w0 > h.hi * 1.6 ? .4 : 1) * (w0 < h.lo * .5 ? .5 : 1), 0);
+        const mine = hookList.filter(isOwn).map(h => [h, sc(h)]).sort((a, b) => b[1] - a[1] || b[0].hi - a[0].hi);
+        if (mine.length) hook = mine[0][0];
+      }
+      if (!hook) hook = pick(hookList, g => typW >= g.lo && typW <= g.hi, g => typW <= g.hi * 1.5);
+    }
     const G = g => g ? GEARMAP[g.id] : null;
-    return { bait: best.bait, top, need, rod: G(rod), reel: G(reel), line: G(line), hook: G(hook), p: tgt ? best.score : undefined };
+    return { bait: best.bait, top, need, rod: G(rod), reel: G(reel), line: G(line), hook: G(hook), p: tgt ? best.score : undefined, score: best.score };
   }
   return { lineBreak, dragOf, KNOT, reelOk, reelFits, HOT, HOT_KINDS, HOT_RANGE, hotMul, pullOf, deepPenalty, cond, pool, candidates, baseW, baitMul, rodSuits, strength, makeFish, value, fmtW, pick, rng, recommend, MUT_INFO, INJ_INFO, NONE_W, SEASON_NAMES, TOD_NAMES };
 })();
@@ -3079,7 +3137,7 @@ const Store = (() => {
     if (o.dex && typeof o.dex === 'object') S.dex = {};
     if (o.dex && typeof o.dex === 'object') for (const k in o.dex) { const d = o.dex[k]; if (!SPMAP[k] || !d) continue; S.dex[k] = { n: Math.floor(num(d.n, 0, 1e7, 1)), maxL: num(d.maxL, 0, 2000, 0), maxW: num(d.maxW, 0, 5000, 0), best: fish(d.best), spots: Array.isArray(d.spots) ? d.spots.filter(s => SPOTMAP[s]) : [], muts: Array.isArray(d.muts) ? d.muts.filter(m => Engine.MUT_INFO[m]) : [], first: num(d.first, 0, 9e15, Date.now()) }; }
     if (o.seen && typeof o.seen === 'object') S.seen = {}; if (o.seen && typeof o.seen === 'object') for (const k in o.seen) if (SPMAP[k]) S.seen[k] = 1;
-    const st = o.settings || {}; S.settings = { mode: st.mode === 'manual' ? 'manual' : 'real', tod: ['T1', 'D', 'T2', 'N'].includes(st.tod) ? st.tod : 'D', season: Math.floor(num(st.season, 0, 3, 0)), sound: !!st.sound };
+    const st = o.settings || {}; S.settings = { mode: st.mode === 'manual' ? 'manual' : 'real', tod: ['T1', 'D', 'T2', 'N'].includes(st.tod) ? st.tod : 'D', season: Math.floor(num(st.season, 0, 3, 0)), sound: !!st.sound, sort: ['d1', 'd2', 'm', 'p1', 'p2'].includes(st.sort) ? st.sort : '' };
     const ss = o.stats || S.stats; S.stats = { casts: Math.floor(num(ss.casts, 0, 1e9, 0)), caught: Math.floor(num(ss.caught, 0, 1e9, 0)), released: Math.floor(num(ss.released, 0, 1e9, 0)), earned: num(ss.earned, 0, 1e13, 0) };
     S.log = Array.isArray(o.log) ? o.log.filter(e => e && SPMAP[e.sid]).slice(0, 500).map(e => ({ sid: e.sid, L: num(e.L, 0, 2000, 0), W: num(e.W, 0, 5000, 0), spot: SPOTMAP[e.spot] ? e.spot : '', t: num(e.t, 0, 9e15, 0), mut: Engine.MUT_INFO[e.mut] ? e.mut : null, r: ['k', 'r', ''].includes(e.r) ? e.r : '' })) : [];
     S.seedc = Math.floor(num(o.seedc, 0, 1e12, S.seedc)); S.intro = 1; S.paid = {};
@@ -3451,9 +3509,9 @@ const Scene = (() => {
 
   function drawWater() {
     const wc = water();
-    let gr = ctx.createLinearGradient(0, HZ, 0, H); gr.addColorStop(0, wc[0]); gr.addColorStop(.35, wc[1]); gr.addColorStop(1, wc[2]); ctx.fillStyle = gr; ctx.fillRect(0, HZ, W, H - HZ);
+    let gr = ctx.createLinearGradient(0, HZ, 0, H); gr.addColorStop(0, wc[0]); gr.addColorStop(.35, wc[1]); gr.addColorStop(1, wc[2]); ctx.fillStyle = gr; ctx.fillRect(-40, HZ, W + 80, H - HZ + 40);
     if (kind === 'lake' || kind === 'pond') { ctx.save(); ctx.globalAlpha = spot.type === 'shrimp' ? .07 : kind === 'pond' ? .16 : .22; ctx.translate(0, HZ * 2); ctx.scale(1, -1); ctx.drawImage(bg, 0, 0, W * dpr, HZ * dpr, 0, 0, W, HZ); ctx.restore(); }
-    const ref = ctx.createLinearGradient(0, HZ, 0, HZ + (H - HZ) * .25); ref.addColorStop(0, cond.todKey === 'N' ? 'rgba(80,100,130,.25)' : 'rgba(255,255,255,.28)'); ref.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ref; ctx.fillRect(0, HZ, W, (H - HZ) * .25);
+    const ref = ctx.createLinearGradient(0, HZ, 0, HZ + (H - HZ) * .25); ref.addColorStop(0, cond.todKey === 'N' ? 'rgba(80,100,130,.25)' : 'rgba(255,255,255,.28)'); ref.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ref; ctx.fillRect(-40, HZ, W + 80, (H - HZ) * .25);
     const sx = W * P.sunX; const stream = kind === 'stream' || kind === 'river' || kind === 'estuary';
     const rows = 26, swell = kind === 'offshore' ? 2.2 : kind === 'boat' || kind === 'deep' ? 1.6 : kind === 'pond' || kind === 'seapond' ? .5 : kind === 'lake' ? .7 : 1;
     for (let k = 0; k < rows; k++) {
@@ -3490,10 +3548,10 @@ const Scene = (() => {
       ctx.fillStyle = night ? '#0e1318' : '#8f8a80'; ctx.fillRect(0, H * .9 + 2, W, 3);
       ctx.fillStyle = night ? '#232b33' : '#c2beb4'; for (let i = 0; i < 3; i++) { const x = W * (.12 + i * .18); ctx.fillRect(x, H * .87, 8, 10); }
     } else if (kind === 'boat' || kind === 'offshore' || kind === 'deep') {
-      ctx.fillStyle = night ? '#1c2228' : '#eeece6'; ctx.beginPath(); ctx.moveTo(-5, H); ctx.lineTo(-5, H * .88); ctx.quadraticCurveTo(W * .5, H * .84, W + 5, H * .9); ctx.lineTo(W + 5, H); ctx.fill();
-      ctx.strokeStyle = night ? '#3a434d' : '#b8b3a8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-5, H * .83); ctx.quadraticCurveTo(W * .5, H * .79, W + 5, H * .85); ctx.stroke(); ctx.lineWidth = 2; for (let i = 0; i < 6; i++) { const x = i * W / 5; const y = H * .83 - (i ? Math.sin(i / 5 * Math.PI) * H * .04 : 0); ctx.beginPath(); ctx.moveTo(x, y + 1); ctx.lineTo(x, y + H * .06); ctx.stroke(); }
-      ctx.fillStyle = night ? '#c4402f' : '#c4402f'; ctx.fillRect(W * .04, H * .875, W * .92, 2);
-      if (night) { const gl = ctx.createRadialGradient(W * .5, H * .7, 0, W * .5, H * .7, W * .6); gl.addColorStop(0, 'rgba(160,220,200,.10)'); gl.addColorStop(1, 'rgba(160,220,200,0)'); ctx.fillStyle = gl; ctx.fillRect(0, HZ, W, H - HZ); }
+      ctx.fillStyle = night ? '#1c2228' : '#eeece6'; ctx.beginPath(); ctx.moveTo(-40, H + 40); ctx.lineTo(-40, H * .882); ctx.lineTo(-5, H * .88); ctx.quadraticCurveTo(W * .5, H * .84, W + 5, H * .9); ctx.lineTo(W + 40, H * .905); ctx.lineTo(W + 40, H + 40); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = night ? '#7a2e26' : '#b8432f'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-40, H * .882 + 4); ctx.lineTo(-5, H * .88 + 4); ctx.quadraticCurveTo(W * .5, H * .84 + 4, W + 5, H * .9 + 4); ctx.lineTo(W + 40, H * .905 + 4); ctx.stroke();
+      ctx.strokeStyle = night ? '#3a434d' : '#b8b3a8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, H * .832); ctx.lineTo(-5, H * .83); ctx.quadraticCurveTo(W * .5, H * .79, W + 5, H * .85); ctx.lineTo(W + 40, H * .853); ctx.stroke(); ctx.lineWidth = 2; for (let i = 0; i < 6; i++) { const x = i * W / 5; const y = H * .83 - (i ? Math.sin(i / 5 * Math.PI) * H * .04 : 0); ctx.beginPath(); ctx.moveTo(x, y + 1); ctx.lineTo(x, y + H * .06); ctx.stroke(); }
+      if (night) { const gl = ctx.createRadialGradient(W * .5, H * .7, 0, W * .5, H * .7, W * .6); gl.addColorStop(0, 'rgba(160,220,200,.10)'); gl.addColorStop(1, 'rgba(160,220,200,0)'); ctx.fillStyle = gl; ctx.fillRect(-40, HZ, W + 80, H - HZ + 40); }
     } else if (kind === 'stream') {
       rockShape(-10, H * .86, W * .3, H * .16, 91, night); const r2 = R(93); for (let i = 0; i < 5; i++) { const x = W * (.45 + r2() * .5), y = H * (.93 + r2() * .05), s2 = 8 + r2() * 10; ctx.fillStyle = night ? '#101512' : ['#8d887d', '#a29c90', '#7a766d'][i % 3]; ctx.beginPath(); ctx.ellipse(x, y, s2 * 1.5, s2 * .8, 0, 0, 7); ctx.fill(); ctx.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.ellipse(x - s2 * .3, y - s2 * .4, s2 * .7, s2 * .25, 0, 0, 7); ctx.fill(); }
     } else if (kind === 'lake' || kind === 'pond' || kind === 'seapond' || kind === 'river' || kind === 'estuary') {
@@ -3873,7 +3931,7 @@ const Reel = (() => {
 })();
 
 const Snd = (() => {
-  let ac = null, master = null, on = false, amb = null, reelG = null, zipG = null, kind = 'sea', lastTick = 0, crick = null;
+  let ac = null, master = null, on = false, active = false, amb = null, reelG = null, zipG = null, kind = 'sea', night0 = false, lastTick = 0, crick = null;
   function noiseBuf(sec, brown) { const b = ac.createBuffer(1, ac.sampleRate * sec, ac.sampleRate); const d = b.getChannelData(0); let last = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { last = (last + .02 * w) / 1.02; d[i] = last * 3.2; } else d[i] = w; } return b; }
   function ensure() {
     if (ac) return true;
@@ -3881,9 +3939,11 @@ const Snd = (() => {
     const zsrc = ac.createBufferSource(); zsrc.buffer = noiseBuf(2, false); zsrc.loop = true; const zf = ac.createBiquadFilter(); zf.type = 'bandpass'; zf.frequency.value = 3200; zf.Q.value = 1.2; zipG = ac.createGain(); zipG.gain.value = 0; zsrc.connect(zf); zf.connect(zipG); zipG.connect(master); zsrc.start();
     return true;
   }
+  function killAmb() { if (amb) { try { amb.src.stop(); } catch (e) { } try { if (amb.lfo) amb.lfo.stop(); } catch (e) { } try { amb.g.disconnect(); } catch (e) { } amb = null; } }
+  function wake() { if (!ac || !on || !active) return; if (ac.state === 'closed') { ac = null; amb = null; if (!ensure()) return; setAmbient(kind, night0); } if (ac.state !== 'running') { try { const p = ac.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } } if (!amb) setAmbient(kind, night0); if (master) master.gain.setTargetAtTime(.9, ac.currentTime, .3); }
   function setAmbient(k, night) {
-    kind = k; if (!ac) return;
-    if (amb) { try { amb.src.stop(); } catch (e) { } amb.g.disconnect(); amb = null; }
+    kind = k; night0 = !!night; if (!ac) return;
+    killAmb();
     if (crick) { clearInterval(crick); crick = null; }
     const src = ac.createBufferSource(); src.buffer = noiseBuf(4, k !== 'stream'); src.loop = true;
     const f = ac.createBiquadFilter(); const g = ac.createGain();
@@ -3898,8 +3958,10 @@ const Snd = (() => {
   function burst(dur, vol, fq, type) { if (!ac || !on) return; const s = ac.createBufferSource(); s.buffer = noiseBuf(Math.max(.05, dur), false); const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; f.Q.value = .8; const g = ac.createGain(); const n = ac.currentTime; g.gain.setValueAtTime(vol, n); g.gain.exponentialRampToValueAtTime(.0001, n + dur); s.connect(f); f.connect(g); g.connect(master); s.start(); }
   return {
     get on() { return on; },
-    enable(v, k, night) { on = v; if (v) { if (!ensure()) { on = false; return false; } if (ac.state === 'suspended') ac.resume(); setAmbient(k, night); master.gain.setTargetAtTime(.9, ac.currentTime, .3); } else if (ac) { master.gain.setTargetAtTime(0, ac.currentTime, .1); if (crick) { clearInterval(crick); crick = null; } } return on; },
-    stop() { if (ac && master) master.gain.setTargetAtTime(0, ac.currentTime, .05); if (crick) { clearInterval(crick); crick = null; } if (amb) { try { amb.src.stop(); } catch (e) { } amb = null; } },
+    enable(v, k, night) { on = v; if (v) { if (!ensure()) { on = false; return false; } active = true; if (ac.state !== 'running') { try { const p = ac.resume(); if (p && p.catch) p.catch(() => { }); } catch (e) { } } setAmbient(k, night); master.gain.setTargetAtTime(.9, ac.currentTime, .3); } else if (ac) { master.gain.setTargetAtTime(0, ac.currentTime, .1); if (crick) { clearInterval(crick); crick = null; } killAmb(); } return on; },
+    stop() { active = false; if (ac && master) master.gain.setTargetAtTime(0, ac.currentTime, .05); if (crick) { clearInterval(crick); crick = null; } killAmb(); },
+    wake,
+    get state() { return ac ? ac.state : 'none'; },
     splash(s) { burst(.25 + s * .25, .25 * s + .05, 900, 'bandpass'); burst(.12, .08 * s, 2600, 'highpass'); },
     plop() { if (ac && on) tone(420, .16, .2, ac.currentTime, 'sine', 120); },
     tick() { if (ac && on) burst(.03, .05, 3000, 'highpass'); },
@@ -4374,7 +4436,7 @@ const App = (() => {
   const proj = (lat, lon) => lon < 118.6 ? [(lon - 118.18) * 100 * C * 1.6 + 6, (24.58 - lat) * 160 + 100] : lat > 25.8 ? [(lon - 119.85) * 100 * C * 1.6 + 6, (26.42 - lat) * 160 + 8] : [(lon - 119.25) * 100 * C + 8, (25.42 - lat) * 100 + 6];
 
   let S;
-  const fresh = () => ({ g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, intel: null, comp: null, sk: {}, boat: 0, reqV: 2, news: 3 });
+  const fresh = () => ({ g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, intel: null, comp: null, sk: {}, boat: 0, reqV: 2, news: 4 });
   function load() { const raw = Store.readLocal(); if (raw) { S = Store.sanitize(raw, fresh()) || fresh(); S.intro = raw.intro ? 1 : 0; } else S = fresh(); if (!S.log) S.log = []; if (!S.chum) S.chum = {}; if (!S.req) S.req = []; if (!S.tl) S.tl = {}; if (!S.feed) S.feed = {}; if (!S.g) S.g = Goals.fresh(); if (!S.sk) S.sk = {}; if (!S.boat) S.boat = 0; if (S.reqV !== 2) { S.req = []; S.reqV = 2; } }
   const LV = [[0, '新手'], [10, '入門釣手'], [25, '熟練釣手'], [50, '老手'], [100, '達人'], [200, '名人'], [400, '傳奇釣手']];
   const lvOf = r => { let i = 0; while (i + 1 < LV.length && r >= LV[i + 1][0]) i++; return i; };
@@ -4401,6 +4463,7 @@ const App = (() => {
 
   let view = { s: 'map', p: {} };
   let filt = { type: 'all', county: 'all' };
+  const SORTS = [['', '預設排序'], ['d1', '難度：低到高'], ['d2', '難度：高到低'], ['m', '圖鑑：還沒釣到的最多'], ['p1', '圖鑑：完成度低到高'], ['p2', '圖鑑：完成度高到低']];
   let dexFilt = 'all', dexQ = '', boxTab = 'box', dexAllSpots = false;
   let anim = null;
   const go = (s, p = {}) => { stopAnim(); view = { s, p }; render(); window.scrollTo(0, 0); };
@@ -4452,6 +4515,7 @@ const App = (() => {
   }
 
   function render() {
+    if (view.s === 'fish' && anim && F && $('#scene')) { fishSub(); return; }
     if (aqAnim) { cancelAnimationFrame(aqAnim); aqAnim = 0; }
     const app = $('#app');
     const c = Engine.cond(S.settings);
@@ -4466,8 +4530,10 @@ const App = (() => {
     else if (view.s === 'set') h = viewSet(c);
     else if (view.s === 'aq') h = viewAqua();
     else if (view.s === 'me') h = viewMe();
-    app.innerHTML = h + (view.s === 'fish' ? '' : nav());
     const key = view.s + ':' + JSON.stringify(view.p || {});
+    const keepX = key === lastKey ? [...app.querySelectorAll('main .chips, main .hs')].map(e => e.scrollLeft) : null;
+    app.innerHTML = h + (view.s === 'fish' ? '' : nav());
+    if (keepX) app.querySelectorAll('main .chips, main .hs').forEach((e, i) => { if (keepX[i]) e.scrollLeft = keepX[i]; });
     if (key !== lastKey) { lastKey = key; animIn(); }
     const nv = document.querySelector('.nav'); if (nv) { const ti = +nv.dataset.ti; if (ti >= 0 && lastTi >= 0 && ti !== lastTi && !RM()) requestAnimationFrame(() => requestAnimationFrame(() => { nv.style.setProperty('--ti', ti); })); else nv.style.setProperty('--ti', Math.max(0, ti)); lastTi = ti; }
     tweenMoney();
@@ -4475,7 +4541,13 @@ const App = (() => {
   }
 
   const mp = s => { const [x, y] = proj(s.lat, s.lon); return [Math.min(264, Math.max(6, x)), Math.min(364, Math.max(6, y))]; };
-  function mapList() { return SPOTS.filter(s => (filt.type === 'all' || s.type === filt.type || (filt.type === 'port' && s.type === 'platform')) && (filt.county === 'all' || s.county === filt.county)); }
+  function mapList() {
+    const l = SPOTS.filter(s => (filt.type === 'all' || s.type === filt.type || (filt.type === 'port' && s.type === 'platform')) && (filt.county === 'all' || s.county === filt.county));
+    const k = S.settings.sort || ''; if (!k) return l;
+    const pr = new Map(l.map(s => [s.id, Goals.spotProg(S, s)])); const lk = s => S.rep < s.rep || !boatOk(s) ? 1 : 0; const fr = s => { const p = pr.get(s.id); return p.tot ? p.n / p.tot : 1; };
+    const key = { d1: s => s.diff, d2: s => -s.diff, m: s => -(pr.get(s.id).tot - pr.get(s.id).n), p1: fr, p2: s => -fr(s) }[k];
+    return l.map((s, i) => [s, i]).sort((a, b) => lk(a[0]) - lk(b[0]) || key(a[0]) - key(b[0]) || a[1] - b[1]).map(x => x[0]);
+  }
   function mapVB() {
     if (filt.county === 'all') return [0, 0, 270, 370];
     const pts = SPOTS.filter(s => s.county === filt.county).map(mp); if (!pts.length) return [0, 0, 270, 370];
@@ -4513,7 +4585,7 @@ const App = (() => {
       ${eventCards(c)}
       ${reqList()}
       <div class="chips">${types.map(t => `<button class="chip ${filt.type === t ? 'on' : ''}" data-act="ft:${t}">${t === 'all' ? '全部' : SPOT_TYPES[t]}</button>`).join('')}</div>
-      <div class="row-between"><select data-act="fc" class="sel" aria-label="縣市"><option value="all">所有縣市</option>${counties.map(k => `<option ${filt.county === k ? 'selected' : ''}>${k}</option>`).join('')}</select><span class="mute small">${list.length} 個釣點</span></div>
+      <div class="row-between"><select data-act="fc" class="sel" aria-label="縣市"><option value="all">所有縣市</option>${counties.map(k => `<option ${filt.county === k ? 'selected' : ''}>${k}</option>`).join('')}</select><select data-act="fs" class="sel" aria-label="排序">${SORTS.map(([v, n]) => `<option value="${v}" ${(S.settings.sort || '') === v ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="mute small">${list.length} 個</span></div>
       <ul class="list">${list.map(s => { const lock = S.rep < s.rep || !boatOk(s); const pr = Goals.spotProg(S, s); return `<li data-act="spot:${s.id}"><div><b>${esc(s.name)}</b><span class="mute small">${s.county}・${SPOT_TYPES[s.type]}・難度 ${s.diff}${Legend.forSpot(s).length ? '・有傳說' : ''}${s.boat ? '・祕密漁場' : ''}</span></div><div class="r small mute">${lock ? (S.rep < s.rep ? '聲望 ' + s.rep : '需要' + Prog.BOATS[s.boat].n) : `${tierDots(pr.tier)}<span class="mini"><i style="width:${pr.tot ? pr.n / pr.tot * 100 : 0}%"></i></span>${pr.n} / ${pr.tot}`}</div></li>`; }).join('')}</ul>
     </main>`;
   }
@@ -4677,7 +4749,13 @@ const App = (() => {
     const need = REQ_TOOL(s);
     const isOwned = g => g.cat === 'bait' ? (S.baits[g.id] || 0) > 0 : g.cat === 'lure' ? !!S.lures[g.id] : S.own.includes(g.id);
     let cost = 0; if (r) for (const g of [r.rod, r.reel, r.line, r.hook, GEARMAP[r.bait]].filter(Boolean)) if (!isOwned(g)) cost += priceOf(g);
-    const shopMiss = rs ? [rs.rod, rs.reel, rs.line, rs.hook, GEARMAP[rs.bait]].filter(g => g && !isOwned(g)) : []; const shopCost = shopMiss.reduce((a, g) => a + priceOf(g), 0);
+    let shopMiss = [], shopKind = '';
+    if (r && rs) {
+      const weak = !r.rod || !Engine.rodSuits(r.rod, s) || r.rod.power < rs.need * .9 || (!r.rod.hand && (!r.reel || !Engine.reelFits(r.rod, r.reel, s))) || !r.line || Engine.lineBreak({ rod: r.rod.id, line: r.line.id }) < Math.min(rs.need, r.rod.hand ? r.rod.power * 1.4 : r.rod.power * 1.8) * .9;
+      if (weak) { shopMiss = [rs.rod, rs.reel, rs.line, rs.hook, GEARMAP[rs.bait]].filter(g => g && !isOwned(g)); shopKind = 'all'; }
+      else if (rs.bait !== r.bait && GEARMAP[rs.bait] && !isOwned(GEARMAP[rs.bait]) && (rs.score || 0) > (r.score || 0) * 1.2) { shopMiss = [GEARMAP[rs.bait]]; shopKind = 'bait'; }
+    }
+    gearSheet.shopKind = shopKind; const shopCost = shopMiss.reduce((a, g) => a + priceOf(g), 0);
     const rodE = GEARMAP[S.eq.rod];
     const badge = g => {
       const on = (g.cat === 'lure' ? S.eq.bait : S.eq[g.cat]) === g.id; const recd = r && ((g.cat === 'rod' && r.rod && r.rod.id === g.id) || (g.cat === 'reel' && r.reel && r.reel.id === g.id) || (g.cat === 'line' && r.line && r.line.id === g.id) || (g.cat === 'hook' && r.hook && r.hook.id === g.id) || ((g.cat === 'bait' || g.cat === 'lure') && r.bait === g.id));
@@ -4695,17 +4773,73 @@ const App = (() => {
     const elecBad = (() => { const re = GEARMAP[S.eq.reel]; return re && re.type === 'elec' && !isBoat(s) && rodE && !rodE.hand; })();
     sheet(`<p class="mute small">${esc(s.name)}・${c.label}</p><h2>${mode === 'fish' ? '換裝' : '出發前的釣組'}</h2>
       ${reqHtml}
-      ${r ? `<div class="recbox"><div class="chips"><button class="chip ${gearSheet.rm !== 'sig' ? 'on' : ''}" data-act="gsm:">最容易上鉤</button><button class="chip ${gearSheet.rm === 'sig' ? 'on' : ''}" data-act="gsm:sig">挑戰大物</button></div><p class="mute xs">用你現有的裝備，最適合的組合：</p><p class="small">${recTxt}</p><button class="btn" data-act="gsrec" ${cost > S.money ? 'disabled' : ''}>${cost ? '套用（買缺的 ' + money(cost) + '）' : '套用最佳組合'}</button>${shopMiss.length ? `<p class="mute xs">釣具店還有更適合的：${shopMiss.map(g => esc(g.name) + ' ' + money(priceOf(g))).join('、')}</p><button class="btn sm2" data-act="gsshop" ${shopCost > S.money ? 'disabled' : ''}>買齊並套用（${money(shopCost)}）</button>` : ''}</div>` : ''}
+      ${r ? `<div class="recbox"><div class="chips"><button class="chip ${gearSheet.rm !== 'sig' ? 'on' : ''}" data-act="gsm:">最容易上鉤</button><button class="chip ${gearSheet.rm === 'sig' ? 'on' : ''}" data-act="gsm:sig">挑戰大物</button></div><p class="mute xs">用你手上最強的釣具，最適合這裡的組合：</p><p class="small">${recTxt}</p><button class="btn" data-act="gsrec" ${cost > S.money ? 'disabled' : ''}>${cost ? '套用（買缺的 ' + money(cost) + '）' : '套用最強組合'}</button>${shopMiss.length ? `<p class="mute xs">${shopKind === 'bait' ? '釣具店的這個餌在這裡更好用：' : '你手上的釣具不太夠應付這裡，釣具店有：'}${shopMiss.map(g => esc(g.name) + ' ' + money(priceOf(g))).join('、')}</p><button class="btn sm2" data-act="gsshop" ${shopCost > S.money ? 'disabled' : ''}>${shopKind === 'bait' ? '買這個餌並換上' : '買齊並套用'}（${money(shopCost)}）</button>` : ''}</div>` : ''}
       ${slot('rod', '釣竿')}${slot('reel', '捲線器')}${slot('line', '釣線')}${slot('hook', '魚鉤')}${slot('bait', '餌與假餌')}
       <p class="mute small">釣線強度 ${Engine.lineBreak(S.eq).toFixed(1)} 公斤・洩力 ${Engine.dragOf(S.eq).toFixed(1)} 公斤${rodE ? '・最遠拋 ' + reachOf(rodE) + ' 公尺' : ''}</p>
       ${elecBad ? '<p class="warn small">電動捲線器只能在船釣、外海、深場使用，請換一個捲線器。</p>' : ''}
       <div class="btns col">${mode === 'fish' ? '<button class="btn pri" data-act="gsback">回去釣魚</button>' : `<button class="btn pri" data-act="depart:${id}">${feeOf(s) && !S.paid[id] ? '出發（旅費 ' + money(feeOf(s)) + '）' : '出發'}</button>`}<button class="btn ghost" data-act="${mode === 'fish' ? 'gsback' : 'close'}">${mode === 'fish' ? '關閉' : '取消'}</button></div>`, keep);
   }
   function gsEquip(id) { const g = GEARMAP[id]; if (!g) return; if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = id; save(); const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); fishSub(); }
-  function gsRec(shop) { if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); recSheet.last = shop ? gearSheet.shop : gearSheet.rec; applyRec(true, true); const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); fishSub(); }
+  function gsRec(shop) {
+    if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換');
+    if (shop && gearSheet.shopKind === 'bait' && gearSheet.shop) { const g = GEARMAP[gearSheet.shop.bait]; if (!g) return; const pr = priceOf(g); if (S.money < pr) return toast('錢不夠'); S.money -= pr; if (g.cat === 'lure') S.lures[g.id] = (S.lures[g.id] || 0) + 1; else S.baits[g.id] = (S.baits[g.id] || 0) + g.n; S.eq.bait = g.id; save(); toast('買好並換上 ' + g.name); }
+    else { recSheet.last = shop ? gearSheet.shop : gearSheet.rec; applyRec(true, true); }
+    const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); fishSub(); }
   function buyTool(id) { const t = TOOLMAP[id]; if (!t) return; const lv = tlv(id); if (lv >= t.lv.length) return toast('已經是最高等級'); const pr = Math.round(t.lv[lv].price * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; S.tl[id] = lv + 1; save(); toast((lv ? '升級為 ' : '已購買 ') + t.lv[lv].name); if (gearSheet.ctx && $('#sheet.on')) { const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); } else render(); }
-  function fishSub() { const el = $('#sub'); if (el) el.textContent = (GEARMAP[S.eq.bait] ? GEARMAP[S.eq.bait].name : '沒有餌') + (S.eq.bait && !LURE_SET.has(S.eq.bait) ? '・剩 ' + (S.baits[S.eq.bait] || 0) : ''); const br = $('#baitrow'); if (br) br.innerHTML = baitChips(); }
-  function baitChips() { const list = ownedOf('bait'); return list.slice(0, 10).map(g => `<button class="chip ${S.eq.bait === g.id ? 'on' : ''}" data-act="qb:${g.id}">${esc(g.name.replace(/^[A-Za-z-]+ /, ''))}</button>`).join('') + '<button class="chip" data-act="gear">換裝</button>'; }
+  function fishSub() { const el = $('#sub'); if (el) el.textContent = (GEARMAP[S.eq.bait] ? GEARMAP[S.eq.bait].name : '沒有餌') + (S.eq.bait && !LURE_SET.has(S.eq.bait) ? '・剩 ' + (S.baits[S.eq.bait] || 0) : ''); const br = $('#baitrow'); if (br) { const sl = br.scrollLeft; br.innerHTML = baitChips(); br.scrollLeft = sl; } }
+  const shortName = g => g.name.replace(/^[A-Za-z-]+ /, '');
+  function baitInfo(s, c, pool) {
+    const rod = GEARMAP[S.eq.rod]; const suit = rod ? (Engine.rodSuits(rod, s) ? 1 : .3) : 1;
+    const lampOn = !!(F && F.spot === s && F.lamp), lampLv = lampOn ? F.lampLv : 0;
+    const noneW = Engine.NONE_W * (lampOn ? LAMP[lampLv] : 1) * [1, .88, .75, .66, .6][tlv('t11')];
+    const cands = new Set(Engine.candidates(s).map(x => x.id));
+    return (pool || ownedOf('bait')).map(g => {
+      const raw = Engine.pool(s, c, g.id); let tot = 0, mw = 0; const by = [0, 0, 0, 0, 0, 0], real = [0, 0, 0, 0, 0, 0], ps = new Map();
+      for (const x of raw) { x.w2 = x.w * suit * (rod ? Engine.deepPenalty(x.sp, rod) : 1) * (lampOn && x.sp.time.includes('N') && x.sp.rar >= 2 ? [1, 1.3, 1.4, 1.5][lampLv] : 1); tot += x.w2; }
+      const all = tot + noneW;
+      for (const x of raw) { if (x.sp.prot || x.sp.grp === 'junk') continue; const p = x.w2 / all; by[x.sp.rar] += p; ps.set(x.sp.id, p); const likes = Engine.baitMul(x.sp, g.id) >= .4; if (likes) mw += x.w2; if (p >= .0005 && likes) real[x.sp.rar] = 1; }
+      const hit = by.reduce((a, v) => a + v, 0), match = tot > 0 ? mw / tot : 0;
+      const ks = [1, 2, 3, 4, 5].filter(k => by[k] >= .002 || (real[k] && by[k] >= .0005));
+      const score = by.reduce((a, v, k) => a + v * [0, 1, 1.7, 3, 5, 8][k], 0) * (.3 + .7 * match);
+      const ok = match >= .2 || real[3] || real[4] || real[5];
+      return { g, by, hit, score, match, ok, ks, ps, tg: g.tg ? g.tg.filter(id => cands.has(id)) : [], left: g.cat === 'lure' ? (S.lures[g.id] || 0) : (S.baits[g.id] || 0) };
+    }).sort((a, b) => b.score - a.score);
+  }
+  const upTo = (i, k) => i.by.slice(k).reduce((a, v) => a + v, 0);
+  const pct = p => p >= .1 ? Math.round(p * 100) + '%' : p >= .01 ? (p * 100).toFixed(1).replace(/\.0$/, '') + '%' : p >= .001 ? (p * 100).toFixed(1) + '%' : p > 0 ? '<0.1%' : '0%';
+  const baitTier = info => { for (let k = 5; k >= 2; k--) if (info.some(i => upTo(i, k) >= .01)) return k; return 1; };
+  function baitChips() {
+    if (!F) return '';
+    const info = baitInfo(F.spot, F.c); const cur = info.find(i => i.g.id === S.eq.bait); const T = baitTier(info);
+    let list = info.filter(i => i.hit >= .01).slice(0, 8); if (cur && !list.includes(cur)) list = [cur, ...list.slice(0, 7)];
+    return `<button class="chip bsel" data-act="bsheet">選餌</button>` + list.map(i => `<button class="chip bc ${S.eq.bait === i.g.id ? 'on' : ''}" data-act="qb:${i.g.id}"><b>${esc(shortName(i.g))}</b><span>${T > 1 ? RAR[T] + '以上 ' + pct(upTo(i, T)) : '上魚 ' + pct(i.hit)}</span></button>`).join('') + '<button class="chip" data-act="gear">換裝</button>';
+  }
+  function baitSheet() {
+    if (!F) return; const s = F.spot, c = F.c; const info = baitInfo(s, c);
+    if (!info.length) return sheet(`<h2>用什麼餌</h2><p class="mute small">身上沒有餌了。離開後到釣具店買，或在「換裝」裡看看。</p><div class="btns col"><button class="btn ghost" data-act="close">關閉</button></div>`);
+    const cols = [1, 2, 3, 4, 5].filter(k => info.some(i => i.by[k] >= .0005));
+    const best = {}; for (const k of cols) best[k] = Math.max(...info.map(i => i.by[k]));
+    const liked = info.filter(i => i.ok); const pickBy = f => (liked.length ? liked : info).filter(i => f(i) > 0).sort((a, b) => f(b) - f(a))[0];
+    const goals = [['最多魚上鉤', i => i.hit, 1], ['稀有以上', i => upTo(i, 3), 3], ['珍稀以上', i => upTo(i, 4), 4]].filter(x => cols.some(k => k >= x[2])).map(([n, f]) => { const b = pickBy(f); return b ? `<button class="gl" data-act="bpick:${b.g.id}"><span class="mute xs">${n}</span><b>${esc(shortName(b.g))}</b><span class="small">每竿約 ${pct(f(b))}</span></button>` : ''; }).join('');
+    const cell = (i, k) => `<span class="${i.by[k] >= best[k] * .999 && i.by[k] > 0 ? 'top' : ''}">${i.by[k] >= .0005 ? pct(i.by[k]) : '–'}</span>`;
+    const head = `<div class="btab bh"><span></span>${cols.map(k => `<span>${RAR[k]}</span>`).join('')}</div>`;
+    const row = i => `<button class="btab ${S.eq.bait === i.g.id ? 'cur' : ''} ${i.ok ? '' : 'dim'}" data-act="bpick:${i.g.id}"><span class="bn"><b>${esc(shortName(i.g))}</b><i class="mute xs">${i.g.cat === 'lure' ? '假餌' : '剩 ' + i.left}${S.eq.bait === i.g.id ? '・使用中' : ''}${i.ok ? '' : '・這裡的魚不愛'}</i></span>${cols.map(k => cell(i, k)).join('')}</button>`;
+    const rares = Engine.candidates(s).filter(sp => sp.rar >= 3 && !sp.prot && sp.grp !== 'junk').map(sp => { let bb = null, bp = 0; for (const i of info) { const p = i.ps.get(sp.id) || 0; if (p > bp) { bp = p; bb = i; } } return { sp, bb, bp, sb: specFor(sp).find(g => !(S.baits[g.id] > 0) && !(S.lures[g.id] > 0)) }; }).filter(x => x.bb && (x.bp >= .001 || x.sb)).sort((a, b) => b.sp.rar - a.sp.rar || b.bp - a.bp).slice(0, 6);
+    const known = sp => S.dex[sp.id] || S.seen[sp.id];
+    const tgRow = x => `<li><div><b>${known(x.sp) ? esc(x.sp.zh) : '還沒發現的魚'}<span class="rar r${x.sp.rar}"> ${RAR[x.sp.rar]}</span></b><span class="mute xs">手上最好：${esc(shortName(x.bb.g))}・每竿約 ${pct(x.bp)}</span>${x.sb ? `<span class="xs">專攻餌「${esc(shortName(x.sb))}」${money(priceOf(x.sb))}</span>` : ''}</div><div class="tgb">${x.sb ? `<button class="btn sm" data-act="bbuy:${x.sb.id}" ${priceOf(x.sb) > S.money ? 'disabled' : ''}>買專攻餌</button>` : ''}<button class="btn sm" data-act="bpick:${x.bb.g.id}" ${S.eq.bait === x.bb.g.id ? 'disabled' : ''}>${S.eq.bait === x.bb.g.id ? '使用中' : '換餌'}</button></div></li>`;
+    sheet(`<p class="mute small">${esc(s.name)}・${c.label}</p><h2>用什麼餌</h2><p class="mute small">表格是在一般水域每拋一次，咬到各稀有度魚的機率。拋進魚訊、完美拋投、撒誘餌都會再提高。</p>
+      ${goals ? `<p class="mute xs">直接幫你選</p><div class="gls">${goals}</div>` : ''}
+      <div class="btabs" style="--nc:${cols.length}">${head}${info.map(row).join('')}</div>
+      ${rares.length ? `<h3>想釣特定的魚</h3><ul class="list tgl">${rares.map(tgRow).join('')}</ul>` : ''}
+      <div class="btns col"><button class="btn ghost" data-act="close">關閉</button></div>`);
+  }
+  function baitPick(id) { if (!F || !['idle', 'idle2'].includes(F.st)) return toast('收線後再換餌'); const g = GEARMAP[id]; if (!g) return; if (!(S.baits[id] > 0) && !(S.lures[id] > 0)) return toast('沒有這個餌'); S.eq.bait = id; save(); closeSheet(); fishSub(); toast('換成 ' + g.name); }
+  function baitBuy(id) { const g = GEARMAP[id]; if (!g || (g.cat !== 'bait' && g.cat !== 'lure')) return; const pr = priceOf(g); if (S.money < pr) return toast('錢不夠'); S.money -= pr; if (g.cat === 'lure') S.lures[id] = (S.lures[id] || 0) + 1; else S.baits[id] = (S.baits[id] || 0) + g.n; save(); if (F && ['idle', 'idle2'].includes(F.st)) { S.eq.bait = id; save(); toast('買好並換上 ' + g.name); } else toast('買好了 ' + g.name); closeSheet(); fishSub(); }
+  function autoBait() {
+    if (!F) return; const info = baitInfo(F.spot, F.c); if (!info.length) return;
+    const cur = info.find(i => i.g.id === S.eq.bait); const top = info[0];
+    if (!cur || cur.left <= 0 || (!cur.tg.length && cur.match < .2 && top.match >= .4)) { if (top.hit < .01 || top.g.id === S.eq.bait) return; S.eq.bait = top.g.id; save(); fishSub(); setTimeout(() => { if (F && F.st === 'idle') cue('換成這裡適合的餌：' + shortName(top.g).replace(/（.*?）/g, ''), 'go', 2.4); }, 1700); }
+  }
   function quickBait(id) { if (!F || !['idle', 'idle2'].includes(F.st)) return toast('收線後再換餌'); S.eq.bait = id; save(); fishSub(); toast('換成 ' + GEARMAP[id].name); }
   const sndKind = s => s.type === 'stream' || s.type === 'river' ? 'stream' : ['lake', 'pond', 'shrimp'].includes(s.type) ? 'calm' : 'sea';
   function viewFish(c) {
@@ -4728,6 +4862,7 @@ const App = (() => {
     F = { st: 'idle', t: 0, spot: s, c, tension: 0, dist: 0, stam: 1, over: 0, slack: 0, surge: 0, reel: false, fish: null, trip: { n: 0, v: 0 }, hot: [], aim: null, chum: 0, lamp: c.todKey === 'N' && tlv('t3') > 0, lampLv: Math.min(3, tlv('t3')), sonar: boatT && tlv('t2') > 0, arm: 1, bat: [0, 90, 180, 360, 600][tlv('t12')], batMax: [0, 90, 180, 360, 600][tlv('t12')], ra: 0, live: 0, seaW: !FRESH.has(s.hab[0]) };
     for (let i = 0; i < hotTarget(); i++) spawnHot(true);
     fxUpdate();
+    autoBait(); fishSub();
     { const lgs = Legend.forSpot(s).filter(l => (S.g.clue[l.id] || S.g.leg[l.id]) && Legend.envOk(l, s, c)); if (lgs.length) setTimeout(() => { if (F && F.st === 'idle') cue('今天的條件和「' + lgs[0].nick + '」的傳說吻合', 'big', 2.6); }, 3400); }
     if ((S.tip || 0) < 2) setTimeout(() => { if (F && F.st === 'idle') cue('往下拉瞄準魚訊', 'go', 2.2); }, 900);
     if (S.settings.sound) Snd.enable(true, sndKind(s), c.todKey === 'N');
@@ -4828,7 +4963,7 @@ const App = (() => {
     if (!e.bait) return toast('先選擇餌');
     const lure = LURE_SET.has(e.bait);
     if (lure && !S.lures[e.bait]) return toast('沒有這個假餌了');
-    if (!lure && !(S.baits[e.bait] > 0)) return toast('餌用完了，去釣具店補貨');
+    if (!lure && !(S.baits[e.bait] > 0)) { const nx = baitInfo(F.spot, F.c).find(i => i.g.id !== e.bait && i.left > 0 && i.hit >= .01); if (!nx) return toast('餌用完了，去釣具店補貨'); const old = GEARMAP[e.bait]; e.bait = nx.g.id; save(); fishSub(); toast((old ? shortName(old) + '用完了，' : '') + '換成 ' + shortName(nx.g)); return cast(aim); }
     if (!lure && !GEARMAP[e.hook]) return toast('先裝備魚鉤');
     if (S.settings.sound && !Snd.on) Snd.enable(true, sndKind(F.spot), F.c.todKey === 'N');
     if (!lure) S.baits[e.bait]--;
@@ -5155,8 +5290,8 @@ const App = (() => {
       const eqLeft = Aqua.EQ_KEYS.filter(k => (t[k] || 0) < Aqua.EQ[k].lv.length - 1).length;
       return `<section class="tank"><canvas class="tankcv" data-t="${i}"></canvas>
         <div class="tk-h"><b>${esc(tankName(t, i))}<button class="tkren" data-act="aqname:${i}" aria-label="改名">改名</button></b><span class="mute small">${t.name ? (t.sea ? '海水' : '淡水') + T.n + '・' : ''}${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
-        <div class="tk-b"><button class="sm" data-act="aqfeed:${i}" ${t.fish.length ? '' : 'disabled'}>${Aqua.eqv(t, 'auto').kb > .05 ? '加餵' : '餵食'}</button><button class="sm" data-act="aqeqs:${i}">設備${eqLeft ? '・可升級 ' + eqLeft + ' 項' : '・已滿級'}</button>${nxOk ? `<button class="sm" data-act="aqup:${i}">換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<span class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</span>` : ''}</div>
-        ${t.fish.length ? `<ul class="aql">${t.fish.map(f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分（剛來 ${f.L0.toFixed(1)}）・${Engine.fmtW(f.W)}・${fed ? '吃得飽，長得快' : '可以餵了'}・每小時 ${money(Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, aq) * Aqua.mgMul(aq)))}${f.L >= lm - .2 ? '・已經長到最大' : ''}</span></div><div class="sb2"><span class="small">${money(Aqua.sellValue(f))}</span><button class="sm" data-act="aqsell:${i}.${f.id}">賣給水族館</button></div></li>`; }).join('')}</ul>` : '<p class="mute small">這個缸還是空的。</p>'}
+        <div class="tk-b"><button class="sm" data-act="aqfeed:${i}" ${t.fish.length ? '' : 'disabled'}>${Aqua.eqv(t, 'auto').kb > .05 ? '加餵' : '餵食'}</button><button class="sm" data-act="aqeqs:${i}">設備${eqLeft ? '・可升級 ' + eqLeft + ' 項' : '・已滿級'}</button>${aq.tanks.length > 1 ? `<button class="sm" data-act="aqbest:${i}">放最好的魚</button>` : ''}${nxOk ? `<button class="sm" data-act="aqup:${i}">換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<span class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</span>` : ''}</div>
+        ${t.fish.length ? `<ul class="aql">${t.fish.map(f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分（剛來 ${f.L0.toFixed(1)}）・${Engine.fmtW(f.W)}・${fed ? '吃得飽，長得快' : '可以餵了'}・每小時 ${money(Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, aq) * Aqua.mgMul(aq)))}${f.L >= lm - .2 ? '・已經長到最大' : ''}</span></div><div class="sb2"><span class="small">${money(Aqua.sellValue(f))}</span><div class="aqfb">${aq.tanks.length > 1 ? `<button class="sm" data-act="aqmv:${i}.${f.id}">換缸</button>` : ''}<button class="sm" data-act="aqsell:${i}.${f.id}">賣出</button></div></div></li>`; }).join('')}</ul>` : '<p class="mute small">這個缸還是空的。</p>'}
         </section>`; };
     if (typeof aqSel === 'number' && !aq.tanks[aqSel]) aqSel = 'all';
     const showT = t => aqSel === 'all' || (aqSel === 'f' && !t.sea) || (aqSel === 's' && t.sea) || aq.tanks[aqSel] === t;
@@ -5168,7 +5303,7 @@ const App = (() => {
     return header('水族箱') + `<main>
       <div class="aqinc"><div><span class="mute small">門票收入</span><b>${money(bank)}</b><span class="mute xs">每小時 ${money(r)}・最多累積 ${ch} 小時</span></div><button class="btn ${bank >= 1 ? 'pri' : ''}" data-act="aqcollect" ${bank >= 1 ? '' : 'disabled'}>領取</button></div>
       <div class="prog thin"><i style="width:${cap ? Math.min(100, bank / cap * 100).toFixed(0) : 0}%"></i></div>
-      <div class="btns"><button class="btn" data-act="aqmg">經營與展店</button></div>
+      <div class="btns aqtools"><button class="btn" data-act="aqmg">經營與展店</button><button class="btn" data-act="aqall">升級設備</button>${aq.tanks.length > 1 ? '<button class="btn" data-act="aqauto">自動排魚</button>' : ''}</div>
       <p class="mute xs">飼料：淡水 ${feedN('fd1')} 次・海水 ${feedN('fd2')} 次・豐年蝦 ${feedN('fd3')} 次</p>
       ${aq.tanks.length > 1 ? switcher : ''}
       ${venues}
@@ -5193,6 +5328,78 @@ const App = (() => {
   }
   function aqMgBuy(k) { const aq = S.aq; if (!aq || !Aqua.MG[k]) return; if (!aq.mg) aq.mg = {}; const lv = aq.mg[k] || 0, nx = Aqua.MG[k].lv[lv + 1]; if (!nx) return; if (S.money < nx.p) return toast('錢不夠'); Aqua.accrue(S); S.money -= nx.p; aq.mg[k] = lv + 1; const nm = Goals.check(S); save(); render(); aqMgSheet(); toast('完成：' + nx.n); setTimeout(() => notes(nm), 2500); }
   function aqVenue() { const aq = S.aq; if (!aq) return; const vn = aq.vn || 1; const V = Aqua.VENUE[vn]; if (!V) return; if (S.money < V.price) return toast('錢不夠'); Aqua.accrue(S); S.money -= V.price; aq.vn = vn + 1; const nm = Goals.check(S); save(); closeSheet(); render(); toast('買下' + V.n + '，可以多放 ' + V.slots + ' 缸'); setTimeout(() => notes(nm), 2500); }
+  const aqKind = (t, sp) => !!sp && (t.sea ? Aqua.salty(sp) : Aqua.fresh(sp)) && (!Aqua.isBig(sp) || !!Aqua.TANK[t.size].big);
+  const aqWhy = (t, sp) => !sp ? '' : (t.sea ? !Aqua.salty(sp) : !Aqua.fresh(sp)) ? (t.sea ? '淡水生物不能放海水缸' : '海水生物不能放淡水缸') : Aqua.isBig(sp) && !Aqua.TANK[t.size].big ? '這種魚要放海洋大缸' : '';
+  const aqRateIn = (f, t) => Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, S.aq) * Aqua.mgMul(S.aq));
+  function aqSettle() { Aqua.grow(S); Aqua.accrue(S); }
+  function aqMoveSheet(a) {
+    const [i, fid] = String(a).split('.'); const aq = S.aq; const t = aq && aq.tanks[+i]; const f = t && t.fish.find(x => x.id === fid); if (!f) return; const sp = SPMAP[f.sid];
+    const rows = aq.tanks.map((u2, j) => { if (j === +i) return ''; const T = Aqua.TANK[u2.size]; const ok = aqKind(u2, sp); const full = u2.fish.length >= T.slots;
+      const why2 = ok ? '' : aqWhy(u2, sp);
+      return `<li><div><b>${esc(tankName(u2, j))}</b><span class="small mute">${Aqua.VENUE[u2.v || 0].n}・${u2.fish.length} / ${T.slots} 隻${ok ? '・在這裡每小時 ' + money(aqRateIn(f, u2)) : ''}</span>${why2 ? `<span class="xs mute">${why2}</span>` : ''}</div>${ok ? `<button class="sm" data-act="${full ? 'aqswp' : 'aqmv2'}:${i}.${fid}.${j}">${full ? '交換' : '移過去'}</button>` : ''}</li>`; }).join('');
+    sheet(`<h2>把${esc(sp.zh)}換到哪個缸</h2><p class="mute small">現在在「${esc(tankName(t, +i))}」，每小時 ${money(aqRateIn(f, t))}。缸的設備和地點越好，同一隻魚賺越多。</p><ul class="aql">${rows}</ul><div class="btns col"><button class="btn ghost" data-act="close">取消</button></div>`);
+  }
+  function aqSwapSheet(a) {
+    const [i, fid, j] = String(a).split('.'); const aq = S.aq; const t = aq && aq.tanks[+i], u2 = aq && aq.tanks[+j]; const f = t && t.fish.find(x => x.id === fid); if (!f || !u2) return; const sp = SPMAP[f.sid];
+    const rows = u2.fish.map(g => { const sg = SPMAP[g.sid]; const ok = aqKind(t, sg); return `<li><div><b>${esc(sg.zh)}</b><span class="small mute">${g.L.toFixed(1)} 公分・每小時 ${money(aqRateIn(g, u2))}</span>${ok ? '' : '<span class="xs mute">' + aqWhy(t, sg) + '</span>'}</div>${ok ? `<button class="sm" data-act="aqsw2:${i}.${fid}.${j}.${g.id}">跟牠交換</button>` : ''}</li>`; }).join('');
+    sheet(`<h2>「${esc(tankName(u2, +j))}」滿了</h2><p class="mute small">選一隻跟${esc(sp.zh)}交換位置。</p><ul class="aql">${rows}</ul><div class="btns col"><button class="btn ghost" data-act="aqmv:${i}.${fid}">返回</button></div>`);
+  }
+  function aqMove(a, swapId) {
+    const [i, fid, j] = String(a).split('.'); const aq = S.aq; const t = aq && aq.tanks[+i], u2 = aq && aq.tanks[+j]; if (!t || !u2 || t === u2) return;
+    const k = t.fish.findIndex(x => x.id === fid); if (k < 0) return; const f = t.fish[k]; if (!aqKind(u2, SPMAP[f.sid])) return toast('這個缸放不了');
+    aqSettle(); const before = Aqua.rate(S);
+    if (swapId) { const m = u2.fish.findIndex(x => x.id === swapId); if (m < 0) return; const g = u2.fish[m]; if (!aqKind(t, SPMAP[g.sid])) return toast('對方放不進這個缸'); t.fish[k] = g; u2.fish[m] = f; }
+    else { if (u2.fish.length >= Aqua.TANK[u2.size].slots) return toast('那個缸滿了'); t.fish.splice(k, 1); u2.fish.push(f); }
+    save(); closeSheet(); render(); const after = Aqua.rate(S); toast((swapId ? '交換好了' : '移好了') + (after !== before ? '・每小時 ' + money(before) + ' → ' + money(after) : ''));
+  }
+  function aqFill(tanks, t, from) {
+    const slots = Aqua.TANK[t.size].slots; let n = 0;
+    for (let guard = 0; guard < 80; guard++) {
+      const cands = []; for (const u2 of from) if (u2 !== t) for (const f of u2.fish) if (aqKind(t, SPMAP[f.sid])) cands.push({ f, u2, r: Aqua.fishRate(f) });
+      cands.sort((a, b) => b.r - a.r); let done = false;
+      for (const c of cands) {
+        if (t.fish.length < slots) { c.u2.fish.splice(c.u2.fish.indexOf(c.f), 1); t.fish.push(c.f); n++; done = true; break; }
+        const here = t.fish.filter(g => aqKind(c.u2, SPMAP[g.sid])).map(g => ({ g, r: Aqua.fishRate(g) })).sort((a, b) => a.r - b.r)[0];
+        if (here && here.r < c.r - .01) { const p = c.u2.fish.indexOf(c.f), q = t.fish.indexOf(here.g); c.u2.fish[p] = here.g; t.fish[q] = c.f; n++; done = true; break; }
+      }
+      if (!done) break;
+    }
+    return n;
+  }
+  function aqBest(i) {
+    const aq = S.aq; const t = aq && aq.tanks[+i]; if (!t) return; aqSettle(); const b0 = Aqua.rateOf(t, aq), g0 = Aqua.rate(S);
+    const n = aqFill(aq.tanks, t, aq.tanks); save(); render();
+    if (!n) return toast('這個缸已經是能放的最好的魚了');
+    toast(`換了 ${n} 次・這缸每小時 ${money(Math.round(b0 * Aqua.mgMul(aq)))} → ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}`);
+  }
+  function aqPlan() {
+    const aq = S.aq; const copy = aq.tanks.map(t => Object.assign({}, t, { fish: t.fish.slice() }));
+    const order = copy.map((t, i) => [t, i]).sort((a, b) => Aqua.tankMul(b[0], aq) - Aqua.tankMul(a[0], aq) || Aqua.TANK[b[0].size].slots - Aqua.TANK[a[0].size].slots || a[1] - b[1]).map(x => x[0]);
+    order.forEach((t, k) => aqFill(copy, t, order.slice(k + 1)));
+    const rate = Math.round(copy.reduce((a, t) => a + Aqua.rateOf(t, aq), 0) * Aqua.mgMul(aq));
+    const moves = copy.reduce((a, t, i) => a + t.fish.filter(f => !aq.tanks[i].fish.includes(f)).length, 0);
+    return { copy, rate, moves };
+  }
+  function aqAutoSheet() {
+    const aq = S.aq; if (!aq || aq.tanks.length < 2) return; aqSettle(); const p = aqPlan(); const now = Aqua.rate(S);
+    if (!p.moves || p.rate <= now) return sheet(`<h2>自動排魚</h2><p class="mute small">現在的排法已經是門票收入最高的，不用再換。</p><div class="btns col"><button class="btn ghost" data-act="close">好</button></div>`);
+    sheet(`<h2>自動排魚</h2><p class="mute small">把最值錢的魚放到設備和地點最好的缸，淡水、海水和大缸的限制都會照顧到。</p><div class="cmp"><div><span class="mute xs">現在每小時</span><b>${money(now)}</b></div><i>→</i><div><span class="mute xs">排好後每小時</span><b>${money(p.rate)}</b></div></div><p class="mute small">會移動 ${p.moves} 隻魚。</p><div class="btns col"><button class="btn pri" data-act="aqauto2">排好</button><button class="btn ghost" data-act="close">取消</button></div>`);
+  }
+  function aqAuto() { const aq = S.aq; if (!aq) return; aqSettle(); const p = aqPlan(); const now = Aqua.rate(S); if (p.rate <= now) return closeSheet(); aq.tanks.forEach((t, i) => { t.fish = p.copy[i].fish; }); save(); closeSheet(); render(); toast('排好了・每小時 ' + money(now) + ' → ' + money(Aqua.rate(S))); }
+  function aqUpList() { const aq = S.aq; const L = []; aq.tanks.forEach((t, i) => { for (const k of Aqua.EQ_KEYS) { const lv = t[k] || 0; if (Aqua.EQ[k].lv[lv + 1]) L.push({ i, k, p: Aqua.eqPrice(t, k, lv + 1) }); } }); return L.sort((a, b) => a.p - b.p); }
+  function aqAllSheet(keep) {
+    const aq = S.aq; if (!aq || !aq.tanks.length) return; const L = aqUpList(); let tot = 0, n = 0; for (const x of L) { if (tot + x.p > S.money) break; tot += x.p; n++; }
+    const tk = (t, i) => { const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const nxOk = nx && (nx.v || 0) <= (t.v || 0) && !(nx.seaOnly && !t.sea);
+      return `<section class="eqall"><div class="eah"><b>${esc(tankName(t, i))}</b><span class="mute xs">${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${T.n}・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
+        <div class="eag">${Aqua.EQ_KEYS.map(k => { const lv = t[k] || 0, Lv = Aqua.EQ[k].lv, nxe = Lv[lv + 1]; const pr = nxe ? Aqua.eqPrice(t, k, lv + 1) : 0; return `<button class="eqc" data-act="aqeq2:${i}.${k}" ${!nxe || S.money < pr ? 'disabled' : ''}><span>${Aqua.EQ[k].n}</span><span class="lvd">${Lv.slice(1).map((_, j) => `<i class="${j < lv ? 'on' : ''}"></i>`).join('')}</span><span class="xs ${nxe ? '' : 'mute'}">${nxe ? money(pr) : '滿級'}</span></button>`; }).join('')}</div>
+        ${nxOk ? `<button class="btn sm2" data-act="aqup2:${i}" ${S.money < nx.price[t.sea] ? 'disabled' : ''}>換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : ''}</section>`; };
+    sheet(`<h2>升級設備</h2><p class="mute small">所有缸的設備都在這裡，點一格就升一級。設備越好，同一隻魚的門票收入越高。</p>
+      ${L.length ? `<button class="btn pri wide" data-act="aqupall" ${n ? '' : 'disabled'}>${n ? `一鍵升級 ${n} 項・${money(tot)}` : '錢不夠升級'}</button><p class="mute xs">從最便宜的開始升，每項升一級，直到錢不夠為止。</p>` : '<p class="mute small">全部的設備都升到最高了。</p>'}
+      ${aq.tanks.map(tk).join('')}<div class="btns col"><button class="btn ghost" data-act="close">完成</button></div>`, keep);
+  }
+  function aqEqAll(a) { const [i, k] = String(a).split('.'); const t = S.aq && S.aq.tanks[+i]; if (!t || !Aqua.EQ[k]) return; const lv = t[k] || 0; if (!Aqua.EQ[k].lv[lv + 1]) return; const pr = Aqua.eqPrice(t, k, lv + 1); if (S.money < pr) return toast('錢不夠'); aqSettle(); S.money -= pr; t[k] = lv + 1; save(); render(); aqAllSheet(true); toast('裝好' + Aqua.eqName(t, k, lv + 1)); }
+  function aqUpAll() { const aq = S.aq; if (!aq) return; aqSettle(); let n = 0, tot = 0; for (const x of aqUpList()) { if (S.money < x.p) break; const t = aq.tanks[x.i]; S.money -= x.p; tot += x.p; t[x.k] = (t[x.k] || 0) + 1; n++; } if (!n) return toast('錢不夠'); const nm = Goals.check(S); save(); render(); aqAllSheet(true); toast(`升級了 ${n} 項・花了 ${money(tot)}`); setTimeout(() => notes(nm), 2500); }
+  function aqUpAllTank(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); aqSettle(); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); aqAllSheet(true); toast('換成' + nx.n); setTimeout(() => notes(nm), 2500); }
   function aqLoop() {
     let last = performance.now();
     const tick = n => { const dt = Math.min(.05, (n - last) / 1000); last = n; if (view.s !== 'aq' || !S.aq) { aqAnim = 0; return; } document.querySelectorAll('.tankcv').forEach(cv => { const t = S.aq.tanks[+cv.dataset.t]; if (t) Aqua.drawTank(cv, t, n / 1000, dt); }); aqAnim = requestAnimationFrame(tick); };
@@ -5294,8 +5501,8 @@ const App = (() => {
   }
   function loginCheck() { if (!S.intro || view.s === 'fish' || $('#sheet').classList.contains('on')) return; Goals.ensureDay(S); if (Goals.login(S)) { save(); loginSheet(); } }
   function newsCheck() {
-    if ((S.news || 0) >= 3) return false; const old = (S.news || 0) < 2; S.news = 3; if (old) { S.req = []; fillReq(); } save();
-    sheet(`<p class="mute small">版本 2.1</p><h2>畫面全面翻新</h2><ul class="steps"><li>魚的圖重畫：鱗片、鰓蓋、鰭條和光澤都更立體，尾鰭改成自然的圓角</li><li>魟魚、螃蟹、蝦、烏龜改成真實的樣子</li><li>圖鑑改成三欄，24 小時內新釣到的會標「新」；每種魚的頁面加上你的紀錄和季節圖</li><li>按鈕、換頁、金額變化都有細緻的小動畫；釣到新魚、稀有魚或破紀錄時，結果卡會有一道光掃過</li>${old ? `<li>拋竿：瞄準時看得到魚訊的範圍，圈縮到最小放手是「完美拋投」，落水後會告訴你這竿的加成</li><li>委託重做：只出現在現在真的釣得到的魚，寫清楚去哪裡、用什麼餌，還有今日限定和大尺寸指名</li><li>專攻餌增加到 52 種</li><li>釣具店新增「訓練」：7 種能力，每種 10 級</li><li>道具加到 21 種，大部分可以升好幾級</li><li>自己的船：4 種船，還有兩個祕密漁場</li><li>水族箱：6 個地方可以展店、每個缸 6 種設備、經營升級、隧道缸和海洋大缸</li><li>新成就 11 個</li>` : ''}</ul><p class="mute small">你的進度和買過的東西都保留著。</p><div class="btns col"><button class="btn pri" data-act="newsok">開始玩</button></div>`);
+    const nv = S.news || 0; if (nv >= 4) return false; const old = nv < 2; S.news = 4; if (old) { S.req = []; fillReq(); } save();
+    sheet(`<p class="mute small">版本 2.2</p><h2>這次更新</h2><ul class="steps"><li>釣點清單可以排序：難度、圖鑑還沒釣到的最多、完成度</li><li>釣魚時的餌會標出能釣到的稀有度；點「選餌」看每種餌的機率，也能直接幫你選，或指定想釣的魚</li><li>進到釣點會自動換成適合的餌，餌用完也會自動換下一個</li><li>「套用最強組合」改成用你手上最強的釣具</li><li>水族箱可以換缸、一鍵放最好的魚、自動排魚，所有缸的設備在「升級設備」一次升級</li><li>修好：船釣搖晃時下方露出、切換畫面後聲音不見</li>${nv < 3 ? `<li>魚的圖重畫：鱗片、鰓蓋、鰭條和光澤都更立體，尾鰭改成自然的圓角</li><li>魟魚、螃蟹、蝦、烏龜改成真實的樣子</li><li>圖鑑改成三欄，24 小時內新釣到的會標「新」；每種魚的頁面加上你的紀錄和季節圖</li><li>按鈕、換頁、金額變化都有細緻的小動畫；釣到新魚、稀有魚或破紀錄時，結果卡會有一道光掃過</li>` : ''}${old ? `<li>拋竿：瞄準時看得到魚訊的範圍，圈縮到最小放手是「完美拋投」，落水後會告訴你這竿的加成</li><li>委託重做：只出現在現在真的釣得到的魚，寫清楚去哪裡、用什麼餌，還有今日限定和大尺寸指名</li><li>專攻餌增加到 52 種</li><li>釣具店新增「訓練」：7 種能力，每種 10 級</li><li>道具加到 21 種，大部分可以升好幾級</li><li>自己的船：4 種船，還有兩個祕密漁場</li><li>水族箱：6 個地方可以展店、每個缸 6 種設備、經營升級、隧道缸和海洋大缸</li><li>新成就 11 個</li>` : ''}</ul><p class="mute small">你的進度和買過的東西都保留著。</p><div class="btns col"><button class="btn pri" data-act="newsok">開始玩</button></div>`);
     return true;
   }
   function syncCheck() {
@@ -5342,7 +5549,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.1.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.2</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -5417,6 +5624,9 @@ const App = (() => {
       case 'gsback': closeSheet(); fishSub(); break;
       case 'gear': if (F && !['idle', 'idle2'].includes(F.st)) { toast('收線後再換裝'); break; } gearSheet(view.p.id, 'fish'); break;
       case 'qb': quickBait(a); break;
+      case 'bsheet': baitSheet(); break;
+      case 'bpick': baitPick(a); break;
+      case 'bbuy': baitBuy(a); break;
       case 'junk': junkAct(a); break;
       case 'bottle': openBottle(); break;
       case 'toaq': aqAddSheet(); break;
@@ -5424,11 +5634,22 @@ const App = (() => {
       case 'aqbuy': aqBuy(a); break;
       case 'aqup': aqUp(a); break;
       case 'aqeqs': aqEqSheet(a); break;
-      case 'aqsel': aqSel = a === 'all' || a === 'f' || a === 's' ? a : +a; render(); { const m = $('main'); if (m) { const sw = m.querySelector('.aqsw'); if (sw) window.scrollTo({ top: Math.max(0, sw.getBoundingClientRect().top + window.scrollY - 70) }); } } break;
+      case 'aqsel': aqSel = a === 'all' || a === 'f' || a === 's' ? a : +a; render(); { const on = document.querySelector('.aqsw .tks .chip.on'); const row = on && on.parentElement; if (row) { const l = on.offsetLeft - row.offsetLeft, r2 = l + on.offsetWidth; if (l < row.scrollLeft || r2 > row.scrollLeft + row.clientWidth) row.scrollLeft = Math.max(0, l - (row.clientWidth - on.offsetWidth) / 2); } } { const m = $('main'); if (m) { const sw = m.querySelector('.aqsw'); if (sw) window.scrollTo({ top: Math.max(0, sw.getBoundingClientRect().top + window.scrollY - 70) }); } } break;
       case 'aqname': aqNameSheet(a); break;
       case 'aqnameok': aqNameOk(a); break;
       case 'aqeq': aqEq(a); break;
       case 'aqmg': aqMgSheet(); break;
+      case 'aqmv': aqMoveSheet(a); break;
+      case 'aqmv2': aqMove(a); break;
+      case 'aqswp': aqSwapSheet(a); break;
+      case 'aqsw2': { const p = String(a).split('.'); aqMove(p.slice(0, 3).join('.'), p[3]); } break;
+      case 'aqbest': aqBest(a); break;
+      case 'aqauto': aqAutoSheet(); break;
+      case 'aqauto2': aqAuto(); break;
+      case 'aqall': aqAllSheet(); break;
+      case 'aqeq2': aqEqAll(a); break;
+      case 'aqupall': aqUpAll(); break;
+      case 'aqup2': aqUpAllTank(a); break;
       case 'aqmgb': aqMgBuy(a); break;
       case 'aqven': aqVenue(); break;
       case 'aqfeed': aqFeed(a); break;
@@ -5491,15 +5712,17 @@ const App = (() => {
     document.addEventListener('selectstart', e => { const t = e.target.nodeType === 1 ? e.target : e.target.parentElement; if (!t || !t.closest('input,textarea')) e.preventDefault(); });
     document.addEventListener('contextmenu', e => { const t = e.target; if (!(t.closest && t.closest('input,textarea,.taku'))) e.preventDefault(); });
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('svg.map')) { mapTap(e); return; } const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.id === 'mainbtn' && performance.now() - (fastTap.t || 0) < 800) return; if (el.tagName === 'SELECT') return; onAct(el.dataset.act, el); });
-    document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } });
+    document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } else if (e.target.dataset.act === 'fs') { const v = e.target.value; S.settings.sort = SORTS.some(x => x[0] === v) ? v : ''; save(); render(); } });
     $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !catchSheet.cur) closeSheet(); });
     render();
     if (S.intro) setTimeout(() => { if (!syncCheck() && !newsCheck()) loginCheck(); }, 300);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && view.s !== 'fish') { if (view.s === 'map') render(); loginCheck(); } });
+    const wk = () => { if (Snd.on) Snd.wake(); }; for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) document.addEventListener(ev, wk, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wk(); }); window.addEventListener('pageshow', wk); window.addEventListener('focus', wk);
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
   }
-  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body) };
+  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
 })();
 </script>
 <script>App.init();</script>
