@@ -356,6 +356,10 @@ main.enter{animation:vin .34s var(--ease) both}
 @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
 .cell .nw{animation:badge .5s .25s var(--spring) both}
 }
+
+.cell .ck{position:absolute;top:8px;right:8px;width:15px;height:15px;border-radius:50%;background:var(--acc)}
+.cell .ck::after{content:'';position:absolute;left:5px;top:2.5px;width:3.5px;height:6.5px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.sgrid{margin-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <script>window.__APP_BUILD=true;if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script><div id="app"></div><div id="sheet"></div><div id="toast"></div>
@@ -2010,6 +2014,7 @@ const FishArt = (() => {
       for (const [col, bl, oy] of passes) { ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = Math.max(2, S * bl); ctx.shadowOffsetX = 0; ctx.shadowOffsetY = oy * S; ctx.fillStyle = '#000'; ctx.fill(outer, 'evenodd'); ctx.restore(); }
       const sh2 = ctx.createLinearGradient(0, Y - g.Ht * S, 0, Y + g.Hb * S); sh2.addColorStop(0, 'rgba(255,255,255,0)'); sh2.addColorStop(.3, 'rgba(255,255,255,.07)'); sh2.addColorStop(.42, 'rgba(255,255,255,0)'); sh2.addColorStop(.66, 'rgba(0,0,0,0)'); sh2.addColorStop(.78, 'rgba(0,0,0,.06)'); sh2.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = sh2; ctx.fillRect(X - S * .05, Y - g.Ht * S, (g.p + .1) * S, (g.Ht + g.Hb) * S);
+      { const [, sS, lS] = rgb2hsl(hex2rgb(C.raw ? C.raw(cSide) : cSide)); if (sS < .28 && lS > .55) { const bx0 = X + .04 * S, bx1 = X + g.p * S, by0 = Y - g.Ht * .45 * S, by1 = Y + g.Hb * .55 * S, bw = Math.max(2, Math.ceil(bx1 - bx0)), bh = Math.max(2, Math.ceil(by1 - by0)); const oc = document.createElement('canvas'); oc.width = bw; oc.height = bh; const ox = oc.getContext('2d'); const hg = ox.createLinearGradient(0, 0, bw, 0); hg.addColorStop(0, 'rgba(120,165,255,0)'); hg.addColorStop(.22, 'rgba(120,165,255,.11)'); hg.addColorStop(.5, 'rgba(255,185,220,.08)'); hg.addColorStop(.78, 'rgba(140,235,205,.09)'); hg.addColorStop(1, 'rgba(140,235,205,0)'); ox.fillStyle = hg; ox.fillRect(0, 0, bw, bh); ox.globalCompositeOperation = 'destination-in'; const vm = ox.createLinearGradient(0, 0, 0, bh); vm.addColorStop(0, 'rgba(0,0,0,0)'); vm.addColorStop(.45, 'rgba(0,0,0,1)'); vm.addColorStop(1, 'rgba(0,0,0,0)'); ox.fillStyle = vm; ox.fillRect(0, 0, bw, bh); ctx.drawImage(oc, bx0, by0); const mb = ctx.createLinearGradient(0, by0, 0, by1); mb.addColorStop(0, 'rgba(255,255,255,0)'); mb.addColorStop(.5, 'rgba(255,255,255,.08)'); mb.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = mb; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0); } }
       const off = W + S * 2, sp2 = new Path2D(); const x1 = Math.max(.06, gxo * .7), x2 = g.p * .8;
       for (let k = 0; k <= 28; k++) { const x = x1 + (x2 - x1) * k / 28; const y = yAt(x, -.5 + .06 * k / 28); k ? sp2.lineTo(X + x * S + off, Y + y * S) : sp2.moveTo(X + x * S + off, Y + y * S); }
       const sw = Math.max(2, Math.min(g.Ht, .2) * S * .2);
@@ -3651,7 +3656,7 @@ const Scene = (() => {
       if (c < .28) { const k = ease(c / .28); tip = [tip[0] + 30 * k, tip[1] - 60 * k]; bend = -.5 * k; }
       else if (c < .5) { const k = ease((c - .28) / .22); tip = [tip[0] + 30 - 90 * k, tip[1] - 60 + 80 * k]; bend = .6 * (1 - k); }
       else { const k = Math.min(1, (c - .5) / .25); tip = [tip[0] - 60 + 60 * ease(k), tip[1] + 20 - 20 * ease(k)]; }
-      if (c > .34) { const u = Math.min(1, (c - .34) / .62); const sx = W * .8 - 40, sy = H * .2; fl.x = lerp(sx, fl.tx, u); fl.y = lerp(sy, fl.ty, u) - Math.sin(u * Math.PI) * H * .22; if (u >= 1 && !fl.landed) { fl.landed = true; splash(fl.tx, fl.ty, fl.s * .7, 6); Snd.splash(.35); V.st = 'wait'; } lines.push([[fl.x, fl.y], 10, 0]); }
+      if (c > .34) { const u = Math.min(1, (c - .34) / .62); const sx = W * .8 - 40, sy = H * .2; fl.x = lerp(sx, fl.tx, u); fl.y = lerp(sy, fl.ty, u) - Math.sin(u * Math.PI) * H * .22; if (u >= 1 && !fl.landed) { fl.landed = true; splash(fl.tx, fl.ty, fl.s * .7, 6); ring(fl.tx, fl.ty, fl.s * .8, 1.2); ring(fl.tx, fl.ty, fl.s * .45, .8); Snd.splash(.35); V.st = 'wait'; } lines.push([[fl.x, fl.y], 10, 0]); }
     }
     if (V.st === 'fight' && F && F.fish) {
       V.dirT -= dt; const wander = Math.sin(t * .7) * .45 + Math.sin(t * 1.9) * .18;
@@ -3997,7 +4002,7 @@ const Aqua = (() => {
     return { tanks, vn, mg, last: n(o.last, 0, 9e15, Date.now()), bank: n(o.bank, 0, 1e10, 0), earned: n(o.earned, 0, 1e13, 0) };
   }
   const imgCache = new Map();
-  function fishImg(f) { const k = f.id + ':' + Math.round(f.L); if (imgCache.has(k)) return imgCache.get(k); const c = document.createElement('canvas'); c.width = 200; c.height = 100; FishArt.draw(c, SPMAP[f.sid], f, { style: 'real' }); imgCache.set(k, c); return c; }
+  function fishImg(f) { const k = f.id + ':' + Math.round(f.L); if (imgCache.has(k)) return imgCache.get(k); const c = document.createElement('canvas'); c.width = 360; c.height = 180; FishArt.draw(c, SPMAP[f.sid], f, { style: 'real' }); imgCache.set(k, c); return c; }
   const swim = new Map();
   function drawTank(cv, t, time, dt) {
     const dpr = Math.min(2, window.devicePixelRatio || 1); const W = cv.clientWidth || 320, H = cv.clientHeight || 180;
@@ -4427,7 +4432,7 @@ const App = (() => {
   function animIn() {
     const m = document.querySelector('#app > main'); if (!m || RM()) return;
     m.classList.add('enter');
-    const sel = ['main > ul.list', 'main ul.shop', 'main ul.req', 'main > .grid', 'main ul.aql', 'main ul.boxl', 'main ul.log', 'main ul.ach', 'main ul.tasks', 'main .evs'];
+    const sel = ['main ul.list', 'main ul.shop', 'main ul.req', 'main .grid', 'main ul.aql', 'main ul.blist', 'main ul.log', 'main ul.achl', 'main ul.tasks', 'main ul.flist', 'main ul.perk'];
     for (const c of m.querySelectorAll(sel.join(','))) { c.classList.add('st-in'); let i = 0; for (const ch of c.children) { ch.style.setProperty('--i', Math.min(i, 14)); i++; } }
     m.querySelectorAll('.prog i').forEach(b => { const w = b.style.width; b.style.transition = 'none'; b.style.width = '0%'; void b.offsetWidth; b.style.transition = ''; requestAnimationFrame(() => { b.style.width = w; }); });
   }
@@ -4611,7 +4616,7 @@ const App = (() => {
       <div class="col1">${tierDots(pr.tier)}<div class="prog thin"><i style="width:${pr.tot ? (n / pr.tot * 100).toFixed(0) : 0}%"></i></div><p class="mute small">${nxt}</p></div>
       ${legs ? `<h2>傳說</h2><ul class="list legl">${legs}</ul>` : ''}
       <h2>這裡可能釣到 <span class="mute small">在這裡釣到的打勾</span></h2>
-      <ul class="flist">${cands.map(sp => `<li class="${pr.got.has(sp.id) ? 'here' : ''}" ${S.dex[sp.id] || S.seen[sp.id] ? `data-act="dexd:${sp.id}"` : ''}><span>${S.dex[sp.id] || S.seen[sp.id] ? esc(sp.zh) : '？？？'}</span><span class="rar r${sp.prot ? 'p' : sp.rar}">${sp.prot ? '保育類' : RAR[sp.rar]}</span></li>`).join('')}</ul>
+      <div class="grid g3 sgrid">${cands.map(sp => { const dd = S.dex[sp.id], has = dd || S.seen[sp.id], here = pr.got.has(sp.id); return `<button class="cell${dd ? ' got' : ''}" data-act="${has ? 'dexd:' + sp.id : 'hint:' + sp.id}" data-sp="${sp.id}" data-got="${dd ? 1 : 0}">${here ? '<i class="ck" aria-label="在這裡釣到過"></i>' : ''}<span class="th"></span><span class="nm">${has ? esc(sp.zh) : '？？？'}</span><span class="rar r${sp.prot ? 'p' : sp.rar}"><i class="rd"></i>${sp.prot ? '保育類' : RAR[sp.rar]}</span></button>`; }).join('')}</div>
       <p class="mute small note">釣點依農業部漁業署、海洋委員會海洋保育署公告的開放垂釣區，以及公開資料整理。實際前往請以現場告示與最新公告為準。</p>
     </main>`;
   }
@@ -4886,8 +4891,8 @@ const App = (() => {
     F.fish = fish; F.sp = sp; F.st = 'fight'; F.dist = F.castDist; F.stam = 1; F.tension = .2; F.over = 0; F.slack = 0; F.surge = 0; F.surgeT = .6; F.run = 0; F.reef = 0; F.reefCut = 0; F.tired = false; F.shore = false; F.waves = sp.rar >= 5 ? 2 : sp.rar >= 4 ? 1 : 0;
     F.fd = fishDiff(sp, fish) + (fish.leg ? .35 : 0);
     { const rg0 = GEARMAP[e.reel], rd0 = GEARMAP[e.rod]; F.Gb = Engine.lineBreak(e); F.Gd = Engine.dragOf(e); F.G = F.Gd; F.stick = rd0 && rd0.hand ? .55 : .12 + .4 * (1 - (rg0 ? rg0.smooth : .3)); } F.pullBase = Engine.pullOf(fish.W, sp.fight); F.maxD = F.spot.type === 'offshore' ? 700 : ['boat', 'deep'].includes(F.spot.type) ? 300 : 110;
-    const img = document.createElement('canvas'); img.width = 300; img.height = 150; FishArt.draw(img, sp, fish, { style: 'real' });
-    const sil = document.createElement('canvas'); sil.width = 300; sil.height = 150; FishArt.draw(sil, sp, fish, { style: 'sil' }); const sx = sil.getContext('2d'); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = F.c.todKey === 'N' ? '#05080c' : '#1d2630'; sx.fillRect(0, 0, 300, 150);
+    const img = document.createElement('canvas'); img.width = 480; img.height = 240; FishArt.draw(img, sp, fish, { style: 'real' });
+    const sil = document.createElement('canvas'); sil.width = 480; sil.height = 240; FishArt.draw(sil, sp, fish, { style: 'sil' }); const sx = sil.getContext('2d'); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = F.c.todKey === 'N' ? '#05080c' : '#1d2630'; sx.fillRect(0, 0, 480, 240);
     const typW = FishArt.weightCoef(sp.tpl) * Math.pow(sp.com, 3) / 1000; const big = sp.grp === 'fish' && (sp.rar >= 4 || fish.W > typW * 1.8 || fish.W > 15);
     Scene.ev('hooked', { fish, img, sil, big });
     cue(fish.leg ? '傳說級的拉力…！' : sp.grp === 'junk' ? '好像勾到東西了…' : sp.grp === 'fish' ? (big ? '是大傢伙！' : '中魚！') : '有東西上鉤了！', big ? 'big' : 'go', 1.2);
@@ -5337,14 +5342,14 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.1.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
     if (view.s === 'spot') { const cv = $('#hero'); if (cv) try { Scene.still(cv, SPOTMAP[view.p.id], Engine.cond(S.settings)); } catch (e) { } }
     if (view.s === 'dexd') { const sp = SPMAP[view.p.id]; const d = S.dex[sp.id]; $('#dfish').appendChild(fishCanvas(sp, d && d.best ? d.best : defInd(sp), Math.min(360, window.innerWidth - 60), 180)); }
     if (view.s === 'dex') { const q = $('#dq'); if (q) q.addEventListener('input', () => { dexQ = q.value; applyDexQ(); }); applyDexQ(); }
-    if (view.s === 'dex' || view.s === 'box') lazyThumbs();
+    if (view.s === 'dex' || view.s === 'box' || view.s === 'spot') lazyThumbs();
     if (view.s === 'aq' && S.aq && S.aq.tanks.length) aqLoop();
     if (view.s === 'map') checkPrize();
   }
