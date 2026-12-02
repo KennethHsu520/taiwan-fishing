@@ -228,6 +228,13 @@ h2.sec{margin:22px 0 4px}h2.sec span{font-weight:400}
 .mapwrap{position:relative}
 .mapall{position:absolute;top:8px;right:0;font-size:13px;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;background:var(--bg)}
 .sm2{font-size:14px;padding:10px 16px;margin-top:6px}
+.aqsw{position:sticky;top:calc(env(safe-area-inset-top) + 52px);z-index:5;background:#f7f5f0;margin:14px -20px 0;padding:8px 20px 6px;border-bottom:1px solid var(--line)}
+.aqsw .chips{margin:0 0 6px;padding:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.aqsw .chips::-webkit-scrollbar{display:none}
+.aqsw .chip{white-space:nowrap;flex:none}
+.tkren{margin-left:10px;font-size:13px;font-weight:400;color:var(--mute);border:none;background:none;padding:4px 6px;text-decoration:underline}
+.inp{width:100%;box-sizing:border-box;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0 4px;-webkit-user-select:text;user-select:text}
+.sbhint .btn{margin-top:4px}
 .nextv{display:flex;flex-direction:column;gap:2px;margin:26px 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nextv b{font-size:18px;font-weight:500}
 .nextv .btn{align-self:flex-start;margin-top:10px}
@@ -1037,7 +1044,7 @@ const SCN = {
   klr: 'city:0,1,.18,.45,1.3,41 t101:.62,1,.4 bridge:beam,0,.5,.55,.08 fg:grass',
   jmx: 'mtn:.6,11,1,.25 hills:.45,9,.45 city:0,.5,.06,.55,1,42 bridge:beam,.4,1,.6,.08 fg:grass',
   dhp: 'hills:.5,13,.5 trees:0,1,round,.6,.08,43 pav:.3,1,.6 bridge:arch,.46,.8,.65,.06,#ece6da fg:grass wc:lake',
-  npf: 'hills:.3,3,.4 trees:0,1,round,.6,.1,44 village:.62,.9,tin,.65,44',
+  npf: 'hills:.3,3,.4 trees:0,1,round,.6,.1,44 shed:11,blue,5 wheel:2,201',
   ws: 'city:0,.25,.05,.6,1,45 island:turtle,.62,.2,.16,.2 boats:.05,.3,3,70,fish,45 wc:clear bw:LR',
   fsl: 'cape:L,.25,.26,.6,46 island:turtle,.56,.16,.14,.2 wc:clear bw:L',
   scp: 'cape:L,.35,.3,.6,47 island:turtle,.7,.18,.14,.2 rocks:5,47,10,40 fg:reef wc:clear',
@@ -1048,16 +1055,16 @@ const SCN = {
   nan: 'mtn:.5,19,1,.4,0,.5,R cape:L,.3,.3,.6,51 wc:clear bw:L',
   wsb: 'mtn:.42,15,1,.3,0,.62,R city:.1,.5,.04,.4,1,52 island:turtle,.82,.25,.2,.26 wc:clear',
   gsd: 'island:turtle,.35,.3,.24,.3 lamp:3,53 wc:deep',
-  ypf: 'mtn:.5,7,1,.25 trees:0,1,round,.6,.1,54 village:.62,.9,tin,.65,54',
+  ypf: 'mtn:.5,7,1,.25 trees:0,1,round,.6,.1,54 shed:12,green,4 wheel:2,202',
   wp: 'trees:0,1,pine,.55,.05,55 wind:.05,.95,8,.4,.4,55 wc:murky bw:L',
   lf: 'wind:0,.5,5,.4,.35,56 statue:.76,1.6,.5 trees:.5,1,pine,.55,.05,56 wc:murky bw:L',
   yli: 'trees:0,1,pine,.55,.05,57 wind:0,1,7,.45,.42,57 wc:murky bw:L',
   tcg: 'wind:.05,.5,6,.45,.4,58 cranes:.55,.95,5,.5,58 tetra:.0,.3,24,58 fg:tetra wc:murky bw:none',
   tcd: 'factory:0,1,.45,59 cranes:.1,.9,6,.55,59 boats:.2,.6,1,80,fish,59 fg:seawall wc:murky bw:none',
   gg: 'mtn:.85,21,1.4,.25 mtn:.6,23,1.2,.45 bridge:sus,.5,.95,.6,.1,#c4473a rocks:6,60,10,70',
-  smt: 'mtn:.55,27,1,.28 hills:.35,29,.5 pagoda:.72,1,.8,.4 island:dome,.4,.08,.05,.6 pav:.4,.5,.6 boats:.6,.9,2,90,raft,61 fg:pier wc:jade',
+  smt: 'mtn:.55,27,1,.28 hills:.35,29,.5 pagoda:.76,1,.42,.45,.3,w island:dome,.4,.08,.05,.6 pav:.4,.5,.6 boats:.6,.9,2,90,raft,61 fg:pier wc:jade',
   tsr: 'hills:.5,31,.5 trees:0,1,round,.6,.1,62 bridge:sus,.3,.6,.6,.05 fg:pier wc:lake',
-  ctf: 'mtn:.4,33,1,.25 trees:0,1,round,.6,.1,63 village:.6,.9,tin,.65,63',
+  ctf: 'mtn:.4,33,1,.25 trees:0,1,round,.6,.1,63 shed:13,rust,5 wheel:3,203',
   stl: 'factory:0,.3,.25,64 chimney:.12,3,.25,.3 wind:.4,1,6,.4,.38,64 wc:murky bw:L',
   bzl: 'wind:.2,1,6,.4,.38,65 oyster:.1,.9,3,65 wc:murky bw:L',
   txc: 'factory:.55,1,.3,66 wind:0,.5,5,.4,.38,66 fg:platform wc:murky',
@@ -1068,7 +1075,7 @@ const SCN = {
   hjc: 'trees:0,1,pine,.55,.05,71 fg:sand wc:murky',
   scs: 'trees:0,1,mangrove,.6,.07,72 fg:sand wc:murky',
   tjn: 'trees:0,.6,mangrove,.6,.06,73 oyster:.3,.9,2,73 fg:grass wc:murky',
-  tnw: 'trees:0,1,round,.6,.08,74 village:.1,.9,tin,.6,74',
+  tnw: 'trees:0,1,round,.6,.08,74 shed:14,white,6 wheel:2,204',
   kg1: 'hills:.25,5,.5,0,.35,R lh:.2,white,.8,.2 city:.4,1,.12,.45,1,75 t85:.7,1,.4 boats:.4,.6,1,90,fish,75 fg:tetra bw:none',
   md: 'trees:0,1,pine,.55,.05,76 village:.6,.95,grey,.6,76 wc:murky bw:L',
   zy: 'factory:.4,1,.35,77 chimney:.6,3,.35,.3 wc:murky bw:L',
@@ -1092,7 +1099,7 @@ const SCN = {
   cgb: 'mtn:.45,55,1,.35,0,.7,R village:.1,.45,grey,.55,88 lamp:2,88 wc:deep',
   gdo: 'island:green,.4,.3,.18,.35,1 wc:deep',
   bfs: 'island:flat,.28,.1,.08,.25,1 island:stack,.7,.07,.05,.18 island:dome,.88,.05,.035,.12 wc:deep',
-  qxy: 'island:stack,.42,.09,.05,.12 island:stack,.56,.05,.035,.12 island:peak,.66,.04,.03,.1 mtn:.3,190,.6,.2,0,.5,L wc:trop',
+  qxy: 'island:stack,.42,.09,.05,.12 island:stack,.56,.05,.035,.12 island:peak,.66,.04,.03,.1 hills:.1,190,.35,0,.4,L wc:trop',
   lyo: 'island:lanyu,.45,.35,.25,.35 wc:deep',
   etd: 'mtn:.4,57,1,.2 lamp:3,89 wc:deep',
   hlh: 'mtn:.75,59,1.2,.3,0,.5,R cranes:.6,.9,3,.45,90 wc:deep bw:LR',
@@ -1223,8 +1230,8 @@ const SCN = {
   xjr: 'cape:L,.34,.26,.6,219 island:dome,.75,.12,.08,.25 rocks:6,219,8,40 wc:clear',
   yzh: 'cape:L,.3,.26,.6,220 rocks:7,220,8,40,#8a8576 fg:coral wc:trop',
   kyg: 'mtn:.75,221,1.4,.3 boats:.0,.4,3,40,raft,221 fg:coral wc:trop',
-  cyp: 'hills:.3,222,.4 trees:0,1,round,.6,.09,222 village:.6,.9,tin,.65,222',
-  hlp: 'mtn:.8,223,1.2,.25 trees:0,1,round,.6,.08,223 village:.6,.9,tin,.65,223'
+  cyp: 'hills:.3,222,.4 trees:0,1,round,.6,.09,222 shed:15,blue,4 wheel:2,205',
+  hlp: 'mtn:.8,223,1.2,.25 trees:0,1,round,.6,.08,223 shed:16,green,5 wheel:2,206'
 };
 
 const GEAR = {
@@ -2480,7 +2487,8 @@ const Engine = (() => {
     pool: { n: '深潭', hint: '溪裡的大魚', f: sp => /[MU]/.test(sp.hab) },
     rapid: { n: '急瀨', hint: '愛流水的溪魚', f: sp => /[MU]/.test(sp.hab) && sp.fight >= 2 },
     aer: { n: '打氣機旁', hint: '聚集的魚群', f: () => true },
-    log: { n: '倒木', hint: '躲藏的大魚', f: sp => sp.fight >= 2 }
+    log: { n: '倒木', hint: '躲藏的大魚', f: sp => sp.fight >= 2 },
+    light: { n: '燈光下', hint: '趨光的小魚和掠食魚', f: sp => sp.time.includes('N') }
   };
   const HOT_KINDS = { port: ['jump', 'tetra', 'tide'], platform: ['jump', 'tetra', 'tide'], rock: ['reef', 'bird', 'tide'], beach: ['tide', 'bird', 'jump'], estuary: ['tide', 'jump', 'weed'], river: ['weed', 'jump', 'log'], stream: ['pool', 'rapid', 'jump'], lake: ['weed', 'log', 'jump'], pond: ['aer', 'weed', 'jump'], boat: ['bird', 'tide', 'jump'], offshore: ['bird', 'tide', 'jump'], deep: ['tide', 'bird'], shrimp: ['aer'] };
   const HOT_RANGE = { pond: [4, 15], stream: [3, 13], river: [5, 32], lake: [6, 45], port: [6, 48], platform: [6, 48], rock: [6, 48], beach: [10, 72], estuary: [6, 48], boat: [8, 58], offshore: [10, 75], deep: [8, 58], shrimp: [1.5, 3.2] };
@@ -2782,7 +2790,7 @@ const Scenery = (() => {
     g.fillStyle = trim; g.beginPath(); g.arc(bx, HZ - 27 * s, 1.8 * s, 0, 7); g.fill();
     if (night) { g.fillStyle = 'rgba(255,120,80,.85)'; for (let i = -2; i <= 2; i++) { g.beginPath(); g.arc(bx + i * 7 * s, HZ - 10 * s, 1.4, 0, 7); g.fill(); } }
   }
-  function pagoda(a) { const [x = .5, n = 2, sc = 1, d = .4] = a; for (let k = 0; k < n; k++) { const bx = W * x + k * 26 * sc, s = sc; const tiers = 7; let y = HZ; for (let i = 0; i < tiers; i++) { const hw = (8 - i * .7) * s, th = 6 * s; g.fillStyle = night ? '#2a1a18' : (i % 2 ? '#e8c46a' : '#c4473a'); g.fillRect(bx - hw * .7, y - th, hw * 1.4, th); g.fillStyle = night ? '#1a1212' : '#2f5a4a'; g.beginPath(); g.moveTo(bx - hw - 2 * s, y - th); g.lineTo(bx + hw + 2 * s, y - th); g.lineTo(bx + hw * .6, y - th - 2.4 * s); g.lineTo(bx - hw * .6, y - th - 2.4 * s); g.fill(); y -= th + 2.4 * s; } g.fillStyle = night ? '#2a2a20' : '#d9b46a'; g.fillRect(bx - .8, y - 5 * s, 1.6, 5 * s); } }
+  function pagoda(a) { const [x = .5, n = 2, sc = 1, d = .4, rise = 0, sty = ''] = a; const base = HZ - rise * HZ; if (rise > 0) { const hw = HZ * rise * 1.6; g.fillStyle = green(d); g.beginPath(); g.moveTo(W * x - hw - 30 * sc, HZ + 1); g.quadraticCurveTo(W * x - hw * .35, base - 2, W * x + 13 * sc * (n - 1), base); g.quadraticCurveTo(W * x + hw * .45 + 26 * sc * (n - 1), base - 1, W * x + hw + 30 * sc, HZ + 1); g.fill(); } for (let k = 0; k < n; k++) { const bx = W * x + k * 26 * sc, s = sc; const tiers = sty === 'w' ? 9 : 7; let y = base; for (let i = 0; i < tiers; i++) { const hw = (8 - i * (sty === 'w' ? .55 : .7)) * s, th = (sty === 'w' ? 4.6 : 6) * s; g.fillStyle = night ? '#2a1a18' : sty === 'w' ? '#ece2cb' : (i % 2 ? '#e8c46a' : '#c4473a'); g.fillRect(bx - hw * .7, y - th, hw * 1.4, th); g.fillStyle = night ? '#1a1212' : sty === 'w' ? '#5e5048' : '#2f5a4a'; g.beginPath(); g.moveTo(bx - hw - 2 * s, y - th); g.lineTo(bx + hw + 2 * s, y - th); g.lineTo(bx + hw * .6, y - th - 2.4 * s); g.lineTo(bx - hw * .6, y - th - 2.4 * s); g.fill(); y -= th + 2.4 * s; } g.fillStyle = night ? '#2a2a20' : '#d9b46a'; g.fillRect(bx - .8, y - 5 * s, 1.6, 5 * s); } }
   function church(a) { const [x = .6, sc = 1, d = .45] = a; const bx = W * x, s = sc; g.fillStyle = night ? '#1e2228' : '#ece8e0'; g.fillRect(bx - 12 * s, HZ - 16 * s, 24 * s, 16 * s); g.fillRect(bx - 4 * s, HZ - 34 * s, 8 * s, 18 * s); g.fillStyle = night ? '#141820' : '#5a6a7a'; g.beginPath(); g.moveTo(bx - 5 * s, HZ - 34 * s); g.lineTo(bx, HZ - 44 * s); g.lineTo(bx + 5 * s, HZ - 34 * s); g.fill(); g.beginPath(); g.moveTo(bx - 13 * s, HZ - 16 * s); g.lineTo(bx, HZ - 22 * s); g.lineTo(bx + 13 * s, HZ - 16 * s); g.fill(); g.fillStyle = night ? lit(.9) : '#e8c46a'; g.fillRect(bx - .6, HZ - 50 * s, 1.2, 6 * s); g.fillRect(bx - 2.2, HZ - 48 * s, 4.4, 1.2); }
   function village(a) {
     const [x0 = .2, x1 = .6, st = 'grey', d = .5, seed = 61, rise = 0] = a; const r = R(seed);
@@ -2828,7 +2836,32 @@ const Scenery = (() => {
   function salt(a) { const [x = .7, sc = 1] = a; const bx = W * x, w = 60 * sc, h = HZ * .22 * sc; g.fillStyle = night ? '#2a3038' : mix(hexOf(P.sky[2]), '#fbfaf6', .85); g.beginPath(); g.moveTo(bx - w, HZ + 1); g.quadraticCurveTo(bx - w * .3, HZ - h * 1.1, bx, HZ - h); g.quadraticCurveTo(bx + w * .4, HZ - h * .9, bx + w, HZ + 1); g.fill(); if (!night) { g.fillStyle = 'rgba(0,0,0,.06)'; g.beginPath(); g.moveTo(bx, HZ - h); g.quadraticCurveTo(bx + w * .4, HZ - h * .9, bx + w, HZ + 1); g.lineTo(bx + w * .2, HZ + 1); g.fill(); } }
   function plane(a) { const [x = .4, y = .3] = a; const px = W * x, py = HZ * y; g.fillStyle = night ? 'rgba(255,255,255,.8)' : 'rgba(80,88,96,.75)'; g.fillRect(px - 9, py - 1, 18, 2.4); g.beginPath(); g.moveTo(px - 1, py); g.lineTo(px - 5, py + 6); g.lineTo(px + 1, py + 6); g.lineTo(px + 4, py); g.fill(); g.fillRect(px + 7, py - 4, 2, 4); }
   function stupa(a) { temple(a); }
-  const BG = { mtn, hills, cape, island, lh: lighthouse, city, t101, t85, cranes, chimney, factory, temple, pagoda, church, village, wind, trees, bridge, dam, pav: pavilion, basalt, mush: mushroom, lamp: lampboats, radar, statue, stupa, salt, plane };
+  function shed(a) {
+    const [seed = 7, roof = 'blue', n = 5, sign = 1] = a; const r = R(seed + 300);
+    const rc = night ? '#1a2128' : { blue: '#6b8fae', green: '#6a9273', rust: '#a26a4c', white: '#d9d6cc' }[roof] || '#6b8fae';
+    const top = HZ - HZ * .2, eave = HZ - HZ * .13;
+    g.fillStyle = night ? '#141a1e' : '#b9b3a6'; g.fillRect(0, HZ - 3, W, 5); g.fillStyle = night ? '#0c1014' : 'rgba(80,74,66,.5)'; g.fillRect(0, HZ + 1, W, 1.2);
+    const sw = W / n; const signAt = Math.floor(r() * n);
+    for (let i = 0; i < n; i++) {
+      const x0 = i * sw + 3, x1 = (i + 1) * sw - 3;
+      g.fillStyle = night ? 'rgba(255,214,150,.10)' : 'rgba(40,40,36,.28)'; g.fillRect(x0, eave, x1 - x0, HZ - 3 - eave);
+      g.fillStyle = rc; g.beginPath(); g.moveTo(x0 - 4, eave); g.lineTo(x0 + 6, top); g.lineTo(x1 - 6, top); g.lineTo(x1 + 4, eave); g.closePath(); g.fill();
+      if (!night) { g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; for (let x = x0 + 6; x < x1 - 4; x += 5) { g.beginPath(); g.moveTo(x, top + 1); g.lineTo(x - 2, eave - 1); g.stroke(); } }
+      g.fillStyle = night ? '#0e1216' : '#5a5650'; g.fillRect(x0 + 1, eave, 2, HZ - 3 - eave); g.fillRect(x1 - 3, eave, 2, HZ - 3 - eave);
+      const fishers = 1 + Math.floor(r() * 3);
+      for (let k = 0; k < fishers; k++) {
+        const fx = x0 + 10 + r() * (x1 - x0 - 20), fy = HZ - 4;
+        g.fillStyle = night ? '#0a0d10' : ['#3a4a5a', '#5a4a3a', '#4a5a4a', '#6a3a3a'][Math.floor(r() * 4)];
+        g.beginPath(); g.arc(fx, fy - 9, 2.2, 0, 7); g.fill(); g.fillRect(fx - 2.6, fy - 7, 5.2, 6);
+        g.fillStyle = night ? '#0a0d10' : ['#c4473a', '#3a6aa8', '#e0c040'][Math.floor(r() * 3)]; g.fillRect(fx - 3, fy - 1.5, 6, 1.8);
+        g.strokeStyle = night ? 'rgba(160,170,180,.45)' : 'rgba(40,40,40,.65)'; g.lineWidth = .8; const dir = r() < .5 ? -1 : 1; g.beginPath(); g.moveTo(fx + dir * 2, fy - 6); g.lineTo(fx + dir * (14 + r() * 8), fy + 4 + r() * 5); g.stroke();
+      }
+      for (let x = x0 + 4; x < x1 - 2; x += 8) { g.fillStyle = night ? 'rgba(255,220,160,.95)' : 'rgba(250,245,230,.9)'; g.beginPath(); g.arc(x, eave + 2 + Math.sin(x * .3) * .8, night ? 1.4 : .9, 0, 7); g.fill(); if (night) { g.fillStyle = 'rgba(255,214,150,.18)'; g.beginPath(); g.arc(x, eave + 2, 4, 0, 7); g.fill(); } }
+      if (sign && i === signAt) { const bw = Math.min(sw * .7, 64), bx = (x0 + x1) / 2 - bw / 2, by = top - 13; g.fillStyle = night ? '#5a2620' : '#b8483a'; g.fillRect(bx, by, bw, 12); g.fillStyle = night ? 'rgba(255,230,200,.9)' : '#f6efe0'; g.font = '600 9px -apple-system,"PingFang TC",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(fresh ? '釣魚池' : '海釣場', bx + bw / 2, by + 6.5); }
+    }
+  }
+
+  const BG = { mtn, hills, cape, island, lh: lighthouse, city, t101, t85, cranes, chimney, factory, temple, pagoda, church, village, wind, trees, bridge, dam, pav: pavilion, basalt, mush: mushroom, lamp: lampboats, radar, statue, stupa, salt, plane, shed };
 
   function proj(dist, xn) { const s = 12 / (Math.max(0, dist) + 12); const y = HZ + (H - HZ) * (.05 + .88 * s); const x = W * (.52 + xn * .42 * (.45 + .55 * s)); return [x, y, s]; }
   function boats(a) { const [x0 = .1, x1 = .5, n = 4, dist = 70, st = 'fish', seed = 111] = a; const r = R(seed); for (let i = 0; i < n; i++) { const xn = -1 + 2 * (x0 + (x1 - x0) * (n === 1 ? .5 : i / (n - 1))); const [x, y, s] = proj(dist + r() * 15, xn); const L = (st === 'raft' ? 16 : 24) * s * 1.5, hh = 5 * s * 1.5; const hull = night ? '#1a2028' : st === 'raft' ? '#3a6aa8' : ['#3a6aa8', '#c4473a', '#2f7a5a', '#e8e2d6'][Math.floor(r() * 4)]; g.fillStyle = hull; g.beginPath(); g.moveTo(x - L / 2, y - hh); g.lineTo(x + L / 2 + 3 * s, y - hh * 1.3); g.lineTo(x + L * .4, y); g.lineTo(x - L * .42, y); g.fill(); if (st !== 'raft') { g.fillStyle = night ? '#141a20' : '#f2efe8'; g.fillRect(x - L * .15, y - hh * 2.4, L * .3, hh * 1.2); g.strokeStyle = night ? '#232a32' : '#5a5a58'; g.lineWidth = .8; g.beginPath(); g.moveTo(x, y - hh * 2.4); g.lineTo(x, y - hh * 4.5); g.stroke(); if (!night) { g.fillStyle = ['#c4473a', '#e8c46a', '#3a6aa8'][Math.floor(r() * 3)]; g.fillRect(x, y - hh * 4.5, 4 * s, 2.4 * s); } else { g.fillStyle = 'rgba(190,255,210,.9)'; g.fillRect(x - 1, y - hh * 4.6, 2, 1.6); } } g.fillStyle = night ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.12)'; g.fillRect(x - L * .42, y + 1, L * .84, 1.2); } }
@@ -2839,7 +2872,8 @@ const Scenery = (() => {
   function cages(a) { const [x0 = .2, x1 = .7, dist = 60, seed = 151] = a; const r = R(seed); for (let xn = -1 + 2 * x0; xn < -1 + 2 * x1; xn += .18 + r() * .1) { const [x, y, s] = proj(dist + r() * 20, xn); g.strokeStyle = night ? 'rgba(160,170,180,.35)' : 'rgba(240,238,230,.9)'; g.lineWidth = 1.4 * s + .4; g.beginPath(); g.ellipse(x, y, 16 * s, 3.5 * s, 0, 0, 7); g.stroke(); } }
   function pier(a) { const [x = .25, dist0 = 6, dist1 = 40] = a; const xn = (x - .5) * 2; const [x0, y0, s0] = proj(dist0, xn), [x1, y1, s1] = proj(dist1, xn); const c = night ? '#1c1814' : '#8a6a4a'; g.fillStyle = c; g.beginPath(); g.moveTo(x0 - 26 * s0, y0 - 6 * s0); g.lineTo(x1 - 26 * s1, y1 - 6 * s1); g.lineTo(x1 + 26 * s1, y1 - 6 * s1); g.lineTo(x0 + 26 * s0, y0 - 6 * s0); g.fill(); g.strokeStyle = night ? '#141210' : '#5a4430'; g.lineWidth = 1; for (let k = 0; k <= 10; k++) { const u = k / 10; const s = s0 + (s1 - s0) * u, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u; g.beginPath(); g.moveTo(x - 26 * s, y - 6 * s); g.lineTo(x - 26 * s, y + 6 * s); g.moveTo(x + 26 * s, y - 6 * s); g.lineTo(x + 26 * s, y + 6 * s); g.stroke(); } }
   function farshore(a) { const [x0 = 0, x1 = 1, dist = 120, st = 'grass'] = a; const pts = []; for (let xn = -1.2 + 2.4 * x0; xn <= -1.2 + 2.4 * x1 + .01; xn += .05) pts.push(proj(dist, xn)); if (!pts.length) return; const col = night ? '#10161a' : st === 'sand' ? '#cfc4ac' : st === 'mud' ? '#8a8270' : '#7d8a62'; g.fillStyle = col; g.beginPath(); g.moveTo(pts[0][0], pts[0][1] + 2); for (const p of pts) g.lineTo(p[0], p[1] - 3 * p[2] - 2); g.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1] + 2); g.fill(); }
-  const MID = { boats, oyster, trap: stonetrap, tetra, rocks, cages, pier, shore: farshore };
+  function wheel(a) { const [n = 2, seed = 161, dmin = 22, dmax = 55] = a; const r = R(seed); for (let i = 0; i < n; i++) { const [x, y, s] = proj(dmin + r() * (dmax - dmin), (r() - .5) * 1.6); const L = 22 * s + 4; g.fillStyle = night ? '#2a2a24' : '#e8c440'; g.fillRect(x - L * .5, y - 3 * s - 1, L, 3 * s + 1); g.fillStyle = night ? '#1a1a16' : '#4a4a44'; g.fillRect(x - 2 * s, y - 7 * s - 2, 4 * s + 1, 4 * s + 1); g.strokeStyle = night ? 'rgba(200,210,220,.35)' : 'rgba(255,255,255,.9)'; g.lineWidth = 1; for (let k = -1; k <= 1; k += 2) { const wx = x + k * L * .38; g.beginPath(); g.arc(wx, y, 5 * s + 1.5, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); g.fillStyle = night ? 'rgba(200,210,220,.25)' : 'rgba(255,255,255,.7)'; for (let j = 0; j < 4; j++) { g.beginPath(); g.arc(wx + (r() - .5) * 8 * s, y - r() * 4 * s, .9 + s, 0, 7); g.fill(); } } } }
+  const MID = { wheel, boats, oyster, trap: stonetrap, tetra, rocks, cages, pier, shore: farshore };
 
   function parse(str) { return (str || '').trim().split(/\s+/).filter(Boolean).map(tok => { const i = tok.indexOf(':'); const k = i < 0 ? tok : tok.slice(0, i); const args = i < 0 ? [] : tok.slice(i + 1).split(',').map(v => v === '' ? undefined : isNaN(+v) ? v : +v); return [k, args]; }); }
   function cfg(spot) { return (typeof SCN !== 'undefined' && SCN[spot.id]) || ''; }
@@ -2866,14 +2900,14 @@ const Scene = (() => {
   const FRESHT = ['river', 'stream', 'lake', 'pond'];
 
   function init(canvas, sp, c) {
-    cv = canvas; spot = sp; cond = c; kind = sp.type === 'platform' ? 'port' : sp.type === 'shrimp' ? 'pond' : sp.type;
+    cv = canvas; spot = sp; cond = sp.type === 'shrimp' ? Object.assign({}, c, { todKey: 'D', tod: 'D' }) : c; kind = sp.type === 'platform' ? 'port' : sp.type === 'shrimp' ? 'pond' : sp.type;
     if (kind === 'pond' && sp.hab.includes('W')) kind = 'seapond';
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     SO = Scenery.opts(sp);
     HZ = SO.hz ? H * SO.hz[0] : H * ({ stream: .3, river: .36, lake: .4, pond: .42, seapond: .42, beach: .42, boat: .42, offshore: .44, deep: .44 }[kind] || .4);
-    P = PAL[c.todKey] || PAL.D; t = 0; rr = R(sp.id.split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7));
+    P = PAL[cond.todKey] || PAL.D; t = 0; rr = R(sp.id.split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7));
     V = { shake: 0, trail: [], dirT: 0, dirX: 0, roll: 0, flash: 0, st: 'idle', fl: null, parts: [], rings: [], amb: [], nextAmb: 3 + rr() * 4, tip: null, bend: 0, flash: 0, rock: 0, fishImg: null, jump: null, land: null, snap: null, ex: 0, ey: 0, xn: 0, leaves: [] };
     bg = buildBg(); mid = buildMid();
   }
@@ -2912,13 +2946,19 @@ const Scene = (() => {
     else if (kind === 'boat' || kind === 'deep') { if (rr() < .8) { g.fillStyle = farB; g.beginPath(); g.ellipse(W * .28, HZ, W * .12, HZ * .12, 0, Math.PI, 0); g.fill(); } }
     if (P.mist > .15 || kind === 'lake' || kind === 'stream') { const m = g.createLinearGradient(0, HZ - 40, 0, HZ + 6); m.addColorStop(0, 'rgba(255,255,255,0)'); m.addColorStop(1, cond.todKey === 'N' ? 'rgba(60,70,90,.25)' : `rgba(255,255,255,${P.mist * .9})`); g.fillStyle = m; g.fillRect(0, HZ - 40, W, 46); }
     if (spot.type === 'shrimp') {
-      const cg = g.createLinearGradient(0, 0, 0, HZ); cg.addColorStop(0, '#2a2e30'); cg.addColorStop(.45, '#4a4e4e'); cg.addColorStop(.46, '#cfc8b8'); cg.addColorStop(1, '#b8b09c'); g.fillStyle = cg; g.fillRect(0, 0, W, HZ + 2);
+      let hs = 0; for (const ch of spot.id) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0; const rv = R(hs % 997);
+      const walls = [['#cfc8b8', '#b8b09c'], ['#c9d3cf', '#aebbb6'], ['#d6cdb6', '#bdb399'], ['#c8cfd6', '#adb5bd'], ['#d8d0c4', '#c0b6a6'], ['#cdd6c8', '#b3bfac']][hs % 6];
+      const signs = ['#b8483a', '#2f6a9a', '#2f7a5a', '#c47a2a', '#8a3a5a', '#b8483a'];
+      const cg = g.createLinearGradient(0, 0, 0, HZ); cg.addColorStop(0, '#2a2e30'); cg.addColorStop(.45, '#4a4e4e'); cg.addColorStop(.46, walls[0]); cg.addColorStop(1, walls[1]); g.fillStyle = cg; g.fillRect(0, 0, W, HZ + 2);
       g.strokeStyle = '#1e2224'; g.lineWidth = 3; for (let x = -20; x < W + 40; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 30, HZ * .45); g.stroke(); }
       g.strokeStyle = '#3a3e40'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, HZ * .2); g.lineTo(W, HZ * .2); g.moveTo(0, HZ * .38); g.lineTo(W, HZ * .38); g.stroke();
       for (let i = 0; i < 4; i++) { const x = W * (.12 + i * .24), y = HZ * (.14 + (i % 2) * .12); const lg = g.createRadialGradient(x + 30, y, 2, x + 30, y, 80); lg.addColorStop(0, 'rgba(255,255,240,.35)'); lg.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = lg; g.fillRect(x - 60, y - 60, 180, 140); g.fillStyle = '#f6f4ea'; g.fillRect(x, y, 60, 4); }
       g.fillStyle = 'rgba(0,0,0,.08)'; for (let x = 0; x < W; x += 22) g.fillRect(x, HZ * .46, 1, HZ * .54);
-      g.fillStyle = '#9a9282'; g.fillRect(0, HZ - 6, W, 6);
-      g.fillStyle = '#b8483a'; g.fillRect(W * .62, HZ * .52, W * .26, HZ * .16); g.fillStyle = '#f6efe0'; g.font = `600 ${Math.round(HZ * .09)}px -apple-system,"PingFang TC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('釣蝦場', W * .75, HZ * .6);
+      const sx0 = W * (.55 + rv() * .12), sw = W * .26; g.fillStyle = signs[hs % signs.length]; g.fillRect(sx0, HZ * .5, sw, HZ * .15); g.fillStyle = '#f6efe0'; g.font = `600 ${Math.round(HZ * .085)}px -apple-system,"PingFang TC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('釣蝦場', sx0 + sw / 2, HZ * .58);
+      const ck = W * (.1 + rv() * .12), cw = W * .2; g.fillStyle = '#1c1f21'; g.fillRect(ck, HZ * .52, cw, HZ * .12); g.fillStyle = '#ff4a3a'; g.font = `600 ${Math.round(HZ * .075)}px ui-monospace,Menlo,monospace`; g.fillText(['01:00', '00:45', '02:00', '00:30'][hs % 4], ck + cw / 2, HZ * .585);
+      g.fillStyle = '#f4f0e6'; g.fillRect(ck + cw + 10, HZ * .53, W * .12, HZ * .14); g.fillStyle = '#5a5246'; g.font = `500 ${Math.round(HZ * .036)}px -apple-system,"PingFang TC",sans-serif`; g.fillText('1 小時', ck + cw + 10 + W * .06, HZ * .575); g.fillText(['NT$ 300', 'NT$ 350', 'NT$ 400', 'NT$ 280'][hs % 4], ck + cw + 10 + W * .06, HZ * .63);
+      const rim = HZ - 9; g.fillStyle = '#9a9282'; g.fillRect(0, rim, W, 9); g.fillStyle = ['#3d7ea6', '#2f8a7a', '#3d7ea6', '#5a8aa8'][hs % 4]; for (let x = 0; x < W; x += 8) g.fillRect(x + 1, rim + 4, 6, 4);
+      for (let i = 0, n = 5 + (hs % 4); i < n; i++) { const fx = W * (.06 + i / n * .9 + (rv() - .5) * .04), fy = rim; g.fillStyle = ['#c4473a', '#3a6aa8', '#e8c440', '#2f7a5a'][Math.floor(rv() * 4)]; g.fillRect(fx - 4, fy - 4, 8, 4); g.fillStyle = ['#3a4a5a', '#5a4a3a', '#4a4a4a', '#6a4a4a'][Math.floor(rv() * 4)]; g.beginPath(); g.arc(fx, fy - 14, 2.6, 0, 7); g.fill(); g.fillRect(fx - 3, fy - 12, 6, 8); g.strokeStyle = 'rgba(30,30,30,.7)'; g.lineWidth = .9; const dr = rv() < .5 ? -1 : 1; g.beginPath(); g.moveTo(fx + dr * 2, fy - 9); g.lineTo(fx + dr * (12 + rv() * 6), fy + 6); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = .5; g.beginPath(); g.moveTo(fx + dr * (12 + 3), fy + 6); g.lineTo(fx + dr * 15, fy + 14); g.stroke(); }
     }
     return c;
   }
@@ -2952,6 +2992,10 @@ const Scene = (() => {
         for (let i = 0; i < 3; i++) { const u = (p * .55 + i / 3) % 1; ctx.strokeStyle = wc + (.8 * (1 - u)) + ')'; ctx.lineWidth = Math.max(.9, 1.3 * s); ctx.beginPath(); ctx.ellipse(x, y, (3 + u * 20) * s, (1 + u * 6) * s, 0, 0, 7); ctx.stroke(); }
         if (h.k === 'jump') { const c = (p * .5) % 2.4; if (c < .6) { const u = c / .6; ctx.fillStyle = night ? 'rgba(170,180,190,.6)' : 'rgba(55,65,70,.8)'; ctx.save(); ctx.translate(x - 8 * s + u * 16 * s, y - Math.sin(u * Math.PI) * 16 * s); ctx.rotate(-.8 + u * 1.6); ctx.beginPath(); ctx.ellipse(0, 0, 6 * s, 1.8 * s, 0, 0, 7); ctx.fill(); ctx.restore(); } }
         else { ctx.fillStyle = night ? '#c8ccce' : '#eef0ee'; ctx.beginPath(); ctx.ellipse(x, y - 1, 5 * s, 2.2 * s, 0, 0, 7); ctx.fill(); for (let i = 0; i < 6; i++) { const u = (p * 1.6 + i / 6) % 1; ctx.fillStyle = wc + (.8 * (1 - u)) + ')'; ctx.beginPath(); ctx.arc(x + Math.sin(i * 2.1) * 6 * s * u, y - 2 - u * 12 * s, .9 * s + .3, 0, 7); ctx.fill(); } }
+      } else if (h.k === 'light') {
+        const gl = ctx.createRadialGradient(x, y, 0, x, y, R * 1.6); gl.addColorStop(0, 'rgba(255,226,160,.38)'); gl.addColorStop(1, 'rgba(255,226,160,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.ellipse(x, y, R * 1.6, R * .7, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,232,180,.7)'; ctx.lineWidth = 1; for (let i = 0; i < 5; i++) { const yy = y - R * .25 + i * R * .14, w0 = R * (.5 + .25 * Math.sin(p * 2 + i * 1.7)); ctx.beginPath(); ctx.moveTo(x - w0, yy); ctx.lineTo(x + w0, yy); ctx.stroke(); }
+        if (Math.sin(p * 1.7) > .97) { ctx.fillStyle = 'rgba(255,240,210,.8)'; ctx.beginPath(); ctx.arc(x + R * .3, y, 1.4, 0, 7); ctx.fill(); }
       } else if (h.k === 'bird') {
         ctx.strokeStyle = night ? 'rgba(200,205,210,.6)' : 'rgba(40,48,54,.8)'; ctx.lineWidth = 1.1;
         for (let i = 0; i < 5; i++) { const an = p * 1.1 + i * 1.26; const bx = x + Math.cos(an) * 20 * s, by = y - 34 * s - 8 + Math.sin(an) * 6 * s; const fl = Math.sin(p * 9 + i) * 2.4; ctx.beginPath(); ctx.moveTo(bx - 5, by - fl); ctx.quadraticCurveTo(bx - 2, by - 2, bx, by); ctx.quadraticCurveTo(bx + 2, by - 2, bx + 5, by - fl); ctx.stroke(); }
@@ -3008,7 +3052,7 @@ const Scene = (() => {
   function drawWater() {
     const wc = water();
     let gr = ctx.createLinearGradient(0, HZ, 0, H); gr.addColorStop(0, wc[0]); gr.addColorStop(.35, wc[1]); gr.addColorStop(1, wc[2]); ctx.fillStyle = gr; ctx.fillRect(0, HZ, W, H - HZ);
-    if (kind === 'lake' || kind === 'pond') { ctx.save(); ctx.globalAlpha = .22; ctx.translate(0, HZ * 2); ctx.scale(1, -1); ctx.drawImage(bg, 0, 0, W * dpr, HZ * dpr, 0, 0, W, HZ); ctx.restore(); }
+    if (kind === 'lake' || kind === 'pond') { ctx.save(); ctx.globalAlpha = spot.type === 'shrimp' ? .07 : kind === 'pond' ? .16 : .22; ctx.translate(0, HZ * 2); ctx.scale(1, -1); ctx.drawImage(bg, 0, 0, W * dpr, HZ * dpr, 0, 0, W, HZ); ctx.restore(); }
     const ref = ctx.createLinearGradient(0, HZ, 0, HZ + (H - HZ) * .25); ref.addColorStop(0, cond.todKey === 'N' ? 'rgba(80,100,130,.25)' : 'rgba(255,255,255,.28)'); ref.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = ref; ctx.fillRect(0, HZ, W, (H - HZ) * .25);
     const sx = W * P.sunX; const stream = kind === 'stream' || kind === 'river' || kind === 'estuary';
     const rows = 26, swell = kind === 'offshore' ? 2.2 : kind === 'boat' || kind === 'deep' ? 1.6 : kind === 'pond' || kind === 'seapond' ? .5 : kind === 'lake' ? .7 : 1;
@@ -3108,9 +3152,11 @@ const Scene = (() => {
     V.nextAmb -= dt;
     if (V.nextAmb <= 0) {
       V.nextAmb = 7 + rr() * 12; const r = rr();
-      if (r < .35 && cond.todKey !== 'N') { const dir = rr() < .5 ? 1 : -1; const n = 3 + Math.floor(rr() * 4); const y0 = HZ * (.2 + rr() * .4); V.amb.push({ k: 'birds', x: dir > 0 ? -40 : W + 40, y: y0, dir, n, life: 30 }); }
+      const indoor = spot.type === 'shrimp';
+      if (indoor) { }
+      else if (r < .35 && cond.todKey !== 'N') { const dir = rr() < .5 ? 1 : -1; const n = 3 + Math.floor(rr() * 4); const y0 = HZ * (.2 + rr() * .4); V.amb.push({ k: 'birds', x: dir > 0 ? -40 : W + 40, y: y0, dir, n, life: 30 }); }
       else if (r < .6) { const [x, y, s] = proj(20 + rr() * 60, (rr() - .5) * 1.6); V.amb.push({ k: 'jump', x, y, s, life: 1.1, max: 1.1 }); }
-      else if (r < .8 && !isFresh()) { V.amb.push({ k: 'ship', x: rr() < .5 ? -60 : W + 60, dir: 0, life: 80 }); const a = V.amb[V.amb.length - 1]; a.dir = a.x < 0 ? 1 : -1; }
+      else if (r < .8 && !isFresh() && kind !== 'seapond') { V.amb.push({ k: 'ship', x: rr() < .5 ? -60 : W + 60, dir: 0, life: 80 }); const a = V.amb[V.amb.length - 1]; a.dir = a.x < 0 ? 1 : -1; }
       else if (isFresh() && cond.season === 2) { V.leaves.push({ x: -10, y: HZ + (H - HZ) * (.3 + rr() * .4), r: rr() * 6, life: 40 }); }
     }
     for (const a of V.amb) {
@@ -3548,7 +3594,7 @@ const Aqua = (() => {
       let v = Math.floor(n(t.v, 0, vn - 1, 0)); if (used[v] >= VENUE[v].slots) { v = used.findIndex((u, j) => j < vn && u < VENUE[j].slots); if (v < 0) return null; } used[v]++;
       const sea = t.sea ? 1 : 0; let size = Math.floor(n(t.size, 0, TANK.length - 1, 0)); while (size > 0 && ((TANK[size].v || 0) > v || (TANK[size].seaOnly && !sea))) size--;
       const big = !!TANK[size].big;
-      const r = { id: 'k' + i, v, sea, size, fish: [] };
+      const r = { id: 'k' + i, v, sea, size, fish: [], name: typeof t.name === 'string' ? t.name.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12) : '' };
       for (const k of EQ_KEYS) r[k] = Math.floor(n(t[k], 0, EQ[k].lv.length - 1, 0));
       r.fish = Array.isArray(t.fish) ? t.fish.filter(f => f && SPMAP[f.sid] && eligible(SPMAP[f.sid], big)).slice(0, TANK[size].slots).map(f => ({ id: String(f.id || '').slice(0, 30) || 'a' + Math.random().toString(36).slice(2, 9), sid: f.sid, seed: n(f.seed, 0, 4294967295, 1) >>> 0, L: n(f.L, 1, 2000, 10), W: n(f.W, 0, 100000, .1), fat: n(f.fat, .5, 1.5, 1), mut: Engine.MUT_INFO[f.mut] ? f.mut : null, inj: Array.isArray(f.inj) ? f.inj.filter(j => j && Engine.INJ_INFO[j.k]).slice(0, 3).map(j => ({ k: j.k, a: n(j.a, 0, 1, .5), b: n(j.b, 0, 1, .5), where: ['tail', 'dors', 'anal'].includes(j.where) ? j.where : 'tail' })) : [], jit: { h: n(f.jit && f.jit.h, -20, 20, 0), s: n(f.jit && f.jit.s, -.3, .3, 0), l: n(f.jit && f.jit.l, -.2, .2, 0) }, giant: !!f.giant, born: n(f.born, 0, 9e15, Date.now()), upd: n(f.upd, 0, 9e15, Date.now()), fedAt: n(f.fedAt, 0, 9e15, 0), fedK: n(f.fedK, 0, .4, .18), L0: n(f.L0, 1, 2000, f.L || 10) })) : [];
       return r;
@@ -4281,13 +4327,13 @@ const App = (() => {
   }
   function hotTarget() { return Math.min(9, 2 + tlv('t1') + (F.sonar ? tlv('t2') : 0) + Prog.boatHot(S, F.spot) + (sk('spot') >= 5 ? 1 : 0) + (sk('spot') >= 10 ? 1 : 0)); }
   function spawnHot(initial) {
-    const kinds = Engine.HOT_KINDS[F.spot.type] || ['jump']; const rg = Engine.HOT_RANGE[F.spot.type] || [6, 40];
+    let kinds = Engine.HOT_KINDS[F.spot.type] || ['jump']; if (F.c.todKey === 'N') kinds = [...new Set(kinds.map(k => k === 'bird' ? (['port', 'platform', 'rock', 'beach'].includes(F.spot.type) ? 'light' : 'tide') : k))]; const rg = Engine.HOT_RANGE[F.spot.type] || [6, 40];
     for (let tries = 0; tries < 14; tries++) {
       const dist = rg[0] + Math.pow(Math.random(), 1.1) * (rg[1] - rg[0]); const xn = (Math.random() - .5) * 1.55;
       const [x, y] = Scene.proj(dist, xn); const sz = Scene.size();
       if (x < sz.W * .08 || x > sz.W * .92) continue;
       if (F.hot.some(h => { const [hx, hy] = Scene.proj(h.dist, h.xn); return Math.abs(hx - x) < 96 && Math.abs(hy - y) < 34; })) continue;
-      const k = kinds[Math.floor(Math.random() * kinds.length)]; const still = ['reef', 'tetra', 'weed', 'log', 'pool', 'rapid', 'aer'].includes(k);
+      const k = kinds[Math.floor(Math.random() * kinds.length)]; const still = ['reef', 'tetra', 'weed', 'log', 'pool', 'rapid', 'aer', 'light'].includes(k);
       const life = (still ? 55 + Math.random() * 50 : 26 + Math.random() * 34) * (1 + .06 * sk('spot'));
       F.hot.push({ k, dist, xn, life, max: life, age: initial ? 1 + Math.random() * 1.5 : 0, ph: Math.random() * 6, sonar: F.sonar, vx: k === 'bird' ? (Math.random() - .5) * .05 : 0 });
       return true;
@@ -4543,8 +4589,8 @@ const App = (() => {
   }
   function catchSheet(f, isNew, pb, done, near, gx) {
     const sp = SPMAP[f.sid]; const v = priceNow(f); const mk = Market.mul(f.sid); pb = pb || {}; gx = gx || []; const lg = f.leg && Legend.MAP[f.leg];
-    const sb = specFor(sp).filter(g => g.id !== S.eq.bait)[0];
-    const extra = (done ? `<p class="done">完成${done.who}的委託・獎金 ${money(done.money)}・聲望 +${done.rep}</p>` : near ? `<p class="mute small">${near.who}的委託要 ${near.minL} 公分以上，這條差 ${(near.minL - f.L).toFixed(1)} 公分。</p>` : '') + (sb && !sp.prot ? `<p class="mute small">想多釣${esc(sp.zh)}：釣具店的專攻餌「${esc(sb.name)}」最有效。</p>` : '');
+    const held = g => LURE_SET.has(g.id) ? (S.lures[g.id] || 0) > 0 : (S.baits[g.id] || 0) > 0; const specs = specFor(sp); const sb = specs.some(g => g.id === S.eq.bait) ? null : (specs.find(held) || specs[0]); const sbOwn = sb && held(sb);
+    const extra = (done ? `<p class="done">完成${done.who}的委託・獎金 ${money(done.money)}・聲望 +${done.rep}</p>` : near ? `<p class="mute small">${near.who}的委託要 ${near.minL} 公分以上，這條差 ${(near.minL - f.L).toFixed(1)} 公分。</p>` : '') + (sb && !sp.prot ? `<div class="sbhint"><p class="mute small">想多釣${esc(sp.zh)}：專攻餌「${esc(sb.name)}」最有效${sbOwn ? '，你身上就有。' : '，釣具店買得到（' + money(priceOf(sb)) + '）。'}</p>${sbOwn ? `<button class="btn sm2" data-act="usebait:${sb.id}">換上${esc(sb.name)}（剩 ${LURE_SET.has(sb.id) ? S.lures[sb.id] : S.baits[sb.id]}）</button>` : ''}</div>` : '');
     const head = lg ? '傳說魚' : isNew ? (pb.bonus ? '圖鑑新增・獎金 ' + money(pb.bonus) : '首次釣到・圖鑑新增') : pb.L ? '個人最長紀錄' : pb.W ? '個人最重紀錄' : '';
     const junk = sp.grp === 'junk', inv = sp.flags.includes('i') && sp.price === 0, free = !sp.prot && !junk && sp.price === 0;
     const aqOk = !sp.prot && Aqua.eligible(sp, !!(S.aq && S.aq.tanks.some(t => Aqua.TANK[t.size].big))) && tlv('t7') > 0 && S.aq && S.aq.tanks.length && F && F.live < LIVE_N[tlv('t7')];
@@ -4662,6 +4708,10 @@ const App = (() => {
   }
   let shopTab = 'rod';
   let aqAnim = 0;
+  let aqSel = 'all';
+  const tankName = (t, i) => t.name || ((t.sea ? '海水' : '淡水') + Aqua.TANK[t.size].n + (S.aq.tanks.filter(x => !x.name && x.sea === t.sea && x.size === t.size).length > 1 ? ' ' + (S.aq.tanks.filter((x, j) => j <= i && !x.name && x.sea === t.sea && x.size === t.size).length) : ''));
+  function aqNameSheet(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; sheet(`<h2>幫這個缸取名</h2><p class="mute small">最多 12 個字，留空就用預設名稱。</p><input id="tkname" class="inp" maxlength="12" value="${esc(t.name || '')}" placeholder="${esc(tankName({ ...t, name: '' }, +i))}" autocomplete="off"><div class="btns col"><button class="btn pri" data-act="aqnameok:${i}">儲存</button><button class="btn ghost" data-act="close">取消</button></div>`); setTimeout(() => { const el = $('#tkname'); if (el) el.focus(); }, 150); }
+  function aqNameOk(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const el = $('#tkname'); const v = (el ? el.value : '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12); t.name = v; save(); closeSheet(); render(); toast(v ? '改名為「' + v + '」' : '改回預設名稱'); }
   function viewAqua() {
     const aq = S.aq;
     if (!aq || !aq.tanks.length) return header('水族箱') + `<main><p class="lead">把釣到的漂亮魚活著帶回家養。魚會慢慢長大，越養越值錢；開放參觀還能賺門票，關掉 App 也會累積。</p>
@@ -4675,19 +4725,26 @@ const App = (() => {
     const tankHtml = (t, i) => { const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const nxOk = nx && (nx.v || 0) <= (t.v || 0) && !(nx.seaOnly && !t.sea);
       const eqLeft = Aqua.EQ_KEYS.filter(k => (t[k] || 0) < Aqua.EQ[k].lv.length - 1).length;
       return `<section class="tank"><canvas class="tankcv" data-t="${i}"></canvas>
-        <div class="tk-h"><b>${t.sea ? '海水' : '淡水'}・${T.n}</b><span class="mute small">${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
+        <div class="tk-h"><b>${esc(tankName(t, i))}<button class="tkren" data-act="aqname:${i}" aria-label="改名">改名</button></b><span class="mute small">${t.name ? (t.sea ? '海水' : '淡水') + T.n + '・' : ''}${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
         <div class="tk-b"><button class="sm" data-act="aqfeed:${i}" ${t.fish.length ? '' : 'disabled'}>${Aqua.eqv(t, 'auto').kb > .05 ? '加餵' : '餵食'}</button><button class="sm" data-act="aqeqs:${i}">設備${eqLeft ? '・可升級 ' + eqLeft + ' 項' : '・已滿級'}</button>${nxOk ? `<button class="sm" data-act="aqup:${i}">換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<span class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</span>` : ''}</div>
         ${t.fish.length ? `<ul class="aql">${t.fish.map(f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分（剛來 ${f.L0.toFixed(1)}）・${Engine.fmtW(f.W)}・${fed ? '吃得飽，長得快' : '可以餵了'}・每小時 ${money(Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, aq) * Aqua.mgMul(aq)))}${f.L >= lm - .2 ? '・已經長到最大' : ''}</span></div><div class="sb2"><span class="small">${money(Aqua.sellValue(f))}</span><button class="sm" data-act="aqsell:${i}.${f.id}">賣給水族館</button></div></li>`; }).join('')}</ul>` : '<p class="mute small">這個缸還是空的。</p>'}
         </section>`; };
-    const venues = Aqua.VENUE.slice(0, aq.vn || 1).map((V, v) => { const ts = aq.tanks.map((t, i) => [t, i]).filter(([t]) => (t.v || 0) === v); const free = V.slots - ts.length;
-      return `<h2 class="sec">${V.n} <span class="mute small">${ts.length} / ${V.slots} 缸${V.mul > 1 ? '・門票 ×' + V.mul : ''}</span></h2>${ts.map(([t, i]) => tankHtml(t, i)).join('')}${free > 0 ? `<div class="btns"><button class="btn" data-act="aqbuy:${v}.0">加淡水缸 ${money(Aqua.TANK[0].price[0])}</button><button class="btn" data-act="aqbuy:${v}.1">加海水缸 ${money(Aqua.TANK[0].price[1])}</button></div>` : ''}`; }).join('');
+    if (typeof aqSel === 'number' && !aq.tanks[aqSel]) aqSel = 'all';
+    const showT = t => aqSel === 'all' || (aqSel === 'f' && !t.sea) || (aqSel === 's' && t.sea) || aq.tanks[aqSel] === t;
+    const nF = aq.tanks.filter(t => !t.sea).length, nS = aq.tanks.length - nF;
+    const switcher = `<div class="aqsw"><div class="chips"><button class="chip ${aqSel === 'all' ? 'on' : ''}" data-act="aqsel:all">全部 ${aq.tanks.length}</button>${nF ? `<button class="chip ${aqSel === 'f' ? 'on' : ''}" data-act="aqsel:f">淡水 ${nF}</button>` : ''}${nS ? `<button class="chip ${aqSel === 's' ? 'on' : ''}" data-act="aqsel:s">海水 ${nS}</button>` : ''}</div><div class="chips tks">${aq.tanks.map((t, i) => `<button class="chip ${aqSel === i ? 'on' : ''}" data-act="aqsel:${i}">${esc(tankName(t, i))}<span class="mute xs">　${t.fish.length}/${Aqua.TANK[t.size].slots}</span></button>`).join('')}</div></div>`;
+    const venues = Aqua.VENUE.slice(0, aq.vn || 1).map((V, v) => { const ts = aq.tanks.map((t, i) => [t, i]).filter(([t]) => (t.v || 0) === v); const free = V.slots - ts.length; const vis = ts.filter(([t]) => showT(t));
+      if (aqSel !== 'all' && !vis.length) return '';
+      return `<h2 class="sec">${V.n} <span class="mute small">${ts.length} / ${V.slots} 缸${V.mul > 1 ? '・門票 ×' + V.mul : ''}</span></h2>${vis.map(([t, i]) => tankHtml(t, i)).join('')}${free > 0 && aqSel === 'all' ? `<div class="btns"><button class="btn" data-act="aqbuy:${v}.0">加淡水缸 ${money(Aqua.TANK[0].price[0])}</button><button class="btn" data-act="aqbuy:${v}.1">加海水缸 ${money(Aqua.TANK[0].price[1])}</button></div>` : ''}`; }).join('');
     return header('水族箱') + `<main>
       <div class="aqinc"><div><span class="mute small">門票收入</span><b>${money(bank)}</b><span class="mute xs">每小時 ${money(r)}・最多累積 ${ch} 小時</span></div><button class="btn ${bank >= 1 ? 'pri' : ''}" data-act="aqcollect" ${bank >= 1 ? '' : 'disabled'}>領取</button></div>
       <div class="prog thin"><i style="width:${cap ? Math.min(100, bank / cap * 100).toFixed(0) : 0}%"></i></div>
       <div class="btns"><button class="btn" data-act="aqmg">經營與展店</button></div>
       <p class="mute xs">飼料：淡水 ${feedN('fd1')} 次・海水 ${feedN('fd2')} 次・豐年蝦 ${feedN('fd3')} 次</p>
+      ${aq.tanks.length > 1 ? switcher : ''}
       ${venues}
-      ${nextV ? `<section class="nextv"><span class="mute small">下一個地方</span><b>${nextV.n}</b><span class="small mute">${nextV.d}・可以放 ${nextV.slots} 缸・門票 ×${nextV.mul}</span><button class="btn" data-act="aqven" ${S.money < nextV.price ? 'disabled' : ''}>${money(nextV.price)} 買下</button></section>` : ''}
+      ${aqSel !== 'all' ? '<div class="btns"><button class="btn" data-act="aqsel:all">顯示全部缸</button></div>' : ''}
+      ${nextV && aqSel === 'all' ? `<section class="nextv"><span class="mute small">下一個地方</span><b>${nextV.n}</b><span class="small mute">${nextV.d}・可以放 ${nextV.slots} 缸・門票 ×${nextV.mul}</span><button class="btn" data-act="aqven" ${S.money < nextV.price ? 'disabled' : ''}>${money(nextV.price)} 買下</button></section>` : ''}
       <p class="mute small note">魚不會死，也不會變瘦。餵食後 12 小時內長得比較快；裝了自動餵食器就不用自己餵。不餵也會慢慢長大，長到這種魚的最大體型就停。賣給水族館的價格是市價的 1.3 倍。</p></main>`;
   }
   function aqEqSheet(i) {
@@ -4856,7 +4913,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.0.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.0.2</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -4937,6 +4994,9 @@ const App = (() => {
       case 'aqbuy': aqBuy(a); break;
       case 'aqup': aqUp(a); break;
       case 'aqeqs': aqEqSheet(a); break;
+      case 'aqsel': aqSel = a === 'all' || a === 'f' || a === 's' ? a : +a; render(); { const m = $('main'); if (m) { const sw = m.querySelector('.aqsw'); if (sw) window.scrollTo({ top: Math.max(0, sw.getBoundingClientRect().top + window.scrollY - 70) }); } } break;
+      case 'aqname': aqNameSheet(a); break;
+      case 'aqnameok': aqNameOk(a); break;
       case 'aqeq': aqEq(a); break;
       case 'aqmg': aqMgSheet(); break;
       case 'aqmgb': aqMgBuy(a); break;
@@ -4967,6 +5027,7 @@ const App = (() => {
       case 'cast': cast(); break;
       case 'hook': hook(); break;
       case 'keep': keep(); break;
+      case 'usebait': { const g = GEARMAP[a]; if (!g) break; const lure = LURE_SET.has(a); if (!(lure ? (S.lures[a] || 0) > 0 : (S.baits[a] || 0) > 0)) { toast('身上沒有這個餌'); break; } S.eq.bait = a; if (!lure && !S.eq.hook) { const h = GEAR.hook.find(x => S.own.includes(x.id) && x.id !== 'h9'); if (h) S.eq.hook = h.id; } save(); if (typeof fishSub === 'function') fishSub(); if (el && el.tagName === 'BUTTON') { el.disabled = true; el.textContent = '已換上' + g.name; } toast('下一竿改用' + g.name); } break;
       case 'release': release(); break;
       case 'takuview': takuSheet(catchSheet.cur); break;
       case 'backcatch': catchSheet(catchSheet.cur, catchSheet.isNew, catchSheet.pb, catchSheet.done, catchSheet.near, catchSheet.gx); break;
