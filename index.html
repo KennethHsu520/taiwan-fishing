@@ -336,6 +336,21 @@ main.enter{animation:vin .34s var(--ease) both}
 .cell:not(.got) .th{opacity:.5}
 .cell:not(.got) .nm{color:var(--mute);letter-spacing:.12em}
 .cell .nw{position:absolute;top:7px;left:7px;font-style:normal;font-size:10px;line-height:1;padding:3px 6px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;background:var(--paper)}
+.rchips{padding-top:0}
+.rchips .chip{display:inline-flex;align-items:center;gap:6px}
+.rchips .rar{display:inline-flex;font-size:0}
+.rchips .rd{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.rchips .cn{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rchips .chip.on .rar,.rchips .chip.on .cn{color:inherit;opacity:.7}
+.dctl{gap:8px;margin:0 0 4px}
+.dctl .sel{min-width:0;flex:0 1 auto;max-width:44%;text-overflow:ellipsis}
+.dctl>span{flex:none;margin-left:auto}
+.dsec h3{display:flex;align-items:baseline;gap:8px;margin:24px 0 2px;font-size:15px;font-weight:600}
+.dsec:first-of-type h3{margin-top:12px}
+.grid.g3 .cell .vl{font-size:11px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell.fill{pointer-events:none}
+.cell .bg{position:absolute;top:7px;right:7px;font-style:normal;font-size:10px;line-height:1;padding:3px 6px;border:1px solid var(--line);color:var(--mute);border-radius:999px;background:var(--paper)}
+.dempty{margin:28px 0}
 .dexd .spec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:12px 0 8px;padding:18px 14px 14px}
 .dexd .spec .cfish{border:0;background:none;padding:0;margin:0;border-radius:0}
 .ruler{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:12px;color:var(--mute);white-space:nowrap}
@@ -4468,7 +4483,10 @@ const App = (() => {
   let view = { s: 'map', p: {} };
   let filt = { type: 'all', county: 'all' };
   const SORTS = [['', '預設排序'], ['d1', '難度：低到高'], ['d2', '難度：高到低'], ['m', '圖鑑：還沒釣到的最多'], ['p1', '圖鑑：完成度低到高'], ['p2', '圖鑑：完成度高到低']];
-  let dexFilt = 'all', dexQ = '', boxTab = 'box', dexAllSpots = false;
+  let dexFilt = 'all', dexQ = '', boxTab = 'box', dexAllSpots = false, dexRar = 'all', dexSort = '', dexAq = 'all';
+  const DSORT = [['', '圖鑑順序'], ['v', '價值：高到低'], ['r', '稀有度：高到低'], ['my', '我釣到的：價值高到低']];
+  const DAQ = [['all', '魚缸：全部'], ['can', '可以放魚缸'], ['no', '不能放魚缸']];
+  const DRAR = ['all', '1', '2', '3', '4', '5', 'p'];
   let anim = null;
   const go = (s, p = {}) => { stopAnim(); view = { s, p }; render(); window.scrollTo(0, 0); };
 
@@ -5224,7 +5242,22 @@ const App = (() => {
   function viewDex() {
     const isFreshSp = sp => [...sp.hab].some(h => FRESH.has(h)) && [...sp.hab].every(h => FRESH.has(h) || h === 'E');
     const GRP = { fish: 1, crust: 1, ceph: 1, other: 1, junk: 1 };
-    const list = SPECIES.filter(sp => dexFilt === 'all' || (GRP[dexFilt] ? sp.grp === dexFilt : dexFilt === 'fresh' ? isFreshSp(sp) && sp.grp === 'fish' : dexFilt === 'got' ? S.dex[sp.id] : dexFilt === 'sea' ? !isFreshSp(sp) && sp.grp === 'fish' : dexFilt === 'mut' ? S.dex[sp.id] && S.dex[sp.id].muts.length : true));
+    const byType = sp => dexFilt === 'all' || (GRP[dexFilt] ? sp.grp === dexFilt : dexFilt === 'fresh' ? isFreshSp(sp) && sp.grp === 'fish' : dexFilt === 'got' ? S.dex[sp.id] : dexFilt === 'sea' ? !isFreshSp(sp) && sp.grp === 'fish' : dexFilt === 'mut' ? S.dex[sp.id] && S.dex[sp.id].muts.length : true);
+    const aqOk = sp => Aqua.eligible(sp, true);
+    const base = SPECIES.filter(sp => byType(sp) && (dexAq === 'all' || (dexAq === 'can') === aqOk(sp)) && (dexSort !== 'my' || S.dex[sp.id]));
+    const rc = {}; for (const k of DRAR) rc[k] = [0, 0]; for (const sp of base) { const c = rc[rarKey(sp)]; c[1]++; if (S.dex[sp.id]) c[0]++; }
+    let list = base.filter(sp => dexRar === 'all' || rarKey(sp) === dexRar);
+    const mv = dexSort === 'my' ? myVals() : null;
+    const val = sp => mv ? (mv.get(sp.id) || 0) : typV(sp);
+    if (dexSort === 'v' || dexSort === 'my') list = [...list].sort((a, b) => val(b) - val(a));
+    else if (dexSort === 'r') list = [...list].sort((a, b) => rarOrd(b) - rarOrd(a) || typV(b) - typV(a));
+    const vtxt = sp => sp.prot ? '要放生' : sp.grp === 'junk' ? '不計價' : (mv ? '最高 ' : '約 ') + (val(sp) >= 1e6 ? 'NT$ ' + Math.round(val(sp) / 1e4).toLocaleString('en-US') + ' 萬' : money(val(sp)));
+    const cellH = sp => { const dd = S.dex[sp.id]; const has = dd || S.seen[sp.id]; const fresh24 = dd && Date.now() - dd.first < 86400e3; const big = dexAq === 'can' && Aqua.isBig(sp); return `<button class="cell${dd ? ' got' : ''}" data-act="${has ? 'dexd:' + sp.id : 'hint:' + sp.id}" data-sp="${sp.id}" data-got="${dd ? 1 : 0}" data-q="${has ? esc(sp.zh + ' ' + sp.local) : ''}">${fresh24 ? '<i class="nw">新</i>' : ''}${big ? '<i class="bg">大缸</i>' : ''}<span class="th"></span><span class="nm">${has ? esc(sp.zh) : '？？？'}</span><span class="rar r${sp.prot ? 'p' : sp.rar}"><i class="rd"></i>${sp.prot ? '保育類' : RAR[sp.rar]}</span>${dexSort ? `<span class="vl">${vtxt(sp)}</span>` : ''}</button>`; };
+    const grid = a => `<div class="grid g3 dgrid">${a.map(cellH).join('')}${'<i class="cell fill" aria-hidden="true"></i>'.repeat((3 - a.length % 3) % 3)}</div>`;
+    let body = '';
+    if (!list.length) body = `<p class="mute small center dempty">${dexSort === 'my' && !Object.keys(S.dex).length ? '還沒有釣到魚。' : '這個分類沒有魚。'}</p>`;
+    else if (dexSort === 'r') { const groups = []; for (const sp of list) { const k = rarKey(sp); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, a: [] }); g.a.push(sp); } body = groups.map(g => `<section class="dsec"><h3>${rarName(g.k)}<span class="mute small">${g.a.filter(sp => S.dex[sp.id]).length} / ${g.a.length}</span></h3>${grid(g.a)}</section>`).join(''); }
+    else body = grid(list);
     const got = SPECIES.filter(sp => S.dex[sp.id]).length;
     const fr = SPECIES.filter(isFreshSp), se = SPECIES.filter(sp => !isFreshSp(sp));
     const cnt = a => a.filter(sp => S.dex[sp.id]).length;
@@ -5232,10 +5265,18 @@ const App = (() => {
       <div class="dexhead"><div class="big">${got}<span> / ${SPECIES.length}</span></div><div class="prog"><i style="width:${got / SPECIES.length * 100}%"></i></div><div class="mute small">海水 ${cnt(se)} / ${se.length}・淡水 ${cnt(fr)} / ${fr.length}</div></div>
       <input class="search" type="search" id="dq" placeholder="搜尋魚名或俗名" value="${esc(dexQ)}" autocomplete="off" enterkeyhint="search">
       <div class="chips">${[['all', '全部'], ['sea', '海水魚'], ['fresh', '淡水魚'], ['crust', '蝦蟹'], ['ceph', '頭足類'], ['other', '其他生物'], ['junk', '拾獲物'], ['got', '已釣到'], ['mut', '特殊個體']].map(([k, n]) => `<button class="chip ${dexFilt === k ? 'on' : ''}" data-act="df:${k}">${n}</button>`).join('')}</div>
-      <div class="grid g3">${list.map(sp => { const dd = S.dex[sp.id]; const has = dd || S.seen[sp.id]; const fresh24 = dd && Date.now() - dd.first < 86400e3; return `<button class="cell${dd ? ' got' : ''}" data-act="${has ? 'dexd:' + sp.id : 'hint:' + sp.id}" data-sp="${sp.id}" data-got="${dd ? 1 : 0}" data-q="${has ? esc(sp.zh + ' ' + sp.local) : ''}">${fresh24 ? '<i class="nw">新</i>' : ''}<span class="th"></span><span class="nm">${has ? esc(sp.zh) : '？？？'}</span><span class="rar r${sp.prot ? 'p' : sp.rar}"><i class="rd"></i>${sp.prot ? '保育類' : RAR[sp.rar]}</span></button>`; }).join('')}</div>
+      <div class="chips rchips">${DRAR.filter(k => k === 'all' || k === dexRar || rc[k][1]).map(k => `<button class="chip ${dexRar === k ? 'on' : ''}" data-act="dr:${k}">${k === 'all' ? '全部稀有度' : `<span class="rar r${k}"><i class="rd"></i></span>${rarName(k)}<i class="cn">${rc[k][0]}/${rc[k][1]}</i>`}</button>`).join('')}</div>
+      <div class="row-between dctl"><select data-act="dsort" class="sel" aria-label="排序">${DSORT.map(([v, n]) => `<option value="${v}" ${dexSort === v ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-act="daq" class="sel" aria-label="魚缸">${DAQ.map(([v, n]) => `<option value="${v}" ${dexAq === v ? 'selected' : ''}>${n}</option>`).join('')}</select><span class="mute small">${list.length} 種</span></div>
+      ${body}
       <p class="mute small center empty-q hide" id="noq">找不到符合的魚。只能搜尋已經釣到或見過的魚。</p></main>`;
   }
-  function applyDexQ() { const q = dexQ.trim(); let shown = 0; document.querySelectorAll('.cell').forEach(el => { const ok = !q || (el.dataset.q || '').includes(q); el.classList.toggle('hide', !ok); if (ok) shown++; }); const nq = $('#noq'); if (nq) nq.classList.toggle('hide', shown > 0); }
+  const rarKey = sp => sp.prot ? 'p' : String(sp.rar);
+  const rarOrd = sp => sp.prot ? 0 : sp.rar;
+  const rarName = k => k === 'p' ? '保育類' : RAR[+k];
+  const typVc = new Map();
+  function typV(sp) { if (typVc.has(sp.id)) return typVc.get(sp.id); let v = 0; if (!sp.prot && sp.grp !== 'junk') { const W = FishArt.weightCoef(sp.tpl) * Math.pow(sp.com, 3) / 1000 * (sp.tpl === 'flat' ? .9 : 1); v = Engine.value({ sid: sp.id, W, L: sp.com, mut: null, giant: false, leg: false, inj: [] }); } typVc.set(sp.id, v); return v; }
+  function myVals() { const m = new Map(); for (const id in S.dex) { const d = S.dex[id]; if (d && d.best && SPMAP[id]) m.set(id, Engine.value(d.best)); } for (const l of S.log) { if (!l || !S.dex[l.sid] || !SPMAP[l.sid]) continue; const v = Engine.value({ sid: l.sid, W: l.W, mut: l.mut, inj: [], giant: false, leg: false }); if (v > (m.get(l.sid) || 0)) m.set(l.sid, v); } return m; }
+  function applyDexQ() { const q = dexQ.trim(); let shown = 0; document.querySelectorAll('.dgrid').forEach(g => { let n = 0; g.querySelectorAll('.cell:not(.fill)').forEach(el => { const ok = !q || (el.dataset.q || '').includes(q); el.classList.toggle('hide', !ok); if (ok) n++; }); g.querySelectorAll('.fill').forEach(x => x.remove()); for (let i = 0; i < (3 - n % 3) % 3; i++) { const x = document.createElement('i'); x.className = 'cell fill'; x.setAttribute('aria-hidden', 'true'); g.appendChild(x); } g.classList.toggle('hide', n === 0); const sec = g.closest('.dsec'); if (sec) sec.classList.toggle('hide', n === 0); shown += n; }); const nq = $('#noq'); if (nq) nq.classList.toggle('hide', shown > 0 || !document.querySelector('.dgrid')); }
   function viewDexDetail() {
     const sp = SPMAP[view.p.id]; const d = S.dex[sp.id];
     const spots = SPOTS.filter(s => Engine.candidates(s).includes(sp)).sort((a, b) => (b.sig.includes(sp.id) ? 1 : 0) - (a.sig.includes(sp.id) ? 1 : 0));
@@ -5560,7 +5601,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.2.2</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.2.3</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -5697,6 +5738,7 @@ const App = (() => {
       case 'takubest': { const d = S.dex[a]; catchSheet.cur = null; if (d && d.best) takuSheet(d.best); break; }
       case 'dexd': closeSheet(); go('dexd', { id: a }); break;
       case 'df': dexFilt = a; render(); break;
+      case 'dr': dexRar = DRAR.includes(a) ? a : 'all'; render(); break;
       case 'st': shopTab = a; render(); break;
       case 'buy': buy(a); break;
       case 'equip': equip(a); break;
@@ -5723,7 +5765,7 @@ const App = (() => {
     document.addEventListener('selectstart', e => { const t = e.target.nodeType === 1 ? e.target : e.target.parentElement; if (!t || !t.closest('input,textarea')) e.preventDefault(); });
     document.addEventListener('contextmenu', e => { const t = e.target; if (!(t.closest && t.closest('input,textarea,.taku'))) e.preventDefault(); });
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('svg.map')) { mapTap(e); return; } const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.id === 'mainbtn' && performance.now() - (fastTap.t || 0) < 800) return; if (el.tagName === 'SELECT') return; onAct(el.dataset.act, el); });
-    document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } else if (e.target.dataset.act === 'fs') { const v = e.target.value; S.settings.sort = SORTS.some(x => x[0] === v) ? v : ''; save(); render(); } });
+    document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } else if (e.target.dataset.act === 'fs') { const v = e.target.value; S.settings.sort = SORTS.some(x => x[0] === v) ? v : ''; save(); render(); } else if (e.target.dataset.act === 'dsort') { const v = e.target.value; dexSort = DSORT.some(x => x[0] === v) ? v : ''; render(); } else if (e.target.dataset.act === 'daq') { const v = e.target.value; dexAq = DAQ.some(x => x[0] === v) ? v : 'all'; render(); } });
     $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !catchSheet.cur) closeSheet(); });
     render();
     if (S.intro) setTimeout(() => { if (!syncCheck() && !newsCheck()) loginCheck(); }, 300);
@@ -5733,7 +5775,7 @@ const App = (() => {
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
   }
-  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _cue: (t, k, d) => cue(t, k, d), _cast: a => cast(a), _odds: (b, o) => F ? odds(F.spot, F.c, b, o) : null, _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
+  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body), _cue: (t, k, d) => cue(t, k, d), _cast: a => cast(a), _odds: (b, o) => F ? odds(F.spot, F.c, b, o) : null, _resetUI: () => { filt = { type: 'all', county: 'all' }; dexFilt = 'all'; dexQ = ''; dexRar = 'all'; dexSort = ''; dexAq = 'all'; boxTab = 'box'; dexAllSpots = false; boxSort = 'time'; boxFilt = 'all'; shopTab = 'rod'; aqSel = 'all'; } };
 })();
 </script>
 <script>App.init();</script>
