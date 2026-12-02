@@ -222,6 +222,12 @@ h2.sec{margin:22px 0 4px}h2.sec span{font-weight:400}
 .aqinc div{display:flex;flex-direction:column}.aqinc b{font-size:24px;font-weight:500}.aqinc .btn{flex:none;min-width:96px}
 .prog.thin{height:3px}
 .tank{margin:22px 0 6px}
+.map .cty,.map .ins{vector-effect:non-scaling-stroke}
+.map.zoom .dot{vector-effect:non-scaling-stroke;stroke-width:1.2}
+.map.zoom .mlab,.map.zoom .ins{display:none}
+.mapwrap{position:relative}
+.mapall{position:absolute;top:8px;right:0;font-size:13px;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;background:var(--bg)}
+.sm2{font-size:14px;padding:10px 16px;margin-top:6px}
 .nextv{display:flex;flex-direction:column;gap:2px;margin:26px 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nextv b{font-size:18px;font-weight:500}
 .nextv .btn{align-self:flex-start;margin-top:10px}
@@ -2483,11 +2489,22 @@ const Engine = (() => {
     const rm = sp.rar >= 4 ? 1 + 2.2 * q : sp.rar === 3 ? 1 + 1.5 * q : sp.rar === 2 ? 1 + .5 * q : 1 - .35 * q;
     return rm * (HOT[kind].f(sp) ? 1 + 1.2 * q : 1);
   }
-  function recommend(spot, c, state, mode) {
-    let best = null;
+  function reelFits(rod, g, spot) {
+    if (!rod || rod.hand) return false; const boat = BOAT_TYPES.includes(spot.type); const prim = spot.hab[0];
+    if (prim === 'D' && g.type !== 'elec') return false;
+    if (g.type === 'elec') return boat && rod.power >= 14;
+    if (g.type === 'conv') return rod.power >= 14;
+    return rod.power <= 45;
+  }
+  function recommend(spot, c, state, mode, opt) {
+    opt = opt || {}; const owned = !!opt.owned, tgt = opt.target || null;
     const prim = spot.hab[0];
-    for (const b of BAIT_IDS) {
+    const held = id => (state.baits && state.baits[id] > 0) || (state.lures && state.lures[id] > 0);
+    let baits = owned ? BAIT_IDS.filter(held) : BAIT_IDS; if (!baits.length) baits = BAIT_IDS;
+    let best = null;
+    for (const b of baits) {
       let pl = pool(spot, c, b).filter(x => !x.sp.prot);
+      if (tgt) { const all = pl.reduce((a, x) => a + x.w, 0) + NONE_W; const me = pl.find(x => x.sp.id === tgt.id); const p = me ? me.w / all : 0; if (!best || p > best.score) best = { bait: b, score: p, pl: me ? [me] : [], tot: me ? me.w : 0 }; continue; }
       if (mode === 'sig') pl = pl.filter(x => (spot.sig.includes(x.sp.id) && x.sp.rar >= 2) || x.sp.rar >= 3);
       if (prim === 'D' || prim === 'O') pl = pl.filter(x => x.sp.hab.includes(prim));
       const tot = pl.reduce((a, x) => a + x.w, 0);
@@ -2495,34 +2512,50 @@ const Engine = (() => {
       const score = mode === 'sig' ? tot * Math.sqrt(val + 1) : tot * (1 + Math.log10(1 + val / 100) * .25);
       if (!best || score > best.score) best = { bait: b, score, pl, tot };
     }
-    if (!best || best.tot <= 0) return null;
+    if (tgt && (!best || !best.tot) && owned) return recommend(spot, c, state, mode, { target: tgt, minL: opt.minL, owned: false, keepOwned: true });
+    if (!best || best.tot <= 0) { if (tgt) { const L = opt.minL || tgt.com; best = { bait: baits[0], pl: [{ sp: tgt, w: 1 }], tot: 1 }; } else return null; }
     const pl = best.pl.slice().sort((a, b) => b.w - a.w);
     const all = pool(spot, c, best.bait).filter(x => !x.sp.prot); const totW = all.reduce((a, x) => a + x.w, 0) + NONE_W;
     const top = pl.slice(0, 7).map(x => ({ sp: x.sp, pct: x.w / totW * 100 }));
-    const ws = []; for (const x of pl) { const typW = FishArt.weightCoef(x.sp.tpl) * Math.pow(x.sp.com, 3) / 1000; ws.push([pullOf(typW * 1.3, x.sp.fight), x.w, typW]); }
-    ws.sort((a, b) => a[0] - b[0]); let acc = 0, need = ws[0] ? ws[0][0] : 1; const tw = ws.reduce((a, x) => a + x[1], 0);
-    for (const x of ws) { acc += x[1]; need = x[0]; if (acc / tw >= (mode === 'sig' ? .93 : .75)) break; }
-    need = Math.max(1, need * (mode === 'sig' ? 1.35 : 1.2));
-    let typW = 0; acc = 0; for (const x of ws) { acc += x[1]; typW = x[2]; if (acc / tw >= .6) break; }
-    const own = state.own;
+    let need, typW;
+    if (tgt) { const L = Math.max(opt.minL || 0, tgt.com) * 1.1; typW = FishArt.weightCoef(tgt.tpl) * Math.pow(L, 3) / 1000; need = Math.max(1, pullOf(typW * 1.3, tgt.fight) * 1.3); }
+    else {
+      const ws = []; for (const x of pl) { const w0 = FishArt.weightCoef(x.sp.tpl) * Math.pow(x.sp.com, 3) / 1000; ws.push([pullOf(w0 * 1.3, x.sp.fight), x.w, w0]); }
+      ws.sort((a, b) => a[0] - b[0]); let acc = 0; need = ws[0] ? ws[0][0] : 1; const tw = ws.reduce((a, x) => a + x[1], 0);
+      for (const x of ws) { acc += x[1]; need = x[0]; if (acc / tw >= (mode === 'sig' ? .93 : .75)) break; }
+      need = Math.max(1, need * (mode === 'sig' ? 1.35 : 1.2));
+      typW = 0; acc = 0; for (const x of ws) { acc += x[1]; typW = x[2]; if (acc / tw >= .6) break; }
+    }
+    const own = state.own || [];
+    const isOwn = g => own.includes(g.id);
     const cap = g => g.power != null ? g.power : g.drag != null ? g.drag : g.kg != null ? g.kg : 1e9;
-    const choose = (list, ok, okLoose) => { const ownedOk = list.filter(g => own.includes(g.id) && (okLoose || ok)(g)).sort((a, b) => cap(b) - cap(a)); if (ownedOk.length) return ownedOk[0]; const c1 = list.filter(ok); if (!c1.length) return list[list.length - 1]; return c1.sort((a, b) => a.price - b.price)[0]; };
-    const suit = g => g.suits.includes(prim) || (!'DO'.includes(prim) && rodSuits(g, spot));
-    const boat = BOAT_TYPES.includes(spot.type);
-    const reelOk = g => (g.type !== 'elec' || boat) && (prim !== 'D' || g.type === 'elec');
-    const minK = { D: 40, O: 36, B: 9, R: 5.4, P: 3, S: 3 }[prim] || 0; const needR = Math.max(need, minK * .45);
-    const primR = GEAR.rod.filter(g => g.suits.includes(prim));
-    const rod = primR.some(g => g.power >= needR) ? choose(primR, g => g.power >= needR, g => g.power >= needR * .7) : choose(GEAR.rod, g => suit(g) && g.power >= needR, g => suit(g) && g.power >= needR * .7);
-    
+    const pick = (list, ok, loose) => {
+      if (!list.length) return null;
+      const mine = list.filter(isOwn);
+      const mfit = mine.filter(ok).sort((a, b) => cap(a) - cap(b));
+      if (mfit.length) return mfit[0];
+      if (owned) { const ml = mine.filter(loose).sort((a, b) => cap(b) - cap(a)); if (ml.length) return ml[0]; const any = mine.slice().sort((a, b) => cap(b) - cap(a)); if (any.length) return any[0]; if (!opt.keepOwned) return null; }
+      const fit = list.filter(ok).sort((a, b) => a.price - b.price); if (fit.length) return fit[0];
+      return list.slice().sort((a, b) => cap(b) - cap(a))[0];
+    };
+    const minK = { D: 40, O: 36, B: 9, R: 5.4, P: 3, S: 3 }[prim] || 0; const needR = Math.max(need, tgt ? 0 : minK * .45);
+    const primR = GEAR.rod.filter(g => g.suits.includes(prim) && !g.shrimp === (prim !== 'Q'));
+    const suitR = GEAR.rod.filter(g => rodSuits(g, spot));
+    let rodPool = primR.filter(g => !owned || isOwn(g)).length ? primR : suitR.filter(g => !owned || isOwn(g)).length ? suitR : GEAR.rod;
+    const rod = pick(rodPool, g => g.power >= needR, g => g.power >= needR * .7) || pick(GEAR.rod, g => g.power >= needR, g => true);
+    if (!rod) return null;
     const lk = g => g.kg * (KNOT[g.mat] || .9);
     const lcap = rod.hand ? rod.power * 1.4 : rod.power * 1.8;
-    const lineList = GEAR.line.filter(g => (own.includes(g.id) || g.brand !== '台製') && (!rod.hand || g.mat !== 'pe') && (prim !== 'D' || g.mat === 'pe'));
-    const reel = rod.hand ? null : choose(GEAR.reel.filter(reelOk).sort((a, b) => a.drag - b.drag), g => g.drag >= Math.min(Math.max(need * 1.5, minK * .25), rod.power), g => g.drag >= Math.min(need, rod.power) * .7);
-    const line = choose(lineList, g => lk(g) >= Math.min(Math.max(need * 2.4, minK), lcap), g => lk(g) >= Math.min(Math.max(need * 1.6, minK * .7), lcap));
-    const hook = LURE_SET.has(best.bait) ? null : choose(GEAR.hook.filter(g => prim === 'Q' ? g.id === 'h9' : g.id !== 'h9'), g => typW >= g.lo && typW <= g.hi);
-    return { bait: best.bait, top, need, rod, reel, line, hook };
+    const lineList = GEAR.line.filter(g => (isOwn(g) || g.brand !== '台製') && (!rod.hand || g.mat !== 'pe') && (prim !== 'D' || g.mat === 'pe') && lk(g) <= Math.max(lcap * 2.2, minK * 1.5));
+    const reelList = GEAR.reel.filter(g => reelFits(rod, g, spot));
+    const reel = rod.hand ? null : pick(reelList, g => g.drag >= Math.min(Math.max(need * 1.5, minK * .25), rod.power), g => g.drag >= Math.min(need, rod.power) * .7);
+    const lineL = owned && !lineList.some(isOwn) ? GEAR.line.filter(g => isOwn(g) && (!rod.hand || g.mat !== 'pe')) : lineList;
+    const line = pick(lineL.length ? lineL : GEAR.line, g => lk(g) >= Math.min(Math.max(need * 2.4, minK), lcap), g => lk(g) >= Math.min(Math.max(need * 1.6, minK * .7), lcap));
+    const hook = LURE_SET.has(best.bait) ? null : pick(GEAR.hook.filter(g => prim === 'Q' ? g.id === 'h9' : g.id !== 'h9'), g => typW >= g.lo && typW <= g.hi, g => typW <= g.hi * 1.5);
+    const G = g => g ? GEARMAP[g.id] : null;
+    return { bait: best.bait, top, need, rod: G(rod), reel: G(reel), line: G(line), hook: G(hook), p: tgt ? best.score : undefined };
   }
-  return { lineBreak, dragOf, KNOT, reelOk, HOT, HOT_KINDS, HOT_RANGE, hotMul, pullOf, deepPenalty, cond, pool, candidates, baseW, baitMul, rodSuits, strength, makeFish, value, fmtW, pick, rng, recommend, MUT_INFO, INJ_INFO, NONE_W, SEASON_NAMES, TOD_NAMES };
+  return { lineBreak, dragOf, KNOT, reelOk, reelFits, HOT, HOT_KINDS, HOT_RANGE, hotMul, pullOf, deepPenalty, cond, pool, candidates, baseW, baitMul, rodSuits, strength, makeFish, value, fmtW, pick, rng, recommend, MUT_INFO, INJ_INFO, NONE_W, SEASON_NAMES, TOD_NAMES };
 })();
 
 const Events = (() => {
@@ -3927,7 +3960,12 @@ const App = (() => {
   const go = (s, p = {}) => { stopAnim(); view = { s, p }; render(); window.scrollTo(0, 0); };
 
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200); }
-  function sheet(html) { const sh = $('#sheet'); sh.innerHTML = '<div class="sheet-in">' + html + '</div>'; sh.classList.add('on'); document.body.classList.add('lock'); }
+  function sheet(html, keep) {
+    const sh = $('#sheet'); let st = null;
+    if (keep && sh.classList.contains('on')) { const inn = sh.querySelector('.sheet-in'); st = { a: sh.scrollTop, b: inn ? inn.scrollTop : 0, h: [...sh.querySelectorAll('.hs')].map(x => x.scrollLeft) }; }
+    sh.innerHTML = '<div class="sheet-in">' + html + '</div>'; sh.classList.add('on'); document.body.classList.add('lock');
+    if (st) { sh.scrollTop = st.a; const inn = sh.querySelector('.sheet-in'); if (inn) inn.scrollTop = st.b; sh.querySelectorAll('.hs').forEach((x, i) => { if (st.h[i] != null) x.scrollLeft = st.h[i]; }); }
+  }
   function closeSheet() { $('#sheet').classList.remove('on'); document.body.classList.remove('lock'); }
 
   function fishCanvas(sp, ind, w, h, style) { const c = document.createElement('canvas'); const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = w * dpr; c.height = h * dpr; c.style.width = w + 'px'; c.style.height = h + 'px'; FishArt.draw(c, sp, ind, { style: style || 'real' }); return c; }
@@ -3968,22 +4006,39 @@ const App = (() => {
   }
 
   const mp = s => { const [x, y] = proj(s.lat, s.lon); return [Math.min(264, Math.max(6, x)), Math.min(364, Math.max(6, y))]; };
+  function mapList() { return SPOTS.filter(s => (filt.type === 'all' || s.type === filt.type || (filt.type === 'port' && s.type === 'platform')) && (filt.county === 'all' || s.county === filt.county)); }
+  function mapVB() {
+    if (filt.county === 'all') return [0, 0, 270, 370];
+    const pts = SPOTS.filter(s => s.county === filt.county).map(mp); if (!pts.length) return [0, 0, 270, 370];
+    let x0 = Math.min(...pts.map(p => p[0])) - 16, x1 = Math.max(...pts.map(p => p[0])) + 16, y0 = Math.min(...pts.map(p => p[1])) - 16, y1 = Math.max(...pts.map(p => p[1])) + 16;
+    let w = Math.max(64, x1 - x0), h = Math.max(64 * 370 / 270, y1 - y0); if (w / h > 270 / 370) h = w * 370 / 270; else w = h * 270 / 370;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; return [cx - w / 2, cy - h / 2, w, h];
+  }
+  function mapTap(e) {
+    const svg = e.target.closest('svg.map'); if (!svg) return; const ctm = svg.getScreenCTM(); if (!ctm) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(ctm.inverse());
+    const vb = mapVB(); const ppu = svg.getBoundingClientRect().width / vb[2]; const Rr = 26 / ppu;
+    const near = mapList().map(s => { const [x, y] = mp(s); return { s, d: Math.hypot(x - p.x, y - p.y) }; }).filter(o => o.d < Rr).sort((a, b) => a.d - b.d);
+    if (!near.length) { const cty = e.target.closest('[data-act^="county:"]'); if (cty) onAct(cty.dataset.act, cty); return; }
+    if (near.length === 1 || near[1].d > near[0].d * 2.2 || near[0].d * ppu < 6) { filt.sel = near[0].s.id; render(); return; }
+    sheet(`<h2>這附近有 ${near.length} 個釣點</h2><ul class="list">${near.slice(0, 12).map(o => { const s = o.s; const lock = S.rep < s.rep || !boatOk(s); return `<li data-act="pvpick:${s.id}"><div><b>${esc(s.name)}</b><span class="mute small">${s.county}・${SPOT_TYPES[s.type]}${lock ? '・未解鎖' : ''}</span></div></li>`; }).join('')}</ul><div class="btns col"><button class="btn ghost" data-act="close">取消</button></div>`);
+  }
   function viewMap(c) {
     const types = ['all', 'port', 'rock', 'beach', 'estuary', 'river', 'stream', 'lake', 'pond', 'shrimp', 'boat', 'offshore', 'deep'];
-    const list = SPOTS.filter(s => (filt.type === 'all' || s.type === filt.type || (filt.type === 'port' && s.type === 'platform')) && (filt.county === 'all' || s.county === filt.county));
+    const list = mapList();
     const counties = [...new Set(SPOTS.map(s => s.county))];
     const sel = filt.sel && SPOTMAP[filt.sel];
-    let svg = `<svg class="map" viewBox="0 0 270 370" role="img" aria-label="台灣釣點地圖">`;
+    const vb = mapVB(), zk = vb[2] / 270, rk = zk < 1 ? zk * 1.6 : 1;
+    let svg = `<svg class="map${zk < 1 ? ' zoom' : ''}" viewBox="${vb.map(v => v.toFixed(1)).join(' ')}" role="img" aria-label="台灣釣點地圖">`;
     for (const k in MAP) svg += `<path d="${MAP[k]}" class="cty${filt.county === k ? ' sel' : ''}" data-act="county:${k}"/>`;
     svg += `<line x1="4" y1="92" x2="70" y2="92" class="ins"/><line x1="70" y1="0" x2="70" y2="160" class="ins"/><text x="8" y="16" class="mlab">馬祖</text><text x="8" y="106" class="mlab">金門</text>`;
-    for (const s of SPOTS) { const [x, y] = mp(s); const show = list.includes(s); const on = sel && sel.id === s.id; svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 4.2 : show ? 2.6 : 1.4}" class="dot ${FRESH.has(s.hab[0]) ? 'fw' : ''} ${show ? '' : 'dim'} ${S.rep < s.rep || !boatOk(s) ? 'lock' : ''} ${on ? 'on' : ''}"/>`; }
-    for (const s of SPOTS) { if (!list.includes(s)) continue; const [x, y] = mp(s); svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" class="hit" data-act="pv:${s.id}"/>`; }
+    for (const s of SPOTS) { const [x, y] = mp(s); const show = list.includes(s); const on = sel && sel.id === s.id; svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((on ? 4.2 : show ? 2.6 : 1.4) * rk).toFixed(2)}" class="dot ${FRESH.has(s.hab[0]) ? 'fw' : ''} ${show ? '' : 'dim'} ${S.rep < s.rep || !boatOk(s) ? 'lock' : ''} ${on ? 'on' : ''}"/>`; }
     svg += '</svg>';
     const got = SPECIES.filter(sp => S.dex[sp.id]).length;
-    const pv = sel ? (() => { const pr = Goals.spotProg(S, sel); const n = pr.n, tot = pr.tot; const lock = S.rep < sel.rep; return `<div class="pv"><div class="pvt"><b>${esc(sel.name)}</b><span class="mute small">${sel.county}・${SPOT_TYPES[sel.type]}・收集 ${n} / ${tot} 種${lock ? '・聲望 ' + sel.rep + ' 解鎖' : !boatOk(sel) ? '・需要' + Prog.BOATS[sel.boat].n : feeOf(sel) ? '・旅費 ' + money(feeOf(sel)) : ''}</span></div><button class="btn pri pvb" data-act="spot:${sel.id}">前往</button></div>`; })() : `<div class="pv empty"><span class="mute small">點地圖上的釣點看看，或從下方列表挑一個。</span></div>`;
+    const pv = sel ? (() => { const pr = Goals.spotProg(S, sel); const n = pr.n, tot = pr.tot; const lock = S.rep < sel.rep; return `<div class="pv"><div class="pvt"><b>${esc(sel.name)}</b><span class="mute small">${sel.county}・${SPOT_TYPES[sel.type]}・收集 ${n} / ${tot} 種${lock ? '・聲望 ' + sel.rep + ' 解鎖' : !boatOk(sel) ? '・需要' + Prog.BOATS[sel.boat].n : feeOf(sel) ? '・旅費 ' + money(feeOf(sel)) : ''}</span></div><button class="btn pri pvb" data-act="spot:${sel.id}">前往</button></div>`; })() : `<div class="pv empty"><span class="mute small">點地圖上的釣點，或點縣市把地圖放大。</span></div>`;
     return header('台灣釣魚誌') + `<main>
       <div class="summary"><span>${c.label}${S.settings.mode === 'manual' ? '（自訂）' : ''}</span><span>圖鑑 ${got} / ${SPECIES.length}</span></div>
-      <div class="mapwrap">${svg}<div class="legend"><span><i class="lg"></i>海水</span><span><i class="lg fw"></i>淡水</span><span><i class="lg lk"></i>未解鎖</span></div></div>
+      <div class="mapwrap">${svg}${filt.county !== 'all' ? `<button class="mapall" data-act="county:all">顯示全台</button>` : ''}<div class="legend"><span><i class="lg"></i>海水</span><span><i class="lg fw"></i>淡水</span><span><i class="lg lk"></i>未解鎖</span></div></div>
       ${pv}
       ${dailyCard()}
       ${eventCards(c)}
@@ -4041,7 +4096,9 @@ const App = (() => {
     const q = S.req[+i]; if (!q) return; const s = SPOTMAP[q.spot]; if (!s) return; const bt = GEARMAP[q.bait] || specFor(SPMAP[q.sid])[0];
     if (bt) { const lure = LURE_SET.has(bt.id); const own = lure ? (S.lures[bt.id] || 0) > 0 : (S.baits[bt.id] || 0) > 0;
       if (!own) { const pr = priceOf(bt); if (S.money >= pr) { S.money -= pr; if (lure) S.lures[bt.id] = (S.lures[bt.id] || 0) + 1; else S.baits[bt.id] = (S.baits[bt.id] || 0) + bt.n; toast('買了' + bt.name + '並裝上'); } else toast('錢不夠買' + bt.name); }
-      if (lure ? (S.lures[bt.id] || 0) > 0 : (S.baits[bt.id] || 0) > 0) { S.eq.bait = bt.id; if (!lure && !S.eq.hook && S.own.includes('h2')) S.eq.hook = 'h2'; } save(); }
+      save(); }
+    const sp = SPMAP[q.sid]; const r = Engine.recommend(s, Engine.cond(S.settings), S, undefined, { owned: true, target: sp, minL: q.minL });
+    if (r) { recSheet.last = r; applyRec(false, true); const rp = r.p != null ? Math.round(r.p * 100) : 0; toast('已換上最適合釣' + sp.zh + '的釣組' + (rp ? '・每竿約 ' + Math.max(1, rp) + '%' : '')); }
     go('spot', { id: s.id });
   }
   function reqSwap(i) {
@@ -4107,9 +4164,9 @@ const App = (() => {
       <h3>推薦釣組</h3><p class="mute small">以這裡多數魚的大小計算，拉力至少需要 ${r.need.toFixed(1)} 公斤。</p>
       <ul class="reclist">${rows}</ul>
       <div class="btns col"><button class="btn pri" data-act="applyrec:${id}" ${cost > S.money ? 'disabled' : ''}>${cost ? '購買缺少的並裝備（' + money(cost) + '）' : '直接裝備'}</button>
-      ${cost ? `<button class="btn" data-act="applyown:${id}">只裝備已擁有的</button>` : ''}<button class="btn ghost" data-act="close">關閉</button></div>
+      ${cost ? `<button class="btn" data-act="applyown:${id}">改用我現有的最佳組合</button>` : ''}<button class="btn ghost" data-act="close">關閉</button></div>
       ${cost > S.money ? '<p class="warn small">錢不夠，先去好釣的地方賣點魚吧。</p>' : ''}`);
-    recSheet.last = r;
+    recSheet.last = r; recSheet.mode = mode;
   }
   function applyRec(buy, quiet) {
     const r = recSheet.last; if (!r) return;
@@ -4119,7 +4176,7 @@ const App = (() => {
       const nowOwned = g.cat === 'bait' ? (S.baits[g.id] || 0) > 0 : g.cat === 'lure' ? !!S.lures[g.id] : S.own.includes(g.id);
       if (nowOwned) { const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = g.id; }
     }
-    if (r.rod.hand) S.eq.reel = S.eq.reel || null;
+    if (!r.rod.hand && r.reel && S.own.includes(r.reel.id)) S.eq.reel = r.reel.id;
     save(); if (quiet) { toast('已套用推薦釣組'); return; } closeSheet(); render(); toast('已更新釣組');
   }
 
@@ -4144,18 +4201,21 @@ const App = (() => {
     if (cat === 'bait') return [...GEAR.bait.filter(g => (S.baits[g.id] || 0) > 0), ...GEAR.lure.filter(g => (S.lures[g.id] || 0) > 0)].map(g => GEARMAP[g.id]);
     return GEAR[cat].filter(g => S.own.includes(g.id)).map(g => GEARMAP[g.id]);
   }
-  function gearSheet(id, mode) {
+  function gearSheet(id, mode, keep) {
     const s = SPOTMAP[id], c = Engine.cond(S.settings); gearSheet.ctx = { id, mode };
-    const r = Engine.recommend(s, c, S, gearSheet.rm || undefined); gearSheet.rec = r;
+    const r = Engine.recommend(s, c, S, gearSheet.rm || undefined, { owned: true }); gearSheet.rec = r;
+    const rs = Engine.recommend(s, c, S, gearSheet.rm || undefined); gearSheet.shop = rs;
     const need = REQ_TOOL(s);
     const isOwned = g => g.cat === 'bait' ? (S.baits[g.id] || 0) > 0 : g.cat === 'lure' ? !!S.lures[g.id] : S.own.includes(g.id);
     let cost = 0; if (r) for (const g of [r.rod, r.reel, r.line, r.hook, GEARMAP[r.bait]].filter(Boolean)) if (!isOwned(g)) cost += priceOf(g);
+    const shopMiss = rs ? [rs.rod, rs.reel, rs.line, rs.hook, GEARMAP[rs.bait]].filter(g => g && !isOwned(g)) : []; const shopCost = shopMiss.reduce((a, g) => a + priceOf(g), 0);
     const rodE = GEARMAP[S.eq.rod];
     const badge = g => {
-      const on = (g.cat === 'lure' ? S.eq.bait : S.eq[g.cat]) === g.id; const recd = r && ((g.cat === 'rod' && r.rod.id === g.id) || (g.cat === 'reel' && r.reel && r.reel.id === g.id) || (g.cat === 'line' && r.line.id === g.id) || (g.cat === 'hook' && r.hook && r.hook.id === g.id) || ((g.cat === 'bait' || g.cat === 'lure') && r.bait === g.id));
+      const on = (g.cat === 'lure' ? S.eq.bait : S.eq[g.cat]) === g.id; const recd = r && ((g.cat === 'rod' && r.rod && r.rod.id === g.id) || (g.cat === 'reel' && r.reel && r.reel.id === g.id) || (g.cat === 'line' && r.line && r.line.id === g.id) || (g.cat === 'hook' && r.hook && r.hook.id === g.id) || ((g.cat === 'bait' || g.cat === 'lure') && r.bait === g.id));
       let bad = '';
       if (g.cat === 'rod' && !Engine.rodSuits(g, s)) bad = '不適合這裡';
       if (g.cat === 'reel' && g.type === 'elec' && !isBoat(s)) bad = '只能船上用';
+      else if (g.cat === 'reel' && rodE && !rodE.hand && !Engine.reelFits(rodE, g, s)) bad = '跟這支竿不搭';
       if (g.cat === 'reel' && rodE && rodE.hand) bad = '手竿不用';
       return `${on ? '<i class="bd on">使用中</i>' : ''}${recd ? '<i class="bd rc">推薦</i>' : ''}${bad ? `<i class="bd bad">${bad}</i>` : ''}`;
     };
@@ -4166,15 +4226,15 @@ const App = (() => {
     const elecBad = (() => { const re = GEARMAP[S.eq.reel]; return re && re.type === 'elec' && !isBoat(s) && rodE && !rodE.hand; })();
     sheet(`<p class="mute small">${esc(s.name)}・${c.label}</p><h2>${mode === 'fish' ? '換裝' : '出發前的釣組'}</h2>
       ${reqHtml}
-      ${r ? `<div class="recbox"><div class="chips"><button class="chip ${gearSheet.rm !== 'sig' ? 'on' : ''}" data-act="gsm:">最容易上鉤</button><button class="chip ${gearSheet.rm === 'sig' ? 'on' : ''}" data-act="gsm:sig">挑戰大物</button></div><p class="small">${recTxt}</p><button class="btn" data-act="gsrec" ${cost > S.money ? 'disabled' : ''}>${cost ? '套用推薦（買缺的 ' + money(cost) + '）' : '套用推薦'}</button></div>` : ''}
+      ${r ? `<div class="recbox"><div class="chips"><button class="chip ${gearSheet.rm !== 'sig' ? 'on' : ''}" data-act="gsm:">最容易上鉤</button><button class="chip ${gearSheet.rm === 'sig' ? 'on' : ''}" data-act="gsm:sig">挑戰大物</button></div><p class="mute xs">用你現有的裝備，最適合的組合：</p><p class="small">${recTxt}</p><button class="btn" data-act="gsrec" ${cost > S.money ? 'disabled' : ''}>${cost ? '套用（買缺的 ' + money(cost) + '）' : '套用最佳組合'}</button>${shopMiss.length ? `<p class="mute xs">釣具店還有更適合的：${shopMiss.map(g => esc(g.name) + ' ' + money(priceOf(g))).join('、')}</p><button class="btn sm2" data-act="gsshop" ${shopCost > S.money ? 'disabled' : ''}>買齊並套用（${money(shopCost)}）</button>` : ''}</div>` : ''}
       ${slot('rod', '釣竿')}${slot('reel', '捲線器')}${slot('line', '釣線')}${slot('hook', '魚鉤')}${slot('bait', '餌與假餌')}
       <p class="mute small">釣線強度 ${Engine.lineBreak(S.eq).toFixed(1)} 公斤・洩力 ${Engine.dragOf(S.eq).toFixed(1)} 公斤${rodE ? '・最遠拋 ' + reachOf(rodE) + ' 公尺' : ''}</p>
       ${elecBad ? '<p class="warn small">電動捲線器只能在船釣、外海、深場使用，請換一個捲線器。</p>' : ''}
-      <div class="btns col">${mode === 'fish' ? '<button class="btn pri" data-act="gsback">回去釣魚</button>' : `<button class="btn pri" data-act="depart:${id}">${feeOf(s) && !S.paid[id] ? '出發（旅費 ' + money(feeOf(s)) + '）' : '出發'}</button>`}<button class="btn ghost" data-act="${mode === 'fish' ? 'gsback' : 'close'}">${mode === 'fish' ? '關閉' : '取消'}</button></div>`);
+      <div class="btns col">${mode === 'fish' ? '<button class="btn pri" data-act="gsback">回去釣魚</button>' : `<button class="btn pri" data-act="depart:${id}">${feeOf(s) && !S.paid[id] ? '出發（旅費 ' + money(feeOf(s)) + '）' : '出發'}</button>`}<button class="btn ghost" data-act="${mode === 'fish' ? 'gsback' : 'close'}">${mode === 'fish' ? '關閉' : '取消'}</button></div>`, keep);
   }
-  function gsEquip(id) { const g = GEARMAP[id]; if (!g) return; if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = id; save(); const x = gearSheet.ctx; gearSheet(x.id, x.mode); fishSub(); }
-  function gsRec() { recSheet.last = gearSheet.rec; applyRec(true, true); const x = gearSheet.ctx; gearSheet(x.id, x.mode); fishSub(); }
-  function buyTool(id) { const t = TOOLMAP[id]; if (!t) return; const lv = tlv(id); if (lv >= t.lv.length) return toast('已經是最高等級'); const pr = Math.round(t.lv[lv].price * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; S.tl[id] = lv + 1; save(); toast((lv ? '升級為 ' : '已購買 ') + t.lv[lv].name); if (gearSheet.ctx && $('#sheet.on')) { const x = gearSheet.ctx; gearSheet(x.id, x.mode); } else render(); }
+  function gsEquip(id) { const g = GEARMAP[id]; if (!g) return; if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); const slot = g.cat === 'lure' ? 'bait' : g.cat; S.eq[slot] = id; save(); const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); fishSub(); }
+  function gsRec(shop) { if (F && !['idle', 'idle2'].includes(F.st)) return toast('收線後再換'); recSheet.last = shop ? gearSheet.shop : gearSheet.rec; applyRec(true, true); const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); fishSub(); }
+  function buyTool(id) { const t = TOOLMAP[id]; if (!t) return; const lv = tlv(id); if (lv >= t.lv.length) return toast('已經是最高等級'); const pr = Math.round(t.lv[lv].price * (1 - disc())); if (S.money < pr) return toast('錢不夠'); S.money -= pr; S.tl[id] = lv + 1; save(); toast((lv ? '升級為 ' : '已購買 ') + t.lv[lv].name); if (gearSheet.ctx && $('#sheet.on')) { const x = gearSheet.ctx; gearSheet(x.id, x.mode, true); } else render(); }
   function fishSub() { const el = $('#sub'); if (el) el.textContent = (GEARMAP[S.eq.bait] ? GEARMAP[S.eq.bait].name : '沒有餌') + (S.eq.bait && !LURE_SET.has(S.eq.bait) ? '・剩 ' + (S.baits[S.eq.bait] || 0) : ''); const br = $('#baitrow'); if (br) br.innerHTML = baitChips(); }
   function baitChips() { const list = ownedOf('bait'); return list.slice(0, 10).map(g => `<button class="chip ${S.eq.bait === g.id ? 'on' : ''}" data-act="qb:${g.id}">${esc(g.name.replace(/^[A-Za-z-]+ /, ''))}</button>`).join('') + '<button class="chip" data-act="gear">換裝</button>'; }
   function quickBait(id) { if (!F || !['idle', 'idle2'].includes(F.st)) return toast('收線後再換餌'); S.eq.bait = id; save(); fishSub(); toast('換成 ' + GEARMAP[id].name); }
@@ -4796,7 +4856,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 2.0</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 2.0.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -4846,8 +4906,9 @@ const App = (() => {
     switch (k) {
       case 'go': go(a); break;
       case 'spot': go('spot', { id: a }); break;
-      case 'county': filt.county = filt.county === a ? 'all' : a; render(); break;
+      case 'county': filt.county = a === 'all' || filt.county === a ? 'all' : a; if (filt.sel && SPOTMAP[filt.sel] && filt.county !== 'all' && SPOTMAP[filt.sel].county !== filt.county) filt.sel = null; render(); break;
       case 'pv': filt.sel = a; render(); break;
+      case 'pvpick': filt.sel = a; closeSheet(); render(); break;
       case 'hint': { const sp = SPMAP[a]; toast('還沒發現。牠出現在' + [...sp.hab].map(h => HAB_NAME[h]).join('、')); break; }
       case 'bt': boxTab = a; render(); break;
       case 'export': exportSheet(); break;
@@ -4858,13 +4919,14 @@ const App = (() => {
       case 'rec': recSheet(a); break;
       case 'recsig': recSheet(a, 'sig'); break;
       case 'applyrec': applyRec(true); break;
-      case 'applyown': applyRec(false); break;
+      case 'applyown': { const s0 = SPOTMAP[a]; if (s0) recSheet.last = Engine.recommend(s0, Engine.cond(S.settings), S, recSheet.mode, { owned: true }) || recSheet.last; applyRec(false); } break;
       case 'close': closeSheet(); break;
       case 'start': startFishing(a); break;
       case 'depart': depart(a); break;
       case 'eqs': gsEquip(a); break;
       case 'gsrec': gsRec(); break;
-      case 'gsm': gearSheet.rm = a || undefined; gearSheet(gearSheet.ctx.id, gearSheet.ctx.mode); break;
+      case 'gsshop': gsRec(true); break;
+      case 'gsm': gearSheet.rm = a || undefined; gearSheet(gearSheet.ctx.id, gearSheet.ctx.mode, true); break;
       case 'gsback': closeSheet(); fishSub(); break;
       case 'gear': if (F && !['idle', 'idle2'].includes(F.st)) { toast('收線後再換裝'); break; } gearSheet(view.p.id, 'fish'); break;
       case 'qb': quickBait(a); break;
@@ -4937,7 +4999,7 @@ const App = (() => {
     window.addEventListener('pagehide', () => Store.flush());
     document.addEventListener('selectstart', e => { const t = e.target.nodeType === 1 ? e.target : e.target.parentElement; if (!t || !t.closest('input,textarea')) e.preventDefault(); });
     document.addEventListener('contextmenu', e => { const t = e.target; if (!(t.closest && t.closest('input,textarea,.taku'))) e.preventDefault(); });
-    document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.id === 'mainbtn' && performance.now() - (fastTap.t || 0) < 800) return; if (el.tagName === 'SELECT') return; onAct(el.dataset.act, el); });
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('svg.map')) { mapTap(e); return; } const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; if (el.id === 'mainbtn' && performance.now() - (fastTap.t || 0) < 800) return; if (el.tagName === 'SELECT') return; onAct(el.dataset.act, el); });
     document.addEventListener('change', e => { if (e.target.dataset.act === 'fc') { filt.county = e.target.value; render(); } });
     $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet' && !catchSheet.cur) closeSheet(); });
     render();
@@ -4946,7 +5008,7 @@ const App = (() => {
     if (!S.intro) sheet(`<div class="intro"><canvas id="introfish"></canvas><h2>台灣釣魚誌</h2><p>${SPOTS.length} 個真實釣點，${SPECIES.length} 種台灣的魚。每一條都不一樣：大小、重量、花色，甚至身上的舊傷。</p><p class="mute small">你有 ${money(S.money)} 和一套入門釣組。選一個釣點，按「推薦釣組」看看現在適合用什麼。</p></div><div class="btns col"><button class="btn pri" data-act="intro">開始</button></div>`), (() => { const c = $('#introfish'); if (c) { const dpr = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * dpr; c.height = 150 * dpr; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' }); } })();
     setInterval(() => { if (S.settings.mode === 'real' && ['map', 'spot'].includes(view.s)) { const l = Engine.cond(S.settings).label; const el = document.querySelector('.cond'); if (el && view.s === 'map' && !el.textContent.startsWith(l)) render(); } }, 60000);
   }
-  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt) };
+  return { init, _state: () => S, _F: () => F, _fs: dt => fightStep(dt), _go: (v, p) => go(v, p), _act: (a) => onAct(a, document.body) };
 })();
 </script>
 <script>App.init();</script>
