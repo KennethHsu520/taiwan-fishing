@@ -266,6 +266,7 @@ h2.sec{margin:22px 0 4px}h2.sec span{font-weight:400}
 .aql{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid var(--line)}
 .aql li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .aql li>div:first-child{display:flex;flex-direction:column;min-width:0}.aql b{font-weight:500}
+.aqnote{margin:12px 0 0;line-height:1.6}.aqv{margin:18px 0 0}.aqv+.aql{margin-top:6px}.nw{white-space:nowrap}
 .evs{display:flex;gap:8px;overflow-x:auto;margin:16px -20px 0;padding:0 20px 2px;scrollbar-width:none}
 .evc{flex:none;width:210px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--paper);display:flex;flex-direction:column;gap:2px}
 .evc b{font-weight:500;font-size:15px}
@@ -6104,7 +6105,9 @@ const App = (() => {
   let shopTab = 'rod';
   let aqAnim = 0;
   let aqSel = 'all';
-  const tankName = (t, i) => t.name || ((t.sea ? '海水' : '淡水') + Aqua.TANK[t.size].n + (S.aq.tanks.filter(x => !x.name && x.sea === t.sea && x.size === t.size).length > 1 ? ' ' + (S.aq.tanks.filter((x, j) => j <= i && !x.name && x.sea === t.sea && x.size === t.size).length) : ''));
+  const tkN = n => (/^\d/.test(n) ? ' ' : '') + n;
+  const tankType = t => (t.sea ? '海水' : '淡水') + tkN(Aqua.TANK[t.size].n);
+  const tankName = (t, i) => t.name || (tankType(t) + (S.aq.tanks.filter(x => !x.name && x.sea === t.sea && x.size === t.size).length > 1 ? ' ' + (S.aq.tanks.filter((x, j) => j <= i && !x.name && x.sea === t.sea && x.size === t.size).length) : ''));
   function aqNameSheet(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; sheet(`<h2>幫這個缸取名</h2><p class="mute small">最多 12 個字，留空就用預設名稱。</p><input id="tkname" class="inp" maxlength="12" value="${esc(t.name || '')}" placeholder="${esc(tankName({ ...t, name: '' }, +i))}" autocomplete="off"><div class="btns col"><button class="btn pri" data-act="aqnameok:${i}">儲存</button><button class="btn ghost" data-act="close">取消</button></div>`); setTimeout(() => { const el = $('#tkname'); if (el) el.focus(); }, 150); }
   function aqNameOk(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const el = $('#tkname'); const v = (el ? el.value : '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 12); t.name = v; save(); closeSheet(); render(); toast(v ? '改名為「' + v + '」' : '改回預設名稱'); }
   function viewAqua() {
@@ -6118,7 +6121,7 @@ const App = (() => {
     const feedN = id => S.feed[id] || 0;
     const nextV = Aqua.VENUE[aq.vn || 1];
     const hungry = aq.tanks.some(aqHungry); const upN = aqUpList().length;
-    const card = (t, i) => { const T = Aqua.TANK[t.size]; const tags = [aqHungry(t) ? '可以餵' : ''].filter(Boolean); return `<button class="tkc" data-act="aqt:${i}"><canvas class="tankcv" data-t="${i}"></canvas><span class="tkn">${esc(tankName(t, i))}</span><span class="mute xs">${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span>${tags.length ? `<span class="xs tkt">${tags.join('・')}</span>` : ''}</button>`; };
+    const card = (t, i) => { const T = Aqua.TANK[t.size]; const tags = [aqHungry(t) ? '可以餵' : ''].filter(Boolean); return `<button class="tkc" data-act="aqt:${i}"><canvas class="tankcv" data-t="${i}"></canvas><span class="tkn">${esc(tankName(t, i))}</span><span class="mute xs">${t.fish.length} / ${T.slots} 隻・<span class="nw">每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></span>${tags.length ? `<span class="xs tkt">${tags.join('・')}</span>` : ''}</button>`; };
     const venues = Aqua.VENUE.slice(0, aq.vn || 1).map((V, v) => { const ts = aq.tanks.map((t, i) => [t, i]).filter(([t]) => (t.v || 0) === v); const free = V.slots - ts.length;
       return `<h2 class="sec">${V.n} <span class="mute small">${ts.length} / ${V.slots} 缸${V.mul > 1 ? '・門票 ×' + V.mul : ''}</span></h2><div class="tkg">${ts.map(([t, i]) => card(t, i)).join('')}${free > 0 ? `<button class="tkc add" data-act="aqadd:${v}"><span>加一個缸</span><span class="mute xs">${money(Aqua.TANK[0].price[0])} 起</span></button>` : ''}</div>`; }).join('');
     return header('水族箱') + `<main>
@@ -6136,12 +6139,12 @@ const App = (() => {
     Aqua.grow(S); Aqua.accrue(S);
     const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const nxOk = nx && (nx.v || 0) <= (t.v || 0) && !(nx.seaOnly && !t.sea);
     const eqLeft = Aqua.EQ_KEYS.filter(k => (t[k] || 0) < Aqua.EQ[k].lv.length - 1).length; const n = aq.tanks.length;
-    const fishRow = f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分・${Engine.fmtW(f.W)}・${f.L >= lm - .2 ? '長到最大了' : fed ? '吃飽了' : '可以餵了'}</span><span class="small mute">每小時 ${money(aqRateIn(f, t))}・賣 ${money(Aqua.sellValue(f))}</span></div><div class="aqfb">${n > 1 ? `<button class="sm" data-act="aqmv:${i}.${f.id}">換缸</button>` : ''}<button class="sm" data-act="aqsell:${i}.${f.id}">賣出</button></div></li>`; };
+    const fishRow = f => { const sp = SPMAP[f.sid]; const fed = (f.fedAt && Date.now() - f.fedAt < 12 * 3600e3) || Aqua.eqv(t, 'auto').kb > .05; const lm = Aqua.lmax(t, sp); return `<li><div><b>${esc(sp.zh)}${f.mut ? '<span class="mute small">　' + Engine.MUT_INFO[f.mut][0] + '</span>' : ''}</b><span class="small mute">${f.L.toFixed(1)} 公分・${Engine.fmtW(f.W)}・${f.L >= lm - .2 ? '長到最大了' : fed ? '吃飽了' : '可以餵了'}</span><span class="small mute"><span class="nw">每小時 ${money(aqRateIn(f, t))}</span>・<span class="nw">賣 ${money(Aqua.sellValue(f))}</span></span></div><div class="aqfb">${n > 1 ? `<button class="sm" data-act="aqmv:${i}.${f.id}">換缸</button>` : ''}<button class="sm" data-act="aqsell:${i}.${f.id}">賣出</button></div></li>`; };
     return header(tankName(t, i), 'go:aq') + `<main>
       <canvas class="tankcv big" data-t="${i}"></canvas>
-      <p class="mute small tkinfo">${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${T.n}・${t.fish.length} / ${T.slots} 隻・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</p>
-      <div class="tkbtns"><button class="btn" data-act="aqfeed:${i}" ${aqHungry(t) ? '' : 'disabled'}>${aqHungry(t) ? '餵食' : t.fish.length ? '吃飽了' : '還沒有魚'}</button><button class="btn" data-act="aqeqs:${i}">設備${eqLeft ? `<span class="mute">　可升級 ${eqLeft}</span>` : ''}</button>${n > 1 ? `<button class="btn" data-act="aqbest:${i}">放最好的魚</button>` : ''}${nxOk ? `<button class="btn" data-act="aqup:${i}">換${nx.n}</button>` : ''}<button class="btn" data-act="aqname:${i}">改名</button></div>
-      ${nxOk ? `<p class="mute xs">換${nx.n}：可以養 ${nx.slots} 隻・${money(nx.price[t.sea])}</p>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<p class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</p>` : ''}
+      <p class="mute small tkinfo">${Aqua.VENUE[t.v || 0].n}・${tankType(t)}・${t.fish.length} / ${T.slots} 隻・<span class="nw">每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></p>
+      <div class="tkbtns"><button class="btn" data-act="aqfeed:${i}" ${aqHungry(t) ? '' : 'disabled'}>${aqHungry(t) ? '餵食' : t.fish.length ? '吃飽了' : '還沒有魚'}</button><button class="btn" data-act="aqeqs:${i}">設備${eqLeft ? `<span class="mute">　可升級 ${eqLeft}</span>` : ''}</button>${n > 1 ? `<button class="btn" data-act="aqbest:${i}">放最好的魚</button>` : ''}${nxOk ? `<button class="btn" data-act="aqup:${i}">換${tkN(nx.n)}</button>` : ''}<button class="btn" data-act="aqname:${i}">改名</button></div>
+      ${nxOk ? `<p class="mute xs">換${tkN(nx.n)}：可以養 ${nx.slots} 隻・${money(nx.price[t.sea])}</p>` : nx && !nxOk && !(nx.seaOnly && !t.sea) ? `<p class="mute xs">${nx.n}要放在${Aqua.VENUE[nx.v].n}</p>` : ''}
       <h2>缸裡的魚</h2>
       ${t.fish.length ? `<ul class="aql">${t.fish.map(fishRow).join('')}</ul>` : '<p class="mute small">這個缸還是空的。釣到魚時按「活著帶回水族箱」，或在別的缸按「換缸」。</p>'}
       ${n > 1 ? `<div class="btns tknav"><button class="btn ghost" data-act="aqt:${(i - 1 + n) % n}">上一缸</button><button class="btn ghost" data-act="aqt:${(i + 1) % n}">下一缸</button></div>` : ''}
@@ -6157,7 +6160,7 @@ const App = (() => {
   function aqEqSheet(i) {
     const t = S.aq && S.aq.tanks[+i]; if (!t) return; aqEqSheet.i = +i;
     const eff = (k, x) => k === 'auto' ? (x.kb > .12 ? '不用餵，長得幾乎跟餵過一樣快' : x.kb > .05 ? '不用餵也會長得比較快' : '') : [x.m > 1 ? `收入 ×${x.m}` : '', x.g > 1 ? `成長 ×${x.g}` : ''].filter(Boolean).join('・');
-    sheet(`<p class="mute small">${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${Aqua.TANK[t.size].n}</p><h2>缸的設備</h2><p class="mute xs">缸越大，設備越貴。</p>
+    sheet(`<p class="mute small">${Aqua.VENUE[t.v || 0].n}・${tankType(t)}</p><h2>缸的設備</h2><p class="mute xs">缸越大，設備越貴。</p>
       <ul class="shop">${Aqua.EQ_KEYS.map(k => { const lv = t[k] || 0, L = Aqua.EQ[k].lv, nx = L[lv + 1]; const pr = nx ? Aqua.eqPrice(t, k, lv + 1) : 0; return `<li><div><b>${Aqua.EQ[k].n}<span class="mute small">　${lv ? Aqua.eqName(t, k, lv) : '還沒有'}</span></b><span class="small mute">${lv ? eff(k, L[lv]) : ''}${nx ? (lv ? '・' : '') + '下一級：' + Aqua.eqName(t, k, lv + 1) + '，' + eff(k, nx) : '已經是最好的'}</span><span class="lvd">${L.slice(1).map((_, j) => `<i class="${j < lv ? 'on' : ''}"></i>`).join('')}</span></div><div class="sb2">${nx ? `<span class="small">${money(pr)}</span><button class="sm" data-act="aqeq:${i}.${k}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '安裝'}</button>` : '<span class="small mute">滿級</span>'}</div></li>`; }).join('')}</ul>
       <div class="btns col"><button class="btn ghost" data-act="close">完成</button></div>`);
   }
@@ -6175,12 +6178,15 @@ const App = (() => {
   const aqWhy = (t, sp) => !sp ? '' : (t.sea ? !Aqua.salty(sp) : !Aqua.fresh(sp)) ? (t.sea ? '淡水生物不能放海水缸' : '海水生物不能放淡水缸') : Aqua.isBig(sp) && !Aqua.TANK[t.size].big ? '這種魚要放海洋大缸' : '';
   const aqRateIn = (f, t) => Math.round(Aqua.fishRate(f) * Aqua.tankMul(t, S.aq) * Aqua.mgMul(S.aq));
   function aqSettle() { Aqua.grow(S); Aqua.accrue(S); }
+  const aqList = (fit, row) => { let h = '', v = -1; for (const x of fit) { const tv = x[0].v || 0; if (tv !== v) { h += (v < 0 ? '' : '</ul>') + `<p class="aqv mute small">${Aqua.VENUE[tv].n}</p><ul class="aql">`; v = tv; } h += row(x); } return h ? h + '</ul>' : ''; };
+  const aqPick = (sp, skip) => { const all = S.aq.tanks.map((t, i) => [t, i]).filter(x => x[1] !== skip).sort((a, b) => (a[0].v || 0) - (b[0].v || 0) || a[1] - b[1]); const bad = all.filter(x => !aqKind(x[0], sp)); return { fit: all.filter(x => aqKind(x[0], sp)), no: bad.length, why: [...new Set(bad.map(x => aqWhy(x[0], sp)).filter(Boolean))].join('，') }; };
   function aqMoveSheet(a) {
     const [i, fid] = String(a).split('.'); const aq = S.aq; const t = aq && aq.tanks[+i]; const f = t && t.fish.find(x => x.id === fid); if (!f) return; const sp = SPMAP[f.sid];
-    const rows = aq.tanks.map((u2, j) => { if (j === +i) return ''; const T = Aqua.TANK[u2.size]; const ok = aqKind(u2, sp); const full = u2.fish.length >= T.slots;
-      const why2 = ok ? '' : aqWhy(u2, sp);
-      return `<li><div><b>${esc(tankName(u2, j))}</b><span class="small mute">${Aqua.VENUE[u2.v || 0].n}・${u2.fish.length} / ${T.slots} 隻${ok ? '・在這裡每小時 ' + money(aqRateIn(f, u2)) : ''}</span>${why2 ? `<span class="xs mute">${why2}</span>` : ''}</div>${ok ? `<button class="sm" data-act="${full ? 'aqswp' : 'aqmv2'}:${i}.${fid}.${j}">${full ? '交換' : '移過去'}</button>` : ''}</li>`; }).join('');
-    sheet(`<h2>把${esc(sp.zh)}換到哪個缸</h2><p class="mute small">現在在「${esc(tankName(t, +i))}」，每小時 ${money(aqRateIn(f, t))}。缸的設備和地點越好，同一隻魚賺越多。</p><ul class="aql">${rows}</ul><div class="btns col"><button class="btn ghost" data-act="close">取消</button></div>`);
+    const { fit, no, why } = aqPick(sp, +i);
+    const rows = aqList(fit, ([u2, j]) => { const T = Aqua.TANK[u2.size]; const full = u2.fish.length >= T.slots;
+      return `<li><div><b>${esc(tankName(u2, j))}</b><span class="small mute">${u2.fish.length} / ${T.slots} 隻・<span class="nw">在這裡每小時 ${money(aqRateIn(f, u2))}</span></span></div><button class="sm" data-act="${full ? 'aqswp' : 'aqmv2'}:${i}.${fid}.${j}">${full ? '交換' : '移過去'}</button></li>`; });
+    const note = !fit.length ? `沒有其他缸可以放${why ? '：' + why : ''}。` : no ? `其他 ${no} 個缸放不進去：${why}。` : '';
+    sheet(`<h2>把${esc(sp.zh)}換到哪個缸</h2><p class="mute small">現在在「${esc(tankName(t, +i))}」，每小時 ${money(aqRateIn(f, t))}。缸的設備和地點越好，同一隻魚賺越多。</p>${rows}${note ? `<p class="mute small aqnote">${note}</p>` : ''}<div class="btns col"><button class="btn ghost" data-act="close">取消</button></div>`);
   }
   function aqSwapSheet(a) {
     const [i, fid, j] = String(a).split('.'); const aq = S.aq; const t = aq && aq.tanks[+i], u2 = aq && aq.tanks[+j]; const f = t && t.fish.find(x => x.id === fid); if (!f || !u2) return; const sp = SPMAP[f.sid];
@@ -6233,23 +6239,23 @@ const App = (() => {
   function aqAllSheet(keep) {
     const aq = S.aq; if (!aq || !aq.tanks.length) return; const L = aqUpList(); let tot = 0, n = 0; for (const x of L) { if (tot + x.p > S.money) break; tot += x.p; n++; }
     const tk = (t, i) => { const T = Aqua.TANK[t.size], nx = Aqua.TANK[t.size + 1]; const nxOk = nx && (nx.v || 0) <= (t.v || 0) && !(nx.seaOnly && !t.sea);
-      return `<section class="eqall"><div class="eah"><b>${esc(tankName(t, i))}</b><span class="mute xs">${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${T.n}・每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></div>
+      return `<section class="eqall"><div class="eah"><b>${esc(tankName(t, i))}</b><span class="mute xs">${Aqua.VENUE[t.v || 0].n}・${tankType(t)}・<span class="nw">每小時 ${money(Math.round(Aqua.rateOf(t, aq) * Aqua.mgMul(aq)))}</span></span></div>
         <div class="eag">${Aqua.EQ_KEYS.map(k => { const lv = t[k] || 0, Lv = Aqua.EQ[k].lv, nxe = Lv[lv + 1]; const pr = nxe ? Aqua.eqPrice(t, k, lv + 1) : 0; return `<button class="eqc" data-act="aqeq2:${i}.${k}" ${!nxe || S.money < pr ? 'disabled' : ''}><span>${Aqua.EQ[k].n}</span><span class="lvd">${Lv.slice(1).map((_, j) => `<i class="${j < lv ? 'on' : ''}"></i>`).join('')}</span><span class="xs ${nxe ? '' : 'mute'}">${nxe ? money(pr) : '滿級'}</span></button>`; }).join('')}</div>
-        ${nxOk ? `<button class="btn sm2" data-act="aqup2:${i}" ${S.money < nx.price[t.sea] ? 'disabled' : ''}>換${nx.n}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : ''}</section>`; };
+        ${nxOk ? `<button class="btn sm2" data-act="aqup2:${i}" ${S.money < nx.price[t.sea] ? 'disabled' : ''}>換${tkN(nx.n)}（${nx.slots} 隻）・${money(nx.price[t.sea])}</button>` : ''}</section>`; };
     sheet(`<h2>升級設備</h2><p class="mute small">所有缸的設備都在這裡，點一格就升一級。設備越好，同一隻魚的門票收入越高。</p>
       ${L.length ? `<button class="btn pri wide" data-act="aqupall" ${n ? '' : 'disabled'}>${n ? `一鍵升級 ${n} 項・${money(tot)}` : '錢不夠升級'}</button><p class="mute xs">從最便宜的開始升，每項升一級，直到錢不夠為止。</p>` : '<p class="mute small">全部的設備都升到最高了。</p>'}
       ${aq.tanks.map(tk).join('')}<div class="btns col"><button class="btn ghost" data-act="close">完成</button></div>`, keep);
   }
   function aqEqAll(a) { const [i, k] = String(a).split('.'); const t = S.aq && S.aq.tanks[+i]; if (!t || !Aqua.EQ[k]) return; const lv = t[k] || 0; if (!Aqua.EQ[k].lv[lv + 1]) return; const pr = Aqua.eqPrice(t, k, lv + 1); if (S.money < pr) return toast('錢不夠'); aqSettle(); S.money -= pr; t[k] = lv + 1; save(); render(); aqAllSheet(true); toast('裝好' + Aqua.eqName(t, k, lv + 1)); }
   function aqUpAll() { const aq = S.aq; if (!aq) return; aqSettle(); let n = 0, tot = 0; for (const x of aqUpList()) { if (S.money < x.p) break; const t = aq.tanks[x.i]; S.money -= x.p; tot += x.p; t[x.k] = (t[x.k] || 0) + 1; n++; } if (!n) return toast('錢不夠'); const nm = Goals.check(S); save(); render(); aqAllSheet(true); toast(`升級了 ${n} 項・花了 ${money(tot)}`); setTimeout(() => notes(nm), 2500); }
-  function aqUpAllTank(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); aqSettle(); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); aqAllSheet(true); toast('換成' + nx.n); setTimeout(() => notes(nm), 2500); }
+  function aqUpAllTank(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); aqSettle(); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); aqAllSheet(true); toast('換成' + tkN(nx.n)); setTimeout(() => notes(nm), 2500); }
   function aqLoop() {
     let last = performance.now();
     const tick = n => { const dt = Math.min(.05, (n - last) / 1000); last = n; if ((view.s !== 'aq' && view.s !== 'aqt') || !S.aq) { aqAnim = 0; return; } document.querySelectorAll('.tankcv').forEach(cv => { const t = S.aq.tanks[+cv.dataset.t]; if (t) Aqua.drawTank(cv, t, n / 1000, dt); }); aqAnim = requestAnimationFrame(tick); };
     aqAnim = requestAnimationFrame(tick);
   }
   function aqBuy(a) { const [v0, s0] = String(a).split('.'); const v = Math.max(0, +v0 || 0), sea = +s0 ? 1 : 0; if (!S.aq) S.aq = { tanks: [], vn: 1, mg: {}, last: Date.now(), bank: 0, earned: 0 }; if (v >= (S.aq.vn || 1)) return; if (Aqua.venueFree(S.aq, v) <= 0) return toast('這裡的缸位滿了，去「經營與展店」開新的地方'); const p = Aqua.TANK[0].price[sea]; if (S.money < p) return toast('錢不夠'); Aqua.accrue(S); S.money -= p; S.aq.tanks.push({ id: 'k' + S.aq.tanks.length, v, sea, size: 0, light: 0, deco: 0, filt: 0, temp: 0, wq: 0, auto: 0, fish: [] }); save(); closeSheet(); render(); toast('在' + Aqua.VENUE[v].n + '加了一個' + (sea ? '海水' : '淡水') + '缸'); }
-  function aqUp(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); Aqua.grow(S); Aqua.accrue(S); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); toast('換成' + nx.n); setTimeout(() => notes(nm), 2500); }
+  function aqUp(i) { const t = S.aq && S.aq.tanks[+i]; if (!t) return; const nx = Aqua.TANK[t.size + 1]; if (!nx || (nx.v || 0) > (t.v || 0) || (nx.seaOnly && !t.sea)) return; if (S.money < nx.price[t.sea]) return toast('錢不夠'); Aqua.grow(S); Aqua.accrue(S); S.money -= nx.price[t.sea]; t.size++; const nm = Goals.check(S); save(); render(); toast('換成' + tkN(nx.n)); setTimeout(() => notes(nm), 2500); }
   function aqFeed(i) {
     const t = S.aq && S.aq.tanks[+i]; if (!t || !t.fish.length) return;
     const id = (S.feed.fd3 || 0) >= t.fish.length ? 'fd3' : (S.feed[t.sea ? 'fd2' : 'fd1'] || 0) >= t.fish.length ? (t.sea ? 'fd2' : 'fd1') : null;
@@ -6261,14 +6267,20 @@ const App = (() => {
   function aqCollect() { if (!S.aq) return; Aqua.accrue(S); const v = Math.floor(S.aq.bank); if (v < 1) return; S.aq.bank -= v; S.aq.earned = (S.aq.earned || 0) + v; S.money += v; S.stats.earned += v; S.g.st.aq += v; const nm = Goals.check(S); save(); render(); toast('領到門票收入 ' + money(v)); setTimeout(() => notes(nm), 2500); }
   function aqAddSheet() {
     const f = catchSheet.cur; if (!f || !S.aq) return; const sp = SPMAP[f.sid];
-    const rows = S.aq.tanks.map((t, i) => { const why = Aqua.tankFits(t, sp, f); return `<li><div><b>${Aqua.VENUE[t.v || 0].n}・${t.sea ? '海水' : '淡水'}${Aqua.TANK[t.size].n}</b><span class="small mute">${why || t.fish.length + ' / ' + Aqua.TANK[t.size].slots + ' 隻'}</span></div>${why ? '' : `<button class="sm" data-act="aqin:${i}">放這裡</button>`}</li>`; }).join('');
-    sheet(`<h2>放進哪個缸？</h2><p class="mute small">${esc(sp.zh)}・${f.L.toFixed(1)} 公分</p><ul class="aql">${rows}</ul><div class="btns col"><button class="btn ghost" data-act="backcatch">返回</button></div>`);
+    const g = { sid: f.sid, L: f.L, W: f.W, fat: f.fat, mut: f.mut, inj: f.inj || [], giant: f.giant };
+    const { fit, no, why } = aqPick(sp, -1);
+    const rows = aqList(fit, ([t, i]) => { const T = Aqua.TANK[t.size]; const full = t.fish.length >= T.slots;
+      return `<li><div><b>${esc(tankName(t, i))}</b><span class="small mute">${t.fish.length} / ${T.slots} 隻・<span class="nw">${full ? '已經滿了' : '在這裡每小時 ' + money(aqRateIn(g, t))}</span></span></div>${full ? '' : `<button class="sm" data-act="aqin:${i}">放這裡</button>`}</li>`; });
+    const open = fit.some(([t]) => t.fish.length < Aqua.TANK[t.size].slots);
+    const rest = no ? `其他 ${no} 個缸放不進去：${why}。` : '';
+    const note = !fit.length ? `你的 ${no} 個缸都放不進去：${why}。` : !open ? '能放的缸都滿了。' + rest : rest;
+    sheet(`<h2>放進哪個缸？</h2><p class="mute small">${esc(sp.zh)}・${f.L.toFixed(1)} 公分</p>${rows}${note ? `<p class="mute small aqnote">${note}</p>` : ''}<div class="btns col"><button class="btn ghost" data-act="backcatch">返回</button></div>`);
   }
   function aqAdd(i) {
     const f = catchSheet.cur; const t = S.aq && S.aq.tanks[+i]; if (!f || !t) return; const sp = SPMAP[f.sid]; const why = Aqua.tankFits(t, sp, f); if (why) return toast(why);
     Aqua.grow(S); Aqua.accrue(S); const now = Date.now();
     t.fish.push({ id: f.id, sid: f.sid, seed: f.seed, L: f.L, W: f.W, fat: f.fat, mut: f.mut, inj: f.inj, jit: f.jit, giant: f.giant, born: now, upd: now, fedAt: 0, fedK: .18, L0: f.L });
-    if (F) F.live++; markLog(f, 'a'); catchSheet.cur = null; save(); closeSheet(); toast(sp.zh + ' 放進水族箱了');
+    if (F) F.live++; markLog(f, 'a'); catchSheet.cur = null; save(); closeSheet(); toast(sp.zh + '放進「' + tankName(t, +i) + '」了');
   }
   function contestCard() {
     const wk = Events.week(); const sid = Events.target(wk); const sp = SPMAP[sid]; if (!sp) return '';
@@ -6392,7 +6404,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 3.0</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 3.0.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
