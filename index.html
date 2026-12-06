@@ -5118,6 +5118,7 @@ const Pro = (() => {
     { id: 'florida', n: '佛羅里達', tt: '佛州淺灘客', d: '淺灘三寶加上礁區的笛鯛、石斑和旗魚。', ids: ['attarp', 'bonefsh', 'permit', 'snook', 'goliath', 'rsnapr', 'gsnapr', 'gag', 'kingmk', 'wmarlin'] },
     { id: 'oz', n: '澳洲紐西蘭', tt: '南十字星釣客', d: '墨瑞鱈鱸、珍珠龍魚、紐澳真鯛，南半球的代表魚。', ids: ['murrayc', 'goldpch', 'saratoga', 'pagrusa', 'hapuku', 'mako'] },
     { id: 'hokkaido', n: '北海道', tt: '北國釣客', d: '日本北海道的冷水魚，從伊富魚到花魚。', ids: ['hokke', 'ainame', 'pahal', 'pacod', 'chum', 'pink', 'masu', 'whitesp', 'itou'] },
+    { id: 'japan', n: '日本磯釣', tt: '日本磯釣通', d: '五島列島的礁岩上，日本磯釣人最想遇到的魚。', ids: ['girella', 'fasciatus', 'major', 'lateoj', 'bruneus', 'lalandi', 'quinque'] },
     { id: 'europe', n: '歐洲經典', tt: '歐陸紳士', d: '歐洲河川、湖泊和海岸的經典釣魚對象。', ids: ['atsalmon', 'brtrout', 'eugray', 'pike', 'zander', 'euperch', 'wels', 'eubass', 'turbot', 'plaice'] },
     { id: 'north', n: '北方掠食者', tt: '狗魚剋星', d: '北方湖泊裡的狗魚、梭鱸和黑鱸。', ids: ['pike', 'muskie', 'walleye', 'zander', 'euperch', 'smallmb', 'lmbass'] },
     { id: 'giant', n: '巨物俱樂部', tt: '巨物王', d: '能長到兩公尺以上的巨物，一條就是一場硬仗。', ids: ['orientalis', 'obesus', 'albacares', 'platypt', 'indica', 'nigricans', 'audax', 'gladius', 'lanceol', 'wsturg', 'arapaima', 'mekong', 'siamcarp', 'wels', 'athal', 'atblue', 'goliath', 'mako'] }
@@ -7121,7 +7122,7 @@ const App = (() => {
   }
   function news5() {
     sheet(`<p class="mute small">版本 4.1</p><h2>標識放流</h2><p class="mute small">像水試所的研究一樣，幫魚上標籤再放回去。</p>
-      <ul class="steps"><li>比平均大的魚，釣起來後多了「上標再放流」</li><li>之後牠被別的釣友釣到，你會收到回報：游了多遠、長大多少，還有回報獎金</li><li>你也可能釣到別人標放的魚，身上的標籤會告訴你牠從哪裡來</li><li>新成就 5 個，紀錄在「我的釣手」</li><li>國際賽新增 4 場：五島列島黑毛磯釣、東京灣海鱸船釣、知床鮭魚岸拋、康瓦爾海鱸公開賽（下週開始排進賽程）</li></ul>
+      <ul class="steps"><li>比平均大的魚，釣起來後多了「上標再放流」</li><li>之後牠被別的釣友釣到，你會收到回報：游了多遠、長大多少，還有回報獎金</li><li>你也可能釣到別人標放的魚，身上的標籤會告訴你牠從哪裡來</li><li>新成就 5 個，紀錄在「我的釣手」</li><li>國際賽新增 4 場：五島列島黑毛磯釣、東京灣海鱸船釣、知床鮭魚岸拋、康瓦爾海鱸公開賽（下週開始排進賽程）</li><li>收集專題新增「日本磯釣」，共 41 組</li></ul>
       <div class="btns col"><button class="btn pri" data-act="close">知道了</button></div>`);
   }
   function newsCheck() {
@@ -7173,7 +7174,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 4.1.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 4.1.2</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
