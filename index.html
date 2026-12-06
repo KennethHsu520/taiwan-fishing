@@ -3550,7 +3550,7 @@ const Store = (() => {
     S.tip = num(o.tip, 0, 9, 0);
     S.sk = typeof Prog !== 'undefined' ? Prog.sanitize(o.sk) : {}; S.boat = Math.floor(num(o.boat, 0, 5, 0)); S.lic = {}; if (o.lic && typeof o.lic === 'object' && typeof WREGMAP !== 'undefined') for (const k in o.lic) if (WREGMAP[k] && o.lic[k]) S.lic[k] = 1; S.reqV = Math.floor(num(o.reqV, 0, 9, 0)); S.news = Math.floor(num(o.news, 0, 99, 0));
     S.g = typeof Goals !== 'undefined' ? Goals.sanitize(o.g) : null;
-    S.pro = typeof Pro !== 'undefined' ? Pro.sanitize(o.pro, fish) : null;
+    S.pro = typeof Pro !== 'undefined' ? Pro.sanitize(o.pro, fish) : null; S.tag = typeof Tag !== 'undefined' ? Tag.sanitize(o.tag) : null;
     if (o.eq && typeof o.eq === 'object') for (const k of ['rod', 'reel', 'line', 'hook', 'bait']) S.eq[k] = GEARMAP[o.eq[k]] ? o.eq[k] : null;
     if (Array.isArray(o.box)) S.box = o.box.map(fish).filter(Boolean).slice(0, 300);
     if (o.dex && typeof o.dex === 'object') S.dex = {};
@@ -4923,6 +4923,7 @@ const Goals = (() => {
   const pc = S => (S.pro && S.pro.cnt) || { n: 0, t10: 0, w: 0, wa: [0, 0, 0, 0] };
   const mdl = S => typeof Pro !== 'undefined' ? Pro.medals(S) : { g: 0, s2: 0, b2: 0 };
   const setsDone = S => S.pro ? Object.keys(S.pro.sets).length : 0;
+  const tc = S => S.tag ? S.tag.cnt : { tag: 0, ret: 0, fnd: 0, far: 0 };
   const ACH = [
     { id: 'c1', n: '初次中魚', d: '釣到第一條魚', m: 500, p: S => [S.stats.caught, 1] },
     { id: 'c100', n: '百尾釣手', d: '累計釣到 100 條', m: 5000, p: S => [S.stats.caught, 100] },
@@ -5014,7 +5015,12 @@ const Goals = (() => {
     { id: 'set5', n: '專題入門', d: '完成 5 個收集專題', m: 50000, p: S => [setsDone(S), 5] },
     { id: 'set20', n: '專題達人', d: '完成 20 個收集專題', m: 300000, p: S => [setsDone(S), 20] },
     { id: 'setall', n: '收集大師', d: '完成全部的收集專題', m: 2000000, p: S => [setsDone(S), typeof Pro !== 'undefined' ? Pro.SETS.length : 99] },
-    { id: 'wall10', n: '展示間主人', d: '展示牆掛上 10 件作品', m: 50000, p: S => [S.pro ? S.pro.wall.items.length : 0, 10] }
+    { id: 'wall10', n: '展示間主人', d: '展示牆掛上 10 件作品', m: 50000, p: S => [S.pro ? S.pro.wall.items.length : 0, 10] },
+    { id: 'tag10', n: '標放新手', d: '上標再放流 10 尾魚', m: 30000, p: S => [tc(S).tag, 10] },
+    { id: 'tag100', n: '海洋研究員', d: '上標再放流 100 尾魚', m: 300000, p: S => [tc(S).tag, 100] },
+    { id: 'ret10', n: '追蹤高手', d: '收到 10 次標放回報', m: 100000, p: S => [tc(S).ret, 10] },
+    { id: 'fnd1', n: '意外的信差', d: '釣到一尾別人標放的魚', m: 50000, p: S => [Math.min(1, tc(S).fnd), 1] },
+    { id: 'far1', n: '千里之外', d: '標放的魚游了 1,000 公里以上才被回報', m: 200000, p: S => [Math.min(1, tc(S).far), 1] }
   ];
   const ACHMAP = Object.fromEntries(ACH.map(a => [a.id, a]));
   function check(S) {
@@ -5308,6 +5314,100 @@ const Pro = (() => {
   return { MDN, medalOk, thr, medalOf, medals, SETS, SETMAP, setIds, setProg, setReward, setWorld, TIER, TN, TNMAP, fmtName, targets, qual, cond, pTarget, lam, field, rankAt, board, score, prizeOf, ptsOf, fmtScore, sched, instOf, unlock, seaId, seaName, seaFrac, seaLeft, ladder, seaRank, seaBoard, seaReward, SEA_RW, WALL_BASE, WALL_ADD, costMount, costTaku, titleName, fresh, sanitize, day };
 })();
 
+const Tag = (() => {
+  const P_DAY = .035, MAX_ACT = 150, KEEP = 80, LIFE = 365, BACK = 60;
+  const H = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rnd = s => (H(s) % 1000003) / 1000003;
+  const day = () => Math.floor((Date.now() + 8 * 3600e3) / 86400e3);
+  const r100 = x => Math.round(x / 100) * 100;
+  const fresh = () => ({ v: 1, n: 0, last: day(), act: [], rep: [], pend: [], cnt: { tag: 0, ret: 0, fnd: 0, far: 0, lost: 0 } });
+  const ok = sp => sp && sp.grp !== 'junk' && sp.grp !== 'other' && !sp.prot;
+  const can = (sp, f) => ok(sp) && f && !f.cut && !f.leg && f.L >= sp.com;
+  const mig = sp => sp.hab.includes('O');
+  function km(a, b) {
+    const R = 6371, rad = Math.PI / 180, dLa = (b.lat - a.lat) * rad, dLo = (b.lon - a.lon) * rad;
+    const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLo / 2) ** 2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+  }
+  const candC = new Map();
+  function homes(sp) {
+    if (candC.has(sp.id)) return candC.get(sp.id);
+    const v = SPOTS.filter(s => Engine.candidates(s).some(x => x.id === sp.id)); candC.set(sp.id, v); return v;
+  }
+  function other(sp, s0, seed) {
+    const all = homes(sp).filter(s => s.id !== s0.id);
+    const pool = mig(sp) ? all.filter(s => !!s.w === !!s0.w || km(s, s0) < 3000) : all.filter(s => !!s.w === !!s0.w && (s0.w ? s.reg === s0.reg : km(s, s0) < 80));
+    if (!pool.length || rnd(seed + ':stay') < (mig(sp) ? .08 : .35)) return { s: s0, km: .3 + rnd(seed + ':k') * 3.5 };
+    const s = pool[Math.floor(rnd(seed + ':p') * pool.length)]; return { s, km: Math.max(1, km(s0, s)) };
+  }
+  const grow = (sp, L, d) => Math.max(0, Math.min(sp.max - L, L * .0012 * (1 - L / sp.max) * d));
+  function add(S, f) {
+    const T = S.tag, sp = SPMAP[f.sid]; if (!T || !can(sp, f)) return null;
+    T.n++; const id = 'TF-' + String(T.n).padStart(4, '0');
+    T.act.push({ id, sid: f.sid, L: Math.round(f.L * 10) / 10, s: f.spot, d: day(), t: Date.now() });
+    if (T.act.length > MAX_ACT) { T.act.shift(); T.cnt.lost++; }
+    T.cnt.tag++; return id;
+  }
+  function pay(S, m, rp) { S.money += m; S.stats.earned += m; S.rep += rp; }
+  function roll(S) {
+    const T = S.tag; if (!T) return []; const today = day(); if (T.last >= today) return [];
+    const out = []; const from = Math.max(T.last + 1, today - BACK);
+    for (let dd = from; dd <= today; dd++) {
+      T.act = T.act.filter(a => {
+        if (a.d >= dd) return true;
+        if (dd - a.d > LIFE) { T.cnt.lost++; return false; }
+        if (rnd(a.id + ':' + a.t + ':' + dd) >= P_DAY) return true;
+        const sp = SPMAP[a.sid], s0 = SPOTMAP[a.s]; if (!sp || !s0) return false;
+        const o = other(sp, s0, a.id + ':' + dd), age = dd - a.d, L1 = Math.round((a.L + grow(sp, a.L, age)) * 10) / 10;
+        const m = r100(2000 + 3000 * sp.rar + age * 40), rp = 1 + sp.rar;
+        const r = { k: 'r', id: a.id, sid: a.sid, L0: a.L, L1, s0: a.s, s1: o.s.id, km: Math.round(o.km * 10) / 10, dd: age, m, rp, t0: a.t, t: (dd * 86400e3) - 8 * 3600e3 + 12 * 3600e3 };
+        pay(S, m, rp); T.cnt.ret++; if (r.km >= 1000) T.cnt.far++; out.push(r); return false;
+      });
+    }
+    T.last = today;
+    if (out.length) { T.rep = T.rep.concat(out).slice(-KEEP); T.pend = T.pend.concat(out).slice(-20); }
+    return out;
+  }
+  function found(S, f, sp, spot) {
+    const T = S.tag; if (!T || !spot || !ok(sp) || f.cut || f.leg || Math.random() >= 1 / 220) return null;
+    const seed = 'f:' + Date.now() + ':' + f.L; const o = other(sp, spot, seed); const age = 15 + Math.floor(rnd(seed + ':a') * 600);
+    const L0 = Math.max(sp.min, Math.round(f.L / (1 + .0012 * (1 - f.L / sp.max) * age) * 10) / 10);
+    const id = (spot.w ? 'ITP-' : 'FRI-') + String(10000 + Math.floor(rnd(seed + ':i') * 89999));
+    const m = r100(6000 + 4000 * sp.rar), rp = 2 + sp.rar;
+    const r = { k: 'f', id, sid: sp.id, L0, L1: Math.round(f.L * 10) / 10, s0: o.s.id, s1: spot.id, km: Math.round(o.km * 10) / 10, dd: age, m, rp, t0: Date.now() - age * 86400e3, t: Date.now() };
+    pay(S, m, rp); T.cnt.fnd++; T.rep = T.rep.concat([r]).slice(-KEEP);
+    return r;
+  }
+  const md = t => { const d = new Date(t + 8 * 3600e3); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate(); };
+  const mv = k => k < 1 ? '移動不到 1 公里' : '移動約 ' + Math.round(k).toLocaleString('en-US') + ' 公里';
+  function text(r) {
+    const sp = SPMAP[r.sid], s0 = SPOTMAP[r.s0], s1 = SPOTMAP[r.s1]; if (!sp || !s0 || !s1) return '';
+    const dl = Math.max(0, r.L1 - r.L0), where = s1.id === s0.id ? '同一個地方' : s1.name;
+    if (r.k === 'r') return `${md(r.t0)} 在${s0.name}標放的${sp.zh}（${r.id}），${r.dd} 天後在${where}被回報：長大 ${dl.toFixed(1)} 公分，${mv(r.km)}。`;
+    return `${md(r.t)} 在${s1.name}釣到${r.id.startsWith('ITP') ? '國際標放計畫' : '水試所'}標放的${sp.zh}（${r.id}）：${r.dd} 天前在${s0.id === s1.id ? '同一個地方' : s0.name}上標，當時 ${r.L0} 公分，${mv(r.km)}。`;
+  }
+  function short(r) {
+    const s0 = SPOTMAP[r.s0]; if (!s0) return '';
+    return `身上有${r.id.startsWith('ITP') ? '國際標放計畫' : '水試所'}的標籤 ${r.id}：${r.dd} 天前在${r.s0 === r.s1 ? '這裡' : s0.name}上標，當時 ${r.L0} 公分，${mv(r.km)}`;
+  }
+  const num = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  function cleanRep(r) {
+    if (!r || typeof r !== 'object' || (r.k !== 'r' && r.k !== 'f') || typeof r.id !== 'string' || !/^(TF-\d{4,6}|FRI-\d{5}|ITP-\d{5})$/.test(r.id)) return null;
+    if (!SPMAP[r.sid] || !SPOTMAP[r.s0] || !SPOTMAP[r.s1]) return null;
+    return { k: r.k, id: r.id, sid: r.sid, L0: num(r.L0, 0, 2000, 0), L1: num(r.L1, 0, 2000, 0), s0: r.s0, s1: r.s1, km: num(r.km, 0, 30000, 0), dd: Math.floor(num(r.dd, 0, 5000, 0)), m: Math.floor(num(r.m, 0, 1e7, 0)), rp: Math.floor(num(r.rp, 0, 100, 0)), t0: num(r.t0, 0, 9e15, 0), t: num(r.t, 0, 9e15, 0) };
+  }
+  function sanitize(o) {
+    const T = fresh(); if (!o || typeof o !== 'object') return T;
+    T.n = Math.floor(num(o.n, 0, 1e6, 0)); T.last = Math.floor(num(o.last, 0, 1e7, day()));
+    T.act = (Array.isArray(o.act) ? o.act : []).filter(a => a && typeof a.id === 'string' && /^TF-\d{4,6}$/.test(a.id) && SPMAP[a.sid] && SPOTMAP[a.s]).slice(-MAX_ACT).map(a => ({ id: a.id, sid: a.sid, L: num(a.L, 0, 2000, 0), s: a.s, d: Math.floor(num(a.d, 0, 1e7, day())), t: num(a.t, 0, 9e15, 0) }));
+    T.rep = (Array.isArray(o.rep) ? o.rep : []).map(cleanRep).filter(Boolean).slice(-KEEP);
+    T.pend = (Array.isArray(o.pend) ? o.pend : []).map(cleanRep).filter(Boolean).slice(-20);
+    const c = o.cnt && typeof o.cnt === 'object' ? o.cnt : {}; for (const k of Object.keys(T.cnt)) T.cnt[k] = Math.floor(num(c[k], 0, 1e7, 0));
+    return T;
+  }
+  return { fresh, sanitize, can, add, roll, found, text, short, day };
+})();
+
 const App = (() => {
   const KEY = 'twfish_v1';
   const $ = s => document.querySelector(s);
@@ -5320,8 +5420,8 @@ const App = (() => {
   const proj = (lat, lon) => lon < 118.6 ? [(lon - 118.18) * 100 * C * 1.6 + 6, (24.58 - lat) * 160 + 100] : lat > 25.8 ? [(lon - 119.85) * 100 * C * 1.6 + 6, (26.42 - lat) * 160 + 8] : [(lon - 119.25) * 100 * C + 8, (25.42 - lat) * 100 + 6];
 
   let S;
-  const fresh = () => ({ lic: {}, g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, pro: Pro.fresh(), intel: null, comp: null, sk: {}, boat: 0, reqV: 2, news: 6, lost: [] });
-  function load() { const raw = Store.readLocal(); if (raw) { S = Store.sanitize(raw, fresh()) || fresh(); S.intro = raw.intro ? 1 : 0; } else S = fresh(); if (!S.log) S.log = []; if (!S.chum) S.chum = {}; if (!S.req) S.req = []; if (!S.tl) S.tl = {}; if (!S.feed) S.feed = {}; if (!S.g) S.g = Goals.fresh(); if (!S.sk) S.sk = {}; if (!S.boat) S.boat = 0; if (!S.lost) S.lost = []; if (!S.lic) S.lic = {}; if (!S.pro) S.pro = Pro.fresh(); if (S.reqV !== 2) { S.req = []; S.reqV = 2; } }
+  const fresh = () => ({ lic: {}, g: Goals.fresh(), v: 1, money: 3000, rep: 0, own: ['r3', 'e2', 'l3', 'h2', 'r1'], baits: { k: 30, w: 20 }, lures: {}, eq: { rod: 'r3', reel: 'e2', line: 'l3', hook: 'h2', bait: 'k' }, box: [], dex: {}, seen: {}, settings: { mode: 'real', tod: 'D', season: 0, sound: false }, stats: { casts: 0, caught: 0, released: 0, earned: 0 }, seedc: Math.floor(Math.random() * 1e9), intro: 0, paid: {}, log: [], chum: {}, req: [], tip: 0, tl: {}, feed: {}, aq: null, pro: Pro.fresh(), tag: Tag.fresh(), intel: null, comp: null, sk: {}, boat: 0, reqV: 2, news: 6, lost: [] });
+  function load() { const raw = Store.readLocal(); if (raw) { S = Store.sanitize(raw, fresh()) || fresh(); S.intro = raw.intro ? 1 : 0; } else S = fresh(); if (!S.log) S.log = []; if (!S.chum) S.chum = {}; if (!S.req) S.req = []; if (!S.tl) S.tl = {}; if (!S.feed) S.feed = {}; if (!S.g) S.g = Goals.fresh(); if (!S.sk) S.sk = {}; if (!S.boat) S.boat = 0; if (!S.lost) S.lost = []; if (!S.lic) S.lic = {}; if (!S.pro) S.pro = Pro.fresh(); if (!S.tag) S.tag = Tag.fresh(); if (S.reqV !== 2) { S.req = []; S.reqV = 2; } }
   const LV = [[0, '新手'], [10, '入門釣手'], [25, '熟練釣手'], [50, '老手'], [100, '達人'], [200, '名人'], [400, '傳奇釣手']];
   const lvOf = r => { let i = 0; while (i + 1 < LV.length && r >= LV[i + 1][0]) i++; return i; };
   const discOf = l => Math.min(.12, l * .02);
@@ -6263,6 +6363,7 @@ const App = (() => {
     let gx = [];
     { const md1 = Pro.medalOf(sp, d.maxL); if (md1 > md0 && !f.cut) { const rp = [0, 1, 3, 8][md1]; S.rep += rp; gx.push(`大物獎牌：${sp.zh}${Pro.MDN[md1]}・聲望 +${rp}`); } }
     { const tm = tnLand(f, sp); if (tm) gx.push(tm); }
+    { const tg = Tag.found(S, f, sp, F.spot); if (tg) gx.push(`${Tag.short(tg)}・回報獎金 ${money(tg.m)}・聲望 +${tg.rp}`); }
     if (f.leg && !S.g.leg[f.leg]) { const l = Legend.MAP[f.leg]; S.g.leg[f.leg] = { L: f.L, t: f.t }; S.money += l.reward; S.stats.earned += l.reward; S.rep += 30; gx.push(`傳說魚「${l.nick}」・獎金 ${money(l.reward)}・聲望 +30`); }
     if (sp.grp !== 'junk') { if (F.c.todKey === 'N') S.g.st.night++; if (f.W > S.g.st.maxW) S.g.st.maxW = f.W; }
     if (f.mut && !S.g.st.muts.includes(f.mut)) S.g.st.muts.push(f.mut);
@@ -6313,7 +6414,7 @@ const App = (() => {
       <div class="stats"><div><span class="mute small">${lenLabel(sp)}</span><b id="cnL">${f.L.toFixed(1)} 公分</b></div><div><span class="mute small">重量</span><b id="cnW">${Engine.fmtW(f.W)}</b></div><div><span class="mute small">${rel ? '放流獎金' : !sp.prot && !junk && !free && Market.label(mk) !== '持平' ? '今日行情 ' + Market.label(mk) : '價值'}</span><b>${rel ? (f.cut ? '—' : money(rb)) : sp.prot || junk || free ? '—' : money(v)}</b></div></div>
       <div class="tags">${chips(f)}</div>${gx.length ? `<ul class="gx">${gx.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}${extra}${cmp}
       ${warnTxt}
-      <div class="btns col">${btns}${junk ? '' : '<button class="btn ghost" data-act="takuview">看魚拓</button>'}</div>`);
+      <div class="btns col">${btns}${!lg && Tag.can(sp, f) ? `<button class="btn" data-act="tagrel">上標再放流${rel ? '・拿證書' : ''}</button>` : ''}${junk ? '' : '<button class="btn ghost" data-act="takuview">看魚拓</button>'}</div>`);
     $('#cfish').appendChild(fishCanvas(sp, f, Math.min(360, window.innerWidth - 60), 180));
     countUp($('#cnL'), f.L, v => v.toFixed(1) + ' 公分', 700); countUp($('#cnW'), f.W, v => Engine.fmtW(Math.max(.001, v)), 700);
     catchSheet.cur = f; catchSheet.pb = pb; catchSheet.isNew = isNew; catchSheet.done = done; catchSheet.near = near; catchSheet.gx = gx;
@@ -6338,7 +6439,7 @@ const App = (() => {
   function keep() { const f = catchSheet.cur; if (!f) return; if (S.box.length >= 300) { toast('漁獲箱滿了，先去賣一些'); return; } S.box.unshift(f); markLog(f, 'k'); save(); closeSheet(); toast('已放進漁獲箱'); catchSheet.cur = null; }
   const relRep = sp => Math.round(sp.rar * sp.rar * 1.5 * [1, 1.3, 1.6][tlv('t20')]);
   const junk0 = sp => sp.grp === 'junk';
-  function release() { const f = catchSheet.cur; if (!f) return; const sp = SPMAP[f.sid]; const fsp = SPOTMAP[f.spot]; const rel = relAt(sp, fsp) && !sp.prot && !f.cut; const g = rel ? relRep(sp) : Math.round((sp.prot ? 30 : sp.price === 0 ? 1 : sp.rar * sp.rar) * [1, 1.3, 1.6][tlv('t20')]); S.rep += g; S.stats.released++; let bonus = 0; if (rel) { bonus = relBonus(f); S.money += bonus; S.stats.earned += bonus; S.g.st.wrel = (S.g.st.wrel || 0) + (fsp && fsp.w ? 1 : 0); } markLog(f, 'r'); const nm = Goals.ev(S, 'release').concat(Goals.check(S)); save(); closeSheet(); toast(rel ? '放流成功・聲望 +' + g + '・獎金 ' + money(bonus) : '放流成功，聲望 +' + g); catchSheet.cur = null; setTimeout(() => notes(nm), 2500); }
+  function release(tag) { const f = catchSheet.cur; if (!f) return; const tid = tag ? Tag.add(S, f) : null; const sp = SPMAP[f.sid]; const fsp = SPOTMAP[f.spot]; const rel = relAt(sp, fsp) && !sp.prot && !f.cut; const g = rel ? relRep(sp) : Math.round((sp.prot ? 30 : sp.price === 0 ? 1 : sp.rar * sp.rar) * [1, 1.3, 1.6][tlv('t20')]); S.rep += g; S.stats.released++; let bonus = 0; if (rel) { bonus = relBonus(f); S.money += bonus; S.stats.earned += bonus; S.g.st.wrel = (S.g.st.wrel || 0) + (fsp && fsp.w ? 1 : 0); } markLog(f, 'r'); const nm = Goals.ev(S, 'release').concat(Goals.check(S)); save(); closeSheet(); toast((tid ? '上標放流・標籤 ' + tid + '・' : '放流成功・') + '聲望 +' + g + (rel ? '・獎金 ' + money(bonus) : '')); catchSheet.cur = null; setTimeout(() => notes(nm), 2500); }
   function relCut() { const f = catchSheet.cur; if (!f) return; catchSheet.cur = null; S.rep += 1; markLog(f, 'r'); save(); closeSheet(); toast('交給嚮導做紀錄，聲望 +1'); }
 
   function gyotaku(f, date) {
@@ -6966,6 +7067,7 @@ const App = (() => {
       <section class="me"><span class="mute small">稱號</span><h2 class="metitle">${esc(titleOf())}</h2><p class="mute small">${cur[1]}・聲望 ${S.rep}${nxt ? `・再 ${nxt[0] - S.rep} 升為「${nxt[1]}」` : ''}</p><div class="prog thin"><i style="width:${Math.min(100, pct).toFixed(0)}%"></i></div><div class="mebtn"><button class="sm" data-act="repinfo">等級好處與聲望</button><button class="sm" data-act="titles">更換稱號</button></div></section>
       <div class="mstats"><div><b>${S.stats.caught.toLocaleString('zh-TW')}</b><span class="mute xs">釣到</span></div><div><b>${Object.keys(S.dex).length}</b><span class="mute xs">圖鑑</span></div><div><b>${achN} / ${Goals.ACH.length}</b><span class="mute xs">成就</span></div><div><b>${legN} / ${Legend.LIST.length}</b><span class="mute xs">傳說魚</span></div></div>
       ${wallSection()}
+      ${tagSection()}
       <h2 class="sec">連續登入 <span class="mute small">目前 ${L.streak} 天・最長 ${L.best} 天</span></h2>
       <div class="week7">${Goals.LOGIN.map((x, i) => `<div class="${i < cyc ? 'on' : ''}"><span>${i + 1}</span></div>`).join('')}</div><p class="mute xs">每 7 天一輪，第 7 天送傳說魚線索。中斷一天會從第 1 天重新算。</p>
       <h2 class="sec">傳說魚 <span class="mute small">${legN} / ${Legend.LIST.length}</span></h2>
@@ -6993,8 +7095,33 @@ const App = (() => {
       <div class="btns col"><button class="btn pri" data-act="loginok">領取</button></div>`);
   }
   function loginCheck() { if (!S.intro || view.s === 'fish' || $('#sheet').classList.contains('on')) return; Goals.ensureDay(S); if (Goals.login(S)) { save(); loginSheet(); } }
+  function tagCheck() {
+    if (!S.intro || !S.tag || view.s === 'fish' || $('#sheet').classList.contains('on')) return false;
+    const nw = Tag.roll(S); if (nw.length) { Goals.check(S); save(); }
+    const P = S.tag.pend; if (!P.length) return false;
+    const m = P.reduce((a, r) => a + r.m, 0), rp = P.reduce((a, r) => a + r.rp, 0);
+    sheet(`<p class="mute small">標識放流</p><h2>${P.length === 1 ? '有一尾標放的魚被回報了' : `有 ${P.length} 尾標放的魚被回報了`}</h2>
+      <ul class="gx">${P.slice(-8).reverse().map(r => `<li>${esc(Tag.text(r))}</li>`).join('')}</ul>${P.length > 8 ? `<p class="mute xs">還有 ${P.length - 8} 則在「我的釣手」的標放紀錄裡。</p>` : ''}
+      <p class="done">回報獎金合計 ${money(m)}・聲望 +${rp}</p><div class="btns col"><button class="btn pri" data-act="tagok">收下</button></div>`);
+    S.tag.pend = []; save(); return true;
+  }
+  function tagSection() {
+    const T = S.tag; if (!T) return ''; const c = T.cnt;
+    return `<h2>標識放流</h2><p class="mute small">比平均大的魚可以「上標再放流」。之後被別的釣友釣到，你會收到回報：牠游了多遠、長大多少。</p>
+      <ul class="perk"><li><span>已標放</span><b>${c.tag} 尾</b></li><li><span>還沒被回報</span><b>${T.act.length} 尾</b></li><li><span>收到回報</span><b>${c.ret} 次</b></li><li><span>釣到別人標放的魚</span><b>${c.fnd} 尾</b></li></ul>
+      ${T.rep.length ? '<button class="btn" data-act="tagbook">標放紀錄</button>' : ''}`;
+  }
+  function tagBook() {
+    const R = S.tag.rep.slice().reverse();
+    sheet(`<p class="mute small">標識放流</p><h2>標放紀錄</h2><ul class="gx">${R.map(r => `<li>${esc(Tag.text(r))}<span class="mute xs">　${r.k === 'r' ? '回報' : '釣到'}獎金 ${money(r.m)}・聲望 +${r.rp}</span></li>`).join('')}</ul><div class="btns col"><button class="btn ghost" data-act="close">關閉</button></div>`);
+  }
+  function news5() {
+    sheet(`<p class="mute small">版本 4.1</p><h2>標識放流</h2><p class="mute small">像水試所的研究一樣，幫魚上標籤再放回去。</p>
+      <ul class="steps"><li>比平均大的魚，釣起來後多了「上標再放流」</li><li>之後牠被別的釣友釣到，你會收到回報：游了多遠、長大多少，還有回報獎金</li><li>你也可能釣到別人標放的魚，身上的標籤會告訴你牠從哪裡來</li><li>新成就 5 個，紀錄在「我的釣手」</li></ul>
+      <div class="btns col"><button class="btn pri" data-act="close">知道了</button></div>`);
+  }
   function newsCheck() {
-    const nv = S.news || 0; if (nv >= 7) return false; if (nv === 6) { S.news = 7; save(); news4(); return true; } const old = nv < 2; S.news = 6; if (old) { S.req = []; fillReq(); } save();
+    const nv = S.news || 0; if (nv >= 8) return false; if (nv === 7) { S.news = 8; save(); news5(); return true; } if (nv === 6) { S.news = 7; save(); news4(); return true; } const old = nv < 2; S.news = 6; if (old) { S.req = []; fillReq(); } save();
     sheet(`<p class="mute small">版本 3.0</p><h2>出國釣魚</h2><p class="mute small">開自己的船，去世界各地的名釣場。</p><ul class="steps"><li>「釣點」上方切到「世界」：18 個國家和地區、40 個國外釣點、82 種國外的魚</li><li>遠洋遊艇開得到日本、帛琉、泰國；新的「遠洋探險船」能橫渡大洋，去阿拉斯加、亞馬遜、非洲、挪威……</li><li>每個地方要先買當地的釣魚執照；荒野河、亞馬遜、蒙古這些偏遠釣點要有水上飛機</li><li>很多大魚依當地規定只能釣了放流，放流可以拿到放流證書和贊助商獎金</li><li>新釣具：飛蠅竿與毛鉤、巨物竿、130 磅拖釣組、戰鬥椅、世界嚮導；新傳說魚 9 條、新成就 14 個</li><li>水族箱改版：所有缸排成一頁，點一個缸才看裡面的魚，按鈕少很多</li></ul><div class="btns col"><button class="btn pri" data-act="newsok">去看看</button></div>`);
     return true;
   }
@@ -7042,7 +7169,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 4.0.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 4.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -7054,7 +7181,7 @@ const App = (() => {
     if ((view.s === 'aq' || view.s === 'aqt') && S.aq && S.aq.tanks.length) aqLoop();
     if (view.s === 'map') checkPrize();
     if (view.s === 'me') document.querySelectorAll('canvas.wcv').forEach(cv => { const it = S.pro.wall.items[+cv.dataset.w]; if (it) drawPlaque(cv, it); });
-    if (view.s !== 'fish') tnCheck();
+    if (view.s !== 'fish') { tnCheck(); tagCheck(); }
   }
   let io;
   function lazyThumbs() {
@@ -7202,6 +7329,9 @@ const App = (() => {
       case 'keep': keep(); break;
       case 'usebait': { const g = GEARMAP[a]; if (!g) break; const lure = LURE_SET.has(a); if (!(lure ? (S.lures[a] || 0) > 0 : (S.baits[a] || 0) > 0)) { toast('身上沒有這個餌'); break; } S.eq.bait = a; if (!lure && !S.eq.hook) { const h = GEAR.hook.find(x => S.own.includes(x.id) && x.id !== 'h9'); if (h) S.eq.hook = h.id; } save(); if (typeof fishSub === 'function') fishSub(); if (el && el.tagName === 'BUTTON') { el.disabled = true; el.textContent = '已換上' + g.name; } toast('下一竿改用' + g.name); } break;
       case 'release': release(); break;
+      case 'tagrel': release(true); break;
+      case 'tagok': closeSheet(); render(); break;
+      case 'tagbook': tagBook(); break;
       case 'takuview': takuSheet(catchSheet.cur); break;
       case 'backcatch': catchSheet(catchSheet.cur, catchSheet.isNew, catchSheet.pb, catchSheet.done, catchSheet.near, catchSheet.gx); break;
       case 'taku': { const f = S.box.find(x => x.id === a); catchSheet.cur = null; if (f) takuSheet(f); break; }
