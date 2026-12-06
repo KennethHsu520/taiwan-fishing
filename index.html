@@ -5166,7 +5166,11 @@ const Pro = (() => {
     { id: 'tarpon', t: 3, n: '佛羅里達大海鰱大賽', s: 'ffk', sp: ['attarp'], f: 'max', min: 10, mo: [5, 6, 7], fee: 500000, pz: 7000000, tt: '大海鰱冠軍', d: '春夏大海鰱成群經過佛羅里達群島，比最重的一尾，全部放流。' },
     { id: 'murray', t: 3, n: '墨瑞河鱈鱸大賽', s: 'dmr', sp: ['murrayc'], f: 'max', min: 10, mo: [12, 1, 2, 3, 4, 5, 6, 7, 8], fee: 300000, pz: 4000000, tt: '墨瑞河冠軍', d: '澳洲最大的淡水魚。九到十一月是繁殖季禁捕，其他月份才有比賽。' },
     { id: 'taupo', t: 3, n: '陶波湖鱒魚大賽', s: 'zto', sp: ['mykiss', 'brtrout'], f: 'max', min: 10, mo: [5, 6, 7, 8], fee: 200000, pz: 3000000, tt: '陶波湖冠軍', d: '南半球的冬天，大鱒魚游進河口準備產卵，比最重的一尾。' },
-    { id: 'bkk', t: 3, n: '曼谷巨物池挑戰賽', s: 'tbp', sp: ['mekong', 'siamcarp'], f: 'max', min: 10, mo: ALL, fee: 300000, pz: 5000000, tt: '巨物池冠軍', d: '曼谷近郊的巨物釣魚池，比最重的一尾巨鯰或巨鯉，量完都要放回池裡。' }
+    { id: 'bkk', t: 3, n: '曼谷巨物池挑戰賽', s: 'tbp', sp: ['mekong', 'siamcarp'], f: 'max', min: 10, mo: ALL, fee: 300000, pz: 5000000, tt: '巨物池冠軍', d: '曼谷近郊的巨物釣魚池，比最重的一尾巨鯰或巨鯉，量完都要放回池裡。' },
+    { id: 'goto', t: 3, w0: 2971, n: '五島列島黑毛磯釣大會', s: 'jgt', sp: ['girella'], f: 'best', k: 3, min: 10, mo: [11, 12, 1, 2, 3], fee: 300000, pz: 4000000, tt: '黑毛名人', d: '日本磯釣最熱門的比賽，冬天站上五島列島的礁岩，比前三尾黑毛的總重。' },
+    { id: 'tokyo', t: 3, w0: 2971, n: '東京灣海鱸船釣賽', s: 'jtb', sp: ['lateoj'], f: 'max', min: 10, mo: [9, 10, 11, 12], fee: 250000, pz: 3500000, lure: 1, tt: '東京灣鱸王', d: '秋天的東京灣，日本真鱸追著小魚進港，只能用假餌，比最重的一尾。' },
+    { id: 'shiretoko', t: 3, w0: 2971, n: '知床鮭魚岸拋大會', s: 'jsk', sp: ['chum', 'pink', 'masu'], f: 'tot', min: 10, mo: [8, 9, 10], fee: 200000, pz: 3000000, tt: '知床鮭魚王', d: '秋天鮭魚回到知床半島，在海岸拋竿，比鮭魚的總重。' },
+    { id: 'cornwall', t: 3, w0: 2971, n: '康瓦爾海鱸公開賽', s: 'ucw', sp: ['eubass'], f: 'max', min: 10, mo: [6, 7, 8, 9, 10], fee: 200000, pz: 3000000, tt: '康瓦爾海鱸王', d: '英格蘭西南角的岸拋海鱸賽，在浪花翻白的礁石邊，比最重的一尾歐洲舌齒鱸。' }
   ];
   const TNMAP = Object.fromEntries(TN.map(x => [x.id, x]));
   const FIELD = [0, [18, 28], [20, 30], [16, 24]];
@@ -5264,7 +5268,7 @@ const Pro = (() => {
     const wk = Events.week(), d = day(), m = month(); const ck = wk + ':' + d + ':' + m;
     if (schC.k === ck) return schC.v;
     const mw = monthAt(wkStart(wk));
-    const aw = TN.filter(x => x.mo.includes(mw) && valid(x)), av = TN.filter(x => x.mo.includes(m) && valid(x));
+    const aw = TN.filter(x => x.mo.includes(mw) && valid(x) && !(x.w0 > wk)), av = TN.filter(x => x.mo.includes(m) && valid(x));
     const w1 = shuf(aw.filter(x => x.t === 1), H('w1:' + wk)).slice(0, 3), w2 = shuf(aw.filter(x => x.t === 2), H('w2:' + wk)).slice(0, 2), w3 = shuf(aw.filter(x => x.t === 3), H('w3:' + wk)).slice(0, 2);
     const dp = av.filter(x => x.t === 1 && !w1.includes(x));
     const dd = shuf(dp.filter(x => !Events.closed(SPOTMAP[x.s])), H('d:' + d)).slice(0, 1);
@@ -7117,7 +7121,7 @@ const App = (() => {
   }
   function news5() {
     sheet(`<p class="mute small">版本 4.1</p><h2>標識放流</h2><p class="mute small">像水試所的研究一樣，幫魚上標籤再放回去。</p>
-      <ul class="steps"><li>比平均大的魚，釣起來後多了「上標再放流」</li><li>之後牠被別的釣友釣到，你會收到回報：游了多遠、長大多少，還有回報獎金</li><li>你也可能釣到別人標放的魚，身上的標籤會告訴你牠從哪裡來</li><li>新成就 5 個，紀錄在「我的釣手」</li></ul>
+      <ul class="steps"><li>比平均大的魚，釣起來後多了「上標再放流」</li><li>之後牠被別的釣友釣到，你會收到回報：游了多遠、長大多少，還有回報獎金</li><li>你也可能釣到別人標放的魚，身上的標籤會告訴你牠從哪裡來</li><li>新成就 5 個，紀錄在「我的釣手」</li><li>國際賽新增 4 場：五島列島黑毛磯釣、東京灣海鱸船釣、知床鮭魚岸拋、康瓦爾海鱸公開賽（下週開始排進賽程）</li></ul>
       <div class="btns col"><button class="btn pri" data-act="close">知道了</button></div>`);
   }
   function newsCheck() {
@@ -7169,7 +7173,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 4.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 4.1.1</p></main>`;
   }
   function after() {
     if (view.s === 'fish') { initScene(); { const rb = $('#reelbox'); const dn = e => { e.preventDefault(); if (!F || F.st !== 'fight') return; if (F.elec) { F.auto = !F.auto; cue(F.auto ? '電動收線' : '停止收線', F.auto ? 'go' : '', .6); } else F.reel = true; }; const upr = () => { if (F && !F.elec) F.reel = false; }; rb.addEventListener('pointerdown', dn); rb.addEventListener('pointerup', upr); rb.addEventListener('pointerleave', upr); rb.addEventListener('pointercancel', upr); rb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); rb.addEventListener('contextmenu', e => e.preventDefault()); const lb = $('#lbbtn'); const ld = e => { e.preventDefault(); if (F && F.st === 'fight') F.lb = true; }; const lu = () => { if (F) F.lb = false; }; lb.addEventListener('pointerdown', ld); lb.addEventListener('pointerup', lu); lb.addEventListener('pointerleave', lu); lb.addEventListener('pointercancel', lu); lb.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); } const b = $('#mainbtn'); const down = e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; return; } if (!b.disabled && b.dataset.act === 'hook' && F && F.st === 'wait') { e.preventDefault(); fastTap.t = performance.now(); onAct('hook', b); } }; const up = () => { if (F) F.reel = false; }; b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('touchstart', e => { if (F && F.st === 'fight') { e.preventDefault(); F.reel = true; } }, { passive: false }); b.addEventListener('touchend', e => { if (F && F.st === 'fight') e.preventDefault(); up(); }, { passive: false }); b.addEventListener('touchcancel', up); document.querySelector('.fishwrap').addEventListener('touchmove', e => { if (F && F.st === 'fight') e.preventDefault(); }, { passive: false }); document.querySelector('.fishwrap').addEventListener('selectstart', e => e.preventDefault()); const cv = $('#scene'); cv.addEventListener('pointerdown', aimStart); cv.addEventListener('pointermove', aimMove); cv.addEventListener('pointerup', aimEnd); cv.addEventListener('pointercancel', () => { if (F) F.aim = null; }); cv.addEventListener('touchstart', e => { if (F && ['idle', 'idle2'].includes(F.st)) e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault()); }
