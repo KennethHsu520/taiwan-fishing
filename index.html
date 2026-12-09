@@ -156,14 +156,15 @@ p{margin:8px 0}
 .code{width:100%;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;color:var(--ink);resize:none;word-break:break-all}
 .intro{text-align:center}.intro canvas{margin:4px auto 0;display:block}.intro p{text-align:left}
 .ver{margin-top:30px}
-.cue{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) scale(.9);background:rgba(29,28,26,.86);color:#f7f5f0;font-size:20px;font-weight:600;letter-spacing:.04em;padding:10px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;white-space:nowrap}
+.cue{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%) scale(.9);background:rgba(29,28,26,.94);color:#f7f5f0;font-size:20px;font-weight:600;letter-spacing:.04em;padding:10px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s;white-space:nowrap}
 .cue.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.stage .cue{z-index:4}
 .cue{white-space:normal;width:max-content;max-width:calc(100vw - 40px);text-align:center;line-height:1.35;border-radius:26px}
 .cue .c1,.cue .c2{display:block;color:inherit}
 .cue .c1{font-size:inherit;font-weight:inherit}
 .cue .c2{font-size:15px;font-weight:500;letter-spacing:.02em;opacity:.9;margin-top:3px}
 .cue.big .c2{font-size:17px}
-.cue.go{background:rgba(31,78,107,.92)}.cue.warn{background:rgba(166,70,47,.92)}.cue.big{background:rgba(29,28,26,.92);font-size:26px;padding:12px 28px}
+.cue.go{background:rgba(31,78,107,.96)}.cue.warn{background:rgba(166,70,47,.96)}.cue.big{background:rgba(29,28,26,.96);font-size:26px;padding:12px 28px}
 .cue.on.warn,.cue.on.big{animation:cuehit .32s ease-out}
 @keyframes cuehit{0%{transform:translate(-50%,-50%) scale(1.25)}60%{transform:translate(-50%,-50%) scale(.96)}100%{transform:translate(-50%,-50%) scale(1)}}
 .btn.big{position:relative;overflow:hidden}
@@ -12411,7 +12412,7 @@ const App = (() => {
         <div class="tripbar"><button class="tcond" data-act="cond" aria-label="釣況">${c.label}・難度 ${stars(s.diff)}<span id="fxs"></span><i class="chev" aria-hidden="true"></i></button><span id="trip">本趟 0 條</span></div>${SeaUI.fishTop(s)}</div>
       <div class="fbot hud"><p id="msg" class="msg">在畫面上往下拉來瞄準，放開就拋出</p>
         <div id="meter" class="meter hide"><div class="tens"><span class="tl">張力</span><span class="track"><i id="tbar"></i><b class="zone"></b></span></div><div class="tens st"><span class="tl">體力</span><span class="track thin"><i id="sbar"></i></span></div><div class="mrow2"><span id="dist">0 公尺</span><span id="fsize"></span></div></div>
-        <div class="ctl"><button id="mainbtn" class="btn big pri" data-act="cast">直接拋竿</button><button id="twbtn" class="btn big twbtn hide" data-act="twitch">抽竿</button><div id="reelbox" class="reelbox hide"><canvas id="reelcv"></canvas><span id="reelhint" class="reelhint"></span></div><button id="lbbtn" class="btn lbbtn hide">扳手煞車放線</button></div><div class="tens st hide" id="armrow"><span class="tl">臂力</span><span class="track thin"><i id="abar"></i></span></div>
+        <div class="ctl"><button id="mainbtn" class="btn big pri" data-act="cast">直接拋竿</button><button id="twbtn" class="btn big twbtn hide" data-act="twitch">抽竿</button><div id="reelbox" class="reelbox hide"><canvas id="reelcv"></canvas></div><button id="lbbtn" class="btn lbbtn hide">扳手煞車放線</button></div><div class="tens st hide" id="armrow"><span class="tl">臂力</span><span class="track thin"><i id="abar"></i></span></div>
         <div class="frow"><div class="baitrow" id="baitrow">${baitChips()}</div><span class="fxrow" id="fxrow"></span><span id="budbar" class="budbar"></span>${SeaUI.fishChips(s)}</div>
         <p class="hide" id="sub"></p></div></div>`;
   }
@@ -12766,8 +12767,8 @@ const App = (() => {
     F.elec = !!(reelE && reelE.type === 'elec' && F.bat > 0);
     b.classList.add('hide'); $('#reelbox').classList.remove('hide'); $('.fishwrap').classList.add('fight'); $('#armrow').classList.toggle('hide', F.elec);
     $('#lbbtn').classList.toggle('hide', !(reelE && reelE.type === 'lb'));
-    { const h = $('#reelhint'); h.textContent = F.elec ? '點一下開始電動收線' : !reelE ? '按住拉竿收線' : '按住捲線器收線'; h.style.animation = 'none'; void h.offsetWidth; h.style.animation = ''; }
-    setMsg(F.elec ? '電動收線：張力太高就點一下停止' : '按住收線，張力太高就放開');
+    F.rhint = F.elec ? '電動收線：點一下下方的捲線器開始，張力太高再點一下停止' : S.stats.caught < 15 ? (!reelE ? '按住下方的竿子收線，張力太高就放開' : '按住下方的捲線器收線，張力太高就放開') : '';
+    setMsg(F.rhint || (F.elec ? '電動收線：張力太高就點一下停止' : '按住收線，張力太高就放開'));
   }
   function reelEnd() { const fw = $('.fishwrap'); if (fw) fw.classList.remove('fight'); const b = $('#mainbtn'); if (b) b.classList.remove('hide'); const rb = $('#reelbox'); if (rb) rb.classList.add('hide'); const lb = $('#lbbtn'); if (lb) lb.classList.add('hide'); const ar = $('#armrow'); if (ar) ar.classList.add('hide'); if (F) { F.auto = false; F.lb = false; F.reel = false; } }
   const NOJUMP = ['eel', 'swampeel', 'moray', 'conger', 'flat', 'sole', 'ray', 'catfish', 'catfishl', 'catfishf', 'pleco', 'loach', 'stonefish', 'scorp', 'flathead', 'stargazer', 'goby', 'puffer', 'porcupine', 'whaleshark', 'bagrid', 'eelcat'];
@@ -12775,7 +12776,7 @@ const App = (() => {
     if (evStep(dt) || !F || F.st !== 'fight') return;
     const f = F, fd = f.fd, r = f.plan.r;
     const rg = f.reelG, line = GEARMAP[S.eq.line], hk = GEARMAP[S.eq.hook];
-    if (f.elec) { if (f.auto) { f.bat -= dt; if (f.bat <= 0) { f.bat = 0; f.auto = false; f.elec = false; cue('電池沒電了，改用手搖', 'warn', 1.4); const ar = $('#armrow'); if (ar) ar.classList.remove('hide'); const h = $('#reelhint'); if (h) h.textContent = '按住捲線器收線'; } } f.reel = f.auto; }
+    if (f.elec) { if (f.auto) { f.bat -= dt; if (f.bat <= 0) { f.bat = 0; f.auto = false; f.elec = false; cue('電池沒電了，改用手搖', 'warn', 1.4); const ar = $('#armrow'); if (ar) ar.classList.remove('hide'); setMsg('電池沒電了：按住下方的捲線器收線'); } } f.reel = f.auto; }
     const spd = rg ? Math.min(3, rg.spd) : 1;
     f.armMul = 1;
     if (!f.elec) { if (f.reel) f.arm = Math.max(0, f.arm - dt * (.022 + f.tension * .065) * (rg ? rg.wt : .8) * (rg && rg.type === 'conv' && BOAT_TYPES.includes(f.spot.type) ? .5 : 1) * f.armK); else f.arm = Math.min(1, f.arm + dt * .12 * f.armR); f.armMul = f.arm < .4 ? .3 + f.arm * 1.75 : 1; if (f.arm < .2 && !f.armCue) { f.armCue = 1; cue('手痠了，放開休息一下', 'warn', 1.2); } else if (f.arm > .5) f.armCue = 0; const ab = $('#abar'); if (ab) ab.style.width = (f.arm * 100).toFixed(1) + '%'; }
@@ -13865,7 +13866,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 6.1.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 6.1.2</p></main>`;
   }
   function syncTheme() {
     const dark = view.s === 'fish' && !!document.querySelector('.fishwrap.night'); const col = dark ? '#0e141b' : '#f7f5f0';
