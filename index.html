@@ -788,6 +788,17 @@ svg.dish{width:52px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.3;str
 .snbar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .snbar .gtrack i{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.aucnet,.auc li{transition:none}}
+.fishwrap.fs.fight .tripbar,.fishwrap.fs.fight .seatop{display:none}
+.joy{position:absolute;left:20px;bottom:150px;z-index:3;width:128px;height:128px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);touch-action:none;-webkit-user-select:none;user-select:none}
+.joy::before{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.joy::after{content:'';position:absolute;inset:7px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.joyk{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#f4f2ec;transition:transform .14s var(--ease);pointer-events:none;z-index:1}
+.joy.on .joyk{transition:none}
+.joy.hide{display:none}
+.sgsp{list-style:none;padding:0;margin:8px 0 4px;border-top:1px solid var(--line)}
+.sgsp li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.sgsp b{font-weight:500;font-variant-numeric:tabular-nums}
+.aucn{margin:14px 0 0;color:var(--ink)}
 .empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 0 18px;color:#b7b2a7;text-align:center}.empty p{margin:0}
 </style></head><body>
 <script>window.__APP_BUILD=true;if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script><div id="app"></div><div id="sheet"></div><div id="toast"></div>
@@ -5370,8 +5381,8 @@ const Scene = (() => {
         ctx.strokeStyle = night ? '#5a4c3e' : '#4b3a2c'; ctx.lineCap = 'round'; ctx.lineWidth = 4 * s; ctx.beginPath(); ctx.moveTo(x - R, y + 1 * s); ctx.lineTo(x + R * .9, y - 3 * s); ctx.stroke(); ctx.lineWidth = 1.6 * s; ctx.beginPath(); ctx.moveTo(x + R * .3, y - 2 * s); ctx.lineTo(x + R * .55, y - 9 * s); ctx.stroke();
         ctx.strokeStyle = wc + '.4)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(x, y + 1.5 * s, R * 1.1, 3.5 * s, -.05, 0, 7); ctx.stroke();
       }
-      const showLab = F.aim || h.age < 3.5 || (F.sonar && h.sonar);
-      if (showLab) { const la = F.aim ? 1 : h.age < 3.5 ? Math.min(1, (3.5 - h.age) / .6) : .85; ctx.globalAlpha = a * la; ctx.font = '500 11px -apple-system,"PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; const tx = x; let ty = y - (h.k === 'bird' ? 34 * s + 18 : 16 * s + 6); const lab = F.aim || !(F.sonar && h.sonar) ? Engine.HOT[h.k].n : '魚探：' + Engine.HOT[h.k].hint; const tw = ctx.measureText(lab).width + 12;
+      const showLab = F.st !== 'fight' && (F.aim || h.age < 3.5);
+      if (showLab) { const la = F.aim ? 1 : h.age < 3.5 ? Math.min(1, (3.5 - h.age) / .6) : .85; ctx.globalAlpha = a * la; ctx.font = '500 11px -apple-system,"PingFang TC","Noto Sans TC",sans-serif'; ctx.textAlign = 'center'; const tx = x; let ty = y - (h.k === 'bird' ? 34 * s + 18 : 16 * s + 6); const lab = Engine.HOT[h.k].n; const tw = ctx.measureText(lab).width + 12;
         for (let it = 0; it < 6; it++) { const hitL = labs.find(b => Math.abs(b[0] - tx) < (b[2] + tw) / 2 + 4 && Math.abs(b[1] - ty) < 20); if (!hitL) break; ty = hitL[1] - 21; }
         labs.push([tx, ty, tw]); ctx.fillStyle = night ? 'rgba(10,16,24,.55)' : 'rgba(250,248,242,.82)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(tx - tw / 2, ty - 12, tw, 17, 8.5) : ctx.rect(tx - tw / 2, ty - 12, tw, 17); ctx.fill(); ctx.fillStyle = night ? 'rgba(235,238,240,.95)' : '#23313a'; ctx.fillText(lab, tx, ty + 1); }
       ctx.restore();
@@ -7062,21 +7073,23 @@ const Fleet = (() => {
   };
   const PAINT = [['w', '經典白', '#efede6', '#2c5d7c', 0], ['b', '漁港藍', '#2f5d82', '#efede6', 800000], ['r', '朱紅', '#9e4530', '#efede6', 800000], ['g', '湖水綠', '#4d8577', '#efede6', 800000], ['y', '鵝黃', '#d4b04f', '#2b2b28', 800000], ['k', '墨黑', '#2a2b2d', '#c4a15e', 1200000]];
   const PMAP = Object.fromEntries(PAINT.map(p => [p[0], p]));
+  const SEC_NE = [['rochei', 10], ['thazard', 8], ['sarda', 5], ['trachurus', 8], ['maruadsi', 6], ['macarell', 5], ['crumeno', 5], ['sjaponic', 6], ['austral', 6]];
+  const BY_NE = [['edulis', 6], ['uroteu', 5], ['lepturus', 6], ['etrumeus', 5], ['engraul', 4], ['sjapon', 4], ['crocodil', 3], ['dumerili', 2], ['quinque', 1.5], ['hippurus', 2], ['todarod', 2], ['macracan', 2], ['cirrhifer', 2], ['lagocep', 2, 'x'], ['aurelia', 2, 'x']];
   const GR = [
-    { id: 'sa', n: '蘇澳外海', mk: '南方澳魚市', km: 26, ne: 1, cap: 150, need: 1, best: [11, 12, 1, 2, 3, 4], mix: [['austral', 46], ['sjaponic', 24], ['trachurus', 14], ['maruadsi', 10], ['crumeno', 6]], d: '黑潮在這裡和湧升流交會，冬春花腹鯖洄游來產卵。大型圍網要在距岸 12 浬外作業。' },
-    { id: 'gs', n: '龜山島東方', mk: '南方澳魚市', km: 40, ne: 1, cap: 190, need: 1, best: [10, 11, 12, 1, 2, 3], mix: [['sjaponic', 36], ['austral', 28], ['trachurus', 20], ['macarell', 10], ['rochei', 6]], d: '宜蘭外海的老漁場，白腹鯖和真鰺多。' },
-    { id: 'ph', n: '澎湖・台灣淺堆', mk: '馬公魚市', km: 55, ne: 0, cap: 170, need: 1, best: [3, 4, 5, 6, 7, 8, 9], mix: [['maruadsi', 40], ['kanagurta', 24], ['lemuru', 20], ['atule', 10], ['djedaba', 6]], d: '台灣海峽南邊的淺堆，春夏四破、金帶花鯖和沙丁魚成群。' },
-    { id: 'pj', n: '彭佳嶼漁場', mk: '南方澳魚市', km: 78, ne: 1, cap: 260, need: 2, best: [11, 12, 1, 2, 3, 4], mix: [['sjaponic', 44], ['trachurus', 26], ['austral', 18], ['thazard', 7], ['hippurus', 5]], d: '北方三島附近的大漁場，魚群大，但來回遠、油錢多。' },
-    { id: 'wc', n: '中西太平洋', mk: '罐頭廠收購', km: 0, ne: 0, day: 1, cap: 1150, need: 3, fee: 2500000, best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], mix: [['pelamis', 76], ['albacares', 17], ['obesus', 5], ['hippurus', 2]], d: '遠洋鮪圍網的主要漁場。白天作業，入漁費每趟 NT$ 2,500,000。看到鯨鯊一起游的魚群不能下網。' },
+    { id: 'sa', n: '蘇澳外海', mk: '南方澳魚市', km: 26, ne: 1, cap: 150, need: 1, best: [11, 12, 1, 2, 3, 4], mix: [['austral', 46], ['sjaponic', 24], ['trachurus', 14], ['maruadsi', 10], ['crumeno', 6]], sec: SEC_NE, by: BY_NE, d: '黑潮在這裡和湧升流交會，冬春花腹鯖洄游來產卵。大型圍網要在距岸 12 浬外作業。' },
+    { id: 'gs', n: '龜山島東方', mk: '南方澳魚市', km: 40, ne: 1, cap: 190, need: 1, best: [10, 11, 12, 1, 2, 3], mix: [['sjaponic', 36], ['austral', 28], ['trachurus', 20], ['macarell', 10], ['rochei', 6]], sec: SEC_NE, by: BY_NE, d: '宜蘭外海的老漁場，白腹鯖和真鰺多，常混到花鰹和鎖管。' },
+    { id: 'ph', n: '澎湖・台灣淺堆', mk: '馬公魚市', km: 55, ne: 0, cap: 170, need: 1, best: [3, 4, 5, 6, 7, 8, 9], mix: [['maruadsi', 40], ['kanagurta', 24], ['lemuru', 20], ['atule', 10], ['djedaba', 6]], sec: [['engraul', 10], ['sardinop', 6], ['aurita', 6], ['etrumeus', 6], ['stoleph', 5], ['crumeno', 5], ['maruadsi', 6], ['kanagurta', 5], ['lemuru', 5]], by: [['edulis', 8], ['uroteu', 6], ['chinensis', 4], ['lepturus', 5], ['macracan', 4], ['virgatus', 3], ['nipjapo', 2], ['argentata', 3], ['sjapon', 3], ['obtusata', 3], ['crocodil', 2], ['lagocep', 3, 'x'], ['aurelia', 3, 'x']], d: '台灣海峽南邊的淺堆，春夏四破、金帶花鯖和沙丁魚成群，燈下也常聚鎖管。' },
+    { id: 'pj', n: '彭佳嶼漁場', mk: '南方澳魚市', km: 78, ne: 1, cap: 260, need: 2, best: [11, 12, 1, 2, 3, 4], mix: [['sjaponic', 46], ['trachurus', 28], ['austral', 20], ['sarda', 6]], sec: SEC_NE, by: BY_NE.concat([['solandri', 1], ['jello', 1.5]]), d: '北方三島附近的大漁場，魚群大，但來回遠、油錢多。' },
+    { id: 'wc', n: '中西太平洋', mk: '罐頭廠收購', km: 0, ne: 0, day: 1, cap: 1150, need: 3, fee: 2500000, best: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], mix: [['pelamis', 76], ['albacares', 17], ['obesus', 5]], sec: [['affinis', 4], ['thazard', 3], ['rochei', 2], ['albacares', 8], ['obesus', 3]], by: [['hippurus', 6], ['equiseli', 2], ['elagatis', 4], ['solandri', 2], ['canthider', 3], ['scriptus', 2]], d: '遠洋鮪圍網的主要漁場。白天作業，入漁費每趟 NT$ 2,500,000。看到鯨鯊一起游的魚群不能下網，混到的鯊魚和海龜要放回海裡。' },
   ];
   const GMAP = Object.fromEntries(GR.map(g => [g.id, g]));
   const MIN_L = { sjaponic: 20, austral: 20, kanagurta: 20, trachurus: 17, maruadsi: 17, macarell: 17, crumeno: 17, atule: 17, djedaba: 17 };
   const LNY = { 2026: [1, 17], 2027: [1, 6], 2028: [0, 26], 2029: [1, 13], 2030: [1, 3], 2031: [0, 23], 2032: [1, 11], 2033: [0, 31], 2034: [1, 19], 2035: [1, 8] };
   const SN = [
-    { id: 'cd', n: '花蓮 崇德', p: 9000000, rate: 100, crew: 7, east: 1, peak: [3, 4, 5, 6], mix: [['rochei', 22], ['affinis', 18], ['thazard', 16], ['hippurus', 10], ['crocodil', 8], ['sjaponic', 10], ['trachurus', 10], ['lepturus', 6]], d: '清水斷崖下的定置漁場，黑潮帶來的洄游魚多。' },
-    { id: 'qx', n: '花蓮 七星潭', p: 14000000, rate: 145, crew: 9, east: 1, peak: [2, 3, 4, 5, 6], mix: [['rochei', 24], ['affinis', 20], ['thazard', 14], ['hippurus', 12], ['crocodil', 6], ['austral', 8], ['trachurus', 8], ['lepturus', 8]], d: '有百年歷史的定置漁場，在地人叫「煙仔占」。鰹魚和冬天的曼波魚最有名。' },
-    { id: 'st', n: '花蓮 石梯坪', p: 11000000, rate: 118, crew: 8, east: 1, peak: [3, 4, 5, 6], mix: [['affinis', 22], ['rochei', 18], ['thazard', 14], ['hippurus', 14], ['hians', 8], ['sjaponic', 8], ['maruadsi', 8], ['lepturus', 8]], d: '海岸山脈外的定置漁場，春夏鬼頭刀和鰹魚多。' },
-    { id: 'xm', n: '新竹・苗栗沿岸', p: 6500000, rate: 88, crew: 6, east: 0, peak: [10, 11, 12, 1, 2], mix: [['distinct', 24], ['johnius', 18], ['ephippus', 14], ['maruadsi', 14], ['lepturus', 12], ['formio', 8], ['polyact', 6], ['niphonius', 4]], d: '西部沙泥底的定置網，秋冬叫姑魚和白鯧多。' },
+    { id: 'cd', n: '花蓮 崇德', p: 9000000, rate: 100, crew: 7, east: 1, peak: [3, 4, 5, 6], mix: [['rochei', 20], ['affinis', 16], ['thazard', 14], ['hippurus', 9], ['crocodil', 7], ['sjaponic', 7], ['trachurus', 7], ['lepturus', 5], ['austral', 4], ['maruadsi', 4], ['dumerili', 2], ['elagatis', 2], ['jello', 2], ['edulis', 2], ['sthenot', 1.5], ['hians', 1.5], ['solandri', 1], ['canthider', 1], ['lagocep', 1.5, 'x'], ['aurelia', 1.5, 'x']], d: '清水斷崖下的定置漁場，黑潮帶來的洄游魚多。' },
+    { id: 'qx', n: '花蓮 七星潭', p: 14000000, rate: 145, crew: 9, east: 1, peak: [2, 3, 4, 5, 6], mix: [['rochei', 22], ['affinis', 18], ['thazard', 12], ['hippurus', 10], ['crocodil', 6], ['austral', 6], ['trachurus', 6], ['lepturus', 6], ['sjaponic', 4], ['maruadsi', 4], ['hians', 2], ['dumerili', 2], ['quinque', 1], ['elagatis', 2], ['jello', 1.5], ['edulis', 2], ['todarod', 1], ['sthenot', 1.5], ['solandri', 1], ['canthider', 1], ['lagocep', 1.5, 'x'], ['aurelia', 2, 'x']], d: '有百年歷史的定置漁場，在地人叫「煙仔占」。鰹魚和冬天的曼波魚最有名。' },
+    { id: 'st', n: '花蓮 石梯坪', p: 11000000, rate: 118, crew: 8, east: 1, peak: [3, 4, 5, 6], mix: [['affinis', 20], ['rochei', 16], ['hippurus', 14], ['thazard', 12], ['hians', 7], ['crocodil', 5], ['sjaponic', 6], ['maruadsi', 6], ['lepturus', 6], ['trachurus', 4], ['elagatis', 3], ['dumerili', 2], ['equiseli', 1.5], ['jello', 1.5], ['edulis', 1.5], ['sthenot', 1.5], ['solandri', 1], ['scriptus', 1], ['lagocep', 1.5, 'x'], ['aurelia', 1.5, 'x']], d: '海岸山脈外的定置漁場，春夏鬼頭刀和鰹魚多。' },
+    { id: 'xm', n: '新竹・苗栗沿岸', p: 6500000, rate: 88, crew: 6, east: 0, peak: [10, 11, 12, 1, 2], mix: [['distinct', 20], ['johnius', 15], ['ephippus', 12], ['maruadsi', 10], ['lepturus', 10], ['argentata', 6], ['formio', 5], ['polyact', 4], ['niphonius', 3], ['sihama', 3], ['engraul', 4], ['etrumeus', 3], ['pony', 3], ['macrolepis', 2], ['edulis', 2], ['pharaon', 1.5], ['portunus', 2], ['charyb', 1], ['lagocep', 2, 'x'], ['aurelia', 2, 'x']], d: '西部沙泥底的定置網，秋冬叫姑魚和白鯧多，也會進螃蟹和花枝。' },
   ];
   const SNMAP = Object.fromEntries(SN.map(x => [x.id, x]));
   const SNUP = [0, .25, .45];
@@ -7140,8 +7153,26 @@ const Fleet = (() => {
 
   function pickW(mix) { if (!mix || !mix.length) return null; let t = 0; for (const m of mix) t += m[1]; let k = R() * t; for (const m of mix) { if (k < m[1]) return m[0]; k -= m[1]; } return mix[0][0]; }
   const spOk = id => typeof SPMAP !== 'undefined' && !!SPMAP[id];
-  const zh = id => spOk(id) ? SPMAP[id].zh : id === 'mola' ? '曼波魚' : id;
+  const zh = id => spOk(id) ? SPMAP[id].zh : { mola: '曼波魚', _trash: '雜魚（下雜魚）', silky: '平滑白眼鮫' }[id] || id;
   const AW = 4200, AH = 4200;
+  const XS = new Set(['lagocep', 'aurelia']);
+  function pickN(arr, n) { const a = arr.slice(), out = []; while (a.length && out.length < n) { const k = pickW(a); const i = a.findIndex(m => m[0] === k); if (i < 0) break; out.push(a[i]); a.splice(i, 1); } return out; }
+  function compOf(g, dom, fad) {
+    const c = {}; const d = g.day ? .7 + R() * .18 : .55 + R() * .3; c[dom] = d;
+    const trash = g.day ? 0 : .015 + R() * .03;
+    const bys = pickN(g.by.filter(m => spOk(m[0])), g.day ? 3 + Math.floor(R() * 3) : 5 + Math.floor(R() * 5));
+    const byShare = Math.min((1 - d) * .55, (.025 + R() * .045) * (g.day ? (fad ? 2.2 : .6) : 1));
+    const secs = pickN(g.sec.filter(m => m[0] !== dom && spOk(m[0])), 2 + (R() < .5 ? 1 : 0));
+    const secShare = Math.max(0, 1 - d - byShare - trash);
+    const sw = secs.map(() => .3 + R()), swt = sw.reduce((a, b) => a + b, 0) || 1; secs.forEach((m, i) => { c[m[0]] = (c[m[0]] || 0) + secShare * sw[i] / swt; });
+    const bw = bys.map(m => m[1] * (.4 + R() * 1.2)), bwt = bw.reduce((a, b) => a + b, 0) || 1; bys.forEach((m, i) => { c[m[0]] = (c[m[0]] || 0) + byShare * bw[i] / bwt; });
+    if (trash) c._trash = trash;
+    const tot = Object.values(c).reduce((a, b) => a + b, 0) || 1; for (const k in c) c[k] /= tot;
+    return c;
+  }
+  const MKN = new Set(['edulis', 'uroteu', 'chinensis', 'todarod', 'sthenot', 'cirrhifer', 'modestus', 'dumerili', 'quinque', 'etrumeus', 'engraul', 'stoleph', 'sjapon', 'obtusata', 'macracan', 'crumeno', 'maruadsi', 'macarell', 'rochei', 'thazard', 'affinis', 'sarda', 'crocodil', 'hians', 'virgatus', 'nipjapo', 'argentata', 'elagatis', 'solandri', 'canthider', 'scriptus', 'equiseli', 'jello', 'distinct', 'ephippus', 'formio', 'polyact', 'niphonius', 'sihama', 'pony', 'macrolepis', 'pharaon', 'portunus', 'charyb', 'sardinop', 'aurita', 'lemuru', 'kanagurta', 'atule', 'djedaba']);
+  const mkn = id => { if (spOk(id) && MKN.has(id) && SPMAP[id].local) { const l = SPMAP[id].local.split('、')[0]; if (l && l !== SPMAP[id].zh) return [l, SPMAP[id].zh]; } return [zh(id), '']; };
+  const kgT = t => t >= 1 ? t.toFixed(1) + ' 噸' : Math.max(1, Math.round(t * 1000)).toLocaleString('zh-TW') + ' 公斤';
   function genSchools(g) {
     const n = g.day ? 6 : 5, st = stockOf(g.id), sk = seasonK(g), sm = [7, 8, 9].includes(monthNow()); const out = [];
     for (let i = 0; i < n; i++) {
@@ -7149,12 +7180,11 @@ const Fleet = (() => {
       const tons = g.cap * st * sk * (.05 + Math.pow(R(), 1.5) * .3) * (g.day ? 1.4 : 1);
       const juv = !!MIN_L[sid] && R() < (sm ? .34 : .17);
       const L = juv ? MIN_L[sid] * (.7 + R() * .2) : Math.max(MIN_L[sid] ? MIN_L[sid] + 1.5 : sp.min, sp.com * (.85 + R() * .35));
-      const sec = pickW(g.mix.filter(m => spOk(m[0]) && m[0] !== sid)) || sid;
       const nz = R() - .5;
       let x, y, k = 0; do { x = 400 + R() * (AW - 800); y = 300 + R() * (AH - 1300); k++; } while (k < 30 && out.some(o => Math.hypot(o.x - x, o.y - y) < 600));
-      const fad = !!g.day && R() < .45, ws = !!g.day && R() < .14;
+      const fad = !!g.day && R() < .45, ws = !!g.day && R() < .14; const comp = compOf(g, sid, fad);
       const a = R() * Math.PI * 2, v = g.day && !fad ? 1.6 + R() * 1.6 : .25;
-      out.push({ x, y, sid, sec, nz, tons, L, juv, jf: juv ? .55 + R() * .35 : R() * .06, dep: 15 + R() * (g.day ? 90 : 55), vx: Math.cos(a) * v, vy: Math.sin(a) * v, fad, ws, seen: 0 });
+      out.push({ x, y, sid, comp, nz, tons, L, juv, jf: juv ? .55 + R() * .35 : R() * .06, dep: 15 + R() * (g.day ? 90 : 55), vx: Math.cos(a) * v, vy: Math.sin(a) * v, fad, ws, seen: 0 });
     }
     return out;
   }
@@ -7164,7 +7194,7 @@ const Fleet = (() => {
     const g = GMAP[gid]; const f = F0(); const why = canGo(g); if (why) { A.toast(why); return; }
     const c = costEst(g); if (S().money < sumC(c) * .5) { A.toast('錢不夠付這趟的油錢和薪水'); return; }
     regen();
-    G = { g, ph: 'sail', h: g.day ? 6 : 18.5, end: g.day ? 18 : 29, t0: performance.now(), fx: AW / 2, fy: AH - 300, tx: AW / 2, ty: AH - 300, hd: -Math.PI / 2, schools: genSchools(g), sel: -1, lit: null, sets: [], hold: {}, used: 0, moved: 0, litH: 0, dmg: 0, disc: 0, repPen: 0, rel: 0, msg: '', ff: 1, cam: { x: AW / 2, y: AH - 900, w: 2600 }, parts: [], sw: 0, birds: [] };
+    G = { g, ph: 'sail', h: g.day ? 6 : 18.5, end: g.day ? 18 : 29, t0: performance.now(), fx: AW / 2, fy: AH - 300, tx: AW / 2, ty: AH - 300, hd: -Math.PI / 2, schools: genSchools(g), sel: -1, lit: null, sets: [], hold: {}, rel: [], skip: new Set(), used: 0, moved: 0, litH: 0, dmg: 0, disc: 0, repPen: 0, msg: '', ff: 1, cam: { x: AW / 2, y: AH - 900, w: 2600 }, parts: [], sw: 0, birds: [] };
     if (g.day) for (const s of G.schools) s.birds = s.fad ? 4 : 7;
     A.closeSheet(); A.go('seine');
   }
@@ -7174,6 +7204,7 @@ const Fleet = (() => {
     if (G.ph === 'auction') return auctionView();
     return `<div class="sgw ${G.g.day ? 'day' : 'night'}"><canvas id="sgcv"></canvas>
       <div class="sgtop"><button class="fb sgx" data-act="fl:quit" aria-label="結束作業">${Ico.svg('close', 18)}</button><div class="sgti"><b>${A.esc(G.g.n)}</b><span id="sgclk" class="xs"></span></div><div class="sghold"><span class="xs">艙</span><span class="gtrack"><i id="sghb"></i></span><span id="sght" class="xs"></span></div></div>
+      <div class="joy hide" id="sgjoy" aria-label="搖桿"><span class="joyk" id="sgjk"></span></div>
       <div class="sgbot" id="sgbot"></div></div>`;
   }
   const clock = h => { const hh = Math.floor(h) % 24, mm = Math.floor((h % 1) * 60); return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); };
@@ -7190,23 +7221,27 @@ const Fleet = (() => {
         const warn = s.ws ? (sl >= 1 ? '<p class="sgw2">聲納上有一個很大的單一回聲，可能是鯨鯊跟著魚群。不能對這群下網。</p>' : '<p class="sgw2">魚群裡有一個奇怪的大回聲。</p>') : sl >= 1 && s.juv ? `<p class="sgw2">魚體偏小，很多沒達到上岸的體長限制（${MIN_L[s.sid]} 公分），圍了也不能賣。</p>` : '';
         h = `<div class="sgcard"><div class="row-between"><b>魚群・約 ${est(s)} 噸</b><span class="xs">${kind}</span></div><p class="xs sgsub">${size}・水深 ${Math.round(s.dep)} 公尺${g.day ? (s.fad ? '・聚在人工集魚器下' : '・游得快的自由魚群') : ''}</p>${warn}
           <div class="sgbtns"><button class="fb" data-act="fl:unsel">換一群</button><button class="fb pri" data-act="fl:${g.day ? 'setgo' : 'light'}">${g.day ? '下網圍捕' : '點燈集魚'}</button></div></div>`;
-      } else h = `<p class="sgm">${G.msg || (g.day ? '點海面移動。看鳥群和跳出水面的魚，靠近後聲納會顯示魚群。' : '點海面移動船隊。聲納範圍裡的魚群會顯示出來，點魚群看詳細。')}</p><div class="sgbtns"><button class="fb" data-act="fl:home">${Ico.svg('anchor', 16)}返港拍賣</button></div>`;
+      } else h = `<p class="sgm">${G.msg || (g.day ? '用左下的搖桿開船。看鳥群和跳出水面的魚，開到魚群旁邊就會看到詳細。' : '用左下的搖桿開船。聲納範圍裡會出現魚群，開到魚群旁邊就會看到詳細。')}</p><div class="sgbtns"><button class="fb" data-act="fl:home">${Ico.svg('anchor', 16)}返港拍賣</button></div>`;
     } else if (G.ph === 'light') {
       const k = G.Lmax ? G.L / G.Lmax : 0;
       h = `<div class="sgcard"><div class="row-between"><b>燈下魚量・約 <span id="sgL">${G.L.toFixed(0)}</span> 噸</b><span class="xs">${moonName()}${illum() > .7 ? '・月光亮，集魚比較慢' : ''}</span></div><div class="sgbar"><i id="sgLb" style="width:${(k * 100).toFixed(0)}%"></i></div><p class="xs sgsub" id="sgLh">${k < .6 ? '魚還在往燈下聚集' : k < .85 ? '聚得差不多了，可以放網' : '已經聚滿，再等也不會多'}</p>
         <div class="sgbtns"><button class="fb" data-act="fl:ff">${Ico.svg('ffwd', 16)}${G.ff > 1 ? '快轉中' : '快轉'}</button><button class="fb" data-act="fl:off">熄燈</button><button class="fb pri" data-act="fl:setgo">放網</button></div></div>`;
-    } else if (G.ph === 'set') h = `<div class="sgcard"><p class="sgm2">手指在海面上畫圈，網船會跟著走。繞魚群一圈，回到浮標就收口。</p><div class="row-between xs"><span>網還剩</span><span id="sgnet"></span></div><div class="sgbar"><i id="sgnb" style="width:100%"></i></div></div>`;
+    } else if (G.ph === 'set') h = `<div class="sgcard"><p class="sgm2">用搖桿控制網船方向，繞魚群一圈，回到浮標就收口。</p><div class="row-between xs"><span>網還剩</span><span id="sgnet"></span></div><div class="sgbar"><i id="sgnb" style="width:100%"></i></div></div>`;
     else if (G.ph === 'purse') h = `<div class="sgcard"><div class="row-between"><b>收括綱</b><span class="xs" id="sgesc"></span></div><div class="row-between xs"><span>網底收合</span><span id="sgpp">0%</span></div><div class="sgbar"><i id="sgpb"></i></div><div class="row-between xs"><span>網的張力</span><span id="sgtw"></span></div><div class="sgbar ten"><i id="sgtb"></i></div>
         <button class="btn big sgpull" id="sghbtn">按住收網</button></div>`;
     else if (G.ph === 'brail') h = `<div class="sgcard"><p class="sgm2" id="sgbm">用抄網把魚撈進魚艙…</p></div>`;
     else if (G.ph === 'res') {
       const r = G.sets[G.sets.length - 1]; const more = G.h < G.end - 2.2 && holdT() < holdCap() - 1 && G.schools.some(s => s.tons > 2);
-      h = `<div class="sgcard"><div class="row-between"><b>這一網 ${r.land.toFixed(1)} 噸</b><span class="xs">${A.esc(zh(r.sid))}為主・平均 ${r.L.toFixed(0)} 公分</span></div>
-        <p class="xs sgsub">圍到 ${r.got.toFixed(1)} 噸・收網時跑掉 ${r.esc.toFixed(1)} 噸${r.over > .05 ? '・艙滿放掉 ' + r.over.toFixed(1) + ' 噸' : ''}${r.disc > .05 ? '・未達體長丟棄 ' + r.disc.toFixed(1) + ' 噸' : ''}${r.tear ? '・破網' : ''}</p>${r.note ? `<p class="sgw2">${A.esc(r.note)}</p>` : ''}
+      const top = r.sp.slice(0, 5).map(([k, t]) => `<li><span>${A.esc(mkn(k)[0])}</span><b>${kgT(t)}</b></li>`).join('');
+      const extra = r.sp.length > 5 ? `<li class="mute"><span>另外 ${r.sp.length - 5} 種</span><b>${kgT(r.sp.slice(5).reduce((a, x) => a + x[1], 0))}</b></li>` : '';
+      const notes = [r.esc > .05 ? '收網時跑掉 ' + kgT(r.esc) : '', r.over > .05 ? '艙滿放掉 ' + kgT(r.over) : '', r.discX > .005 ? '河魨、水母 ' + kgT(r.discX) + ' 丟回海裡' : '', r.disc > .05 ? '未達體長丟棄 ' + kgT(r.disc) : '', ...r.rel.map(x => '放回 ' + x[1] + (x[0] === '綠蠵龜' ? ' 隻' : ' 尾') + x[0]), r.tear ? '網破了要修' : ''].filter(Boolean).join('・');
+      h = `<div class="sgcard"><div class="row-between"><b>這一網 ${kgT(r.land)}</b><span class="xs">${r.sp.length} 種</span></div><ul class="sgsp">${top}${extra}</ul>
+        ${notes ? `<p class="xs sgsub">${A.esc(notes)}</p>` : ''}${r.note ? `<p class="sgw2">${A.esc(r.note)}</p>` : ''}
         <div class="sgbtns">${more ? '<button class="fb" data-act="fl:again">再找一群</button>' : ''}<button class="fb pri" data-act="fl:home">返港拍賣</button></div></div>`;
     }
     el.innerHTML = h;
     if (G.ph === 'purse') bindHold();
+    const jb = $('#sgjoy'); if (jb) { const show = G.ph === 'search' || G.ph === 'set'; jb.classList.toggle('hide', !show); if (!show) joyReset(); jb.style.bottom = Math.max(120, el.offsetHeight - 26) + 'px'; }
   }
   function bindHold() {
     const b = $('#sghbtn'); if (!b) return;
@@ -7215,6 +7250,15 @@ const Fleet = (() => {
     b.addEventListener('pointerdown', dn); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, up);
   }
 
+  const J = { x: 0, y: 0, m: 0, on: false };
+  function joyReset() { J.x = J.y = J.m = 0; J.on = false; const k = $('#sgjk'), el = $('#sgjoy'); if (k) k.style.transform = ''; if (el) el.classList.remove('on'); }
+  function bindJoy() {
+    const el = $('#sgjoy'), k = $('#sgjk'); if (!el || el.dataset.b) return; el.dataset.b = '1'; const R0 = 42;
+    const upd = e => { const r = el.getBoundingClientRect(); let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2); const d = Math.hypot(dx, dy); if (d > R0) { dx *= R0 / d; dy *= R0 / d; } J.x = dx / R0; J.y = dy / R0; J.m = Math.min(1, d / R0); k.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; };
+    el.addEventListener('pointerdown', e => { e.preventDefault(); J.on = true; el.classList.add('on'); try { el.setPointerCapture(e.pointerId); } catch (er) { } upd(e); });
+    el.addEventListener('pointermove', e => { if (J.on) upd(e); });
+    el.addEventListener('pointerup', joyReset); el.addEventListener('pointercancel', joyReset); el.addEventListener('lostpointercapture', joyReset);
+  }
   let raf = 0, last = 0, cv = null, cx = null, dpr = 1, W = 0, H = 0, ptr = null, noise = null;
   function after(v) {
     if (v.s !== 'seine' || !G || G.ph === 'auction') { stop(); return; }
@@ -7225,7 +7269,7 @@ const Fleet = (() => {
     const up = e => { if (!ptr) return; const tap = performance.now() - ptr.t < 350 && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) < 14; ptr.d = false; if (tap) onTap(e.clientX, e.clientY); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { if (ptr) ptr.d = false; });
     if (!noise) noise = mkNoise();
-    panel(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    bindJoy(); panel(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
   }
   function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } window.removeEventListener('resize', resize); }
   function resize() { if (!cv) return; W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
@@ -7239,8 +7283,7 @@ const Fleet = (() => {
     if (G.ph === 'search') {
       const [wx, wy] = s2w(sx, sy);
       let best = -1, bd = 1e9; G.schools.forEach((s, i) => { if (!s.seen || s.tons < 1) return; const [px, py] = w2s(s.x, s.y); const d = Math.hypot(px - sx, py - sy); if (d < 46 && d < bd) { bd = d; best = i; } });
-      if (best >= 0) { G.sel = best; panel(); return; }
-      G.sel = -1; G.tx = cl(wx, 150, AW - 150); G.ty = cl(wy, 150, AH - 150); G.msg = ''; panel();
+      if (best >= 0) { G.sel = best; G.skip.delete(best); panel(); }
     }
   }
   function sonarR() { return 700 * [1, 1.5, 2][F0().up.sonar]; }
@@ -7257,11 +7300,14 @@ const Fleet = (() => {
     for (const s of G.schools) { if (G.ph !== 'set' || G.lit !== s) { s.x = cl(s.x + s.vx * dt * 6, 200, AW - 200); s.y = cl(s.y + s.vy * dt * 6, 200, AH - 200); if (R() < dt * .1) { const a = Math.atan2(s.vy, s.vx) + (R() - .5) * 1.2, v = Math.hypot(s.vx, s.vy); s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v; } } }
     if (G.ph === 'sail') { G.cam.w += (2600 - G.cam.w) * dt; if (t - G.t0 > 1800) { G.ph = 'search'; G.h += g.day ? .8 : 1; panel(); } }
     if (G.ph === 'search') {
+      if (J.m > .06) { const v = 650 * J.m * dt; G.hd = turnTo(G.hd, Math.atan2(J.y, J.x), dt * 4); G.fx = cl(G.fx + J.x * 650 * dt, 150, AW - 150); G.fy = cl(G.fy + J.y * 650 * dt, 150, AH - 150); G.tx = G.fx; G.ty = G.fy; G.moved += v; G.h += v / 1000 * .07; if (G.sel >= 0 && Math.hypot(G.schools[G.sel].x - G.fx, G.schools[G.sel].y - G.fy) > 420) { G.sel = -1; panel(); } }
       const dx = G.tx - G.fx, dy = G.ty - G.fy, d = Math.hypot(dx, dy);
       if (d > 4) { const v = Math.min(d, 650 * dt); G.hd = turnTo(G.hd, Math.atan2(dy, dx), dt * 3); G.fx += Math.cos(G.hd) * v; G.fy += Math.sin(G.hd) * v; G.moved += v; G.h += v / 1000 * .07; }
       const rr = sonarR(); for (const s of G.schools) { const dd = Math.hypot(s.x - G.fx, s.y - G.fy); if (dd < rr || (g.day && dd < rr * 2.2 && s.birds)) s.seen = Math.min(1, s.seen + dt * 1.5); else s.seen = Math.max(0, s.seen - dt * .3); }
       G.cam.x += (cl(G.fx, 600, AW - 600) - G.cam.x) * dt * 2; G.cam.y += (cl(G.fy - 300, 600, AH - 600) - G.cam.y) * dt * 2; G.cam.w += (3000 - G.cam.w) * dt * 2;
       G.sw = (G.sw + dt / 2.2) % 1;
+      for (const i of [...G.skip]) { const o = G.schools[i]; if (!o || Math.hypot(o.x - G.fx, o.y - G.fy) > 650) G.skip.delete(i); }
+      if (G.sel < 0 && J.m < .06) { let bi = -1, bd = 280; G.schools.forEach((o, i) => { if (o.tons < 1 || o.seen < .5 || G.skip.has(i)) return; const dd = Math.hypot(o.x - G.fx, o.y - G.fy); if (dd < bd) { bd = dd; bi = i; } }); if (bi >= 0) { G.sel = bi; panel(); } }
       if (G.h >= G.end) toHome('天' + (g.day ? '黑' : '亮') + '了，船隊返港。');
     }
     if (G.ph === 'res') { G.cam.x += (cl(G.fx, 600, AW - 600) - G.cam.x) * dt * 2; G.cam.y += (cl(G.fy - 300, 600, AH - 600) - G.cam.y) * dt * 2; G.cam.w += (3000 - G.cam.w) * dt * 2; G.sw = (G.sw + dt / 2.2) % 1; }
@@ -7290,12 +7336,12 @@ const Fleet = (() => {
   }
   function setGo() {
     const f = F0(); const g = G.g; let L, sid, Lm, jf, dep, ws = false;
-    if (g.day) { const s = G.schools[G.sel]; if (!s) return; G.lit = s; L = s.tons; sid = s.sid; Lm = s.L; jf = s.jf; dep = s.dep; ws = s.ws; G.mix = [[s.sid, .86], [s.sec, .14]]; G.parts = []; }
+    if (g.day) { const s = G.schools[G.sel]; if (!s) return; G.lit = s; L = s.tons; sid = s.sid; Lm = s.L; jf = s.jf; dep = s.dep; ws = s.ws; G.mix = Object.entries(s.comp).sort((a, b) => b[1] - a[1]); G.parts = []; }
     else {
       if (!G.lit || G.L < .5) { A.toast('燈下還沒有魚'); return; }
       L = G.L; const by = {}; let tl = 0, lsum = 0, jsum = 0, dsum = 0; const k = 1 - Math.exp(-G.litH / G.tau);
-      for (const o of G.schools) { const c = o.tons * o.w * k * G.eff; if (!(c > 0)) continue; o.take = c; by[o.sid] = (by[o.sid] || 0) + c * .86; by[o.sec] = (by[o.sec] || 0) + c * .14; tl += c; lsum += o.L * c; jsum += o.jf * c; dsum += o.dep * c; }
-      G.mix = Object.entries(by).map(([k2, v]) => [k2, v / tl]).sort((a, b) => b[1] - a[1]); sid = G.mix[0][0]; Lm = lsum / tl; jf = jsum / tl; dep = dsum / tl;
+      for (const o of G.schools) { const c = o.tons * o.w * k * G.eff; if (!(c > 0)) continue; o.take = c; for (const k in o.comp) by[k] = (by[k] || 0) + c * o.comp[k]; tl += c; lsum += o.L * c; jsum += o.jf * c; dsum += o.dep * c; }
+      G.mix = Object.entries(by).map(([k2, v]) => [k2, v / tl]).sort((a, b) => b[1] - a[1]); sid = (G.mix.find(m => m[0][0] !== '_') || G.mix[0])[0]; Lm = lsum / tl; jf = jsum / tl; dep = dsum / tl;
     }
     const nb = NETB[f.net]; const rs = cl(18 + Math.sqrt(L) * 7, 20, 170); const Ri = nb.len / (2 * Math.PI) * .92;
     const c0 = { x: G.lit.x, y: G.lit.y };
@@ -7308,7 +7354,7 @@ const Fleet = (() => {
   function stepSet(dt) {
     const st = G.st; if (st.done) return; st.t += dt;
     if (G.g.day && G.lit && !G.lit.fad) { st.c.x += G.lit.vx * dt * 5; st.c.y += G.lit.vy * dt * 5; }
-    if (ptr && ptr.d) { const [wx, wy] = s2w(ptr.x, ptr.y); const want = Math.atan2(wy - st.by, wx - st.bx); st.hd = turnTo(st.hd, want, dt * st.v / (st.Ri * .38)); }
+    if (J.m > .25) st.hd = turnTo(st.hd, Math.atan2(J.y, J.x), dt * st.v / (st.Ri * .38));
     const v = st.v * dt; st.bx += Math.cos(st.hd) * v; st.by += Math.sin(st.hd) * v; st.used += v;
     const lp = st.path[st.path.length - 1]; if (Math.hypot(st.bx - lp[0], st.by - lp[1]) > 5) st.path.push([st.bx, st.by]);
     const dc = Math.hypot(st.bx - st.c.x, st.by - st.c.y); if (dc < st.rs * .65 && !st.spooked) { st.spooked = 1; A.toast('太靠近魚群，魚被嚇散了一些'); for (const p of G.parts) { const a = Math.atan2(p.y - st.by, p.x - st.bx); p.vx += Math.cos(a) * 60; p.vy += Math.sin(a) * 60; } }
@@ -7355,11 +7401,22 @@ const Fleet = (() => {
     if (u.p >= 1) { G.h += .5; G.ph = 'brail'; G.br = 0; panel(); }
   }
   function finishSet() {
-    const st = G.st, u = G.pu; const cap = holdCap(); let T = u.T; const room = Math.max(0, cap - holdT()); let over = 0; if (T > room) { over = T - room; T = room; }
-    const disc = T * (st.jf > .15 ? st.jf : 0); const land = T - disc; if (st.jf > .15) G.repPen += Math.min(20, Math.ceil(disc / 2));
-    for (const [sid, k] of G.mix) { const t = land * k; if (t <= 0) continue; const h = G.hold[sid] || (G.hold[sid] = { t: 0, L: 0 }); h.L = (h.L * h.t + st.Lm * (MIN_L[sid] ? 1 : SPMAP[sid].com / Math.max(1, SPMAP[G.mix[0][0]].com)) * t) / (h.t + t); h.t += t; }
-    if (!G.g.day) { for (const o of G.schools) { if (o.take) { o.tons = Math.max(0, o.tons - o.take); o.take = 0; } } } else if (G.lit) G.lit.tons = Math.max(0, G.lit.tons - st.L);
-    G.sets.push({ got: st.got, esc: u.esc, over, disc, land, sid: G.mix[0][0], L: st.Lm, tear: u.tear > 0, note: st.note || (disc > .5 ? '魚太小，沒達到體長限制的不能上岸拍賣，只好丟棄。下次先看聲納上的魚體大小。' : '') });
+    const st = G.st, u = G.pu, g = G.g; const dom = (G.mix.find(m => m[0][0] !== '_' && !XS.has(m[0])) || G.mix[0])[0];
+    let T = u.T; const juv = st.jf > .15;
+    const xs = G.mix.filter(m => XS.has(m[0])).reduce((a, m) => a + m[1], 0); const discX = T * xs;
+    const keepW = G.mix.filter(m => !XS.has(m[0])).map(([k, v]) => [k, v * (juv && MIN_L[k] ? 1 - st.jf : 1)]);
+    const discJ = juv ? T * G.mix.filter(m => MIN_L[m[0]]).reduce((a, m) => a + m[1], 0) * st.jf : 0;
+    T = Math.max(0, T - discX - discJ); if (juv) G.repPen += Math.min(20, Math.ceil(discJ / 2));
+    const room = Math.max(0, holdCap() - holdT()); let over = 0; if (T > room) { over = T - room; T = room; }
+    const kw = keepW.reduce((a, m) => a + m[1], 0) || 1; const got = [];
+    for (const [k, v] of keepW) { const t = T * v / kw; if (t < .0005) continue; const h = G.hold[k] || (G.hold[k] = { t: 0, L: 0 }); const Lk = k === '_trash' ? 0 : st.Lm * (MIN_L[k] ? 1 : SPMAP[k].com / Math.max(1, SPMAP[dom].com)); h.L = (h.L * h.t + Lk * t) / (h.t + t); h.t += t; got.push([k, t]); }
+    got.sort((a, b) => b[1] - a[1]);
+    const rel = [];
+    if (!g.day) { if (R() < .05) rel.push(['綠蠵龜', 1, 8]); }
+    else { const fad = G.lit && G.lit.fad; if (R() < (fad ? .1 : .04)) rel.push(['綠蠵龜', 1, 8]); if (R() < (fad ? .4 : .12)) { const n = 1 + Math.floor(R() * (fad ? 5 : 2)); rel.push(['平滑白眼鮫', n, 2 * n]); } }
+    for (const r of rel) G.rel.push(r);
+    if (!g.day) { for (const o of G.schools) { if (o.take) { o.tons = Math.max(0, o.tons - o.take); o.take = 0; } } } else if (G.lit) G.lit.tons = Math.max(0, G.lit.tons - st.L);
+    G.sets.push({ got: st.got, esc: u.esc, over, disc: discJ, discX, land: T, sp: got, sid: dom, L: st.Lm, tear: u.tear > 0, rel, note: st.note || (discJ > .5 ? '魚太小，沒達到體長限制的不能上岸拍賣，只好丟棄。下次先看聲納上的魚體大小。' : '') });
     G.h += .4; if (G.st) { G.fx = G.st.c.x + 140; G.fy = G.st.c.y + 160; G.tx = G.fx; G.ty = G.fy; } G.lit = null; G.lights = []; G.parts = []; G.st = null; G.pu = null; G.ph = 'res'; G.Lmax = 0; G.L = 0; panel();
   }
   function again() { G.ph = 'search'; G.sel = -1; G.msg = ''; G.schools = G.schools.filter(s => s.tons > 1); panel(); }
@@ -7370,7 +7427,9 @@ const Fleet = (() => {
     const hrs = Math.max(1, (G.g.day ? 30 : G.end + 1.5) - G.h + 2);
     const fr = cl(1 - hrs * .006, .85, 1) * (f.up.rsw ? 1.1 : 1);
     for (const sid in G.hold) {
-      const h = G.hold[sid]; if (h.t < .05) continue; const sp = SPMAP[sid];
+      const h = G.hold[sid]; if (h.t < .003) continue;
+      if (sid === '_trash') { const unit = 6, sub = Math.round(h.t * 1000 * unit); rev += sub; lots.push({ sid, t: h.t, gd: '', unit, sub }); continue; }
+      const sp = SPMAP[sid];
       const gd = h.L >= sp.com * 1.12 ? ['大', 1.18] : h.L >= sp.com * .88 ? ['中', 1] : ['小', .78];
       const unit = Math.max(8, Math.round(sp.price * (g.day ? .22 : .29) * gd[1] * (typeof Market !== 'undefined' ? Market.mul(sid) : 1) * fr * (.94 + R() * .12)));
       const sub = Math.round(h.t * 1000 * unit); rev += sub; lots.push({ sid, t: h.t, gd: gd[0], unit, sub });
@@ -7381,15 +7440,16 @@ const Fleet = (() => {
     const tons = lots.reduce((a, l) => a + l.t, 0); const ice = Math.round(tons * (f.up.rsw ? 500 : 1100) + holdCap() * .15 * (f.up.rsw ? 300 : 600));
     const wage = ce.wage, repair = Math.round(G.dmg * NETB[f.net].p * .02), mfee = Math.round(rev * .03), fee = g.fee || 0;
     const cost = fuel + wage + ice + repair + mfee + fee; const net = rev - cost;
-    const repGain = Math.min(12, Math.floor(tons / 15)) + 1 - G.repPen;
+    const repGain = Math.min(12, Math.floor(tons / 15)) + 1 - G.repPen + G.rel.reduce((a, r) => a + r[2], 0);
     G.res = { lots, rev, fuel, wage, ice, repair, mfee, fee, cost, net, tons, repGain, paid: false };
     G.ph = 'auction'; stop(); A.render(); window.scrollTo(0, 0);
     setTimeout(runAuction, 300);
   }
   function runAuction() {
     const rows = document.querySelectorAll('.auc li[data-i]'); let i = 0;
+    const dur = cl(4200 / Math.max(1, rows.length), 160, 650), gap = Math.round(dur * .25);
     const tick = () => { const li = rows[i]; if (!li || !G || G.ph !== 'auction') { const t = $('#aucnet'); if (t) t.classList.add('on'); const b = $('#aucok'); if (b) b.disabled = false; return; } li.classList.add('on'); const el = li.querySelector('.au'); const lot = G.res.lots[+li.dataset.i]; const t0 = performance.now(); const from = Math.round(lot.unit * .7);
-      const st = n => { const k = Math.min(1, (n - t0) / 650); const v = Math.round(from + (lot.unit - from) * (1 - Math.pow(1 - k, 2))); if (el) el.textContent = v + ' 元/公斤'; if (k < 1) requestAnimationFrame(st); else { li.classList.add('sold'); i++; setTimeout(tick, 160); } }; requestAnimationFrame(st); };
+      const st = n => { const k = Math.min(1, (n - t0) / dur); const v = Math.round(from + (lot.unit - from) * (1 - Math.pow(1 - k, 2))); if (el) el.textContent = v + ' 元/公斤'; if (k < 1) requestAnimationFrame(st); else { li.classList.add('sold'); i++; setTimeout(tick, gap); } }; requestAnimationFrame(st); };
     tick();
   }
   function auctionView() {
@@ -7397,9 +7457,10 @@ const Fleet = (() => {
     const row = (n, v, neg) => `<li><span>${n}</span><b>${neg ? '−' : ''}${money(v)}</b></li>`;
     return `<header class="hd sub"><span></span><h1>拍賣結果</h1><span class="mnyp">${Ico.svg('coin', 15)}<span class="mny">${money(S().money)}</span></span></header><main class="aucv">
       <h2 class="fh">${A.esc(g.mk)}</h2><p class="small mute">${g.day ? '漁獲轉運到罐頭廠，依今天的國際鰹魚價收購。' : '清晨回到' + A.esc(g.mk.replace('魚市', '')) + '，拍賣員一籃一籃喊價，承銷人出價最高的得標。'}</p>
-      <ul class="auc">${r.lots.map((l, i) => `<li data-i="${i}"><div><b>${A.esc(zh(l.sid))}</b><span class="xs mute">${l.t.toFixed(1)} 噸・${l.gd}尾</span></div><div class="r"><span class="au xs mute">喊價中</span><b class="sub">${money(l.sub)}</b></div></li>`).join('') || '<li class="mute">這趟沒有漁獲。</li>'}</ul>
+      <p class="small aucn">${r.lots.length} 種漁獲・共 ${kgT(r.tons)}${G.rel.length ? '・放回 ' + A.esc(G.rel.map(x => x[0] + ' ' + x[1]).join('、')) : ''}</p>
+      <ul class="auc">${r.lots.map((l, i) => `<li data-i="${i}"><div><b>${A.esc(mkn(l.sid)[0])}</b><span class="xs mute">${mkn(l.sid)[1] ? A.esc(mkn(l.sid)[1]) + '・' : ''}${kgT(l.t)}${l.sid === '_trash' ? '・做飼料' : '・' + l.gd + '尾'}</span></div><div class="r"><span class="au xs mute">喊價中</span><b class="sub">${money(l.sub)}</b></div></li>`).join('') || '<li class="mute">這趟沒有漁獲。</li>'}</ul>
       <ul class="perk aucc">${row('拍賣收入', r.rev)}${row('油錢', r.fuel, 1)}${row('船員薪水（' + crewN() + ' 人）', r.wage, 1)}${row('冰塊', r.ice, 1)}${r.repair ? row('修網', r.repair, 1) : ''}${row(g.day ? '手續費' : '魚市場手續費（3%）', r.mfee, 1)}${r.fee ? row('入漁費', r.fee, 1) : ''}</ul>
-      <div class="aucnet" id="aucnet"><span class="mute small">這趟${r.net >= 0 ? '淨賺' : '虧損'}</span><b class="${r.net >= 0 ? '' : 'neg'}">${r.net >= 0 ? '' : '−'}${money(Math.abs(r.net))}</b><span class="xs mute">共 ${r.tons.toFixed(1)} 噸・聲望 ${r.repGain >= 0 ? '+' : ''}${r.repGain}</span></div>
+      <div class="aucnet" id="aucnet"><span class="mute small">這趟${r.net >= 0 ? '淨賺' : '虧損'}</span><b class="${r.net >= 0 ? '' : 'neg'}">${r.net >= 0 ? '' : '−'}${money(Math.abs(r.net))}</b><span class="xs mute">共 ${kgT(r.tons)}・聲望 ${r.repGain >= 0 ? '+' : ''}${r.repGain}</span></div>
       <p class="xs mute">價格、費用和魚群大小都是簡化的遊戲設計，不代表實際漁況。</p>
       <div class="btns col"><button class="btn pri" id="aucok" data-act="fl:paid" disabled>${r.net >= 0 ? '收下' : '付清'}，回到船隊</button></div></main>`;
   }
@@ -7431,8 +7492,8 @@ const Fleet = (() => {
   function drawScale(c, k) {
     const m = G.cam.w > 1800 ? 500 : G.cam.w > 700 ? 100 : 50; const px = m * k; const y = H - 30 - (document.querySelector('#sgbot') ? document.querySelector('#sgbot').offsetHeight : 0);
     if (G.ph === 'purse' || G.ph === 'brail') return;
-    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(16, y); c.lineTo(16 + px, y); c.moveTo(16, y - 4); c.lineTo(16, y + 4); c.moveTo(16 + px, y - 4); c.lineTo(16 + px, y + 4); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '11px -apple-system,sans-serif'; c.fillText(m + ' 公尺', 16, y - 8);
+    const x0 = W - 16 - px; c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + px, y); c.moveTo(x0, y - 4); c.lineTo(x0, y + 4); c.moveTo(x0 + px, y - 4); c.lineTo(x0 + px, y + 4); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '11px -apple-system,sans-serif'; c.textAlign = 'right'; c.fillText(m + ' 公尺', x0 + px, y - 8); c.textAlign = 'left';
   }
   function hullPath(c, L, B) { c.beginPath(); c.moveTo(L * .5, 0); c.quadraticCurveTo(L * .32, -B * .5, -L * .1, -B * .5); c.lineTo(-L * .5, -B * .42); c.lineTo(-L * .5, B * .42); c.lineTo(-L * .1, B * .5); c.quadraticCurveTo(L * .32, B * .5, L * .5, 0); c.closePath(); }
   function boat(c, x, y, a, L, kind, lit) {
@@ -7492,7 +7553,7 @@ const Fleet = (() => {
     const [bx, by] = w2s(st.buoy[0], st.buoy[1]); c.strokeStyle = '#ffffff'; c.lineWidth = 1.4; c.beginPath(); c.arc(bx, by, 9 + Math.sin(t / 300) * 1.5, 0, Math.PI * 2); c.stroke(); c.fillStyle = '#e8c36a'; c.beginPath(); c.arc(bx, by, 3.2, 0, Math.PI * 2); c.fill();
     if (!g.day) G.lights.forEach((l, i) => boat(c, st.c.x + (l.x - G.lit.x), st.c.y + (l.y - G.lit.y), -Math.PI / 2 + i * .5, 22, 'l', true));
     boat(c, st.bx, st.by, st.hd, F0().net >= 3 ? 75 : 38, 'n', false);
-    if (ptr && ptr.d && !st.done) { c.strokeStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(ptr.x, ptr.y, 16, 0, Math.PI * 2); c.stroke(); }
+    if (J.m > .25 && !st.done) { const [bx2, by2] = w2s(st.bx, st.by); const a = Math.atan2(J.y, J.x); c.strokeStyle = 'rgba(255,255,255,.6)'; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(bx2, by2); c.lineTo(bx2 + Math.cos(a) * 46, by2 + Math.sin(a) * 46); c.stroke(); c.setLineDash([]); }
   }
   function drawPurse(c, t) {
     const day = G.g.day; const top = H * .2, bot = H * .66; const u = G.pu || { p: 1, T: 0, T0: 1, sgOn: 0 };
@@ -7517,7 +7578,7 @@ const Fleet = (() => {
     switch (k) {
       case 'prep': prepSheet(v); return;
       case 'go': start(v); return;
-      case 'unsel': if (G) { G.sel = -1; panel(); } return;
+      case 'unsel': if (G) { if (G.sel >= 0) G.skip.add(G.sel); G.sel = -1; panel(); } return;
       case 'light': if (G && G.ph === 'search' && G.sel >= 0) { if (G.schools[G.sel].ws) { A.toast('有鯨鯊的魚群不能下網'); } lightUp(); } return;
       case 'setgo': if (G && (G.ph === 'light' || (G.ph === 'search' && G.g.day && G.sel >= 0))) setGo(); return;
       case 'off': if (G && G.ph === 'light') { G.ph = 'search'; G.lit = null; G.lights = []; G.parts = []; G.sel = -1; G.msg = '熄燈了，換個地方找魚。'; panel(); } return;
@@ -7639,8 +7700,9 @@ const Fleet = (() => {
     const kg = site.rate * h * snSeason(site) * (1 + SNUP[x.lv]) * (.85 + R() * .3); const lines = []; let rev = 0; const notes = []; let rep = 0;
     const real = S().settings && S().settings.mode === 'manual' ? false : typhoonHit(x.t, Date.now()); let dmg = 0, kgk = kg;
     if (real && !x.an) { kgk = kg * .4; dmg = 450000; notes.push('颱風來過，網被打壞了，漁獲少了很多。修網花了 ' + A.money(dmg) + '。'); }
-    const parts = site.mix.filter(m => spOk(m[0])).map(m => [m[0], m[1] * (.7 + R() * .6)]); const tw = parts.reduce((a, m) => a + m[1], 0);
-    for (const [sid, w] of parts) { const k2 = kgk * w / tw; if (k2 < 1) continue; const sp = SPMAP[sid]; const unit = Math.max(10, Math.round(sp.price * .5 * (typeof Market !== 'undefined' ? Market.mul(sid) : 1))); const sub = Math.round(k2 * unit); rev += sub; lines.push([zh(sid), k2, unit, sub]); }
+    const parts = site.mix.filter(m => spOk(m[0])).map(m => [m[0], m[1] * (.45 + R() * 1.1), m[2] || '']); const tw = parts.reduce((a, m) => a + m[1], 0); let dx = 0;
+    for (const [sid, w, fl] of parts) { const k2 = kgk * w / tw; if (k2 < 1) continue; if (fl === 'x') { dx += k2; continue; } const sp = SPMAP[sid]; const unit = Math.max(10, Math.round(sp.price * .5 * (typeof Market !== 'undefined' ? Market.mul(sid) : 1))); const sub = Math.round(k2 * unit); rev += sub; lines.push([mkn(sid)[0], k2, unit, sub, mkn(sid)[1]]); }
+    if (dx >= 1) notes.push('河魨和水母 ' + Math.round(dx).toLocaleString('zh-TW') + ' 公斤挑出來丟回海裡。');
     const p = h / 24;
     if (site.east && [11, 12, 1, 2, 3, 4].includes(monthNow()) && R() < p * 1.4) { const cnt = 1 + Math.floor(R() * 3); let keep = 0, rel = 0; for (let i = 0; i < cnt; i++) { const w = 15 + R() * 75; if (w < 30) rel++; else keep += w; } if (keep) { const sub = Math.round(keep * 70); rev += sub; lines.push(['曼波魚', keep, 70, sub]); } if (rel) notes.push(rel + ' 尾不到 30 公斤的曼波魚放回海裡。'); }
     if (site.east && R() < p * .1) { const w = 60 + R() * 100; const sp = SPMAP.audax; if (sp) { const sub = Math.round(w * sp.price * .6); rev += sub; lines.push([sp.zh, w, Math.round(sp.price * .6), sub]); notes.push('網裡有一尾 ' + Math.round(w) + ' 公斤的紅肉旗魚！'); } }
@@ -7650,7 +7712,7 @@ const Fleet = (() => {
     s.money = Math.max(0, s.money + net); if (net > 0) s.stats.earned += net; s.rep += rep; n.tot += Math.max(0, net); n.n++; x.t = Date.now(); A.save();
     lines.sort((a, b) => b[3] - a[3]);
     A.sheet(`<p class="mute small">${A.esc(site.n)}・累積 ${h.toFixed(1)} 小時</p><h2>起網・${Math.round(lines.reduce((a, l) => a + l[1], 0)).toLocaleString('zh-TW')} 公斤</h2>
-      <ul class="auc snau">${lines.slice(0, 9).map(l => `<li class="on sold"><div><b>${A.esc(l[0])}</b><span class="xs mute">${Math.round(l[1]).toLocaleString('zh-TW')} 公斤・${l[2]} 元/公斤</span></div><b>${A.money(l[3])}</b></li>`).join('')}</ul>
+      <p class="small aucn">${lines.length} 種漁獲</p><ul class="auc snau">${lines.slice(0, 12).map(l => `<li class="on sold"><div><b>${A.esc(l[0])}</b><span class="xs mute">${l[4] ? A.esc(l[4]) + '・' : ''}${Math.round(l[1]).toLocaleString('zh-TW')} 公斤・${l[2]} 元/公斤</span></div><b>${A.money(l[3])}</b></li>`).join('')}${lines.length > 12 ? `<li class="on sold"><div><b>其他 ${lines.length - 12} 種</b><span class="xs mute">${Math.round(lines.slice(12).reduce((a, l) => a + l[1], 0)).toLocaleString('zh-TW')} 公斤</span></div><b>${A.money(lines.slice(12).reduce((a, l) => a + l[3], 0))}</b></li>` : ''}</ul>
       ${notes.map(t => `<p class="small">${A.esc(t)}</p>`).join('')}
       <ul class="perk"><li><span>漁獲賣出</span><b>${A.money(rev)}</b></li><li><span>漁工薪水</span><b>−${A.money(wage)}</b></li>${dmg ? `<li><span>修網</span><b>−${A.money(dmg)}</b></li>` : ''}<li><span>這次淨賺</span><b>${net < 0 ? '−' : ''}${A.money(Math.abs(net))}</b></li></ul>
       <div class="btns col"><button class="btn pri" data-act="fl:snok">好</button></div>`);
@@ -13803,7 +13865,7 @@ const App = (() => {
       <h2>聲望與等級</h2><p class="mute small">放流魚和完成委託會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多、能同時接的委託越多、獎金越高，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p>
       <h2>重新開始</h2><div class="btns"><button class="btn" data-act="reset">清除所有進度</button></div>
-      <p class="mute xs center ver">台灣釣魚誌・版本 6.1</p></main>`;
+      <p class="mute xs center ver">台灣釣魚誌・版本 6.1.1</p></main>`;
   }
   function syncTheme() {
     const dark = view.s === 'fish' && !!document.querySelector('.fishwrap.night'); const col = dark ? '#0e141b' : '#f7f5f0';
