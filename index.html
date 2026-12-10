@@ -13364,16 +13364,17 @@ const App = (() => {
     const tg = kitTarget(s); if (!tg) return null;
     const W = wAt(tg, .6), need = Math.max(1, Engine.pullOf(W, tg.fight) * 1.25); const prim = s.hab[0];
     const has = g => all || S.own.includes(g.id); const bait = S.eq.bait; const fly = Engine.isFlyBait(bait), lure = LURE_SET.has(bait) && !fly;
-    const minBy = (list, ok, val, tie) => { const f = list.filter(ok).sort((a, b) => (all ? a.price - b.price : 0) || val(a) - val(b) || (tie ? tie(a, b) : 0)); return f[0] || list.slice().sort((a, b) => val(b) - val(a))[0] || null; };
+    const minBy = (list, ok, val, tie) => { const pr = g => S.own.includes(g.id) ? 0 : g.price; const f = list.filter(ok).sort((a, b) => (all ? pr(a) - pr(b) : 0) || val(a) - val(b) || (tie ? tie(a, b) : 0)); return f[0] || list.slice().sort((a, b) => val(b) - val(a))[0] || null; };
     const rods = GEAR.rod.filter(g => has(g) && Engine.rodSuits(g, s) && (!g.fly || fly) && (!fly || g.fly) && !(lure && g.hand) && (g.shrimp ? prim === 'Q' : prim !== 'Q'));
     const primRods = rods.filter(g => g.suits.includes(prim));
     const rod = minBy(primRods.length ? primRods : rods, g => g.power >= need, g => g.power, (a, b) => (b.sens || 0) - (a.sens || 0) || b.reach - a.reach); if (!rod) return { tg, W, need, rod: null };
-    let reel = null; if (!rod.hand) reel = minBy(GEAR.reel.filter(g => has(g) && Engine.reelFits(rod, g, s) && (g.type !== 'elec' || isBoat(s))), g => g.drag >= Math.min(need * 1.2, rod.power), g => g.drag, (a, b) => (b.smooth || 0) - (a.smooth || 0));
+    let reel = null; if (!rod.hand) reel = minBy(GEAR.reel.filter(g => has(g) && Engine.reelFits(rod, g, s) && (g.type !== 'elec' || isBoat(s))), g => g.drag >= Math.min(need * 1.15, rod.power * 1.5), g => g.drag, (a, b) => (b.smooth || 0) - (a.smooth || 0));
     const lk = g => g.kg * (Engine.KNOT[g.mat] || .9);
     const line = minBy(GEAR.line.filter(g => has(g) && (!rod.hand || g.mat !== 'pe') && (prim !== 'D' || g.mat === 'pe') && (all ? g.brand !== '台製' || S.own.includes(g.id) : true)), g => lk(g) >= Math.min(need * 1.4, rod.hand ? rod.power * 1.4 : rod.power * 1.8), lk);
     let hook = null; if (!LURE_SET.has(bait)) hook = minBy(GEAR.hook.filter(g => has(g) && (prim === 'Q' ? g.id === 'h9' : g.id !== 'h9')), g => g.hi >= W && g.lo <= W, g => g.lo);
     const eq = { rod: rod.id, reel: reel ? reel.id : null, line: line ? line.id : null }; const lb = line ? Engine.lineBreak(eq) : 0; const dr = rod.hand ? lb * .8 : reel ? Math.min(reel.drag, lb * .85) : 0;
-    return { tg, W, need, rod, reel, line, hook, ok: !!line && (rod.hand || !!reel) && dr >= need * .95 && rod.power * (rod.hand ? 1.4 : 1.8) >= need };
+    const G = g => g ? GEARMAP[g.id] : null;
+    return { tg, W, need, rod: G(rod), reel: G(reel), line: G(line), hook: G(hook), ok: !!line && (rod.hand || !!reel) && dr >= need * .95 && rod.power * (rod.hand ? 1.4 : 1.8) >= need };
   }
   function kitApply(k, quiet) {
     if (!k || !k.rod || !S.own.includes(k.rod.id)) return false; let ch = false;
@@ -13434,7 +13435,7 @@ const App = (() => {
     gearSheet.shopKind = shopKind; const shopCost = shopMiss.reduce((a, g) => a + priceOf(g), 0);
     const rodE = GEARMAP[S.eq.rod];
     const badge = g => {
-      const on = (g.cat === 'lure' ? S.eq.bait : S.eq[g.cat]) === g.id; const recd = r && ((g.cat === 'rod' && r.rod && r.rod.id === g.id) || (g.cat === 'reel' && r.reel && r.reel.id === g.id) || (g.cat === 'line' && r.line && r.line.id === g.id) || (g.cat === 'hook' && r.hook && r.hook.id === g.id) || ((g.cat === 'bait' || g.cat === 'lure') && r.bait === g.id));
+      const on = (g.cat === 'lure' ? S.eq.bait : S.eq[g.cat]) === g.id; const recd = K && K.rod && [K.rod, K.rod.hand ? null : K.reel, K.line, K.hook].some(x => x && x.id === g.id);
       let bad = '';
       if (g.cat === 'rod' && !Engine.rodSuits(g, s)) bad = '不適合這裡';
       if (g.cat === 'reel' && g.type === 'elec' && !isBoat(s)) bad = '只能船上用';
