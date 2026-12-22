@@ -577,7 +577,7 @@ h3.sub{font-size:15px;font-weight:600;margin:18px 0 4px}
 .mchips{margin:4px 0 0}.mchips .chip{font-size:12px;padding:5px 12px;min-height:32px}
 .bst{align-self:center;white-space:nowrap}
 .coolist{list-style:none;padding:0;margin:10px 0;max-height:38vh;overflow:auto;border-top:1px solid var(--line)}
-.coolist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.coolist.sh{max-height:24vh}.coolist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 
 .seg.seg3{grid-template-columns:1fr 1fr 1fr}.seg.seg4{grid-template-columns:1fr 1fr 1fr 1fr}
 .cookleg{display:flex;justify-content:space-between;margin:10px 0 6px}.cookleg>span{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
@@ -612,7 +612,7 @@ svg.dish{width:52px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.3;str
 .snote{list-style:none;padding:0;margin:14px 0 4px;border-top:1px solid var(--line)}.snote li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.snote b{flex:none;font-weight:600}.snote span{color:var(--mute)}
 .crewbar{display:none;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:4px 16px 0;max-width:560px;margin:0 auto;font-size:12px;color:rgba(255,255,255,.88);pointer-events:none}.crewbar.on{display:flex}
 .crewbar .cm b{font-weight:600}.crewbar .cm em{font-style:normal;opacity:.7;margin-left:5px}.crewbar .cm.hit b{text-decoration:underline;text-underline-offset:3px}
-.crewbar .cmr em{opacity:.85}.hkl .hkb{color:var(--acc)}.sqlog{list-style:none;padding:0;margin:8px 0 4px}.sqlog li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.sqlog li:last-child{border-bottom:1px solid var(--line)}
+.crewbar .cmr em{opacity:.85}.hkl .hkb{color:var(--acc)}.sqh{margin:18px 0 4px;font-size:16px}.sqlog{list-style:none;padding:0;margin:8px 0 4px}.sqlog li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.sqlog li:last-child{border-bottom:1px solid var(--line)}
 .crewbar .cmt{flex-basis:100%;min-height:16px;opacity:0;transition:opacity .3s}.crewbar .cmt.on{opacity:1}
 
 .chart2{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#eef1f1}
@@ -2382,6 +2382,13 @@ const Sea = (() => {
     if (t && typeof t === 'object' && PMAP[t.port]) {
       const at = PMAP[t.at] || QMAP[t.at] ? t.at : t.port;
       s.trip = { port: t.port, mode: t.mode === 'charter' ? 'charter' : 'own', at, h: n(t.h, 0, 1e5, 8), h0: n(t.h0, 0, 1e5, 8), km: n(t.km, 0, 1e6, 0), wx: ['sun', 'cloud', 'wind', 'rain', 'fog'].includes(t.wx) ? t.wx : 'sun', method: METHODS[t.method] ? t.method : 'drift', boost: t.boost && typeof t.boost === 'object' && ['birds', 'log', 'kuro'].includes(t.boost.k) ? { k: t.boost.k, until: n(t.boost.until, 0, 1e5, 0) } : null, cool: [], seed: Math.floor(n(t.seed, 0, 4294967295, 1)), fee: n(t.fee, 0, 1e9, 0), ev: Math.floor(n(t.ev, 0, 999, 0)), leg: null };
+      if (t.sq && typeof t.sq === 'object' && typeof Buddy !== 'undefined') {
+        const q = { n: 0, b: {}, log: [], top: null }, ok = id => Object.prototype.hasOwnProperty.call(Buddy.B, id);
+        if (t.sq.b && typeof t.sq.b === 'object') for (const id in t.sq.b) if (ok(id)) { q.b[id] = Math.floor(n(t.sq.b[id], 0, 1e5, 0)); q.n += q.b[id]; }
+        if (Array.isArray(t.sq.log)) q.log = t.sq.log.filter(x => typeof x === 'string').slice(-12).map(x => x.slice(0, 80));
+        const tp = t.sq.top; if (tp && ok(tp.by) && typeof SPMAP !== 'undefined' && SPMAP[tp.sid]) q.top = { by: tp.by, sid: tp.sid, W: n(tp.W, 0, 1e5, 0) };
+        s.trip.sq = q;
+      }
       if (Array.isArray(t.cool)) s.trip.cool = t.cool.filter(f => f && typeof SPMAP !== 'undefined' && SPMAP[f.sid]).slice(0, 2000).map(f => { const g = fishFn ? fishFn(f) : f; if (g) g.th = n(f.th, 0, 1e5, 0); return g; }).filter(Boolean);
     }
     return s;
@@ -14651,7 +14658,7 @@ const App = (() => {
   }
   function readyList() {
     const L = []; const add = (t, d, btn, act, go2) => L.push(`<li${go2 ? ` data-act="${go2}"` : ''}><div><b>${t}</b><span class="mute small">${d}</span></div><button class="sm" data-act="${act}">${btn}</button></li>`);
-    if (S.sea && S.sea.trip) { const t = S.sea.trip, h = Sea.place(t.at); add('出海中', `${esc(h ? h.n : '')}・冰箱 ${t.cool.length} 條`, '回到海上', 'go:sea', 'go:sea'); }
+    if (S.sea && S.sea.trip) { const t = S.sea.trip, h = Sea.place(t.at); if (!t.leg && Sea.PMAP[t.at] && t.cool.length) add(`船停在${esc(h.n)}`, `冰箱 ${t.cool.length} 條還沒處理`, '處理漁獲', 'sx:fin', 'sx:fin'); else add('出海中', `${esc(h ? h.n : '')}・冰箱 ${t.cool.length} 條`, '回到海上', 'go:sea', 'go:sea'); }
     { const it = tnCur(), c = S.pro.cur; if (it && c) add(esc(it.def.n), c.t0 ? '比賽中' : '已報名', c.t0 ? '回到比賽' : '前往', 'tngo'); }
     { const p = S.pro.seaH.find(x => !x.ok && x.rk > 0); if (p) add(`${Pro.seaName(p.id)}結算`, `你拿到第 ${p.rk} 名`, '領獎', 'tnclaim'); }
     { const n = Pro.SETS.filter(x => !S.pro.sets[x.id] && Pro.setProg(S, x).done).length; if (n) add('收集專題', `湊齊了 ${n} 個主題`, '領獎', 'go:sets', 'go:sets'); }
@@ -14662,7 +14669,7 @@ const App = (() => {
     return L.length ? `<section><h2 class="sec">接著做</h2><ul class="list rdy">${L.join('')}</ul></section>` : '';
   }
   function viewHome() {
-    const c = Engine.cond(S.settings, null); const [s, why] = homeSpot(); const cs = condAt(s); const w = Events.weather(s.reg); const t = Buddy.team(S).map(crewName); const lk = goErr(s);
+    seaRoll(); const c = Engine.cond(S.settings, null); const [s, why] = homeSpot(); const cs = condAt(s); const w = Events.weather(s.reg); const t = Buddy.team(S).map(crewName); const lk = goErr(s);
     const nb = lvOf(S.rep) < 1; const d = new Date(); const wi = S.stats.caught ? wish(c) : null; const pk = picks(c, s.id);
     const nx = TWS.filter(x => x.rep > S.rep).sort((a, b) => a.rep - b.rep)[0]; const nxN = nx ? TWS.filter(x => x.rep === nx.rep).length : 0;
     return header('今天', null, { r: `${d.toLocaleDateString('zh-TW', { month: 'long', day: 'numeric' })}・${d.toLocaleDateString('zh-TW', { weekday: 'short' })}` }) + `<main class="home">
@@ -14911,7 +14918,7 @@ const App = (() => {
     else if (S.box.length < 1000) { S.box.unshift(f); kept = true; }
     let nd = false; if (!S.dex[sp.id]) { S.seen[sp.id] = 1; if (kept) { S.dex[sp.id] = { n: 1, maxL: f.L, maxW: f.W, best: f, spots: [F.spot.id], muts: [], first: Date.now() }; nd = true; } }
     const up = Buddy.gain(S, id, 3 + (sp.rar >= 3 ? 3 : 0) + (sp.rar >= 4 ? 5 : 0));
-    if (kept) { F.crewN++; F.crewB[id] = (F.crewB[id] || 0) + 1; if (F.sq && (!F.sq.top || f.W > F.sq.top.W)) F.sq.top = { by: id, sid: f.sid, W: f.W }; }
+    if (kept) { F.crewN++; F.crewB[id] = (F.crewB[id] || 0) + 1; if (F.sq && (!F.sq.top || f.W > F.sq.top.W)) F.sq.top = { by: id, sid: f.sid, W: f.W }; const tq = sqTrip(); if (tq) { tq.n++; tq.b[id] = (tq.b[id] || 0) + 1; if (!tq.top || f.W > tq.top.W) tq.top = { by: id, sid: f.sid, W: f.W }; } }
     save(); crewBar();
     sqSay(Buddy.B[id].n + '釣到' + sp.zh + ' ' + (f.L >= 100 ? Engine.fmtW(f.W) : f.L.toFixed(0) + ' 公分') + (nd ? '・圖鑑新增' : '') + (aqr ? '・放進「' + aqr.name + '」' + (aqr.sold ? '，賣掉' + SPMAP[aqr.sold.sid].zh : '') : '') + (kept ? '' : '・' + (F.spot.sea ? '冰箱滿了，放回' : '漁獲箱滿了，放回')) + (up ? '・交情 Lv ' + up : ''), nd ? 4200 : 0, !up && !nd); if (nd) sqLog(Buddy.B[id].n + '幫你開了圖鑑：' + sp.zh); if (aqr) sqLog(Buddy.B[id].n + '把' + sp.zh + '放進「' + aqr.name + '」' + (aqr.sold ? '，賣掉' + SPMAP[aqr.sold.sid].zh + ' ' + money(aqr.sold.v) : ''));
     sqRace(id, f);
@@ -14926,7 +14933,8 @@ const App = (() => {
     next();
   }
   function sqReset() { SQ_Q.length = 0; clearTimeout(sqSay._t); sqSay.busy = 0; }
-  const sqLog = t => { if (F && F.sq) { F.sq.log.push(t); if (F.sq.log.length > 12) F.sq.log.shift(); } };
+  const sqTrip = () => { const t = F && F.spot && F.spot.sea && S.sea && S.sea.trip; return t ? t.sq || (t.sq = { n: 0, b: {}, log: [], top: null }) : null; };
+  const sqLog = t => { const q = sqTrip(); for (const L of [F && F.sq && F.sq.log, q && q.log]) if (L) { L.push(t); if (L.length > 12) L.shift(); } };
   const sqN = id => Buddy.B[id].n;
   const SQ_EV = [
     { id: 'chum', who: 'iso', w: 3, run: (a) => { F.sq.b.bite += 3; return [sqN(a) + '撒了一把誘餌，魚群慢慢靠過來', sqN(a) + '撒誘餌，魚變多了']; } },
@@ -14997,13 +15005,15 @@ const App = (() => {
     if (q.casts >= 2 && q.casts - q.last >= 2 && Math.random() < .5) sqEvent();
   }
   const sqTake = k => { const q = F && F.sq; if (!q || !(q.b[k] > 0)) return false; q.b[k]--; return true; };
+  function sqBlock(q, k) {
+    if (!q || (!q.n && !q.log.length)) return '';
+    const items = q.log.slice(-(k || 5)); if (q.top) items.unshift(`${sqN(q.top.by)}釣到今天最大的${SPMAP[q.top.sid].zh}・${Engine.fmtW(q.top.W)}`);
+    const by = Object.entries(q.b);
+    return `<p class="small">${q.n ? '隊員一共幫你釣了 ' + q.n + ' 條' : '隊員今天沒釣到魚'}${by.length ? '（' + by.map(([k, v]) => sqN(k) + ' ' + v).join('、') + '）' : ''}</p>${items.length ? `<ul class="sqlog">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+  }
   function sqSummary(spot, fs) {
-    const q = fs && fs.sq; if (!fs || !fs.crew || !fs.crew.length || (!fs.crewN && !(q && q.log.length))) return;
-    const top = q && q.top ? `${sqN(q.top.by)}釣到今天最大的${SPMAP[q.top.sid].zh}・${Engine.fmtW(q.top.W)}` : '';
-    const items = [...(q ? q.log.slice(-5) : [])]; if (top) items.unshift(top);
-    sheet(`<p class="mute small">${esc(spot.name)}・收竿</p><h2>今天的小隊</h2><p class="small">隊員一共幫你釣了 ${fs.crewN} 條${Object.keys(fs.crewB).length ? '（' + Object.entries(fs.crewB).map(([k, v]) => sqN(k) + ' ' + v).join('、') + '）' : ''}</p>
-      ${items.length ? `<ul class="sqlog">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      <div class="btns col"><button class="btn pri" data-act="close">好</button></div>`);
+    if (!fs || !fs.crew || !fs.crew.length) return; const h = sqBlock({ n: fs.crewN, b: fs.crewB, log: fs.sq ? fs.sq.log : [], top: fs.sq && fs.sq.top }); if (!h) return;
+    sheet(`<p class="mute small">${esc(spot.name)}・收竿</p><h2>今天的小隊</h2>${h}<div class="btns col"><button class="btn pri" data-act="close">好</button></div>`);
   }
   function budInvite(s) {
     const ids = Object.keys(Buddy.B).filter(id => Buddy.met(S, id) && Buddy.fits(id, s)); if (!ids.length) return '';
@@ -15073,7 +15083,7 @@ const App = (() => {
     if (S.rep < s.rep) return '聲望不足';
     if (wLock(s)) return wLock(s);
     if (!boatOk(s)) return '要有自己的' + Prog.BOATS[needBoat(s)].n + '才去得了';
-    if (Events.closed(s)) return Events.closed(s);
+    if (!(s.sea && S.sea && S.sea.trip) && Events.closed(s)) return Events.closed(s);
     return '';
   }
   function gearBad(s) {
@@ -17438,7 +17448,7 @@ const App = (() => {
   }
   function init() {
     load(); window.S_REF = () => S; adopt();
-    SeaUI.init({ st: () => S, save, render, go, sheet, closeSheet, toast, money, esc, header, seaSeg, F: () => F, tlv, disc, priceNow, saleOf, afterSell, notes, view: () => view, forceBite: sid => { FORCE.bite = sid; }, startFishing: (id, auto) => { startFishing(id); if (auto) setTimeout(() => { if (F && view.s === 'fish' && ['idle', 'idle2'].includes(F.st)) cast(); }, 1100); } });
+    SeaUI.init({ sqBlock, st: () => S, save, render, go, sheet, closeSheet, toast, money, esc, header, seaSeg, F: () => F, tlv, disc, priceNow, saleOf, afterSell, notes, view: () => view, forceBite: sid => { FORCE.bite = sid; }, startFishing: (id, auto) => { startFishing(id); if (auto) setTimeout(() => { if (F && view.s === 'fish' && ['idle', 'idle2'].includes(F.st)) cast(); }, 1100); } });
     Ice.init({ st: () => S, save, render, go, toast, notes, money, esc, header, rar: RAR, ico: (n, z) => Ico.svg(n, z), take: iceTake });
     Feast.init({ st: () => S, save, render, toast, notes, money, esc, header, sheet, close: closeSheet, sale: saleOf, rm: RM, ico: (n, z) => Ico.svg(n, z) });
     Elver.init({ st: () => S, save, render, go, toast, notes, money, esc, header, ico: (n, z) => Ico.svg(n, z) });
@@ -17555,8 +17565,8 @@ const SeaUI = (() => {
     const q = st.sel && Sea.QMAP[st.sel]; let card = '';
     if (q) {
       const d = Sea.km(port, q); const ss = st.mode === 'charter' ? Sea.CHARTER : Sea.ownStats(s); const hrs = d / ss.kmh; const fuel = d * ss.burn; const fee = Sea.charterFee(port, q);
-      const short = st.mode === 'own' && sea.fuel < (fuel * 2 + .01);
-      card = `<div class="pv"><div class="pvt"><b>${esc(q.n)}</b><span class="mute small">${Sea.KIND[q.k]}・水深 ${q.dp[0]}–${q.dp[1]} 公尺・${esc(q.bt)}・${d.toFixed(0)} 公里・約 ${Sea.dur(hrs)}</span><span class="mute small">${st.mode === 'charter' ? '包船來回 ' + money(fee) : '單程油耗 ' + fuel.toFixed(1) + ' 公升' + (short ? '・油不夠來回' : '')}</span></div><button class="btn pri pvb" data-act="sx:go">出航</button></div><p class="small lead">${esc(q.d)}</p>`;
+      const bad = shutTo(port, q); const short = st.mode === 'own' && sea.fuel < (fuel * 2 + .01);
+      card = `<div class="pv"><div class="pvt"><b>${esc(q.n)}</b><span class="mute small">${Sea.KIND[q.k]}・水深 ${q.dp[0]}–${q.dp[1]} 公尺・${esc(q.bt)}・${d.toFixed(0)} 公里・約 ${Sea.dur(hrs)}</span><span class="mute small">${st.mode === 'charter' ? '包船來回 ' + money(fee) : '單程油耗 ' + fuel.toFixed(1) + ' 公升' + (short ? '・油不夠來回' : '')}</span>${bad ? `<span class="warn small">${shutAt(port.reg) ? '今天停航' : esc(bad)}</span>` : ''}</div><button class="btn pri pvb" data-act="sx:go" ${bad ? 'disabled' : ''}>出航</button></div><p class="small lead">${esc(q.d)}</p>`;
     } else card = `<div class="pv empty"><span class="mute small">點海圖上的漁場，或換一個出發港。</span></div>`;
     const modeSeg = `<div class="seg"><button class="${st.mode === 'own' ? 'on' : ''}" data-act="sx:mode,own" ${own ? '' : 'disabled'}>自己開船</button><button class="${st.mode === 'charter' ? 'on' : ''}" data-act="sx:mode,charter">包船・阿德伯</button></div>`;
     const ownS = Sea.ownStats(s);
@@ -17566,6 +17576,7 @@ const SeaUI = (() => {
     return A.header('出海') + `<main class="seav">${A.seaSeg()}
       <p class="small lead seaguide">先選出發的港口，再點海圖上的數字選漁場，確認距離和花費後按「出航」。</p>
       <div class="chips">${Sea.PORTS.map(p => `<button class="chip ${p.id === st.port ? 'on' : ''}" data-act="sx:port,${p.id}">${esc(shortN(p.n))}</button>`).join('')}</div>
+      ${shutAt(port.reg) ? `<p class="warn small">${esc(shutTo(port))}。${openPorts().length ? '今天可以出海的港：' + openPorts().map(p => esc(shortN(p.n))).join('、') + '。' : '今天各港都停航，改天再來。'}</p>` : ''}
       ${cb.map}
       ${card}
       ${modeSeg}${boatInfo}
@@ -17576,11 +17587,11 @@ const SeaUI = (() => {
   function tripView() {
     const s = S(), t = trip(); const port = Sea.PMAP[t.port]; const here = Sea.place(t.at);
     if (st.sel && (st.sel === t.at || !Sea.place(st.sel))) st.sel = null;
-    const kg = Sea.coolKg(t), cap = Sea.stats(s).cool;
-    let card = `<div class="pv empty"><span class="mute small">點海圖上的漁場換地方，或直接返航。</span></div>`;
+    const kg = Sea.coolKg(t), cap = Sea.stats(s).cool, home = t.at === t.port;
+    let card = home ? `<div class="pv"><div class="pvt"><b>船停在${esc(here.n)}</b><span class="mute small">${t.cool.length ? `冰箱 ${t.cool.length} 條魚還沒處理` : '點海圖選漁場，或結束這趟'}</span></div><button class="btn pri pvb" data-act="sx:fin">結束這趟</button></div>` : `<div class="pv empty"><span class="mute small">點海圖上的漁場換地方，或直接返航。</span></div>`;
     if (st.sel) {
-      const pl = Sea.plan(s, st.sel); const q = Sea.place(st.sel); const isPort = !!Sea.PMAP[st.sel];
-      card = `<div class="pv"><div class="pvt"><b>${esc(q.n)}</b><span class="mute small">${isPort ? '返航' : Sea.KIND[q.k] + '・水深 ' + q.dp[0] + '–' + q.dp[1] + ' 公尺'}・${pl.d.toFixed(0)} 公里・約 ${Sea.dur(pl.hours)}${t.mode === 'own' ? '・油耗 ' + pl.fuel.toFixed(1) + ' 公升' : ''}</span>${t.mode === 'own' && !pl.ok ? '<span class="warn small">油不夠開到那裡</span>' : t.mode === 'own' && !pl.safe && !isPort ? '<span class="warn small">去了可能沒油回港</span>' : ''}</div><button class="btn pri pvb" data-act="sx:go" ${pl.ok ? '' : 'disabled'}>${isPort ? '返航' : '出發'}</button></div>`;
+      const pl = Sea.plan(s, st.sel); const q = Sea.place(st.sel); const isPort = !!Sea.PMAP[st.sel]; const bad = isPort ? '' : shutAt(q.reg);
+      card = `<div class="pv"><div class="pvt"><b>${esc(q.n)}</b><span class="mute small">${isPort ? '返航' : Sea.KIND[q.k] + '・水深 ' + q.dp[0] + '–' + q.dp[1] + ' 公尺'}・${pl.d.toFixed(0)} 公里・約 ${Sea.dur(pl.hours)}${t.mode === 'own' ? '・油耗 ' + pl.fuel.toFixed(1) + ' 公升' : ''}</span>${t.mode === 'own' && !pl.ok ? '<span class="warn small">油不夠開到那裡</span>' : t.mode === 'own' && !pl.safe && !isPort ? '<span class="warn small">去了可能沒油回港</span>' : ''}${bad ? `<span class="warn small">那邊${esc(bad)}</span>` : ''}</div><button class="btn pri pvb" data-act="sx:go" ${pl.ok && !bad ? '' : 'disabled'}>${isPort ? '返航' : '出發'}</button></div>`;
     }
     const cb = chartBlock(port, t);
     return A.header('出海中', 'sx:back') + `<main class="seav">
@@ -17588,7 +17599,7 @@ const SeaUI = (() => {
       ${cb.map}
       ${card}
       <div class="boatc"><div class="row-between"><b>${esc(boatName())}</b><span class="xs mute">冰箱 ${kg.toFixed(1)} / ${Math.round(cap)} 公斤・${t.cool.length} 條</span></div>${t.mode === 'own' ? fuelLine() : ''}
-      <div class="btns">${Sea.PMAP[t.at] ? '' : `<button class="btn sm2" data-act="sx:fishhere">在這裡下竿</button>`}<button class="btn sm2 ghost" data-act="sx:cool">看冰箱</button><button class="btn sm2 ghost" data-act="sx:sel,${t.port}">返航</button></div></div>
+      <div class="btns">${Sea.PMAP[t.at] ? '' : `<button class="btn sm2" data-act="sx:fishhere">在這裡下竿</button>`}<button class="btn sm2 ghost" data-act="sx:cool">看冰箱</button>${home ? '' : `<button class="btn sm2 ghost" data-act="sx:sel,${t.port}">返航</button>`}</div></div>
       ${cb.list}
     </main>`;
   }
@@ -17678,8 +17689,12 @@ const SeaUI = (() => {
     t.next = L.to; t.leg = null; t.at = o.id; s.sea.st.km += L.d * L.prog;
     dismissEv(); stopSail(); A.save();
     if (sid) A.forceBite(sid);
-    A.startFishing(o.id, !!sid);
+    A.startFishing(o.id, !!sid); seaStay();
   }
+  function seaStay() { if (A.view().s !== 'fish') A.render(); }
+  function shutAt(reg) { let k = ''; try { k = Events.weather(reg).k; } catch (e) { } return k === 'typhoon' ? '颱風警報，港口封港' : k === 'wind' ? '東北季風，風浪太大' : ''; }
+  const shutTo = (port, q) => { const a = shutAt(port.reg); if (a) return a + '，今天不能從' + shortN(port.n) + '出海'; const b = q && q.reg !== port.reg ? shutAt(q.reg) : ''; return b ? q.n + '那邊' + b + '，今天去不了' : ''; };
+  const openPorts = () => Sea.PORTS.filter(p => !shutAt(p.reg));
   function trollStrike() {
     const s = S(), t = trip(); const loc = Sea.locNow(t); const o = Sea.openNear(loc); const spot = SPOTMAP[o.id]; const lure = trollLure(); if (!spot || !lure) return;
     let pl = []; try { pl = Engine.pool(spot, Engine.cond(s.settings, spot), lure).filter(x => /X/.test(x.sp.bait) || (GEARMAP[lure].tg || []).includes(x.sp.id)); } catch (e) { }
@@ -17696,16 +17711,17 @@ const SeaUI = (() => {
     const s = S(), t = trip(); const to = t.leg.to; Sea.arrive(s); stopSail(); A.save();
     if (Sea.PMAP[to]) return finishSheet();
     try { Season.onSea(s, to); } catch (e) { }
-    A.startFishing(to);
+    A.startFishing(to); seaStay();
   }
   function finishSheet(towed) {
     const s = S(), t = trip(); if (!t) return A.go('map');
     const hrs = t.h - t.h0, km = t.km; const fish = t.cool.slice(); const base = f => A.priceNow(Object.assign({}, f, { fr: Sea.freshOf(s, f) }));
     const tot = fish.reduce((a, f) => a + A.saleOf(Object.assign({}, f, { fr: Sea.freshOf(s, f) })), 0);
     const rows = fish.slice(0, 40).map(f => { const fr = Sea.freshOf(s, f); return `<li><span>${esc(SPMAP[f.sid].zh)}<span class="xs mute">　${f.L.toFixed(1)} 公分・${Engine.fmtW(f.W)}</span></span><span class="xs">${Sea.frName(fr)} ${Math.round(fr * 100)}%</span></li>`; }).join('');
-    A.go('sea');
+    const sq = A.sqBlock(t.sq, 3); A.go('sea');
     A.sheet(`<p class="mute small">${esc(Sea.PMAP[t.port].n)}</p><h2>${towed ? '被拖回港了' : '平安回港'}</h2><p class="small">出海 ${Sea.dur(hrs)}・航行 ${km.toFixed(0)} 公里・冰箱 ${fish.length} 條</p>
-      ${fish.length ? `<ul class="coolist">${rows}</ul><p class="small">魚市現在收購價 <b>${money(tot)}</b>（含鮮度）</p>` : '<p class="mute small">這趟沒有帶魚回來，海況好的話下次再拚。</p>'}
+      ${fish.length ? `<ul class="coolist${sq ? ' sh' : ''}">${rows}</ul><p class="small">魚市現在收購價 <b>${money(tot)}</b>（含鮮度）</p>` : '<p class="mute small">這趟沒有帶魚回來，海況好的話下次再拚。</p>'}
+      ${sq ? `<h3 class="sqh">今天的小隊</h3>${sq}` : ''}
       <div class="btns col">${fish.length ? `<button class="btn pri" data-act="sx:sellall">全部賣給魚市</button><button class="btn" data-act="sx:tobox">放進漁獲箱，之後再賣</button>` : `<button class="btn pri" data-act="sx:endtrip">好</button>`}</div><p class="xs mute">放進漁獲箱的魚會保持回港時的鮮度。</p>`);
   }
   function endTrip(mode) {
@@ -17788,13 +17804,13 @@ const SeaUI = (() => {
   function departTo(id) {
     const s = S(), t = trip(); if (!t) return; const pl = Sea.plan(s, id); if (!pl) return;
     if (!pl.ok) { A.toast('油不夠開到那裡'); return; }
+    if (Sea.QMAP[id] && t.next !== id && shutAt(Sea.QMAP[id].reg)) { A.toast('那邊' + shutAt(Sea.QMAP[id].reg)); return; }
     Sea.depart(s, id); st.sel = null; st.spd = 1; A.closeSheet(); A.save(); A.go('sea');
   }
   function begin() {
     const s = S(); const port = Sea.PMAP[st.port]; const q = st.sel && Sea.QMAP[st.sel]; if (!port || !q) return;
     if (!jacketOk()) { const tl = TOOLMAP.t9; const pr = Math.round(tl.lv[0].price * (1 - A.disc())); A.sheet(`<h2>出海一定要穿救生衣</h2><p>${esc(tl.lv[0].name)}・${money(pr)}</p><p class="mute small">買一次以後都能用。</p><div class="btns col"><button class="btn pri" data-act="sx:jacket" ${pr > s.money ? 'disabled' : ''}>購買救生衣</button><button class="btn ghost" data-act="close">取消</button></div>`); return; }
-    let wk = 'sun'; try { wk = Events.weather(port.reg).k; } catch (e) { }
-    if (wk === 'typhoon') return A.toast('颱風警報，港口封港，今天不能出海');
+    const sh = shutTo(port, q); if (sh) return A.toast(sh);
     const mode = st.mode === 'own' && s.boat >= 1 ? 'own' : 'charter';
     if (mode === 'charter') { const fee = Sea.charterFee(port, q); if (s.money < fee) return A.toast('船費不夠'); s.money -= fee; Sea.start(s, port.id, 'charter').fee = fee; }
     else { const pl0 = Sea.km(port, q) * Sea.ownStats(s).burn; if (s.sea.fuel < pl0) return A.toast('油不夠，先加油'); Sea.start(s, port.id, 'own'); }
@@ -17819,6 +17835,7 @@ const SeaUI = (() => {
       case 'sellall': endTrip('sell'); return true;
       case 'tobox': endTrip('box'); return true;
       case 'endtrip': endTrip('none'); return true;
+      case 'fin': { const t = trip(); if (t && !t.leg && Sea.PMAP[t.at]) finishSheet(); return true; }
       case 'cool': coolSheet(); return true;
       case 'fishhere': { const t = trip(); if (t && Sea.QMAP[t.at]) A.startFishing(t.at); return true; }
       case 'chart': A.closeSheet(); A.go('sea'); return true;
