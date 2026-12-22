@@ -4783,7 +4783,7 @@ const Engine = (() => {
     bird: { n: '鳥群', hint: '表層青物', f: sp => /[OB]/.test(sp.hab) && sp.fight >= 3 },
     reef: { n: '礁石邊', hint: '礁岩魚', f: sp => sp.hab.includes('R') },
     tide: { n: '潮界線', hint: '大型掠食魚', f: sp => sp.fight >= 3 || sp.rar >= 3 },
-    jump: { n: '魚跳', eg: '鬼頭刀、海鱸、海菴', hint: '正在覓食的魚', f: sp => sp.fight >= 2 },
+    jump: { n: '魚跳', hint: '正在覓食的魚', f: sp => sp.fight >= 2 },
     tetra: { n: '消波塊邊', hint: '躲在縫裡的魚', f: sp => /[RP]/.test(sp.hab) },
     weed: { n: '水草邊', hint: '埋伏的掠食魚', f: sp => /[KLF]/.test(sp.hab) },
     pool: { n: '深潭', hint: '溪裡的大魚', f: sp => /[MU]/.test(sp.hab) },
@@ -12897,7 +12897,7 @@ const Fight = (() => {
   const ST = {
     run: { n: '長衝型', eg: '紅甘、GT、土魠', d: '一中鉤就往遠處衝，停一下再衝', how: '衝的時候放手讓牠跑，一停下來就快收', mv: { run: 5, side: 3 }, tp: 1.05 },
     hole: { n: '鑽洞型', eg: '黑毛、紅槽、青斑', d: '頭一低就往石縫、水草裡鑽', how: '往下鑽就收緊；真的鑽進去了，先完全放鬆，等牠自己游出來', mv: { dive: 5, side: 2 }, tp: 1 },
-    jump: { n: '跳躍型', d: '衝出水面甩頭，想把鉤子甩掉', how: '線往上浮就是要跳了，放手給牠一點鬆線', mv: { jump: 4, side: 3, run: 2 }, tp: 1 },
+    jump: { n: '跳躍型', eg: '鬼頭刀、海鱸、海菴', d: '衝出水面甩頭，想把鉤子甩掉', how: '線往上浮就是要跳了，放手給牠一點鬆線', mv: { jump: 4, side: 3, run: 2 }, tp: 1 },
     bottom: { n: '貼底型', eg: '魟魚、比目魚、牛尾', d: '整條貼在海底，像勾到石頭一樣重', how: '不要停，持續加壓把牠拔離海底', mv: { stick: 5, side: 2 }, tp: .8 },
     slack: { n: '回頭型', eg: '白帶魚、油魚', d: '咬了就往你這邊衝，線會突然變鬆', how: '線一鬆就快收，不要讓牠有空隙甩鉤', mv: { turn: 5, side: 1, run: 1 }, tp: 1 },
     thump: { n: '叩頭型', eg: '黑鯛、嘉鱲、馬頭', d: '竿尖一下一下點頭，掙扎很有節奏', how: '力道放穩、慢慢收，不要硬拉也不要停太久', mv: { thump: 5, run: 2, side: 1 }, tp: 1 },
@@ -12965,12 +12965,12 @@ const Fight = (() => {
   const clean = o => { const r = {}; if (o && typeof o === 'object') for (const k of KEYS) { const v = o[k]; if (typeof v === 'number' && isFinite(v)) r[k] = Math.max(0, Math.min(1e6, Math.floor(v))); } return r; };
   function make(sp, fish, r) {
     const k = styleOf(sp), W = fish.W; const st = ST[k]; if (!st) return null;
-    const tiny = W < .12 || (sp.fight <= 1 && W < .5); const max = tiny ? 0 : W < .4 ? 1 : W < .9 ? 3 : 99;
+    const lo = k === 'claw' ? .025 : k === 'flow' ? .06 : .12; const tiny = W < lo || (sp.fight <= 1 && W < .5 && k !== 'claw'); const max = tiny ? 0 : W < .4 ? (k === 'claw' && W >= .1 ? 2 : 1) : W < .9 ? 3 : 99;
     let t = null; if (sp.grp === 'fish' && W >= .4) { const x = r(); t = x < .17 ? 'a' : x < .32 ? 'z' : x < .42 ? 'o' : null; }
     return { k, st, max, n: 0, cd: .7 + r() * .5, mv: null, tmp: t ? TEMP[t] : null, last: '' };
   }
   function pick(fs, r, o) {
-    const w = Object.assign({}, fs.st.mv); if (fs.k === 'circle' && o.dist < 22) { w.circle = 9; w.run = 1; }
+    const w = Object.assign({}, fs.st.mv); if (fs.k === 'circle' && o.dist < 45) { w.circle = 9; w.run = 1.5; }
     if (fs.last && Object.keys(w).length > 1) w[fs.last] *= .55; if (o.dist < 7) { w.run = (w.run || 0) * .3; } if (o.dist > 45) w.jump = 0;
     let x = r() * Object.values(w).reduce((a, b) => a + (b || 0), 0); for (const k in w) if (w[k] && (x -= w[k]) <= 0) return k; return Object.keys(fs.st.mv)[0];
   }
@@ -13946,7 +13946,7 @@ const App = (() => {
     setBtn('提竿', 'hook'); setMsg(lure ? '按「抽竿」讓假餌動起來，魚比較會追' : '等待中…', GEARMAP[e.bait].name + (lure ? '' : '・剩 ' + S.baits[e.bait])); F.twLast = 0; F.twOk = 0;
     fxUpdate();
     const hit = r() < tot / (tot + noneW * (F.scare > 0 ? 2.2 : 1)) * (lure ? .95 : 1);
-    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1) * (c.todKey === 'N' ? 1 - .025 * sk('night') : 1) * (1 - .05 * (F.feel || 0));
+    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1) * (c.todKey === 'N' ? 1 - .025 * sk('night') : 1) * (1 - .04 * (F.feel || 0));
     const leg = hit ? Legend.roll(S, s, c, e.bait, r) : null;
     F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: Math.min(.55, .3 * q + (aim.perfect ? .15 : 0) + .03 * sk('eye') + (sqBig ? .2 : 0) + .02 * (F.feel || 0)), leg, pl }; F.bt = null; F.chs = null; F.chN = 0;
     if (hit && !lure && !leg && F.plan.pick) { const nb = Fight.BITE[Fight.biteOf(F.plan.pick)].nib; F.plan.nibbles = nb[0] + Math.floor(r() * (nb[1] - nb[0] + 1)); }
@@ -14301,8 +14301,8 @@ const App = (() => {
   const V0 = () => { try { return SC().V.xn; } catch (e) { return 0; } };
   function holeStep(dt, abr) {
     const f = F, h = f.hole; f.want = { reel: 0 };
-    if (f.reel && !f.lb) { h.cut += dt * Math.min(1.1, f.tension + .15); h.t += dt * .55; } else h.t += dt;
-    if (h.cut > 2.7 * abr) { f.hole = null; lost(holeName() === '水草' ? '線在水草裡磨斷了' : '線被礁石磨斷了'); return true; }
+    if (f.reel && !f.lb) { h.cut += dt * Math.min(1.1, f.tension + .15); h.t += dt * .45; } else h.t += dt;
+    if (h.cut > Math.max(2.2, 2.3 * abr)) { f.hole = null; lost(holeName() === '水草' ? '線在水草裡磨斷了' : '線被礁石磨斷了'); return true; }
     if (h.t >= h.need) { f.hole = null; f.fs.cd = .7; cue(h.cut > .8 ? '硬拉出來了！' : '牠自己出來了！', 'go', 1); setMsg('出來了，快收，別讓牠再鑽回去'); }
     return false;
   }
