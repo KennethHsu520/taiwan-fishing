@@ -13910,15 +13910,15 @@ const App = (() => {
     let hk = null, q = 0; for (const h of F.hot) { const v = hotQ(h, aim.dist, aim.xn); if (v > q) { q = v; hk = h; } }
     const sqBite = sqTake('bite') || ebTake('bite'), sqRare = sqTake('rare') || ebTake('rare'), sqBig = sqTake('big') || ebTake('big');
     const chumOn = F.chum > 0 || sqBite; const pf = aim.perfect ? 1 : 0;
-    const O = odds(s, c, e.bait, { hk, q, perfect: pf, chum: chumOn, rare: sqRare }); const pl = O.pl, tot = O.tot, noneW = O.noneW;
+    const O = odds(s, c, e.bait, { hk, q, perfect: pf, chum: chumOn, rare: sqRare }); const pl = O.pl, tot = O.tot, noneW = O.noneW, newb = S.stats.caught < 3 && tot > 0;
     if (F.chum > 0) F.chum--;
     F.st = 'wait'; F.fish = null; F.lure = lure;
     F.castDist = aim.dist;
     SC().ev('cast', { dist: aim.dist, xn: aim.xn, lure, aimed: !!aim.aimed }); Snd.cast();
-    setBtn('提竿', 'hook'); setMsg(lure ? '按「抽竿」讓假餌動起來，魚比較會追' : '等待中…', GEARMAP[e.bait].name + (lure ? '' : '・剩 ' + S.baits[e.bait])); F.twLast = 0; F.twOk = 0;
+    setBtn('提竿', 'hook'); setMsg(lure ? '按「抽竿」讓假餌動起來，魚比較會追' : newb ? '等魚來咬，出現「快提竿」再按下面的提竿' : '等待中…', GEARMAP[e.bait].name + (lure ? '' : '・剩 ' + S.baits[e.bait])); F.twLast = 0; F.twOk = 0;
     fxUpdate();
-    const hit = r() < tot / (tot + noneW * (F.scare > 0 ? 2.2 : 1)) * (lure ? .95 : 1);
-    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1) * (c.todKey === 'N' ? 1 - .025 * sk('night') : 1);
+    const hr = r(); const hit = newb || hr < tot / (tot + noneW * (F.scare > 0 ? 2.2 : 1)) * (lure ? .95 : 1);
+    const wait = (1.2 + 2.5 + r() * 7 + (tot < 20 ? 4 : 0)) * (1 - .35 * q) * (chumOn ? .6 : 1) * (F.lamp ? LAMP[F.lampLv] : 1) * [1, .9, .82, .75][tlv('t17')] * (pf ? .75 : 1) * (c.todKey === 'N' ? 1 - .025 * sk('night') : 1) * (newb ? .6 : 1);
     const leg = hit ? Legend.roll(S, s, c, e.bait, r) : null;
     F.plan = { hit, wait, nibbles: hit ? 1 + Math.floor(r() * 3) : 0, pick: leg ? SPMAP[leg.sid] : hit && pl.length ? Engine.pick(pl, r).sp : null, r, q, hot: hk, bias: Math.min(.55, .3 * q + (aim.perfect ? .15 : 0) + .03 * sk('eye') + (sqBig ? .2 : 0)), leg, pl };
     if (FORCE.bite && SPMAP[FORCE.bite]) { F.plan.hit = true; F.plan.pick = SPMAP[FORCE.bite]; F.plan.leg = null; F.plan.nibbles = 0; F.plan.wait = Math.min(F.plan.wait, 1.4); delete FORCE.bite; }
@@ -13993,7 +13993,8 @@ const App = (() => {
     if (sab && fish.W <= .8 && !fish.ev && (fc.multi || (!evOff && Math.random() < (F.chum > 0 ? .55 : .4)))) { const x = Math.random(); const n = fc.multi || (x < .58 ? 1 : x < .86 ? 2 : x < .96 ? 3 : 4); const tg = ((F.plan && F.plan.pl) || []).filter(y => GEARMAP.sb24.tg.includes(y.sp.id)); const out = []; for (let i = 0; i < n; i++) { const sp2 = Math.random() < .8 || !tg.length ? sp : Engine.pick(tg, Math.random).sp; const f2 = Engine.makeFish(sp2, (fish.seed + 7919 * (i + 1)) >>> 0, F.spot, 0); if (f2.W > .9) continue; f2.ev = 'multi'; out.push(f2); } if (out.length) F.multi = out; }
     if (!sab && !F.multi && !fish.ev && !LURE_SET.has(S.eq.bait) && fish.W <= .6 && (fc.dbl || (!evOff && Math.random() < .05))) { const f2 = Engine.makeFish(sp, (fish.seed + 104729) >>> 0, F.spot, 0); if (f2.W <= .8) { f2.ev = 'dbl'; F.multi = [f2]; } }
     const jig = S.eq.bait === 'sb24' || S.eq.bait === 'J' || (GEARMAP[S.eq.bait] && GEARMAP[S.eq.bait].as === 'J');
-    if (!F.multi && !fish.ev && fish.W >= .25 && (fc.foul || (!evOff && Math.random() < (jig ? .07 : .035)))) { F.foul = 1; fish.ev = 'foul'; }
+    if (!F.multi && !fish.ev && fish.W >= .25 && (fc.foul || (!evOff && S.stats.caught >= 5 && Math.random() < (jig ? .07 : .035)))) { F.foul = 1; fish.ev = 'foul'; }
+    if (S.stats.caught < 5) return fish;
     if (!F.multi && !fish.ev && fish.W <= 1.2 && fish.W >= .03) { const pp = predPool(F.spot, F.c, fish.W, fish.L); const w = pp.reduce((a, x) => a + x.w, 0); if (w > 0) { F.pp = pp; F.ppw = w; } }
     F.sharkK = sharkK(F.spot, fish.W);
     return fish;
@@ -14156,7 +14157,7 @@ const App = (() => {
     const e = S.eq; const lure = LURE_SET.has(e.bait); const hk = GEARMAP[e.hook];
     if (!lure && hk) {
       if (fish.W > hk.hi * 1.6 && F.plan.r() < .6) { F.st = 'idle2'; SC().ev('miss'); cue('脫鉤了', 'warn', 1); setMsg('鉤子太小，魚掙脫了'); setBtn('重新拋竿', 'cast'); return; }
-      if (fish.W < hk.lo * .5 && F.plan.r() < .5) { F.st = 'idle2'; SC().ev('miss'); cue('沒咬住', 'warn', 1); setMsg('鉤子太大，小魚沒咬住'); setBtn('重新拋竿', 'cast'); return; }
+      if (fish.W < hk.lo * .5 && S.stats.caught >= 3 && F.plan.r() < .5) { F.st = 'idle2'; SC().ev('miss'); cue('沒咬住', 'warn', 1); setMsg('鉤子太大，小魚沒咬住'); setBtn('重新拋竿', 'cast'); return; }
     }
     fish = evHook(sp, fish); F.hookT = Date.now();
     F.fish = fish; F.sp = sp; F.st = 'fight'; F.dist = F.castDist; F.stam = 1; F.tension = .2; F.over = 0; F.slack = 0; F.surge = 0; F.surgeT = .6; F.run = 0; F.reef = 0; F.reefCut = 0; F.tired = false; F.shore = false; F.waves = sp.rar >= 5 ? 2 : sp.rar >= 4 ? 1 : 0;
@@ -14383,7 +14384,7 @@ const App = (() => {
     { n: '拋出去', say: ['我是阿海，在八斗子釣了四十年的魚。', '釣魚先學會把餌送出去：在畫面上往下拉，看準了再放開。', '先釣三條魚給我看看。'], g: '釣到 3 條魚', p: (L) => [L.length, 3], m: 1000, r: 1, ok: '不錯，手感有了。釣魚就是這樣，一條一條來。' },
     { n: '認識牠們', say: ['每一種魚都有自己的脾氣。', '多認識幾種，圖鑑收集到 10 種再來找我。'], g: '圖鑑收集 10 種', p: () => [Object.keys(S.dex).length, 10], m: 2000, r: 2, ok: '十種了。記住牠們的樣子，下次就知道是誰在咬。' },
     { n: '看準時機', say: ['拋竿的時候，瞄準的圈圈會一大一小。', '等它縮到最小再放手，就是完美拋投，魚會咬得比較快。'], g: '完美拋投 5 次', p: () => [(S.stats.pc || 0) - S.ms.b, 5], m: 2500, r: 2, ok: '看到了吧？時機對了，事情就順了。' },
-    { n: '夜釣', say: ['晚上的魚比較大膽，有些魚只在晚上出來。', '帶頭燈去港邊，夜釣三條。'], g: '夜晚釣到 3 條魚', p: (L) => [L.filter(e => e.d === 'N').length, 3], m: 3000, r: 3, ok: '夜裡的海很安靜，對吧。小心腳下，平安回家最重要。' },
+    { n: '夜釣', say: ['晚上的魚比較大膽，有些魚只在晚上出來。', '現在是白天也不用等，到「設定」把時間改成自己選，再點夜晚。', '帶頭燈去港邊，夜釣三條。'], g: '夜晚釣到 3 條魚', p: (L) => [L.filter(e => e.d === 'N').length, 3], m: 3000, r: 3, ok: '夜裡的海很安靜，對吧。小心腳下，平安回家最重要。' },
     { n: '放流', say: ['小魚放回去，明年才有大魚。', '這一課，放流三條魚。'], g: '放流 3 條魚', p: (L) => [L.filter(e => e.r === 'r').length, 3], m: 2000, r: 5, ok: '會放魚的人，才是真的懂釣魚。' },
     { n: '上礁石', say: ['港邊練夠了，該去磯釣了。', '礁石很滑，記得穿釘鞋。', '在磯釣場釣一條 30 公分以上的魚。'], g: '磯釣場釣到 30 公分以上的魚', p: (L) => [L.filter(e => SPOTMAP[e.spot] && SPOTMAP[e.spot].type === 'rock' && e.L >= 30).length, 1], m: 5000, r: 4, ok: '浪打上來的時候不要慌，你做得很好。' },
     { n: '出海', say: ['海那麼大，岸邊只是一小塊。', '搭船出海，釣五條魚回來。'], g: '船上釣到 5 條魚', p: (L) => [L.filter(e => SPOTMAP[e.spot] && ['boat', 'offshore', 'deep'].includes(SPOTMAP[e.spot].type)).length, 5], m: 8000, r: 4, ok: '會暈船嗎？習慣就好。船長說你很穩。' },
