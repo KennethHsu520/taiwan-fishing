@@ -7035,7 +7035,7 @@ const Store = (() => {
 
   const num = (v, lo, hi, d) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
   const str = (v, re, d) => typeof v === 'string' && re.test(v) ? v : d;
-  const EVF = ['pred', 'shark', 'tag', 'again', 'foul', 'lure', 'multi', 'spit'];
+  const EVF = ['pred', 'shark', 'tag', 'again', 'foul', 'lure', 'multi', 'spit', 'egg', 'dbl'];
   function fish(f) {
     if (!f || typeof f !== 'object' || !SPMAP[f.sid]) return null;
     const inj = Array.isArray(f.inj) ? f.inj.filter(j => j && Engine.INJ_INFO[j.k]).slice(0, 4).map(j => ({ k: j.k, a: num(j.a, 0, 1, .5), b: num(j.b, 0, 1, .5), where: ['tail', 'dors', 'anal'].includes(j.where) ? j.where : 'tail' })) : [];
@@ -17252,7 +17252,7 @@ const Voy = (() => {
   function sanRun(o, b) {
     if (!o || typeof o !== 'object' || !D.GM[o.g] || D.GM[o.g].b !== b || !D.BOAT[b].days.includes(o.d)) return null;
     const t0 = num(o.t0, 1.6e12, 9e12, 0); if (!t0) return null; const k = o.k && typeof o.k === 'object' ? o.k : {};
-    return { g: o.g, d: o.d, t0, sd: Math.floor(num(o.sd, 0, 2147483647, 1)), mo: Math.floor(num(o.mo, 1, 12, 1)), cp: (Array.isArray(o.cp) ? o.cp : []).filter((x, i, l) => FREE.includes(x) && l.indexOf(x) === i).slice(0, 3), hu: /^(tr|hp|ll1|ll2|sn1|sn2|tn|sq)$/.test(o.hu) ? o.hu : { tr: 'tr', hp: 'hp', ll: 'll1', sn: 'sn1', tn: 'tn', sq: 'sq' }[b], ct: o.ct ? 1 : 0, nu: (Array.isArray(o.nu) ? o.nu : []).filter(x => D.SM[x]).slice(0, 60), k: { c: num(k.c, .5, 2, 1), p: num(k.p, .5, 2, 1), f: num(k.f, .3, 1.5, 1), s: num(k.s, .5, 1.5, 1), h: num(k.h, .2, .95, .62), x: num(k.x, .5, 3, 1), l: num(k.l, 0, 4, 0), cap: num(k.cap, .5, 2000, 10), u: num(k.u, .5, 2, 1) }, eh: o.eh == null ? null : num(o.eh, 0, 3000, null), cost: Math.round(num(o.cost, 0, 1e9, 0)) };
+    return { g: o.g, d: o.d, t0, sd: Math.floor(num(o.sd, 0, 2147483647, 1)), mo: Math.floor(num(o.mo, 1, 12, 1)), cp: (Array.isArray(o.cp) ? o.cp : []).filter((x, i, l) => FREE.includes(x) && l.indexOf(x) === i).slice(0, 3), hu: /^(tr|hp|ll1|ll2|sn1|sn2|tn|sq)$/.test(o.hu) ? o.hu : { tr: 'tr', hp: 'hp', ll: 'll1', sn: 'sn1', tn: 'tn', sq: 'sq' }[b], ct: o.ct ? 1 : 0, nu: (Array.isArray(o.nu) ? o.nu : []).filter(x => D.SM[x]).slice(0, 60), k: { c: num(k.c, .5, 2, 1), p: num(k.p, .5, 2, 1), f: num(k.f, .3, 1.5, 1), s: num(k.s, .5, 1.5, 1), h: num(k.h, .2, .95, .62), x: num(k.x, .5, 3, 1), l: num(k.l, 0, 4, 0), cap: num(k.cap, .5, 2000, 10), u: num(k.u, .1, 2, { tr: 1.3, hp: 1.2, ll: .56, sn: .29, tn: .22, sq: 1 }[b]) }, eh: o.eh == null ? null : num(o.eh, 0, 3000, null), cost: Math.round(num(o.cost, 0, 1e9, 0)) };
   }
   function sanitize(o) {
     const f = fresh(); if (!o || typeof o !== 'object') return f; const ob = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
