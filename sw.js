@@ -1,4 +1,4 @@
-const V='twfish-bc47c3ef30';const M='twfish-snd-1';const B=V.slice(7);const A=['./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-64.png'];
+const V='twfish-eb6720206d';const M='twfish-snd-1';const B=V.slice(7);const A=['./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png','./icons/favicon-64.png'];
 const get=u=>fetch(u,{cache:'reload'}).then(r=>{if(!r.ok)throw new Error(u);return r});
 const nap=t=>new Promise(s=>setTimeout(s,t));
 const page=async()=>{for(let i=0;;i++){const r=await get('./index.html?v='+B+(i?'.'+i:''));const t=await r.clone().text();if(t.includes('__BUILD="'+B+'"'))return new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}});if(i>4)throw new Error('index.html');await nap(4000)}};
