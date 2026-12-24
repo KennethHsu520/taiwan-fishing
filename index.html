@@ -6685,6 +6685,10 @@ const Engine = (() => {
     else { c = SPECIES.filter(sp => habMatch(sp, spot) && regMatch(sp, spot) && !(no && no.includes(sp.id))); if (go) { ghostCache.set(spot.id, c.filter(sp => go.includes(sp.id))); c = c.filter(sp => !go.includes(sp.id)); } }
     candCache.set(spot.id, c); return c;
   }
+  function lives(sp, spot) {
+    const c = candCache.get(spot.id); if (c) return c.includes(sp); const on = SPOT_ONLY[spot.id], no = SPOT_NOT[spot.id], go = SPOT_GONE[spot.id];
+    return on ? on.includes(sp.id) : habMatch(sp, spot) && regMatch(sp, spot) && !(no && no.includes(sp.id)) && !(go && go.includes(sp.id));
+  }
   const ghosts = spot => { candidates(spot); return ghostCache.get(spot.id) || []; };
   const resetC = id => { candCache.delete(id); ghostCache.delete(id); };
   function baseW(sp, spot, c, o) {
@@ -6899,7 +6903,7 @@ const Engine = (() => {
     const G = g => g ? GEARMAP[g.id] : null;
     return { bait: best.bait, top, need, rod: G(rod), reel: G(reel), line: G(line), hook: G(hook), p: tgt ? best.score : undefined, score: best.score };
   }
-  return { poolRaw, blend, ghosts, isNw, resetC, setFishK, capRar, RCAP, isFlyBait, lineBreak, dragOf, KNOT, reelOk, reelFits, HOT, HOT_KINDS, HOT_RANGE, hotMul, pullOf, deepPenalty, cond, pool, candidates, baseW, baitMul, rodSuits, strength, makeFish, value, fmtW, pick, rng, recommend, MUT_INFO, INJ_INFO, NONE_W, SEASON_NAMES, TOD_NAMES };
+  return { poolRaw, blend, ghosts, isNw, resetC, setFishK, capRar, RCAP, isFlyBait, lineBreak, dragOf, KNOT, reelOk, reelFits, HOT, HOT_KINDS, HOT_RANGE, hotMul, pullOf, deepPenalty, cond, pool, candidates, lives, baseW, baitMul, rodSuits, strength, makeFish, value, fmtW, pick, rng, recommend, MUT_INFO, INJ_INFO, NONE_W, SEASON_NAMES, TOD_NAMES };
 })();
 
 const Events = (() => {
@@ -6994,18 +6998,22 @@ const Store = (() => {
       } catch (e) { res(null); }
     });
   }
-  let hold = false, q = 0;
+  let hold = false, q = 0, okL = true, bad = 0, onBad = null;
   function readLocal() { try { const t = localStorage.getItem(KEY); if (t) return JSON.parse(t); } catch (e) { } hold = true; setTimeout(() => { if (hold) { hold = false; if (pend) put(); } }, 5000); return null; }
   async function readIdb() { const d = await idb(); if (!d) return null; return new Promise(res => { try { const g = d.transaction(OS).objectStore(OS).get(KEY); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); } catch (e) { res(null); } }); }
   function free(S) { if (!hold) return; hold = false; if (pend) save(S); }
-  async function writeIdb(obj) { const d = await idb(); if (!d) return; try { d.transaction(OS, 'readwrite').objectStore(OS).put(obj, KEY); } catch (e) { db = null; } }
+  const putIdb = (d, obj) => new Promise(res => { const to = setTimeout(() => res(false), 8000), end = v => { clearTimeout(to); res(v); }; try { const x = d.transaction(OS, 'readwrite'); x.oncomplete = () => end(true); x.onabort = x.onerror = () => end(false); x.objectStore(OS).put(obj, KEY); } catch (e) { db = null; end(false); } });
+  async function writeIdb(obj) { let ok = false; for (let i = 0; i < 2 && !ok; i++) { const d = await idb(); ok = !!d && await putIdb(d, obj); } mark(ok || okL); }
+  function mark(ok) { const b = ok ? 0 : 1; if (!b && !bad) return; bad = b; if (onBad) onBad(b); }
+  function putLocal(t) { try { localStorage.setItem(KEY, t); okL = true; } catch (e) { okL = false; } }
   function put() {
     q = 0; if (!pend || hold) return; pend.savedAt = Date.now(); let t;
-    try { t = JSON.stringify(pend); localStorage.setItem(KEY, t); } catch (e) { }
+    try { t = JSON.stringify(pend); } catch (e) { } if (t) putLocal(t);
     clearTimeout(tm); tm = setTimeout(() => { tm = null; if (t) writeIdb(JSON.parse(t)); }, 900);
   }
   function save(S) { pend = S; if (hold) return; S.savedAt = Date.now(); if (!q) { q = 1; Promise.resolve().then(() => { if (q) put(); }); } }
   function flush() { if (q) put(); if (tm && pend && !hold) { clearTimeout(tm); tm = null; writeIdb(JSON.parse(JSON.stringify(pend))); } }
+  async function now(S) { if (hold) { save(S); return !bad; } pend = S; q = 0; clearTimeout(tm); tm = null; S.savedAt = Date.now(); const t = JSON.stringify(S); putLocal(t); await writeIdb(JSON.parse(t)); return !bad; }
   const dayKey = t => { const d = new Date(t + 8 * 3600e3); return 'bk:' + d.toISOString().slice(0, 10); };
   const store = async (mode, fn) => { const d = await idb(); if (!d) return null; return new Promise(res => { try { const q = fn(d.transaction(OS, mode).objectStore(OS)); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); } }); };
   async function snap(S, key) {
@@ -7041,7 +7049,7 @@ const Store = (() => {
     if (o.tl && typeof o.tl === 'object') for (const k in o.tl) if (TOOLMAP[k]) S.tl[k] = Math.max(0, Math.min(TOOLMAP[k].lv.length, Math.floor(num(o.tl[k], 0, 9, 0))));
     S.req = Array.isArray(o.req) ? o.req.filter(q => q && SPMAP[q.sid] && !SPMAP[q.sid].prot).slice(0, 6).map(q => ({ tier: ['n', 'big', 'day'].includes(q.tier) ? q.tier : 'n', p: num(q.p, 0, 1, 0), exp: num(q.exp, 0, 9e15, 0), bait: GEARMAP[q.bait] ? q.bait : '', sid: q.sid, minL: num(q.minL, 1, 2000, 10), money: Math.floor(num(q.money, 0, 1e7, 100)), rep: Math.floor(num(q.rep, 0, 1000, 1)), who: ['釣具店老闆', '漁港船長', '溪邊阿伯', '釣池老闆', '餐廳主廚', '水族館研究員'].includes(q.who) ? q.who : '釣具店老闆', spot: SPOTMAP[q.spot] ? q.spot : '' })) : [];
     S.tip = num(o.tip, 0, 9, 0);
-    S.sk = typeof Prog !== 'undefined' ? Prog.sanitize(o.sk) : {}; S.boat = Math.floor(num(o.boat, 0, 5, 0)); S.lic = {}; if (o.lic && typeof o.lic === 'object' && typeof WREGMAP !== 'undefined') for (const k in o.lic) if (WREGMAP[k] && o.lic[k]) S.lic[k] = 1; S.eco = Math.floor(num(o.eco, 0, 9, 0)); S.reqV = Math.floor(num(o.reqV, 0, 9, 0)); S.news = Math.floor(num(o.news, 0, 99, 0));
+    S.sk = typeof Prog !== 'undefined' ? Prog.sanitize(o.sk) : {}; S.boat = Math.floor(num(o.boat, 0, 5, 0)); S.lic = {}; if (o.lic && typeof o.lic === 'object' && typeof WREGMAP !== 'undefined') for (const k in o.lic) if (WREGMAP[k] && o.lic[k]) S.lic[k] = 1; S.eco = Math.floor(num(o.eco, 0, 9, 0)); S.reqV = Math.floor(num(o.reqV, 0, 9, 0)); S.news = Math.floor(num(o.news, 0, 9999, 0));
     S.g = typeof Goals !== 'undefined' ? Goals.sanitize(o.g) : null; S.fm = typeof Fight !== 'undefined' ? Fight.clean(o.fm) : {};
     S.jny = typeof Jny !== 'undefined' ? Jny.sanitize(o.jny) : null;
     S.pro = typeof Pro !== 'undefined' ? Pro.sanitize(o.pro, fish) : null; S.tag = typeof Tag !== 'undefined' ? Tag.sanitize(o.tag) : null;
@@ -7084,11 +7092,12 @@ const Store = (() => {
     if (!S) throw new Error('備份內容有誤');
     return S;
   }
-  return { readLocal, readIdb, free, save, flush, persist, sanitize, exportCode, importCode, snap, snaps };
+  return { readLocal, readIdb, free, save, flush, now, bad: () => bad, watch: f => { onBad = f; }, persist, sanitize, exportCode, importCode, snap, snaps };
 })();
 
 const Pix = (() => {
-  const DBN = 'twfish_img', OS = 'im', CAP = 900; let dbp = null, puts = 0; const sigs = {};
+  const DBN = 'twfish_img', OS = 'im', CAP = 900, SK = 'twfish_sig'; let dbp = null, puts = 0, off = false; const sigs = {};
+  try { const o = JSON.parse(localStorage.getItem(SK)); if (o && window.__BUILD && o.b === window.__BUILD) Object.assign(sigs, o.s); } catch (e) { }
   const hash = (s, h = 2166136261) => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
   function sig(kind) {
     if (sigs[kind]) return sigs[kind];
@@ -7100,7 +7109,8 @@ const Pix = (() => {
       const src = { fish: () => cut('\nconst FishArt = ', '\nconst Engine = ') + gl(), scene: () => cut('\nconst Scenery = ', '\nconst Scene = ') + cut('\nconst Place3 = ', '\nconst Aqua = ') + gl(), port: () => cut('\nconst Port = ', '\nconst App = '), tank: () => cut('\nconst Tank3 = ', '\nconst Legend = ') + gl() };
       out = hash(src[kind]());
     } catch (e) { out = 'b' + (window.__BUILD || '0'); }
-    return sigs[kind] = out;
+    sigs[kind] = out; if (window.__BUILD) try { localStorage.setItem(SK, JSON.stringify({ b: window.__BUILD, s: sigs })); } catch (e) { }
+    return out;
   }
   const rat = () => Math.min(2, window.devicePixelRatio || 1);
   function db() {
@@ -7115,7 +7125,7 @@ const Pix = (() => {
     return new Promise(res => { const to = setTimeout(() => res(null), 700); try { const q = d.transaction(OS).objectStore(OS).get(k); q.onsuccess = () => { clearTimeout(to); res(q.result && q.result.b instanceof Blob ? q.result.b : null); }; q.onerror = () => { clearTimeout(to); res(null); }; } catch (e) { clearTimeout(to); dbp = null; res(null); } });
   }
   async function put(k, b) {
-    if (!b) return; const d = await db(); if (!d) return;
+    if (!b || off) return; const d = await db(); if (!d) return;
     try { const x = d.transaction(OS, 'readwrite'); x.onerror = e => { e.preventDefault(); }; x.onabort = () => { }; x.objectStore(OS).put({ k, b, t: Date.now() }); } catch (e) { dbp = null; return; }
     if (++puts % 30 === 1) prune(d);
   }
@@ -7125,11 +7135,12 @@ const Pix = (() => {
       c.onsuccess = () => { let n = c.result - CAP; if (n <= 0) return; n += 90; const r = o.index('t').openKeyCursor(); r.onsuccess = () => { const cu = r.result; if (!cu || n-- <= 0) return; o.delete(cu.primaryKey); cu.continue(); }; };
     } catch (e) { }
   }
+  async function wipe() { off = true; const d = await db(); dbp = null; try { if (d) d.close(); await new Promise(res => { const r = indexedDB.deleteDatabase(DBN); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (e) { } }
   async function img(b) { const u = URL.createObjectURL(b); try { const i = new Image(); i.src = u; if (i.decode) await i.decode(); else await new Promise((a, z) => { i.onload = a; i.onerror = z; }); return i; } finally { setTimeout(() => URL.revokeObjectURL(u), 4000); } }
   const keep = (k, cv, type, q) => new Promise(res => { try { cv.toBlob(b => { if (b) put(k, b); res(b); }, type, q); } catch (e) { res(null); } });
   const fish = (sp, f, style, w, h) => ['f', sig('fish'), sp.id, style, w + 'x' + h + '@' + rat(), hash(JSON.stringify([sp, f.seed, f.L, f.fat, f.mut, f.inj, f.jit, f.giant, f.leg, f.cut]))].join('|');
   const still = (s, c, w, h) => { let wx = '', o = null; try { wx = Events.weather(s.reg).k; } catch (e) { } try { o = Scenery.opts(s); } catch (e) { } const d = new Date(); return ['s', sig('scene'), s.id, c.todKey, c.season, wx, d.getMonth(), c.todKey === 'N' ? Math.floor(d / 864e5) : '', w + 'x' + h + '@' + rat(), hash(JSON.stringify([s.type, s.hab, s.reg, o]))].join('|'); };
-  return { get, put, img, keep, fish, still, sig, hash, rat };
+  return { get, put, wipe, img, keep, fish, still, sig, hash, rat };
 })();
 const Scenery = (() => {
   let g, W, H, HZ, P, night, tod, fresh, R, mix, seedBase, land = [];
@@ -10100,6 +10111,7 @@ const Goals = (() => {
   const LVT = [0, 10, 25, 50, 100, 200, 400, 700, 1100, 1700, 2500, 3600, 5000, 7000, 10000];
   const lvOf = r => { let i = 0; while (i + 1 < LVT.length && r >= LVT[i + 1]) i++; return i; };
   const mult = S => 1 + lvOf(S.rep) * .3;
+  const fameLv = l => Math.max(1, l - 5), fame = S => fameLv(lvOf(S.rep));
   const RARN = ['', '普通', '少見', '稀有', '珍稀', '傳說'];
   const FR = 'LMUKFQ';
   const isFreshSpot = s => FR.includes(s.hab[0]);
@@ -10543,7 +10555,7 @@ const Goals = (() => {
     msgs = msgs.concat(check(S));
     return { msgs, gained: S.money - before };
   }
-  return { fresh, sanitize, ensureDay, ev, taskText, login, loginClaim, loginDesc, LOGIN, ACH, ACHMAP, check, spotProg, spotReward, spotCheck, syncAll, day };
+  return { fresh, sanitize, fame, fameLv, ensureDay, ev, taskText, login, loginClaim, loginDesc, LOGIN, ACH, ACHMAP, check, spotProg, spotReward, spotCheck, syncAll, day };
 })();
 
 const Pro = (() => {
@@ -14145,7 +14157,7 @@ const Shore = (() => {
   const dayT = t => { const d = Math.floor((t + 288e5) / DAY) - Math.floor((NOW() + 288e5) / DAY); return d === 0 ? '今天' : d === 1 ? '明天' : `${d} 天後`; };
   const tideK = () => ({ '大潮': 1, '中潮': .55, '小潮': .15 })[Almanac.tide(Almanac.lunar(Almanac.dn0()))] || .5;
   const tideN = () => Almanac.tide(Almanac.lunar(Almanac.dn0())) || '中潮';
-  const fk = () => S().eco ? 1 : 2;
+  const fk = () => S().eco ? 1 : 2, fm = () => 1 + (Goals.fame(S()) - 1) * .4, fmT = () => fm() > 1 ? `（名氣 ${Goals.fame(S())}）` : '';
   const cost = q => Math.round((q.k === 'b' ? q.c : q.f || 0) * (S().eco ? 1 : 2) / 10) * 10;
   const openM = q => { if (!q.m) return true; const d = mdNow(); if (q.id === 'fl' && q.k === 'b') return d >= 1015 || d <= 501; return q.m.includes(Math.floor(d / 100)); };
   const needL = q => { const w = SPOTMAP[q.s], R = w.w && WREGMAP[w.reg]; return R && R.lic && !(S().lic && S().lic[w.reg]) ? R : null; };
@@ -14306,8 +14318,8 @@ const Shore = (() => {
     if (!G.all && T > 5 && !(G.busy > 0) && !G.C.some(k => !k.dn) && !G.O.some(o => o.y < G.wl - 6 && (!o.st || o.ty === 'r' && o.st < 3))) allSeen('這裡都看過了', '上岸');
     if (m.y > G.wl + 92) return endA('水追上來了'); if (T >= ATM) endA('潮水漲滿了');
   }
-  function endA(t) { if (G.ph !== 'go') return; const s = S(), e = st(s), q = G.q; G.left = G.O.filter(o => o.ty === 'r' && o.st === 2).length; G.ph = 'res'; G.pad.show(false); const v = qual(q); v[0] = Math.round(clamp(v[0] + G.back * 2 - G.left * 7, 0, 100)); e.n[0]++; e.fl += G.back; e.lf += G.left; const R = settle(1), kd = R.L.length, sv = (kd * 350 + R.first.length * 1200) * fk(), rp = Math.min(3, Math.floor(G.back / 3)) + (R.first.length ? 1 : 0); s.rep += rp; head(q.n, t, ''); G.el.querySelector('.elv-m').classList.remove('on');
-    finish(kd ? `看到 ${kd} 種生物` : '今天沒看到東西', R.pay + sv, R, [R.tk ? row('帶回家', R.tk + ' 個') : '', R.pay ? row('多的賣給海產店', X.money(R.pay)) : '', kd ? row('海岸調查費', X.money(sv)) : '', G.O.some(o => o.ty === 'r') ? row('翻回去的石頭', G.back + ' 顆') : '', G.left ? row('沒翻回去的', G.left + ' 顆') : '', row('這裡的狀況', qualT(v[0])), rp ? row('聲望', '+' + rp) : '']); }
+  function endA(t) { if (G.ph !== 'go') return; const s = S(), e = st(s), q = G.q; G.left = G.O.filter(o => o.ty === 'r' && o.st === 2).length; G.ph = 'res'; G.pad.show(false); const v = qual(q); v[0] = Math.round(clamp(v[0] + G.back * 2 - G.left * 7, 0, 100)); e.n[0]++; e.fl += G.back; e.lf += G.left; const R = settle(1), kd = R.L.length, sv = Math.round((kd * 350 + R.first.length * 1200) * fk() * fm()), rp = Math.min(3, Math.floor(G.back / 3)) + (R.first.length ? 1 : 0); s.rep += rp; head(q.n, t, ''); G.el.querySelector('.elv-m').classList.remove('on');
+    finish(kd ? `看到 ${kd} 種生物` : '今天沒看到東西', R.pay + sv, R, [R.tk ? row('帶回家', R.tk + ' 個') : '', R.pay ? row('多的賣給海產店', X.money(R.pay)) : '', kd ? row('海岸調查費' + fmT(), X.money(sv)) : '', G.O.some(o => o.ty === 'r') ? row('翻回去的石頭', G.back + ' 顆') : '', G.left ? row('沒翻回去的', G.left + ' 顆') : '', row('這裡的狀況', qualT(v[0])), rp ? row('聲望', '+' + rp) : '']); }
   function seaA(c, W, y, H, t, P) { const L = []; for (let x = 0; x <= W + 9; x += 9) L.push([x, y + Math.sin(x * .021 + t * .9) * 8 + Math.sin(x * .055 - t * 1.4) * 4]); const g = c.createLinearGradient(0, y, 0, y + 420); g.addColorStop(0, rgb(P.wa, 1.3, .5)); g.addColorStop(.25, rgb(P.wa, 1, .8)); g.addColorStop(1, rgb(P.wa, .55, .97)); c.fillStyle = g; c.beginPath(); c.moveTo(0, H); L.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(W, H); c.fill(); for (const [o, a, w] of [[0, .9, 3.2], [13, .34, 1.8], [40, .2, 1.4], [84, .14, 1.2]]) { c.strokeStyle = `rgba(250,253,248,${a})`; c.lineWidth = w; c.beginPath(); L.forEach((p, i) => { const yy = p[1] + o + Math.sin(p[0] * .05 + o + t * 1.2) * (o ? 5 : 1.4); i ? c.lineTo(p[0], yy) : c.moveTo(p[0], yy); }); c.stroke(); } }
   function creA(c, k) { const im = spr(k.id), w = k.z, h = w / 2; c.save(); c.translate(k.x, k.y); let al = k.al; if (k.dn && k.o.ok) { const u = clamp((k.sh - .35) / .5, 0, 1); c.translate((G.me.x - k.x) * u, (G.me.y - 14 - k.y) * u - Math.sin(u * Math.PI) * 26); c.scale(1 - u * .7, 1 - u * .7); } c.globalAlpha = al * (k.inP ? .88 : 1); c.fillStyle = 'rgba(20,18,12,.22)'; if (!k.inP) { c.beginPath(); c.ellipse(1, h * .3, w * .36, h * .14, 0, 0, 7); c.fill(); } if (k.v > 5) c.rotate(Math.sin(k.t * 26) * .05); c.scale(k.dir, 1); c.drawImage(im, -w / 2, -h / 2, w, h); c.restore(); if (!k.dn && G.ph === 'go') { const a = .5 + .5 * Math.sin(G.t * 5 + k.x); c.strokeStyle = `rgba(255,252,238,${(.35 + a * .4) * k.al})`; c.lineWidth = 1.3; c.beginPath(); c.arc(k.x, k.y, w * .5 + 3, 0, 7); c.stroke(); } }
   function drawA() {
@@ -14327,7 +14339,7 @@ const Shore = (() => {
   function openB(id) {
     const q = BM[id], s = S(), e = st(s), j = e.p.findIndex(p => p[0] === id); if (!q || G || j < 0 || !rdyP(e.p[j])) return; const k = soak(e.p[j], q); e.p.splice(j, 1); e.n[1]++;
     stage({ k: 'b', q, ph: 'go', sh: [], fly: [], i: 0, pt: 0, tray: {}, sp: [], n: 0 }, '直接看結果'); const nn = Math.max(2, Math.round((q.q[0] + Math.random() * (q.q[1] - q.q[0])) * k)), W = q.L.map(z => ({ id: z.id, w: z.w * (.5 + .5 * Math.min(1.2, seaK(SPMAP[z.id]))) })); const lm = {}; for (let i = 0; i < nn; i++) { const o = mk(q, pickW(W).id), lim = q.lim && q.lim[o.id]; if (o.ok && lim && (lm[o.id] = (lm[o.id] || 0) + 1) > lim) { o.ok = 0; o.why = `一天只能拿 ${lim} 隻`; } G.got.push(o); }
-    const R = settle(q.sh || (isW(q) ? .6 : .5), 3), pay = R.pay + (q.lk ? G.got.length * 1600 * fk() : 0); G.R = R; G.pay = pay; if (R.first.length) s.rep += 1; bank(pay + R.first.length * 1200 * fk(), R); G.po = Array.from({ length: NP }, () => []); G.got.forEach((o, i) => G.po[i < NP ? (i * 5 + 1) % NP : Math.floor(Math.random() * NP)].push(o)); { const sn = new Set(); for (const L of G.po) for (const o of L) { o.nw = R.first.includes(o.id) && !sn.has(o.id); sn.add(o.id); } } for (const o of G.got) spr(o.id);
+    const R = settle(q.sh || (isW(q) ? .6 : .5), 3), pay = R.pay + (q.lk ? Math.round(G.got.length * 1600 * fk() * fm()) : 0), nwp = Math.round(R.first.length * 1200 * fk() * fm()); G.R = R; G.pay = pay; G.nwp = nwp; if (R.first.length) s.rep += 1; bank(pay + nwp, R); G.po = Array.from({ length: NP }, () => []); G.got.forEach((o, i) => G.po[i < NP ? (i * 5 + 1) % NP : Math.floor(Math.random() * NP)].push(o)); { const sn = new Set(); for (const L of G.po) for (const o of L) { o.nw = R.first.includes(o.id) && !sn.has(o.id); sn.add(o.id); } } for (const o of G.got) spr(o.id);
     G.step = stepB; G.draw = drawB; G.quit = endB; head(q.n, `水深 ${q.dp} 公尺`, ''); msg('收籠了，左上角可以直接看結果', 2.6); G.raf = requestAnimationFrame(loop);
   }
   const seaY = () => G.sy || Math.round(G.vh * .43);
@@ -14336,7 +14348,7 @@ const Shore = (() => {
     if (G.pt >= PT) { G.pt = 0; G.op = 0; G.i++; if (G.i >= NP) { G.i = NP; G.ph = 'end'; G.et = 0; } } put('.elv-h span', `水深 ${G.q.dp} 公尺・第 ${Math.min(NP, G.i + 1)} / ${NP} 串`);
     for (const f of G.fly) { f.t += dt; if (f.t > .62 && !f.dn) { f.dn = 1; if (f.o.ok) { G.n++; G.tray[f.o.id] = (G.tray[f.o.id] || 0) + 1; put('.elv-h strong', G.n + ' 隻'); } else G.sp.push({ x: 336, t: 0 }); } } G.fly = G.fly.filter(f => !f.dn); for (const p of G.sp) p.t += dt; G.sp = G.sp.filter(p => p.t < .8);
   }
-  function endB() { if (G.ph === 'res') return; const { q, R } = G; G.ph = 'res'; bar(1); const kd = R.L.length, w = R.L.reduce((a, l) => a + l.ok, 0); head(q.n, '收完了', ''); G.el.querySelector('.elv-m').classList.remove('on'); show(q.lk ? `看到 ${kd} 種，都放回去了` : w ? `留下 ${w} 隻` : '這次都要放回去', R, [R.kp ? row('帶回家', R.kp + ' 隻') : '', G.pay ? row(q.lk ? '照片稿費' : isW(q) ? '賣給船家' : '跟船分到的錢', X.money(G.pay)) : '', R.bk ? row('放回海裡', R.bk + ' 隻') : '', R.first.length ? row('新發現的獎金', X.money(R.first.length * 1200 * fk())) : '']); }
+  function endB() { if (G.ph === 'res') return; const { q, R } = G; G.ph = 'res'; bar(1); const kd = R.L.length, w = R.L.reduce((a, l) => a + l.ok, 0); head(q.n, '收完了', ''); G.el.querySelector('.elv-m').classList.remove('on'); show(q.lk ? `看到 ${kd} 種，都放回去了` : w ? `留下 ${w} 隻` : '這次都要放回去', R, [R.kp ? row('帶回家', R.kp + ' 隻') : '', G.pay ? row(q.lk ? '照片稿費' + fmT() : isW(q) ? '賣給船家' : '跟船分到的錢', X.money(G.pay)) : '', R.bk ? row('放回海裡', R.bk + ' 隻') : '', R.first.length ? row('新發現的獎金' + (q.lk ? '' : fmT()), X.money(G.nwp)) : '']); }
   function potD(c, x, y, k, a = 0, sc = 1) {
     c.save(); c.translate(x, y); c.rotate(a); c.scale(sc, sc); c.lineJoin = 'round'; const net = (x0, y0, x1, y1, n) => { c.strokeStyle = 'rgba(210,226,214,.4)'; c.lineWidth = .8; for (let i = 0; i <= n; i++) { const u = lerp(x0, x1, i / n); c.beginPath(); c.moveTo(u, y0); c.lineTo(lerp(x0, x1, ((i + 2) % (n + 1)) / n), y1); c.stroke(); c.beginPath(); c.moveTo(u, y0); c.lineTo(lerp(x0, x1, Math.max(0, i - 2) / n), y1); c.stroke(); } };
     if (k === 'cy') { c.fillStyle = 'rgba(40,70,66,.35)'; c.beginPath(); c.moveTo(-15, -12); c.lineTo(15, -12); c.lineTo(22, 13); c.lineTo(-22, 13); c.fill(); net(-18, -12, 18, 13, 8); c.strokeStyle = '#d5763f'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 13, 22, 5, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(0, -12, 15, 3.6, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(-15, -12); c.lineTo(-22, 13); c.moveTo(15, -12); c.lineTo(22, 13); c.stroke(); c.fillStyle = '#e8e2cf'; c.beginPath(); c.ellipse(0, -13, 6, 2.6, 0, 0, 7); c.fill(); }
@@ -14427,7 +14439,7 @@ const Shore = (() => {
   }
   const SLOWC = new Set(['carpil', 'atergf', 'stenop', 'lysmat', 'hymeno', 'parrib', 'euprym']);
   function surf() { if (G.all) return endC('上船了'); G.deep = 0; G.dv++; sfx('splash', .4); if (G.dv > NDV) { G.dv = NDV; return endC('上船了'); } G.air = CAIR; msg(`換好氣了，第 ${G.dv} 次下潛`, 2); }
-  function endC(t) { if (G.ph !== 'go') return; G.ph = 'res'; G.pad.show(false); const s = S(), e = st(s), q = G.q; e.n[2]++; const R = settle(1), kd = R.L.length, sv = (kd * 450 + R.first.length * 1500) * fk(), rp = R.first.length ? 2 : kd ? 1 : 0; s.rep += rp; head(q.n, t, ''); G.el.querySelector('.elv-m').classList.remove('on'); finish(kd ? `看到 ${kd} 種生物` : '今天沒看清楚東西', R.pay + sv, R, [R.tk ? row('帶回來', R.tk + ' 隻') : '', R.pay ? row('多的賣給餐廳', X.money(R.pay)) : '', kd ? row('照片稿費', X.money(sv)) : '', rp ? row('聲望', '+' + rp) : '']); }
+  function endC(t) { if (G.ph !== 'go') return; G.ph = 'res'; G.pad.show(false); const s = S(), e = st(s), q = G.q; e.n[2]++; const R = settle(1), kd = R.L.length, sv = Math.round((kd * 450 + R.first.length * 1500) * fk() * fm()), rp = R.first.length ? 2 : kd ? 1 : 0; s.rep += rp; head(q.n, t, ''); G.el.querySelector('.elv-m').classList.remove('on'); finish(kd ? `看到 ${kd} 種生物` : '今天沒看清楚東西', R.pay + sv, R, [R.tk ? row('帶回來', R.tk + ' 隻') : '', R.pay ? row('多的賣給餐廳', X.money(R.pay)) : '', kd ? row('照片稿費' + fmT(), X.money(sv)) : '', rp ? row('聲望', '+' + rp) : '']); }
   function diverC(c, x, y, a, la, t, v) {
     const f = Math.cos(a) < 0 ? -1 : 1, kick = Math.sin(t * (v > 40 ? 6 : 2.6)) * (v > 40 ? 7 : 3); c.save(); c.translate(x, y); c.scale(f, 1); c.rotate(f > 0 ? a : Math.PI - a); c.lineCap = 'round';
     for (const s of [-1, 1]) { const k = kick * s; c.strokeStyle = s < 0 ? '#2a3a40' : '#3a4d54'; c.lineWidth = 6.6; c.beginPath(); c.moveTo(-16, 1); c.quadraticCurveTo(-28, 2 + k * .3, -39, 1 + k * .7); c.stroke(); c.fillStyle = s < 0 ? '#3c6f78' : '#4f8f98'; c.beginPath(); c.moveTo(-38, -2 + k * .7); c.quadraticCurveTo(-56, -5 + k * 1.1, -74, -4 + k * 1.7); c.lineTo(-72, 5 + k * 1.7); c.quadraticCurveTo(-54, 5 + k, -38, 4 + k * .7); c.fill(); }
@@ -22778,7 +22790,7 @@ const Jny = (() => {
   const today = (c, d) => c.ca.filter(x => x.d === d);
   function article(S, c) {
     const sp = new Set(c.ca.map(x => x.s)), nw = c.ca.filter(x => x.n).length, best = c.ca.slice().sort((a, b) => b.W - a.W)[0], dr = c.dn && SPMAP[c.dr] ? SPMAP[c.dr].rar : 0, rp = rec(S, c.r).n;
-    const F = cost(S, c.r).full, hd = x => Math.round(x / 100) * 100, rows = [['基本稿費', 6000], ['旅費補助', hd(F * .25)]]; if (sp.size) rows.push([`${sp.size} 種魚`, sp.size * 800]); if (nw) rows.push([`圖鑑新增 ${nw} 種`, nw * 2000]); if (best) rows.push([`最大的一條 ${Engine.fmtW(best.W)}`, hd(Math.max(300, Math.min(12000, 600 * Math.pow(best.W, .6))))]); if (dr) rows.push(['夢想魚', hd([0, 6000, 8000, 12000, 18000, 26000][dr] + F * .3)]);
+    const F = cost(S, c.r).full, hd = x => Math.round(x / 100) * 100, rows = [['基本稿費', 6000], ['旅費補助', hd(F * .25)]], bv = best ? hd(Math.max(300, Math.min(12000, 600 * Math.pow(best.W, .6)))) : 0, dv = [0, 6000, 8000, 12000, 18000, 26000][dr], fm = Goals.fame(S); if (sp.size) rows.push([`${sp.size} 種魚`, sp.size * 800]); if (nw) rows.push([`圖鑑新增 ${nw} 種`, nw * 2000]); if (best) rows.push([`最大的一條 ${Engine.fmtW(best.W)}`, bv]); if (dr) rows.push(['夢想魚', hd(dv + F * .3)]); if (fm > 1) rows.push([`名氣 ${fm} 的加成`, (6000 + sp.size * 800 + nw * 2000 + bv + dv) * (fm - 1)]);
     let t = rows.reduce((a, x) => a + x[1], 0); const cam = has(c, 'cam'); if (cam) { rows.push(['照片拍得好', Math.round(t * .3 / 100) * 100]); t = rows.reduce((a, x) => a + x[1], 0); }
     if (rp >= 1) { const o = Math.round(t * -.25 / 100) * 100; rows.push(['同一個地方寫過了', o]); t += o; }
     return { rows, t, g: dr ? '封面故事' : sp.size >= 6 || (best && best.W >= 30) ? '專題報導' : c.ca.length ? '遊記專欄' : '小方塊' };
@@ -24360,6 +24372,19 @@ const App = (() => {
   const isFreshSp = sp => [...sp.hab].some(h => FRESH.has(h)) && [...sp.hab].every(h => FRESH.has(h) || h === 'E');
   const specFor = sp => [...GEAR.bait, ...GEAR.lure].filter(g => g.tg && !g.craft && g.tg.includes(sp.id));
   function save() { Store.save(S); }
+  let noSv = 0, noSvT = 0;
+  const svBusy = () => ['fish', 'seine', 'lline', 'voy', 'vauc', 'jnyd'].includes(view.s) || !!document.querySelector('.elv') || !!document.getElementById('kit') || $('#sheet').classList.contains('on');
+  function saveBad(b) {
+    if (!b) { const r = noSv > 1; noSv = 0; if (r && view.s === 'home' && !svBusy()) render(); return; }
+    if (!noSv) { noSv = 1; Pix.wipe().then(() => { noSv = 2; return Store.now(S); }); return; }
+    if (noSv === 1 || !S.intro) return; if (noSv === 2 && !svBusy()) return noSvSheet();
+    if (Date.now() - noSvT > 3e5) { noSvT = Date.now(); toast('進度存不進去，這支手機的空間可能滿了', 4000); }
+  }
+  function noSvSheet() {
+    noSv = 3; noSvT = Date.now();
+    sheet(`<h2>進度存不進去</h2><p>剛才的進度沒有存到這支手機。最常見的原因是手機空間滿了，或瀏覽器開在無痕模式。先不要關掉遊戲，照下面做。</p><ul class="steps"><li>按「匯出備份碼」，複製後貼到備忘錄或 LINE</li><li>刪掉一些照片、影片或不用的 App</li><li>回到這裡按「再存一次」</li></ul><div class="btns col"><button class="btn pri" data-act="export">匯出備份碼</button><button class="btn" data-act="svtry">再存一次</button><button class="btn ghost" data-act="close">關閉</button></div>`);
+  }
+  async function svTry() { if (await Store.now(S)) { closeSheet(); render(); toast('存好了'); } else toast('還是存不進去，再多清一點空間', 3000); }
   let persisted = false, bip = null;
   const FRM = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const alone = () => !!(navigator.standalone || window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches));
@@ -24597,7 +24622,7 @@ const App = (() => {
     const lv = lvOf(S.rep), lo = lv >= 6 ? 3 : lv >= 3 ? 2 : 1, hi = lv >= 6 ? 4 : lv >= 3 ? 3 : 2;
     const L = SPECIES.filter(sp => !sp.world && !sp.prot && sp.grp !== 'junk' && !sp.sb && !S.dex[sp.id] && sp.rar >= lo && sp.rar <= hi && sp.season[c.season] >= 2).map(sp => [dayHash(sp.id), sp]).sort((a, b) => a[0] - b[0]);
     const open = TWS.filter(s => !goErr(s) && feeOf(s) <= S.money * .1); let v = null;
-    for (const [, sp] of L.slice(0, 40)) { const at = open.filter(s => Engine.candidates(s).includes(sp)).sort((a, b) => (b.sig.includes(sp.id) ? 1 : 0) - (a.sig.includes(sp.id) ? 1 : 0) || a.diff - b.diff); if (at.length) { v = { sp, s: at[0], n: at.length }; break; } }
+    for (const [, sp] of L.slice(0, 40)) { const at = open.filter(s => Engine.lives(sp, s)).sort((a, b) => (b.sig.includes(sp.id) ? 1 : 0) - (a.sig.includes(sp.id) ? 1 : 0) || a.diff - b.diff); if (at.length) { v = { sp, s: at[0], n: at.length }; break; } }
     wishC = { k, v }; return v;
   }
   function picks(c, skip) {
@@ -24609,6 +24634,7 @@ const App = (() => {
   }
   function readyList() {
     const L = []; const add = (t, d, btn, act, go2) => L.push(`<li${go2 ? ` data-act="${go2}"` : ''}><div><b>${t}</b><span class="mute small">${d}</span></div><button class="sm" data-act="${act}">${btn}</button></li>`);
+    if (Store.bad() && noSv > 1) add('進度存不進去', '這支手機的空間可能滿了', '怎麼辦', 'nosv', 'nosv');
     if (S.sea && S.sea.trip) { const t = S.sea.trip, h = Sea.place(t.at); if (!t.leg && Sea.PMAP[t.at] && t.cool.length) add(`船停在${esc(h.n)}`, `冰箱 ${t.cool.length} 條還沒處理`, '處理漁獲', 'sx:fin', 'sx:fin'); else add('出海中', `${esc(h ? h.n : '')}・冰箱 ${t.cool.length} 條`, '回到海上', 'ssub:trip', 'ssub:trip'); }
     { const it = tnCur(), c = S.pro.cur; if (it && c) add(esc(it.def.n), c.t0 ? '比賽中' : '已報名', c.t0 ? '回到比賽' : '前往', 'tngo'); }
     { const p = S.pro.seaH.find(x => !x.ok && x.rk > 0); if (p) add(`${Pro.seaName(p.id)}結算`, `你拿到第 ${p.rk} 名`, '領獎', 'tnclaim'); }
@@ -24770,10 +24796,10 @@ const App = (() => {
     const l = lvOf(S.rep), cur = LV[l], nxt = LV[l + 1];
     const pct = nxt ? (S.rep - cur[0]) / (nxt[0] - cur[0]) * 100 : 100;
     const locked = TWS.filter(s => s.rep > S.rep).sort((a, b) => a.rep - b.rep).slice(0, 4);
-    const perk = lv => [['釣具店折扣', Math.round(discOf(lv) * 100) + '%']];
+    const perk = lv => [['釣具店折扣', Math.round(discOf(lv) * 100) + '%'], ...(l >= 6 ? [['名氣', '' + Goals.fameLv(lv)]] : [])];
     const now = perk(l), nx = nxt ? perk(l + 1) : null;
     sheet(`<p class="mute small">釣手等級</p><h2>${cur[1]}</h2><div class="prog"><i style="width:${Math.min(100, pct).toFixed(0)}%"></i></div><p class="mute small">聲望 ${S.rep}${nxt ? `・再 ${nxt[0] - S.rep} 升為「${nxt[1]}」` : '・已是最高等級'}</p>
-      <h3>等級好處</h3><ul class="perk">${now.map((p, i) => `<li><span>${p[0]}</span><b>${p[1]}${nx && nx[i][1] !== p[1] ? `<span class="mute small">　下一級 ${nx[i][1]}</span>` : ''}</b></li>`).join('')}</ul>
+      <h3>等級好處</h3><ul class="perk">${now.map((p, i) => `<li><span>${p[0]}</span><b>${p[1]}${nx && nx[i][1] !== p[1] ? `<span class="mute small">　下一級 ${nx[i][1]}</span>` : ''}</b></li>`).join('')}</ul>${l >= 6 ? '<p class="mute small">名氣越大，出國釣的稿費、翻石頭和夜潛的調查費越多，地方賽和一對一也會有贊助獎金。</p>' : ''}
       ${locked.length ? `<h3>聲望解鎖的釣點</h3><ul class="perk">${locked.map(s => `<li><span>${esc(s.name)}</span><b class="small">聲望 ${s.rep}</b></li>`).join('')}</ul>` : ''}
       <h3>怎麼累積聲望</h3><ul class="steps"><li>把魚放流，越稀有越多：普通 +1、少見 +4、稀有 +9、珍稀 +16、傳說 +25</li><li>放流保育類 +30</li></ul>
       <div class="btns col"><button class="btn ghost" data-act="close">關閉</button></div>`);
@@ -27462,7 +27488,7 @@ const App = (() => {
     sheet(`<p class="mute small">${Pro.TIER[def.t]}・${it.kind === 'd' ? '今日賽' : it.fx ? '焦點賽，積分 1.5 倍' : '本週賽事'}${it.ends && !res ? '・剩 ' + tnLeftTxt(it) : ''}</p><h2>${esc(def.n)}</h2><p class="small">${esc(s.name)}・${tnRule(def)}</p>
       ${P ? tnFishHtml(P, def) : `<p>${tnNames(def)}</p>`}
       ${res ? `<p class="done">你的成績：${res.sc > 0 ? Pro.fmtScore(def, res.sc) + '・第 ' + res.rk + ' 名 / ' + res.N + ' 人' : '沒有成績'}${res.pz ? '・獎金 ' + money(res.pz) : ''}</p>` : P && P.rod && P.bait ? `<h2 class="tnkt">${mine && c.own ? '你自己配的' : can ? '報名後幫你換上' : '幫你配的釣組'}</h2>${tnGearHtml(P, mine && c.own)}${buy ? `<p class="mute small">報名時會一起買${tnBuyTx(P).replace(/^(?=[A-Za-z0-9])/, ' ')}。</p>` : ''}` : ''}${res ? '' : tnWarn(P)}
-      ${rvWho(it, res)}<h2 class="tnkt">比賽</h2><p class="lead small">${esc(def.d)}</p><ul class="perk"><li><span>參賽</span><b>${fd.N + 1} 人</b></li><li><span>報名費</span><b>${money(def.fee)}</b></li><li><span>冠軍獎金</span><b>${money(def.pz)}</b></li></ul>
+      ${rvWho(it, res)}<h2 class="tnkt">比賽</h2><p class="lead small">${esc(def.d)}</p><ul class="perk"><li><span>參賽</span><b>${fd.N + 1} 人</b></li><li><span>報名費</span><b>${money(def.fee)}</b></li><li><span>冠軍獎金</span><b>${money(def.pz)}</b></li>${tnSp(def, def.pz) ? `<li><span>贊助獎金（名氣 ${Goals.fame(S)}）</span><b>最多 ${money(tnSp(def, def.pz))}</b></li>` : ''}</ul>
       <p class="mute xs">前 10 名有獎金，前三名拿獎盃，冠軍解鎖稱號「${esc(def.tt)}」。時間到之前上鉤的魚，拉上來都算；被鯊魚咬過的魚不算。</p>
       ${can && S.money < def.fee ? '<p class="warn small">報名費不夠</p>' : ''}
       <div class="btns col">${btn}<button class="btn ghost" data-act="close">關閉</button></div>`); tnPaint();
@@ -27525,25 +27551,25 @@ const App = (() => {
     if (!it) { save(); return; }
     if (it.duel) return rvFinish(it, c, leaving);
     const def = it.def; const sc = Pro.score(def, c.ws); const R0 = Pro.rankAt(it, sc, Infinity); const N = R0.N; const ok = sc > 0; const rk = ok ? R0.rk : N;
-    const pz = ok ? Pro.prizeOf(def, rk) : 0; const pts = ok ? Math.round(Pro.ptsOf(def, rk, N) * (it.fx ? 1.5 : 1)) : 0;
+    const pz = ok ? Pro.prizeOf(def, rk) : 0, spz = tnSp(def, pz); const pts = ok ? Math.round(Pro.ptsOf(def, rk, N) * (it.fx ? 1.5 : 1)) : 0;
     seaRoll(); seaLog(pts); S.pro.sea.pts += pts; S.pro.sea.n++; const M = rvMeet(it, sc, rk, Pro.board(it, sc, Infinity));
-    const cn = S.pro.cnt; cn.n++; if (ok && rk <= 10) { cn.t10++; cn.t10a[def.t]++; } if (ok && rk === 1) { cn.w++; cn.wa[def.t]++; } cn.prize += pz;
+    const cn = S.pro.cnt; cn.n++; if (ok && rk <= 10) { cn.t10++; cn.t10a[def.t]++; } if (ok && rk === 1) { cn.w++; cn.wa[def.t]++; } cn.prize += pz + spz;
     let newT = ''; if (ok && rk === 1 && !S.pro.tt['t_' + def.id]) { S.pro.tt['t_' + def.id] = 1; newT = def.tt; }
     if (ok && rk <= 3) S.pro.tr.push({ k: 'tn', tid: def.id, rk, N, sc, t: Date.now() });
     const rp = ok ? Math.max(0, Math.round([0, 3, 8, 20][def.t] * (1 - (rk - 1) / N))) : 0;
-    S.money += pz; S.stats.earned += pz; S.rep += rp;
-    S.pro.res[c.key] = { rk, N, sc, pz, pts, t: Date.now(), rr: M.rr }; if (c.f === 2) S.pro.res[c.key].f = 2; if (it.fx) S.pro.res[c.key].fx = 1;
+    S.money += pz + spz; S.stats.earned += pz + spz; S.rep += rp;
+    S.pro.res[c.key] = { rk, N, sc, pz: pz + spz, pts, t: Date.now(), rr: M.rr }; if (c.f === 2) S.pro.res[c.key].f = 2; if (it.fx) S.pro.res[c.key].fx = 1;
     const nm = Goals.check(S); save();
-    rvOff(); tnResult(it, sc, rk, N, pz, pts, newT, rp, leaving, M); if (view.s !== 'fish') render();
+    rvOff(); tnResult(it, sc, rk, N, pz, pts, newT, rp, leaving, M, spz); if (view.s !== 'fish') render();
     setTimeout(() => notes(nm), 2600);
   }
   function tnBoard(it, sc, rows, def) {
     const mi = rows.findIndex(x => x.me); const show = rows.slice(0, 5).map((x, i) => [i, x]); if (mi >= 5) show.push(null, [mi, rows[mi]]);
     return `<ol class="board">${show.map(x => x ? `${tnLi(x[0], x[1], def)}` : '<li class="gap"><span></span><span>…</span><b></b></li>').join('')}</ol>`;
   }
-  function tnResult(it, sc, rk, N, pz, pts, newT, rp, leaving, M) {
+  function tnResult(it, sc, rk, N, pz, pts, newT, rp, leaving, M, spz) {
     const def = it.def; const medal = sc > 0 && rk <= 3 ? ['', '冠軍', '亞軍', '季軍'][rk] : '';
-    const gx = [medal ? '拿到' + medal + '獎盃' : '', pz ? '獎金 ' + money(pz) : '', pts ? '賽季積分 +' + pts + (it.fx ? '（焦點賽 1.5 倍）' : '') : '', rp ? '聲望 +' + rp : '', newT ? '解鎖稱號「' + newT + '」' : ''].filter(Boolean);
+    const gx = [medal ? '拿到' + medal + '獎盃' : '', pz ? '獎金 ' + money(pz) : '', spz ? '贊助獎金 ' + money(spz) : '', pts ? '賽季積分 +' + pts + (it.fx ? '（焦點賽 1.5 倍）' : '') : '', rp ? '聲望 +' + rp : '', newT ? '解鎖稱號「' + newT + '」' : ''].filter(Boolean);
     sheet(`<p class="mute small">${Pro.TIER[def.t]}・比賽結束</p><h2>${esc(def.n)}</h2>
       <div class="tnbig">${medal ? cupSvg(rk, 1) : ''}<b>${sc > 0 ? '第 ' + rk + ' 名' : '沒有成績'}</b><span class="mute small">${sc > 0 ? '共 ' + N + ' 人・' + Pro.fmtName(def) + ' ' + Pro.fmtScore(def, sc) : '這場沒有釣到算成績的魚'}</span></div>
       ${tnBoard(it, sc, Pro.board(it, sc, Infinity), def)}
@@ -27619,7 +27645,7 @@ const App = (() => {
   function rvPre(it) {
     const id = it.duel, def = it.def, P = tnPlan(it), c = Rv.rec(S, id), n = finOf(it); rvD = { key: it.key, st: 0 };
     sheet(`<p class="mute small">${n ? Rv.FIN.dv[S.pro.fin.dv] + '・' + n.n : '一對一'}</p>${rvVs(id)}<p class="center small rvq">${esc(Rv.line(id, 'p', Events.hash(it.key), SPOTMAP[def.s], condAt(SPOTMAP[def.s]).todKey === 'N'))}</p>
-      <ul class="perk"><li><span>地點</span><b>${esc(SPOTMAP[def.s].name)}</b></li><li><span>比什麼</span><b>${Pro.fmtName(def)}</b></li><li><span>時間</span><b>${def.min} 分鐘，一半換位子</b></li></ul>
+      <ul class="perk"><li><span>地點</span><b>${esc(SPOTMAP[def.s].name)}</b></li><li><span>比什麼</span><b>${Pro.fmtName(def)}</b></li><li><span>時間</span><b>${def.min} 分鐘，一半換位子</b></li>${!n && rvPz(def)[1] ? `<li><span>贏的話（名氣 ${Goals.fame(S)}）</span><b>${money(rvPz(def)[0] + rvPz(def)[1])}</b></li>` : ''}</ul>
       ${P ? tnFishHtml(P, def, true) : ''}${tnWarn(P, 1)}${P && P.cost ? `<p class="mute xs center">開始時會補${tnBuyTx(P).replace(/^(?=[A-Za-z0-9])/, ' ')}</p>` : ''}
       <div class="btns col"><button class="btn pri" data-act="rvrps">猜拳選位子</button><button class="btn ghost" data-act="close">先不要</button></div>`); tnPaint();
   }
@@ -27694,6 +27720,8 @@ const App = (() => {
     const show = rows.map((x, i) => [i, x]).filter(([i, x]) => it.duel || i < 5 || x.rv || Math.abs(i - mi) < 2); let h = '', pv = -1; for (const [i, x] of show) { if (i > pv + 1) h += '<li class="gap"><span></span><span>…</span><b></b></li>'; pv = i; h += tnLi(i, x, def); }
     sheet(`<p class="mute small">${esc(def.n)}・剩 ${mmss(c.end - Date.now())}</p><h2>現在的排名</h2><ol class="board rvb">${h}</ol><div class="btns col"><button class="btn pri" data-act="close">繼續釣</button></div>`);
   }
+  const tnSp = (def, pz) => def.t === 1 ? Math.round(pz * (Goals.fame(S) - 1) * .4 / 100) * 100 : 0;
+  const rvPz = def => [Math.min(200000, Math.round(def.pz * .05 / 100) * 100), [0, 10000, 15000, 20000][def.t] * (Goals.fame(S) - 1)];
   const tnLi = (i, x, def) => `<li class="${x.me ? 'me' : ''}"><span>${i + 1}</span><span>${x.rv ? `<i class="rvm">${Rv.face(x.rv, 24)}</i>` : ''}${esc(x.n)}</span><b>${x.v > 0 ? Pro.fmtScore(def, x.v) : '—'}</b></li>`;
   function rvMeet(it, sc, rk, rows) {
     const out = [], rr = {}; rows.forEach((x, i) => { if (!x.rv) return; const k = x.v > 0 ? i + 1 : rows.length; rr[x.rv] = k; const c = Rv.recW(S, x.rv), nw = !c.m; c.m++; c.t = Date.now(); const r = sc > 0 && rk < k ? 1 : x.v > 0 && k < rk ? -1 : 0; if (r > 0) c.w++; else if (r < 0) c.l++; out.push({ id: x.rv, k, r, nw }); });
@@ -27707,7 +27735,7 @@ const App = (() => {
   function rvFinish(it, c, leaving) {
     const def = it.def, id = it.duel, op = c.op || { c: [] }, a = Pro.score(def, c.ws), b = Pro.score(def, op.c.map(x => x[1])); const v = Math.abs(a - b) < 1e-6 ? 0 : a > b ? 1 : -1, q = Rv.recW(S, id); const n = finOf(it);
     q.m++; q.t = Date.now(); if (v > 0) { q.dw++; q.w++; q.ls = Math.max(-3, Math.min(0, q.ls) - 1); } else if (v < 0) { q.dl++; q.l++; q.ls = Math.min(3, Math.max(0, q.ls) + 1); } else q.dd++; const gx = []; let rp = 0, pz = 0;
-    if (it.kind === 'v') { q.day = Pro.day(); if (v > 0) { pz = Math.min(200000, Math.round(def.pz * .05 / 100) * 100); rp = [0, 3, 5, 8][def.t]; gx.push(rvS(id) + '請客 ' + money(pz), '聲望 +' + rp); } else rp = 1; }
+    if (it.kind === 'v') { q.day = Pro.day(); if (v > 0) { const [a, b] = rvPz(def); pz = a + b; rp = [0, 3, 5, 8][def.t]; gx.push(rvS(id) + '請客 ' + money(a)); if (b) gx.push('贊助獎金 ' + money(b)); gx.push('聲望 +' + rp); } else rp = 1; }
     else if (n) { const f = S.pro.fin; f.r.push({ v, a, b, tn: def.id }); Rv.finStep(f); rp = v > 0 ? 6 : 2; gx.push(n.rd < 3 ? (v > 0 ? '分組積分 +3' : v < 0 ? '分組積分 +0' : '分組積分 +1') : n.top ? (f.rk === 1 ? '總冠軍' : '亞軍') : f.rk === 3 ? '季軍' : '第四名', '聲望 +' + rp); }
     S.money += pz; S.stats.earned += pz; S.rep += rp; const nm = Goals.check(S); save(); rvOff();
     const fm = x => x > 0 ? Pro.fmtScore(def, x) : '沒有成績', tk = Rv.chOpen(q) > q.ch, top = op.c.slice().sort((x, y) => y[1] - x[1])[0], tie3 = n && n.rd === 3 && v === 0;
@@ -28284,7 +28312,7 @@ const App = (() => {
       <div class="chips"><button class="chip ${st.sound ? 'on' : ''}" data-act="sndset:1">開</button><button class="chip ${st.sound ? '' : 'on'}" data-act="sndset:0">關</button></div>
       ${st.sound ? `<p class="small mute">環境聲</p><div class="chips">${VOLN.map((n, i) => `<button class="chip ${(st.va ?? 2) === i ? 'on' : ''}" data-act="sndva:${i}">${n}</button>`).join('')}</div><p class="small mute">釣魚聲</p><div class="chips">${VOLN.map((n, i) => `<button class="chip ${(st.vf ?? 2) === i ? 'on' : ''}" data-act="sndvf:${i}">${n}</button>`).join('')}</div>` : ''}
       <h2>進度與備份</h2>
-      <p class="mute small">進度會自動存在這支手機裡${persisted ? '，並已開啟長期保存' : ''}。換手機、清除瀏覽器資料或想保險一點時，用備份碼搬家。最後儲存：${S.savedAt ? new Date(S.savedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未儲存'}</p>
+      <p class="mute small">進度會自動存在這支手機裡${persisted ? '，並已開啟長期保存' : ''}。換手機、清除瀏覽器資料或想保險一點時，用備份碼搬家。${Store.bad() ? '' : `最後儲存：${S.savedAt ? new Date(S.savedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未儲存'}`}</p>${Store.bad() ? '<p class="warn small">剛才的進度沒有存進去。</p><div class="btns"><button class="btn pri" data-act="nosv">看怎麼辦</button></div>' : ''}
       <div class="btns"><button class="btn" data-act="export">匯出備份碼</button><button class="btn" data-act="import">匯入備份碼</button></div><div class="btns"><button class="btn" data-act="bks">自動備份</button></div>
       ${standalone ? '' : `<h2>放到主畫面</h2>${window.__APP_BUILD && !FRM ? `<p class="mute small">點圖示就能玩，打開是全螢幕，沒有網路也可以。${ENV.ios || ENV.app ? '進度要自己帶過去，裡面有步驟。' : ''}</p><div class="btns"><button class="btn" data-act="hs">怎麼放</button></div>` : `<p class="mute small">在 Claude 裡打開時，加入主畫面的圖示會是 Claude 的圖示，進度也可能在清除瀏覽器資料後消失。請改用台灣釣魚誌的獨立網址版，再放到主畫面。</p>`}`}
       <h2>聲望與等級</h2><p class="mute small">放流魚會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
@@ -28344,7 +28372,7 @@ const App = (() => {
     if (view.s === 'fish' && F) { try { SeaUI.afterFish(F.spot, F.c); } catch (e) { } budBar(); }
     if (view.s !== 'fish' && boot) postChecks();
   }
-  function postChecks() { if (view.s === 'fish' || view.s === 'jnyd' || !S.intro || $('#sheet').classList.contains('on')) return; tnCheck(); tagCheck(); if (!$('#sheet').classList.contains('on')) msCheck(); }
+  function postChecks() { if (view.s === 'fish' || view.s === 'jnyd' || !S.intro || $('#sheet').classList.contains('on')) return; if (noSv === 2 && Store.bad() && !svBusy()) return noSvSheet(); tnCheck(); tagCheck(); if (!$('#sheet').classList.contains('on')) msCheck(); }
   let io;
   function thumbTo(host, sp, ind, key, style, w, h) {
     const img = new Image(); img.alt = ''; img.width = w; img.height = h; img.style.width = w + 'px'; img.style.height = h + 'px'; img.decoding = 'async'; host.appendChild(img);
@@ -28566,6 +28594,8 @@ const App = (() => {
       case 'sndset': S.settings.sound = a === '1'; if (a !== '1') Snd.enable(false); save(); render(); if (a === '1') { sndVol(); Snd.demo(); } break;
       case 'sndva': case 'sndvf': S.settings[k === 'sndva' ? 'va' : 'vf'] = +a; save(); render(); sndVol(); Snd.demo(k === 'sndva'); break;
       case 'rep': repSheet(); break;
+      case 'nosv': noSvSheet(); break;
+      case 'svtry': svTry(); break;
       case 'repinfo': repSheet(); break;
       case 'lgd': Trk.act('o.' + a); break;
       case 'trk': Trk.act(a); break;
@@ -28681,7 +28711,7 @@ const App = (() => {
     const c = $('#introfish'); if (!c) return; const d = Math.min(2, window.devicePixelRatio || 1); c.width = 300 * d; c.height = 150 * d; c.style.width = '300px'; c.style.height = '150px'; FishArt.draw(c, SPMAP.schlegelii, defInd(), { style: 'ink' });
   }
   function init() {
-    if (!load()) return rescue();
+    if (!load()) return rescue(); Store.watch(saveBad);
     SeaUI.init({ sqBlock, st: () => S, save, render, go: (s, ...r) => { if (s === 'sea') seaSub = 'trip'; go(s, ...r); }, sheet, closeSheet, toast, money, esc, header, seaSeg, F: () => F, tlv, disc, priceNow, saleOf, afterSell, notes, view: () => view, forceBite: sid => { FORCE.bite = sid; }, startFishing: (id, auto) => { startFishing(id); if (auto) setTimeout(() => { if (F && view.s === 'fish' && ['idle', 'idle2'].includes(F.st)) cast(); }, 1100); } });
     AqUI.init({ st: () => S, view: () => view, save, render, go, toast, notes, money, esc, header, sheet, close: closeSheet, tween: tweenMoney, chime: () => Snd.chime(), rm: RM, tname: tankName, tpanel: tankPanel, rateIn: aqRateIn, photo: picSheet });
     Shore.init({ st: () => S, save, render, go, toast, notes, money, esc, header, sheet, closeSheet, ico: (n, z) => Ico.svg(n, z), take: seaTake, lic: buyLic });
