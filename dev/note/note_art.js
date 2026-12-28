@@ -132,9 +132,9 @@ const noteMk = () => {
   const CN = '〇一二三四五六七八九', cnN = n => { n = Math.round(n); if (n < 10) return CN[n]; if (n < 100) return (n >= 20 ? CN[n / 10 | 0] : '') + '十' + (n % 10 ? CN[n % 10] : ''); if (n >= 1000) return [...String(n)].map(d => CN[+d]).join(''); const r = n % 100; return CN[n / 100 | 0] + '百' + (r ? r < 10 ? '零' + CN[r] : CN[r / 10 | 0] + '十' + (r % 10 ? CN[r % 10] : '') : ''); };
   const NR = `lateoj|mouth:下巴比上顎突出;gill:前鰓蓋後緣有鋸齒;back:背側有黑點散布;d1:硬棘 12 到 15 根
 schlegelii|ll:側線起點有一顆黑點;side:銀灰底，暗橫帶不明顯;pect:胸鰭帶橘黃色，其他鰭灰暗;anal:臀鰭第二棘特別粗
-latus|pelv:腹鰭、臀鰭是黃的;anal:第二根棘最粗長;tail:尾鰭下半偏黃
+latus|pelv:腹鰭、臀鰭是黃的;anal:第二根棘最粗長;tail2:尾鰭下半偏黃
 major|side:新鮮時有一點一點的藍;tail:尾鰭後緣黑、下緣白;d1:硬棘 12 根
-fuscescens|d1:棘又細又尖，有毒;ll:側線起點下常有深斑;tail:分叉不深
+fuscescens|d1:棘又細又尖，有毒;ll:側線起點下常有深斑;fork:分叉不深
 lepturus|tail:沒有尾鰭，越來越細;d1:背鰭一路到尾，沒有硬棘;belly:沒有腹鰭
 kasmira|side:四條藍線橫過身體;d1:鰭是鮮黃色
 hippurus|d1:背鰭從頭頂一路到尾;head:成熟公魚額頭很高;side:銀底泛金，有一排排小暗斑
@@ -142,7 +142,7 @@ mullet|eye:眼睛蓋著一層脂膜;head:頭又寬又扁;d1:第一背鰭只有 4
 sebastisc|head:頭上凹凸不平，有棘;back:背鰭基部有五塊白斑;d1:硬棘 12 根;side:雲石紋和白點
 nilo|tail:整片尾鰭都是直條紋;d1:硬棘 15 到 18 根
 hasu|anal:臀鰭很大，鰭條明顯
-chanos|mouth:嘴小，沒有牙齒;tail:尾鰭大，深深分叉;d1:背鰭只有一片
+chanos|mouth:嘴小，沒有牙齒;fork:尾鰭大，深深分叉;d1:背鰭只有一片
 dumerili|side:身體中間一條琥珀色縱帶;ped:尾柄旁沒有稜鱗
 japonica|side:顏色素淨，沒有花斑;d1:背鰭和尾鰭連在一起
 marmorata|side:一身斑駁花紋;d1:背鰭起點比白鰻前面
@@ -163,7 +163,7 @@ shibin|side:七條黑橫帶，幼魚最清楚;mouth:兩對鬚，嘴在下面
 kuhua|mouth:下顎像鏟子，用來刮藻;head:成魚吻端有硬硬的追星;barb:兩對很短的鬚
 girella|side:每片鱗的基部有小黑斑;tail:尾鰭末端內凹;head:頭背平直
 plotosus|barb:四對鬚;side:兩條白線從頭到尾;d1:第一根棘有劇毒，邊緣有鋸齒;tail:背鰭、臀鰭和尾鰭連在一起
-abudefd|side:五條寬寬的藍黑帶;back:前幾條帶之間常帶黃色;tail:尾鰭分叉
+abudefd|side:五條寬寬的藍黑帶;back:前幾條帶之間常帶黃色;fork:尾鰭分叉
 sjaponic|back:背上細紋彎彎曲曲
 austral|back:背上斜紋彎彎曲曲;belly:肚子有細碎的波浪線
 carp|barb:兩對鬚;d1:背鰭很長，15 到 20 根軟條;side:鱗片又大又厚
@@ -187,7 +187,7 @@ theraps|side:四條褐色縱帶;d1:背鰭硬棘部有大黑斑;gill:鰓蓋下面
 oyena|side:6 到 8 條很淡的暗帶
 tol|ll:5 到 8 個直橢圓黑斑;d2:背鰭前葉外半截是黑的
 crucian|mouth:沒有鬚;d1:背鰭前面那根硬棘有鋸齒;body:身體厚，尾柄短
-intermed|mouth:下巴像針一樣伸長;side:4 到 6 條直斑;tail:尾鰭下葉比上葉長
+intermed|mouth:下巴像針一樣伸長;side:4 到 6 條直斑;tail2:尾鰭下葉比上葉長
 giuris|head:頭扁;mouth:嘴大，下巴突出;d1:硬棘 7 根
 gambus|d1:背鰭很後面，對著臀鰭後段
 indicus|head:頭壓得很扁;tail:尾鰭有 2 到 3 條黑橫紋;gill:鰓蓋兩根棘，下面那根最長
@@ -220,13 +220,13 @@ luluna|side:暗帶裡的鱗片中心顏色淡，像網子;pect:胸鰭鰭條有 V
 cinereus|mouth:嘴很大，牙齒又大又明顯;head:吻很長
 pony|nape:頸背有一塊暗斑;body:身體高，很會反光
 sulphur|barb:下巴有一對鬚;d1:第一背鰭 8 根棘
-tumbil|body:身體像雪茄;tail:尾鰭下葉偏黑;head:頭尖又扁
+tumbil|body:身體像雪茄;tail2:尾鰭下葉偏黑;head:頭尖又扁
 pentoph|side:五顆眼斑，側線上下各兩顆
 cinnamo|side:側線轉彎的地方有一顆眼斑;body:全身都是暗色小圈
 lysan|ll:側線上下各一排暗斑;d2:背鰭前葉外半截全黑
 kleinii|side:兩條寬寬的白帶;eye:黑帶直直穿過眼睛
 tibicen|side:身體中間一塊長長的白斑;pelv:腹鰭偏黃;d1:鰭邊有一條細藍線
-ebleek|tail:尾鰭下半偏藍，沒有斑點;body:橘紅到褐色的小斑
+ebleek|tail2:尾鰭下半偏藍，沒有斑點;body:橘紅到褐色的小斑
 russellii|back:背鰭下方有一顆黑斑
 triacan|d1:第一背鰭前半的膜很黑;pelv:腹部兩根長棘，可以卡住立起來
 argentata|pect:胸鰭很長，超過硬棘部的尾端
@@ -251,7 +251,7 @@ hystrix|body:全身長刺，不生氣時往後倒;side:很多小黑點
 abbotti|side:側線上有八塊圓暗斑;barb:一對短鬚
 genivit|d1:第二根棘最長，拉成絲;side:三條褐色縱帶
 hartzfel|side:六條暗橫帶;eye:大魚眼睛周圍有粉紅放射線
-lunare|tail:尾鰭有黃色的新月;pect:藍色胸鰭帶粉紅;head:粉紫色的不規則帶
+lunare|fork:尾鰭有黃色的新月;pect:藍色胸鰭帶粉紅;head:粉紫色的不規則帶
 baillonii|ll:側線附近 1 到 6 顆小黑點;d2:背鰭、臀鰭前端高起
 thazard|ped:背側 8 個、腹側 7 個小離鰭;d1:兩片背鰭離得很遠
 rochei|back:沒鱗的地方有 15 條以上的寬暗帶;pect:胸鰭很短
@@ -1036,9 +1036,10 @@ flyblk R12-14`; let NM = null;
   function parse() { NM = new Map(); for (const l of NR.split('\n')) { const [i, q] = l.split('|'); if (q) NM.set(i, q.replace(/(\d) 到 (\d)/g, '$1～$2').split(';').map(s => { const k = s.indexOf(':'); return [s.slice(0, k), s.slice(k + 1)]; })); } for (const l of NA.split('\n')) { const a = l.split(' '), id = a.shift(); if (!id || NM.has(id)) continue; const o = [], R = s => s.replace('-', '～'); for (const c of a) { const v = c.slice(1); if (c[0] === 'D') o.push(['d1', `背鰭硬棘 ${R(v)} 根`]); else if (c[0] === 'R') o.push(['d1', `背鰭沒有硬棘，軟條 ${R(v)} 根`]); else if (c[0] === 'A') { const [p, q] = v.split('.'); o.push(['anal', `臀鰭棘 ${p} 根，軟條 ${R(q)}`]); } else if (c[0] === 'L') o.push(['ll', '側線後段有一排硬稜鱗']); else if (c[0] === 'B') o.push(['belly', '肚子邊緣有稜鱗']); else if (c[0] === 'H') o.push(['barb', ['', '一', '兩', '三', '四'][+v] + '對鬚']); else if (c[0] === 'K') o.push(['ped', '尾柄兩側有隆起的稜']); else if (c[0] === 'F') o.push(['ped', `背側有 ${R(v)} 個小離鰭`]); } if (o.length) NM.set(id, o); } }
   const notes = sp => { if (!NM) parse(); return NM.get(sp.id) || []; };
   const FR = { eye: [.12, .42], mouth: [.03, .56], barb: [.05, .66], head: [.15, .3], gill: [.25, .42], nape: [.24, .3], d1: [.42, .12], d2: [.64, .16], anal: [.66, .84], tail: [.95, .5], ped: [.82, .5], back: [.45, .26], side: [.5, .5], belly: [.45, .76], pect: [.3, .6], pelv: [.4, .86], ll: [.58, .42], body: [.55, .38] };
+  const CR = { head: [.27, .5], back: [.5, .54], body: [.6, .5], belly: [.14, .6], side: [.5, .62] }, FN = { crab: CR, swimcrab: CR, mitten: CR, prawn: { head: [.07, .47] }, octopus: { head: [.63, .5] }, diadema: { back: [.5, .46], body: [.32, .74] }, squid: { side: [.76, .1] }, boxcrab: { head: [.44, .17], body: [.24, .28] } };
   function marks(sp, ind, W, H) {
-    const q = FishArt.place(sp, ind, W, H); if (q) return q; const w = 160, h = Math.max(20, Math.round(160 * H / W)), B = box(planes(source(sp, ind, w, h), w, h).A, w, h), k = W / w, o = {};
-    for (const a in FR) o[a] = [(B[0] + (B[2] - B[0]) * FR[a][0]) * k, (B[1] + (B[3] - B[1]) * FR[a][1]) * k]; return o;
+    const q = FishArt.place(sp, ind, W, H); if (q) return q; const w = 160, h = Math.max(20, Math.round(160 * H / W)), A = planes(source(sp, ind, w, h), w, h).A, B = box(A, w, h), k = W / w, o = {}, F = FN[sp.tpl] || {};
+    for (const a in FR) { const f = F[a] || FR[a], x = B[0] + (B[2] - B[0]) * f[0], y = B[1] + (B[3] - B[1]) * f[1]; let bx = x, by = y, bd = 1e9; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { if (A[j * w + i] < .5) continue; const d = (i - x) * (i - x) + (j - y) * (j - y); if (d < bd) { bd = d; bx = i; by = j; } } if (bd < 2) { bx = x; by = y; } o[a] = [bx * k, by * k]; } return o;
   }
   let fp = null;
   const font = () => fp || (fp = Promise.race([Promise.all(['TWFHand', 'TWFHandB'].map(f => document.fonts ? document.fonts.load('20px ' + f, '魚鰧') : 0)), new Promise(r => setTimeout(r, 6000))]).catch(() => { }));

@@ -10,7 +10,10 @@ i=note.index('  return { pencil, wash'); note=note[:i]+mod+"  const api = { penc
 note=note.replace("if (ind && ind.cut && typeof cutFish === 'function') cutFish(c, ind.cut);","if (ind && ind.cut && api.cut) api.cut(c, ind.cut);")
 assert 'api.cut(' in note
 rep('  return { draw, T, weightCoef, fitW, kgP, SW: SPECIAL_W, pect, eyeCol };',open(D+'data/place.js').read()+'  return { draw, T, weightCoef, fitW, kgP, SW: SPECIAL_W, pect, eyeCol, place };')
-i=h.index('\nconst Engine = '); h=h[:i+1]+note+h[i+1:]
+i=h.index('\nconst Note = (() => {')+1; j=h.index('\nconst Engine = ',i)+1; h=h[:i]+note+h[j:]
+F=re.findall(r'@font-face\{font-family:TWFHandB?;src:url\(img/note/handb?\.woff2\)[^}]*\}',h); assert len(F)==2,F
+for f in F: rep(f,'')
+rep("const tw = A.SPECIES.filter(s => A.inDex(s) && !s.world);","const tw = A.SPECIES.filter(s => A.inDex(s) && !s.world && s.grp !== 'junk');")
 css=open(D+'css.css').read()
 i=h.index('</style>',h.index('.blist.b2')); h=h[:i]+css+h[i:]
 rep('  function gyotaku(f, date) {',open(D+'ui.js').read()+'  function gyotaku(f, date) {')

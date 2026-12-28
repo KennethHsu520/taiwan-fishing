@@ -1,5 +1,5 @@
-@font-face{font-family:TWFHand;font-display:swap;src:url(img/note/hand.woff2) format("woff2")}
-@font-face{font-family:TWFHandB;font-display:swap;size-adjust:82%;src:url(img/note/handb.woff2) format("woff2")}
+@font-face{font-family:TWFHand;font-display:swap;src:url(img/note/hand2.woff2) format("woff2")}
+@font-face{font-family:TWFHandB;font-display:swap;size-adjust:82%;src:url(img/note/handb2.woff2) format("woff2")}
 :root{--fnh:TWFHand,TWFHandB,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;--fni:#2f2c27;--fng:#746d5f;--fnl:rgba(90,78,58,.22);--fnr:#b2352a}
 main.fn,main.fk{position:relative;isolation:isolate;min-height:calc(100vh - 110px);color:var(--fni);--mute:var(--fng);--line:var(--fnl);--paper:transparent;margin-top:10px;box-shadow:inset 0 9px 10px -10px rgba(70,52,24,.55)}
 main.fn{background:#f3ecdc url(img/note/paper.webp) 0 0/256px}

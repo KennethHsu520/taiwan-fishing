@@ -1,5 +1,5 @@
 import pandas as pd,json
-N='/tmp/claude-0/-home-user/712fe558-4730-557c-9448-b32d5268028c/scratchpad/net/'
+N='net/'
 m=pd.read_pickle(N+'m.pkl').drop_duplicates('sci').set_index('sci'); S=json.load(open('/tmp/qa/dump.json'))['sp']
 hand={l.split('|')[0] for l in open('/tmp/note/data/hand.txt')}
 def g(v):
