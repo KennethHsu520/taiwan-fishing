@@ -16,7 +16,7 @@ const Desk = (() => {
     const S = A.S, ok = f => f && f.sid && A.SPMAP[f.sid] && f.seed !== undefined && A.SPMAP[f.sid].grp !== 'junk', dx = Object.keys(S.dex).filter(k => A.SPMAP[k] && A.SPMAP[k].grp !== 'junk' && A.inDex(A.SPMAP[k]) && S.dex[k].n > 0).sort((a, b) => (S.dex[b].first || 0) - (S.dex[a].first || 0));
     let f = null; for (const b of S.box) if (ok(b) && (!f || (b.t || 0) > (f.t || 0))) f = b; for (const l of S.log.slice(0, 30)) { const d = S.dex[l.sid], b = d && d.best; if (ok(b) && (!f || (b.t || 0) > (f.t || 0))) f = b; }
     if (!f) for (const k of dx) if (ok(S.dex[k].best)) { f = S.dex[k].best; break; }
-    const tw = A.SPECIES.filter(s => A.inDex(s) && !s.world); return { f, dx, got: tw.filter(s => S.dex[s.id]).length, all: tw.length, log: S.log.filter(l => A.SPMAP[l.sid] && A.SPMAP[l.sid].grp !== 'junk').slice(0, 5) };
+    const tw = A.SPECIES.filter(s => A.inDex(s) && !s.world && s.grp !== 'junk'); return { f, dx, got: tw.filter(s => S.dex[s.id]).length, all: tw.length, log: S.log.filter(l => A.SPMAP[l.sid] && A.SPMAP[l.sid].grp !== 'junk').slice(0, 5) };
   }
   const ind = f => ({ seed: 11, fat: 1, mut: null, inj: [], jit: { h: 0, s: 0, l: 0 }, ...(f || {}) });
   function paper(A, d) {
@@ -36,7 +36,7 @@ const Desk = (() => {
   const TM = { D: '白天', T: '清晨黃昏', N: '夜晚' };
   function right(A, d, i) {
     const [c, g] = mk(664, 1020), B = Note.brush; rule(g); let id = d.dx[i], got = !!id; if (!id) { const q = A.SPECIES.filter(s => !s.world && s.grp === 'fish' && A.inDex(s) && !s.prot && !s.sb && s.rar <= 1 && !A.S.dex[s.id]); if (!q.length) return c; id = q[(i * 7 + 3) % q.length].id; }
-    const sp = A.SPMAP[id], e = A.S.dex[id], k = document.createElement('canvas'); k.width = 500; k.height = 250; (got ? Note.wash : Note.pencil)(k, sp, ind(got && e.best), {}); g.drawImage(k, 88, 206, 560, 280); B(g, sp.zh.slice(0, 7), 104, 100, sp.zh.length > 5 ? 54 : 72, 2.4, { h: 1 });
+    const sp = A.SPMAP[id], e = A.S.dex[id], k = document.createElement('canvas'); k.width = 500; k.height = 250; (got ? Note.wash : Note.pencil)(k, sp, ind(got && e.best), {}); g.drawImage(k, 88, 206, 560, 280); const nm = got ? sp.zh.slice(0, 7) : '這條還沒上色'; B(g, nm, 104, 100, nm.length > 5 ? 54 : 72, 2.4, { h: 1 });
     const L = got ? [`最大 ${(e.maxL || 0).toFixed(1)} 公分`, short((A.SPOTMAP[(e.best || {}).spot] || {}).name).slice(0, 11), `${day(e.first)}初次釣到`] : ['還沒釣到，先畫個草稿。', `常見 ${sp.com} 公分`]; if (sp.time) L.push([...sp.time].map(x => TM[x]).filter(Boolean).join('、') + '活動'); L.filter(Boolean).slice(0, 4).forEach((t, j) => B(g, t, 118 + j * 6, 572 + j * 68, 47, .8, { h: 1, col: '#4c4a45' })); return c;
   }
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
