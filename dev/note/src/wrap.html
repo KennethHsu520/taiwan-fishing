@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>圖鑑與漁獲：田野筆記樣稿</title>
+<meta name="claude:search" content="釣魚遊戲的圖鑑和漁獲頁新樣稿，可以直接點來玩。圖鑑像老釣客的筆記本：沒釣到的魚是鉛筆草稿，釣到變成水彩並標出辨識特徵；漁獲箱每條魚是一張蓋紅印章的魚拓。上方可以切換全新玩家、玩了一陣子、箱子空了、老玩家四種狀態。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#d9cfba;color:#26241f;font:15px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+nav{flex:none;display:flex;justify-content:center;gap:2px;padding:4px 6px;background:#26241f}
+button{appearance:none;border:0;background:none;color:#cfc5ae;font:inherit;font-size:14px;min-height:44px;padding:0 11px;white-space:nowrap;border-bottom:2px solid transparent}
+button[aria-pressed=true]{color:#f6f0e2;border-color:#b2352a}button:focus-visible{outline:2px solid #f6f0e2;outline-offset:-4px}
+iframe{flex:1;min-height:0;width:100%;max-width:430px;margin:0 auto;border:0;background:#f3ecdc;display:block}
+@media(min-width:700px){iframe{max-height:932px;margin:auto}}
+</style></head><body>
+<nav aria-label="樣稿狀態"><button data-m="new">全新玩家</button><button data-m="mid">玩了一陣子</button><button data-m="empty">箱子空了</button><button data-m="late">老玩家</button></nav>
+<iframe id="g" title="遊戲樣稿"></iframe>
+<script>
+{
+  const f = document.getElementById('g'), seeds = {}, load = async m => { if (m === 'new') return null; if (!seeds[m]) seeds[m] = await (await fetch('seed/' + m + '.json')).text(); return seeds[m]; };
+  const open = async m => {
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    let s = null; try { s = await load(m); } catch (e) { }
+    if (s) { const R = /"(t|first)":(17\d{11}|18\d{11})/g, mx = Math.max(...[...s.matchAll(R)].map(x => +x[2])), d = Date.now() - 48e5 - mx; s = s.replace(R, (q, k, t) => `"${k}":${+t + d}`); }
+    window.__seed = { mode: m, text: s, page: m === 'empty' ? 'box' : 'dex' };
+    try { const k = 'twfish_note_' + m; localStorage.removeItem(k); if (s) localStorage.setItem(k, s); indexedDB.deleteDatabase(k); } catch (e) { }
+    const n = document.createElement('iframe'); n.id = 'g'; n.title = '遊戲樣稿'; n.name = m; n.src = 'game.html'; document.getElementById('g').replaceWith(n);
+  };
+  document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.m); });
+  open('mid');
+}
+</script></body></html>
