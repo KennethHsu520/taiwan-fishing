@@ -135,6 +135,7 @@ p{margin:8px 0}
 .shop{list-style:none;padding:0;margin:6px 0;border-top:1px solid var(--line)}
 .shop li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .shop li b{display:block;font-weight:500}
+.gpc{display:block;flex:none;padding:0;border:0;background-color:transparent;background-repeat:no-repeat}.shop li.gpl{align-items:center}.gpl>div:not(.sb2){flex:1;min-width:0}.gpl>div:not(.sb2)>span:not(.cap){display:block}.gpr{display:flex;justify-content:space-between;max-width:340px;margin:14px 0 6px}.gpb{max-width:340px;margin:0 auto}.gpb img{display:block;width:100%;height:auto}
 .sb2{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;height:80px;align-items:end}
 .sb{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;font-size:12px;color:var(--mute)}
@@ -782,8 +783,8 @@ svg.dish{width:52px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.3;str
 .fishwrap.fs .btn.big.pri{background:#fbfaf7;border-color:#fbfaf7;color:#1f1e1b}
 .fishwrap.fs .btn.big:not(.pri){background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff}
 .fishwrap.fs .btn.urgent,.fishwrap.fs .btn.big.pri.urgent{background:#9fc2d6;border-color:#9fc2d6;color:#0e141b}
-.fishwrap.fs .reelbox{height:104px;background:rgba(251,250,247,.94)}
-.fishwrap.fs .lbbtn{height:104px;background:rgba(251,250,247,.94);border-color:rgba(251,250,247,.94);color:#1f1e1b}
+.fishwrap.fs .reelbox{height:clamp(104px,16.4vh,140px);background:rgba(251,250,247,.94)}
+.fishwrap.fs .lbbtn{height:clamp(104px,16.4vh,140px);background:rgba(251,250,247,.94);border-color:rgba(251,250,247,.94);color:#1f1e1b}
 .fishwrap.fs #armrow{margin-top:8px}
 .fishwrap.fs .frow{display:flex;gap:8px;align-items:center;margin-top:12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .fishwrap.fs .frow::-webkit-scrollbar{display:none}
@@ -9415,6 +9416,32 @@ const Reel = (() => {
     if (g.type === 'bait') bait(c, W, H, g, s); else if (g.type === 'conv') conv(c, W, H, g, s); else if (g.type === 'elec') elec(c, W, H, g, s); else if (g.type === 'fly') fly(c, W, H, g, s); else spin(c, W, H, g, s);
   }
   return { draw };
+})();
+
+const RigPic = (() => {
+  const D = {"t":[[81.8,151.8],[78,122],[72.7,107.2],[67.4,110.7],[63.6,130.9],[62.1,162],[63.2,196.3],[66.6,225.3],[71.7,241.5],[77,240.1],[81.2,220.7],[83,188.2],[81.8,151.8],[78,122],[72.7,107.2],[67.4,110.7],[63.6,130.9],[62.1,162],[63.2,196.3],[66.6,225.3],[71.7,241.5],[77,240.1],[81.2,220.7],[83,188.2]],"x":{"conv":[133.1,93],"bait":[85.8,166.6],"elec":[130.9,113.4],"fly":[89.9,163.9]},"g":{"r3u":[136,127.4],"r3o":[131.7,163.2],"r14u":[135.8,118.1],"r14o":[132.3,171.9],"r15u":[136,127.4],"r15o":[131.7,163.2],"r4u":[98.8,119.4],"r4o":[94.8,174],"r16u":[98.8,119.4],"r16o":[94.8,174],"r17u":[98.8,119.4],"r17o":[94.8,174],"r5u":[127,141.7],"r5o":[121.6,150.5],"r18u":[127,141.7],"r18o":[121.6,150.5],"r6u":[136,127.4],"r6o":[131.7,163.2],"r19u":[136,127.4],"r19o":[131.7,163.2],"r20u":[135.8,118.1],"r20o":[132.3,171.9],"r21u":[135.8,118.1],"r21o":[132.3,171.9],"r22u":[135.8,118.1],"r22o":[132.3,171.9],"r23u":[135.7,108.3],"r23o":[132.8,181.2],"r7u":[80.3,127],"r7o":[75.6,168.6],"r24u":[136,127.4],"r24o":[131.7,163.2],"r9u":[80.3,125],"r9o":[75.7,170.4],"r8u":[80.3,126.6],"r8o":[75.6,168.9],"r25u":[80.3,126.6],"r25o":[75.6,168.9],"r11u":[80.3,127],"r11o":[75.6,168.6],"r12u":[80.3,126.6],"r12o":[75.6,168.9],"r10o":[75.7,170.7],"r28u":[18.6,88.7],"r29u":[18.6,88.7],"r30u":[18.6,88.7],"r26u":[80.3,127],"r26o":[75.6,168.6],"r27o":[75.6,168.6],"r31o":[75.7,170.7]},"p":{"r1":[[149.8,95.8],[148.7,110.6],[149.2,125.4],[151.2,140.1],[154.7,154.7],[159.8,168.8],[166.3,182.5],[174.2,195.5],[183.4,207.9],[193.8,219.3],[205.3,229.9],[217.9,239.4]],"r2":[[149.8,95.8],[148.7,110.6],[149.2,125.4],[151.2,140.1],[154.7,154.7],[159.8,168.8],[166.3,182.5],[174.2,195.5],[183.4,207.9],[193.8,219.3],[205.3,229.9],[217.9,239.4]],"r13":[[149.8,95.8],[148.7,110.6],[149.2,125.4],[151.2,140.1],[154.7,154.7],[159.8,168.8],[166.3,182.5],[174.2,195.5],[183.4,207.9],[193.8,219.3],[205.3,229.9],[217.9,239.4]]}}, TAU = Math.PI * 2, H0 = 280, W0 = 341, RW = 934, mem = new Map(); let key = '';
+  const get = n => { let m = mem.get(n); if (!m) { m = { im: new Image(), ok: false }; m.im.onload = () => { const f = () => { m.ok = true; }; m.im.decode ? m.im.decode().then(f, f) : f(); }; m.im.onerror = () => { mem.delete(n); m.bad = Date.now(); if (!get.bad) get.bad = {}; get.bad[n] = m.bad; }; m.im.src = 'img/f/' + n + '.webp'; mem.set(n, m); } return m; };
+  const want = n => get.bad && Date.now() - (get.bad[n] || 0) < 20000 ? null : get(n);
+  const under = g => g.type !== 'bait' && g.type !== 'conv' && g.type !== 'elec';
+  function names(g, rod) { if (!rod) return null; if (!g) return D.p[rod] ? [rod] : null; const u = under(g); if (!D.g[rod + (u ? 'u' : 'o')]) return null; return [g.id, rod + (u ? 'u' : 'o')].concat(g.type === 'lb' ? [g.id + 'b'] : []); }
+  function load(g, rod) { const n = names(g, rod), k = n ? n.join() : ''; if (k !== key) { key = k; for (const x of [...mem.keys()]) if (!n || !n.includes(x)) mem.delete(x); } return n ? n.map(want) : null; }
+  function screen(c, s) {
+    const x = 12, y = 11, w = 92, h = 42; c.fillStyle = '#17191b'; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 7) : c.rect(x, y, w, h); c.fill(); c.fillStyle = '#b4bea8'; c.beginPath(); c.roundRect ? c.roundRect(x + 4, y + 4, w - 8, h - 8, 4) : c.rect(x + 4, y + 4, w - 8, h - 8); c.fill();
+    c.fillStyle = '#1b201b'; c.font = '600 19px ui-monospace,Menlo,monospace'; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(Math.max(0, s.depth).toFixed(s.depth < 100 ? 1 : 0), x + w - 19, y + 18); c.font = '600 10px -apple-system,sans-serif'; c.fillText('m', x + w - 8, y + 21); c.textAlign = 'left'; if (s.auto) c.fillText('AUTO', x + 9, y + 32);
+    const bw = 24, q = Math.max(0, s.batMax ? s.bat / s.batMax : 0); c.strokeStyle = '#1b201b'; c.lineWidth = 1; c.strokeRect(x + w - 35.5, y + 28.5, bw, 6); c.fillRect(x + w - 34, y + 30, (bw - 3) * q, 3); c.fillRect(x + w - 11, y + 30, 2, 3);
+  }
+  function draw(cv, g, s, rod) {
+    const L = load(g, rod); if (!L || !L[0] || !L[0].ok || g && (!L[1] || !L[1].ok)) return false;
+    const c = cv.getContext('2d'), d = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 300, H = cv.clientHeight || 140; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    c.setTransform(d, 0, 0, d, 0, 0); c.imageSmoothingQuality = 'high'; const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#f6f4ef'); bg.addColorStop(1, '#e3dfd6'); c.fillStyle = bg; c.fillRect(0, 0, W, H); const k = H / H0;
+    const ln = (x0, y0, x1, y1, sag) => { c.strokeStyle = 'rgba(58,72,80,.62)'; c.lineWidth = .8; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag, x1, y1); c.stroke(); };
+    if (!g) { const b = Math.min(11, Math.max(0, Math.round((s.bend || 0) / 1.2 * 11))), t = D.p[rod][b], w = RW * k, x = W - 822 * k; c.drawImage(L[0].im, (b % 2) * RW, (b >> 1) * H0, RW, H0, x, 0, w, H); ln(x + t[0] * k, t[1] * k, x + t[0] * k - 26 + 14 * (s.bend || 0), H + 4, 0); return true; }
+    const u = under(g), i = ((Math.floor(s.a / TAU * 24) % 24) + 24) % 24, cx = Math.min(W * (g.type === 'fly' ? .7 : .6), RW * k / 2 - 1), rx = cx - RW * k / 2, ex = cx - W0 * k / 2 + (u ? 28 * k : 0), lv = s.lever && L[2] && L[2].ok ? L[2] : L[0];
+    const ro = () => c.drawImage(L[1].im, rx, 0, RW * k, H), re = () => c.drawImage(lv.im, (i % 6) * W0, Math.floor(i / 6) * H0, W0, H0, ex, 0, W0 * k, H);
+    const G = D.g[rod + (u ? 'u' : 'o')], T = u && g.type !== 'fly' ? D.t[i] : D.x[g.type], gx = rx + G[0] * k, gy = G[1] * k, sag = (1 - Math.min(1, s.drag || 0)) * 5 + (s.run ? Math.sin(performance.now() / 14) * 1.2 : 0);
+    if (u) { re(); ro(); } else { ro(); re(); } ln(ex + T[0] * k, T[1] * k, gx, gy, sag); ln(gx, gy, -6, gy + (u ? -1 : 1) * Math.max(0, gx + 6) * .05, 0); if (g.type === 'elec') screen(c, s); return true;
+  }
+  return { draw, load };
 })();
 
 const Snd = (() => {
@@ -28816,7 +28843,7 @@ const App = (() => {
   }
   function rigSheet() {
     const e = S.eq, L = rigCaps(e), p = Engine.dragOf(e), lo = rigLow(e), mx = Math.max(1, ...L.map(x => x.v)), hook = GEARMAP[e.hook], bait = GEARMAP[e.bait], rod = GEARMAP[e.rod], lu = bait && LURE_SET.has(bait.id);
-    sheet(`<h2>目前釣組</h2>${L.length ? `<p class="lead small">拉得動 <b>${p.toFixed(1)} 公斤</b>。${L.length} 樣裡最弱的那個決定，現在是${CATN[lo.k]}。</p>
+    sheet(`<h2>目前釣組</h2>${rod ? `<div class="gpr">${[e.rod, rod.hand ? '' : e.reel, e.line, lu ? '' : e.hook, e.bait].filter(x => GPIC[x]).map(x => gpic(x, 60)).join('')}</div>` : ''}${L.length ? `<p class="lead small">拉得動 <b>${p.toFixed(1)} 公斤</b>。${L.length} 樣裡最弱的那個決定，現在是${CATN[lo.k]}。</p>
       <ul class="rcp">${L.map(x => `<li class="${x === lo || x.k === lo.k ? 'lo' : ''}"><span class="mute small">${CATN[x.k]}</span><b>${x.g ? esc(x.g.name) : '還沒有'}</b><span class="small">${x.v.toFixed(1)} 公斤</span><i><u style="width:${Math.max(3, x.v / mx * 100).toFixed(0)}%"></u></i></li>`).join('')}</ul><p class="mute xs">已經算進打結的損耗和竿子的彈性，所以跟釣具上標的數字不一樣。</p>` : '<p class="mute small">還沒有釣竿。</p>'}
       <dl class="gear"><dt>魚鉤</dt><dd>${lu ? '假餌自帶' : hook ? esc(hook.name) : '還沒有'}</dd><dt>餌</dt><dd>${bait ? esc(bait.name) + (lu ? '' : '・剩 ' + (S.baits[e.bait] || 0)) : '還沒有'}</dd>${rod ? `<dt>最遠拋投</dt><dd>${reachOf(rod)} 公尺</dd>` : ''}</dl>
       <div class="btns col">${lo ? `<button class="btn pri" data-act="rigst:${lo.k}">看看${CATN[lo.k]}</button>` : ''}<button class="btn ghost" data-act="close">關閉</button></div>`);
@@ -29687,6 +29714,7 @@ const App = (() => {
   const stars = n => '<span class="stars">' + [1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('') + '</span>';
   function cue(text, kind, dur) { const el = $('#cue'); if (!el) return; const [l1, l2] = String(text).split('\n'); el.textContent = ''; const s1 = document.createElement('span'); s1.className = 'c1'; s1.textContent = l1; el.appendChild(s1); if (l2) { const s2 = document.createElement('span'); s2.className = 'c2'; s2.textContent = l2; el.appendChild(s2); } el.className = 'cue on ' + (kind || ''); clearTimeout(cue._t); cue._t = setTimeout(() => { el.className = 'cue'; }, (dur || 1.3) * 1000); }
   function initScene() {
+    { const r = GEARMAP[S.eq.rod]; if (r) RigPic.load(r.hand ? null : GEARMAP[S.eq.reel], r.id); }
     const cv = $('#scene'); if (!cv) return;
     const s = SPOTMAP[view.p.id]; const c = condAt(s);
     SC().init(cv, s, c); cv.parentNode.style.background = Scene.under();
@@ -29926,7 +29954,7 @@ const App = (() => {
   function drawReel(dt) {
     const cv = $('#reelcv'); if (!cv) return; const g = F.reelG; const spd = g ? Math.min(3, g.spd) : 1;
     F.ra += dt * (F.reel ? 7 * spd * (F.elec ? 1 : F.armMul || 1) : -Math.min(7, (F.run || 0) * .7));
-    Reel.draw(cv, g, { a: F.ra, out: Math.min(1, Math.max(0, F.dist) / F.maxD), run: F.reel ? 0 : F.run, depth: Math.max(0, F.dist), bat: F.bat, batMax: F.batMax, auto: F.auto, lever: F.lb, drag: Math.min(1, F.tension), bend: Math.min(1.2, F.tension), label: '' });
+    const sd = { a: F.ra, out: Math.min(1, Math.max(0, F.dist) / F.maxD), run: F.reel ? 0 : F.run, depth: Math.max(0, F.dist), bat: F.bat, batMax: F.batMax, auto: F.auto, lever: F.lb, drag: Math.min(1, F.tension), bend: Math.min(1.2, F.tension), label: '' }; if (!RigPic.draw(cv, g, sd, S.eq.rod)) Reel.draw(cv, g, sd);
   }
   function clearUrgent() { const b = $('#mainbtn'); if (b) b.classList.remove('urgent'); }
   function biteWindow(sp) { const d = F.spot.diff || 3; const r = sp ? sp.rar : 1; const rod = GEARMAP[S.eq.rod], line = GEARMAP[S.eq.line], hk = GEARMAP[S.eq.hook]; const k = (rod ? .85 + (rod.sens || .5) * .3 : 1) * (line && line.mat === 'pe' ? 1.12 : 1) * (hk && hk.sharp ? 1 + hk.sharp * .1 : 1) * (F.c.todKey === 'N' ? [1, 1.25, 1.4, 1.55][tlv('t10')] : 1) * [1, 1.12, 1.22, 1.3][tlv('t15')] * (tlv('t15') === 2 && F.c.todKey === 'N' ? 1.1 : 1) * (1 + .05 * sk('hook')); return Math.max(.7, 1.5 / (.72 + .13 * d + .14 * (r - 1)) * k); }
@@ -32322,6 +32350,9 @@ const App = (() => {
   const cHere = { id: '', set: new Set() };
   const candHere = () => { const s = lastSpot(), id = s ? s.id : ''; if (cHere.id !== id) { cHere.id = id; cHere.set = new Set(s ? Engine.candidates(s).map(x => x.id) : []); } return cHere.set; };
   const tgHere = g => { const c = candHere(), t = S.tgt && S.tgt.id, a = g.tg.filter(id => SPMAP[id]); return shopTab === 'spec' ? a.sort((x, y) => (y === t) - (x === t) || c.has(y) - c.has(x)) : a; };
+  const GPIC = {}; 'rod1:4:r1,r2,r13,r3,r14,r15,r4,r16,r17,r5,r18,r6,r19,r20,r21,r22,r23,r7,r24,r9,r8,r25,r11,r12,r10,r28,r29,r30,r26,r27,r31;reel1:5:e1,e8,e2,e9,e3,e10,e11,e12,e13,e14,e15,e5,e16,e17,e18,e19,e20,e21,e22,e23,e24,e25,e4,e26,e27,e28,e7,e29,e30,e31,e6,e32,e33,e34,e35,e36,e38,e39,e37;line1:4:l11,l1,l2,l3,l12,l13,l8,l9,l14,l15,l4,l5,l10,l6,l16,l7,l17,l18,l21,l22,l23,l19,l20,h9,h1,h2,h5,h6,h3,h7,h4,h10;bait1:8:w,i,k,s,h,c,q,f,p,g,b,m,x1,x2,x3,x4,x5,x6,x7,x8,x9,sb1,sb2,sb3,sb4,sb5,sb6,sb7,sb8,sb9,sb10,sb11,sb12,sb13,sb14,sb15,sb16,sb17,sb18,sb19,sb20,sb21,sb22,sb23,sb25,sb26,sb27,sb24,wb1,wb2,wb3,wb4,wb5,wb6,wb7,wb8,c1,c2,fd1,fd2,fd3;lure1:5:y,T,L,J,X,xf,xv,xm,xp,xe,xk,xs1,xs2,xs3,xs4,xs5,xs6,xs7,xs9,xs10,xs8,wl1,wl2,wl3,wl4,wl5,wl6,wl7,fy1,fy2,fy3,fy4,fy5,fy6'.split(';').forEach(x => { const [f, h, l] = x.split(':'); l.split(',').forEach((id, i) => { GPIC[id] = [f, i % 8, i >> 3, +h]; }); });
+  const gpic = (id, sz, btn) => { const p = GPIC[id]; if (!p) return ''; const st = `width:${sz}px;height:${sz}px;background-image:url(img/gear-${p[0]}.webp);background-size:${sz * 8}px ${sz * p[3]}px;background-position:-${p[1] * sz}px -${p[2] * sz}px`; return btn ? `<button class="gpc" data-act="gph:${id}" aria-label="看${esc(GEARMAP[id].name)}的大圖" style="${st}"></button>` : `<i class="gpc" aria-hidden="true" style="${st}"></i>`; };
+  function gearPhoto(id) { const g = GEARMAP[id]; if (!g || !GPIC[id]) return; sheet(`<div class="gpb"><img src="img/g/${id}.webp" width="512" height="512" alt="${esc(g.name)}" onerror="this.parentNode.remove()"></div><h2 class="center">${esc(g.name)}</h2>${g.feat || g.note ? `<p class="mute small center">${[g.feat, g.note].filter(Boolean).map(esc).join('・')}</p>` : ''}<div class="btns col"><button class="btn ghost" data-act="close">關閉</button></div>`); }
   function shopParts(items) {
     if (shopTab !== 'spec') return [['', items]]; const c = candHere(), s = lastSpot(), t = S.tgt && SPMAP[S.tgt.id], A = t ? items.filter(g => g.tg.includes(t.id)) : [], B = items.filter(g => !A.includes(g) && g.tg.some(id => c.has(id))), C = items.filter(g => !A.includes(g) && !B.includes(g));
     const out = [[t ? `你想釣的${S.dex[t.id] || S.seen[t.id] ? esc(t.zh) : '新魚'}` : '', A], [s ? `在${esc(s.name)}用得到` : '', B], ['其他地方的魚', C]].filter(x => x[1].length); return out.length > 1 ? out : [['', items]];
@@ -32347,7 +32378,7 @@ const App = (() => {
         const spec = g.cat === 'rod' ? `拉力 ${g.power} 公斤・最遠 ${g.reach} 公尺` : g.cat === 'reel' ? `${REEL_TYPE[g.type]}・拉力 ${g.drag} 公斤` : g.cat === 'line' ? `${LINE_MAT[g.mat]}・強度 ${g.kg} 公斤` : g.cat === 'hook' ? `適合 ${g.lo}–${g.hi} 公斤` : g.cat === 'bait' ? `${tgt}一包 ${g.n} 個・持有 ${owned}` : g.cat === 'chum' ? `持有 ${owned} 包` : g.cat === 'feed' ? `一包 ${g.n} 次・持有 ${owned} 次` : g.cat === 'tool' ? (owned ? '已擁有' : '永久有效') : `${tgt}持有 ${owned}`;
         const consum = g.cat === 'bait' || g.cat === 'lure' || g.cat === 'chum' || g.cat === 'feed';
         const capv = g.cat === 'rod' ? g.power / 110 : g.cat === 'reel' ? g.drag / 45 : g.cat === 'line' ? g.kg / 90 : 0;
-        return `<li><div><b>${g.name}${recIds.has(g.id) ? '<i class="rcb">推薦</i>' : ''}${!consum && owned ? '<i class="owb">已擁有</i>' : ''}</b><span class="small">${spec}${dvt}</span>${[ext, g.note].filter(Boolean).length ? `<span class="xs mute">${[ext, g.note].filter(Boolean).join('・')}</span>` : ''}${capv ? `<span class="cap"><i style="width:${Math.min(100, Math.max(4, Math.sqrt(capv) * 100)).toFixed(0)}%"></i></span>` : ''}</div><div class="sb2"><span class="small">${money(priceOf(g))}</span>${(!consum && owned) ? '' : `<button class="sm" data-act="buy:${g.id}" ${S.money < priceOf(g) ? 'disabled' : ''}>購買</button>`}${owned && g.cat !== 'feed' && g.cat !== 'chum' ? `<button class="sm ${eqd ? 'on' : ''}" data-act="equip:${g.id}">${eqd ? '使用中' : '裝備'}</button>` : ''}</div></li>`;
+        return `<li class="gpl">${gpic(g.id, 64, 1)}<div><b>${g.name}${recIds.has(g.id) ? '<i class="rcb">推薦</i>' : ''}${!consum && owned ? '<i class="owb">已擁有</i>' : ''}</b><span class="small">${spec}${dvt}</span>${[ext, g.note].filter(Boolean).length ? `<span class="xs mute">${[ext, g.note].filter(Boolean).join('・')}</span>` : ''}${capv ? `<span class="cap"><i style="width:${Math.min(100, Math.max(4, Math.sqrt(capv) * 100)).toFixed(0)}%"></i></span>` : ''}</div><div class="sb2"><span class="small">${money(priceOf(g))}</span>${(!consum && owned) ? '' : `<button class="sm" data-act="buy:${g.id}" ${S.money < priceOf(g) ? 'disabled' : ''}>購買</button>`}${owned && g.cat !== 'feed' && g.cat !== 'chum' ? `<button class="sm ${eqd ? 'on' : ''}" data-act="equip:${g.id}">${eqd ? '使用中' : '裝備'}</button>` : ''}</div></li>`;
       }).join('')}</ul>`).join('')}
       ${shopTab === 'tool' ? `<ul class="shop">${TOOLS.map(t => { const lv = tlv(t.id), nx = t.lv[lv]; const pr = nx ? Math.round(nx.price * (1 - disc())) : 0; return `<li><div><b>${t.name}${lv ? `<span class="mute small">　${t.lv[lv - 1].name}</span>` : ''}</b><span class="small mute">${lv ? t.lv[lv - 1].note : t.lv[0].note}${nx && lv ? '・下一級：' + nx.note : ''}</span>${t.lv.length > 1 ? `<span class="lvd">${t.lv.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>` : ''}</div><div class="sb2">${nx ? `<span class="small">${money(pr)}</span><button class="sm" data-act="buytool:${t.id}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '購買'}</button>` : '<span class="small mute">已擁有</span>'}</div></li>`; }).join('')}</ul>` : ''}
       ${shopTab === 'train' ? `<ul class="shop">${Prog.SKILLS.map(k => { const lv = Prog.skLv(S, k.id), mx = lv >= Prog.MAXL, need = Prog.needLv(lv + 1), lock = !mx && lvOf(S.rep) < need; const pr = mx ? 0 : Math.round(Prog.skPrice(k.id, lv) * (1 - disc())); return `<li><div><b>${k.n}<span class="mute small">　${lv ? 'Lv ' + lv : '還沒學'}</span></b><span class="small mute">${lv ? k.d(Prog.eff(lv)) : ''}${mx ? '' : (lv ? '・' : '') + '下一級：' + k.d(Prog.eff(lv + 1)) + '・' + k.where}</span><span class="lvd">${Array.from({ length: 10 }, (_, i) => `<i class="${i < lv ? 'on' : ''}${i + 10 < lv ? ' on2' : ''}"></i>`).join('')}</span>${lock ? `<span class="xs mute">Lv ${lv + 1} 要釣手等級「${LV[need][1]}」才開課</span>` : ''}</div><div class="sb2">${mx ? '<span class="small mute">滿級</span>' : lock ? '<span class="small mute">未開課</span>' : `<span class="small">${money(pr)}</span><button class="sm" data-act="train:${k.id}" ${S.money < pr ? 'disabled' : ''}>${lv ? '升級' : '學習'}</button>`}</div></li>`; }).join('')}</ul><p class="mute small">訓練總等級 ${Prog.SKILLS.reduce((a, k) => a + Prog.skLv(S, k.id), 0)} / ${Prog.SKILLS.length * Prog.MAXL}・Lv 11 以上要更高的釣手等級，效果是前十級的一半</p>` : ''}
@@ -32732,6 +32763,7 @@ const App = (() => {
       case 'relcut': relCut(); break;
       case 'dr': dexRar = DRAR.includes(a) ? a : 'all'; render(); break;
       case 'st': shopTab = a; render(); break;
+      case 'gph': gearPhoto(a); break;
       case 'updgo': updGo(); break;
       case 'updno': UPD.off = Date.now() + 30 * 60e3; render(); break;
       case 'updchk': updCheck(true).then(r => toast(r === true ? '有新版本，點下方的「更新」' : r === false ? '已經是最新版本' : '現在連不上網路，等一下再試')); break;
