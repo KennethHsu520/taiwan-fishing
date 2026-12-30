@@ -1,4 +1,5 @@
 import json
+from PIL import Image
 from jobs3 import HERE
 
 M = {j['out']: j for j in json.loads((HERE / 'jobs6.json').read_text(encoding='utf-8'))}
@@ -12,6 +13,7 @@ Q = dict(
 )
 
 if __name__ == '__main__':
+    Image.open(HERE / 'base3' / 'hymeno.png').convert('RGB').save(HERE / 'base3' / 'hymeno.webp', 'WEBP', quality=92, method=6)
     J = [{**M[i], 'in': b, 'prompt': q + T, 'out': f'{i}_{s}', 'seed': s} for i, (b, q) in Q.items() for s in (7, 11, 21, 33)]
     (HERE / 'jobs9.json').write_text(json.dumps(J, ensure_ascii=False, indent=0), encoding='utf-8')
     print(len(J), J[4])
