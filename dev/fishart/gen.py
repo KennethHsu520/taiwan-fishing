@@ -42,7 +42,6 @@ def running():
 
 
 def busy():
-    # 只在兩張圖之間呼叫，這時自己沒在用顯示卡
     return bool(a.yield_to) and running() and gpu_load() >= 40
 
 
