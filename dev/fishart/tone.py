@@ -14,7 +14,7 @@ def lab(im):
     return a
 
 
-PULL = dict(zugei=.85, akajei=.6, bennett=.45)
+PULL = dict(zugei=.85, akajei=.6, bennett=.45, narke=.45)
 
 
 def pull(im, base, k):
