@@ -346,3 +346,93 @@ def fan(a, i):
     for z in (-1, 1):
         a.eye(146 if t else 132, c + z * 34, 10 if t else 7, 'b8a070')
         a.dot(172 if t else 160, c + z * 38, 8, '15110d')
+
+
+EEL = dict(
+    japonica=dict(d0=470, a0=580), eueel=dict(d0=460, a0=580), nzlong=dict(d0=430, a0=570, h=54), marmorata=dict(d0=440, a0=580, h=54, mt=1), aluzon=dict(d0=460, a0=580, mt=1),
+    bicolor=dict(d0=570, a0=590), abicol=dict(d0=570, a0=590), shortfe=dict(d0=560, a0=585),
+    myriast=dict(d0=350, a0=560, dots=1, edge=1), econger=dict(d0=350, a0=560, h=56, edge=1), cinerco=dict(d0=310, a0=560, edge=1), lepturus2=dict(d0=330, a0=500, h=38, edge=1), anagoar=dict(d0=290, a0=560, h=42, eye=14, edge=1),
+    cinereus=dict(d0=250, a0=560, h=54, jaw=1, edge=1), bagiomu=dict(d0=250, a0=560, h=54, jaw=1, edge=1),
+    macrorh=dict(d0=330, a0=620, h=34, jaw=1, bare=1), taenioi=dict(d0=300, a0=520, h=36, goby=1), pinkling=dict(d0=330, a0=560, h=62, chin=1, mt=1), ocpout=dict(d0=250, a0=520, h=64, lip=1, mt=1), aba=dict(d0=270, a0=0, h=56, gym=1, mt=1),
+)
+
+
+@shape(*EEL, w=1280, h=320)
+def eel(a, i):
+    p = EEL[i]
+    c, h = 160, p.get('h', 46)
+    tp = lambda x: c - h * .96 * max(0, 1 - max(0, (x - 420) / 830)) ** .62 + (0 if x > 420 else ((420 - x) / 420) ** 2 * h * .55)
+    bt = lambda x: c + h * .9 * max(0, 1 - max(0, (x - 460) / 790)) ** .62 - (0 if x > 460 else ((460 - x) / 460) ** 2 * h * .3)
+    e = 1160 if p.get('bare') or p.get('gym') else 1262
+    ed = dk(a.c[0], .7) if p.get('edge') else None
+    fh = 20 if i not in ('taenioi', 'pinkling', 'ocpout', 'aba') else 25
+    d0 = p['d0']
+    X = [d0 + (e - d0) * k / 7 for k in range(8)]
+    a.fin([(d0 - 12, tp(d0) + 8)] + [(x, tp(x) - fh * min(1, .35 + (x - d0) / 160) * (1 if x < e - 20 else .2)) for x in X] + ([(1262, c - 4), (1266, c + 3)] if e > 1200 else [(e + 6, c)]) + [(1100, c), (d0 + 40, c)], None, 60, ((d0, c), (e, c)), ((d0 + 40, c - 100), (e + 40, c - 60)), edge=ed)
+    if p['a0']:
+        q = p['a0']
+        X = [q + (e - q) * k / 6 for k in range(7)]
+        a.fin([(q - 10, bt(q) - 8)] + [(x, bt(x) + fh * .85 * min(1, .35 + (x - q) / 160) * (1 if x < e - 20 else .2)) for x in X] + ([(1262, c + 4)] if e > 1200 else [(e + 6, c)]) + [(1100, c), (q + 40, c)], None, 46, ((q, c), (e, c)), ((q + 40, c + 100), (e + 40, c + 60)), edge=ed)
+    if p.get('jaw'):
+        hd, ch = [(28, c + 4), (60, c - 10), (130, c - 22), (190, c - h * .74)], [(170, c + h * .56), (100, c + 26), (40, c + 14)]
+    elif p.get('goby'):
+        hd, ch = [(34, c - 6), (44, c - 26), (90, c - h * .84)], [(110, c + h * .8), (60, c + 24), (36, c + 10)]
+    elif p.get('lip') or p.get('chin'):
+        hd, ch = [(34, c + 6), (46, c - 22), (110, c - h * .72)], [(130, c + h * .74), (70, c + 38), (40, c + 24)]
+    else:
+        hd, ch = [(34, c + 6), (50, c - 12), (110, c - h * .62)], [(120, c + h * .56), (66, c + 24), (38, c + 14)]
+    a.body(hd + [(x, tp(x)) for x in (230, 330, 440, 580, 740, 900, 1050, 1170)] + [(1250, c - 2), (1250, c + 2)] + [(x, bt(x)) for x in (1170, 1050, 900, 740, 580, 440, 330, 230)] + ch)
+    if p.get('mt'):
+        a.mott(70, dk(a.c[0], .45), 10, 26, .4)
+        a.spots(120, dk(a.c[0], .5), 3, 7, None, .45)
+    a.line([(230, c - 6), (440, c - 8), (800, c - 4), (1180, c)], w=2, op=.4)
+    if p.get('dots'):
+        a.spots(1, 'f2ece0', 1, 2)
+        for k in range(30):
+            a.dot(250 + k * 31, c - 7 + (1 if k > 14 else 0), 3.4, 'f4eee2', .95)
+            if k % 2:
+                a.dot(250 + k * 31, c - 24, 2.6, 'f4eee2', .8)
+    if p.get('jaw'):
+        a.line([(32, c + 8), (90, c + 10), (150, c + 8)], w=4)
+        for k in range(13):
+            a.fin([(44 + k * 8, c + 7), (47 + k * 8, c + 17, 1), (50 + k * 8, c + 8)], 'f6f2e8')
+        a.eye(128, c - 10, 11, 'c8b888')
+    else:
+        ey = p.get('eye', 6 if p.get('goby') else 7 if p.get('gym') else 10)
+        my = c + (0 if p.get('goby') else 12)
+        a.line([(36, my), (66, my + 5), (96, my + 2)], w=4)
+        a.eye(80 if not p.get('goby') else 62, c - 12 if not p.get('goby') else c - 20, ey, 'c8b070')
+        a.dot(46, c - 4, 2.4, '1a1612')
+    if p.get('goby'):
+        for k in range(3):
+            a.line([(56 + k * 12, c + 22 + k * 3), (58 + k * 12, c + 38 + k * 3)], w=3)
+    if p.get('chin'):
+        for k in (0, 12):
+            a.line([(80 + k, c + 40), (90 + k, c + 66), (116 + k, c + 92 - k)], mix(a.c[2], a.c[0], .4), 4, 1)
+    a.line([(196, c - 6), (204, c + 8), (198, c + 22)], w=5, op=.7)
+    r = 1.5 if p.get('lip') else 1.2 if p.get('jaw') or p.get('chin') else 1
+    a.fin([(206, c + 2), (226, c - 12 * r), (262 + 8 * r, c - 4 * r), (268 + 8 * r, c + 12), (244, c + 26 * r), (212, c + 20)], None, 8, ((210, c + 2), (210, c + 20)), ((290, c - 24), (280, c + 44)))
+
+
+RIB = dict(hairtail=dict(), lepturus=dict(), savala=dict(h=40), benthod=dict(h=32, fork=1), tentori=dict(h=34, cv=1))
+
+
+@shape(*RIB, w=1280, h=288)
+def ribbon(a, i):
+    p = RIB[i]
+    c, h = 150, p.get('h', 46)
+    tp = lambda x: c - 6 - (h * .8) * max(0, 1 - max(0, (x - 340) / 880)) ** .9
+    bt = lambda x: c - 6 + (h * 1.05) * max(0, 1 - max(0, (x - 300) / 920)) ** 1.05
+    X = [196 + k * 108 for k in range(9)]
+    a.fin([(176, tp(176) + 10)] + [(x, tp(x) - (26 if k else 17) * (1 - k * .075)) for k, x in enumerate(X)] + [(1130, tp(1130))] + [(900, c - 12), (300, c - 12)], 'e4eaee', 110, ((180, c), (1130, c)), ((196, c - 110), (1150, c - 70)), op=.85, edge='9aa6ae')
+    if p.get('fork'):
+        a.fin([(1218, c - 8), (1244, c - 24, 1), (1236, c - 5), (1244, c + 14, 1), (1218, c - 2)], 'c0c8ce')
+    k = 14 if p.get('cv') else 0
+    a.body([(30, c + 4), (66, c - 6 - k), (120, c - 22 - k * 1.2), (180, tp(260) + 7)] + [(x, tp(x)) for x in (260, 340, 460, 600, 760, 920, 1080)] + [(1226 if p.get('fork') else 1258, c - 6)] + [(x, bt(x)) for x in (1080, 920, 760, 600, 460, 340, 260)] + [(180, c + h * .8), (110, c + 26), (56, c + 16), (24, c + 12)], ('9fb0bc', 'dfe6ea', 'eef2f4'))
+    a.line([(210, c - 12), (300, c + 4), (380, c + 12), (700, c + 8), (1180, c - 4)], '8a98a2', 2.5, .7)
+    a.line([(32, c + 8), (80, c + 12), (126, c + 12)], '3a444a', 4)
+    for x, y, n in ((40, c + 7, 16), (52, c + 8, 14), (68, c + 9, 10), (82, c + 10, 9), (96, c + 11, 8), (108, c + 11, 7)):
+        a.fin([(x, y), (x + 3, y + n, 1), (x + 7, y)], 'fbfaf4')
+    a.eye(112, c - 8, 14, 'dfe4e2')
+    a.line([(168, c - 14), (180, c + 6), (170, c + 28)], '7a8890', 4, .7)
+    a.fin([(190, c + 10), (204, c - 6), (236, c - 14, 1), (228, c + 8), (204, c + 22)], 'd4dce0', 6, ((194, c + 4), (200, c + 18)), ((240, c - 26), (240, c + 14)))

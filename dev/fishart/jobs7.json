@@ -1,0 +1,602 @@
+[
+{
+"out": "japonica_7",
+"in": "base3/japonica.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese eel (Anguilla japonica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark greyish olive back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "japonica_11",
+"in": "base3/japonica.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese eel (Anguilla japonica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark greyish olive back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "japonica_21",
+"in": "base3/japonica.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese eel (Anguilla japonica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark greyish olive back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "eueel_7",
+"in": "base3/eueel.webp",
+"prompt": "Turn this drawing into a real photograph of one European eel (Anguilla anguilla). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark olive brown back, yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "eueel_11",
+"in": "base3/eueel.webp",
+"prompt": "Turn this drawing into a real photograph of one European eel (Anguilla anguilla). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark olive brown back, yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "eueel_21",
+"in": "base3/eueel.webp",
+"prompt": "Turn this drawing into a real photograph of one European eel (Anguilla anguilla). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, dark olive brown back, yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "nzlong_7",
+"in": "base3/nzlong.webp",
+"prompt": "Turn this drawing into a real photograph of one New Zealand longfin eel (Anguilla dieffenbachii). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain blackish brown back, greyish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "nzlong_11",
+"in": "base3/nzlong.webp",
+"prompt": "Turn this drawing into a real photograph of one New Zealand longfin eel (Anguilla dieffenbachii). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain blackish brown back, greyish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "nzlong_21",
+"in": "base3/nzlong.webp",
+"prompt": "Turn this drawing into a real photograph of one New Zealand longfin eel (Anguilla dieffenbachii). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain blackish brown back, greyish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "marmorata_7",
+"in": "base3/marmorata.webp",
+"prompt": "Turn this drawing into a real photograph of one giant mottled eel (Anguilla marmorata). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, olive brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "marmorata_11",
+"in": "base3/marmorata.webp",
+"prompt": "Turn this drawing into a real photograph of one giant mottled eel (Anguilla marmorata). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, olive brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "marmorata_21",
+"in": "base3/marmorata.webp",
+"prompt": "Turn this drawing into a real photograph of one giant mottled eel (Anguilla marmorata). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, olive brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "aluzon_7",
+"in": "base3/aluzon.webp",
+"prompt": "Turn this drawing into a real photograph of one Luzon mottled eel (Anguilla luzonensis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, yellowish brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "aluzon_11",
+"in": "base3/aluzon.webp",
+"prompt": "Turn this drawing into a real photograph of one Luzon mottled eel (Anguilla luzonensis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, yellowish brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "aluzon_21",
+"in": "base3/aluzon.webp",
+"prompt": "Turn this drawing into a real photograph of one Luzon mottled eel (Anguilla luzonensis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, yellowish brown with a fine marbled pattern of dark brown mottling, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "bicolor_7",
+"in": "base3/bicolor.webp",
+"prompt": "Turn this drawing into a real photograph of one Indian shortfin eel (Anguilla bicolor pacifica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive grey back, whitish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "bicolor_11",
+"in": "base3/bicolor.webp",
+"prompt": "Turn this drawing into a real photograph of one Indian shortfin eel (Anguilla bicolor pacifica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive grey back, whitish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "bicolor_21",
+"in": "base3/bicolor.webp",
+"prompt": "Turn this drawing into a real photograph of one Indian shortfin eel (Anguilla bicolor pacifica). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive grey back, whitish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "abicol_7",
+"in": "base3/abicol.webp",
+"prompt": "Turn this drawing into a real photograph of one Indonesian shortfin eel (Anguilla bicolor). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive brown back, yellowish white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "abicol_11",
+"in": "base3/abicol.webp",
+"prompt": "Turn this drawing into a real photograph of one Indonesian shortfin eel (Anguilla bicolor). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive brown back, yellowish white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "abicol_21",
+"in": "base3/abicol.webp",
+"prompt": "Turn this drawing into a real photograph of one Indonesian shortfin eel (Anguilla bicolor). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain dark olive brown back, yellowish white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "shortfe_7",
+"in": "base3/shortfe.webp",
+"prompt": "Turn this drawing into a real photograph of one Australian shortfin eel (Anguilla australis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain olive green brown back, pale yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "shortfe_11",
+"in": "base3/shortfe.webp",
+"prompt": "Turn this drawing into a real photograph of one Australian shortfin eel (Anguilla australis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain olive green brown back, pale yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "shortfe_21",
+"in": "base3/shortfe.webp",
+"prompt": "Turn this drawing into a real photograph of one Australian shortfin eel (Anguilla australis). Freshwater eel, long cylindrical snake-like body, blunt head with a slightly longer lower jaw, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin, small eye, plain olive green brown back, pale yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "myriast_7",
+"in": "base3/myriast.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted conger (Conger myriaster). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, light brown with one row of small white dots along the side and another row above it, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "myriast_11",
+"in": "base3/myriast.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted conger (Conger myriaster). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, light brown with one row of small white dots along the side and another row above it, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "myriast_21",
+"in": "base3/myriast.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted conger (Conger myriaster). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, light brown with one row of small white dots along the side and another row above it, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "econger_7",
+"in": "base3/econger.webp",
+"prompt": "Turn this drawing into a real photograph of one European conger (Conger conger). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain dark slate grey back, pale grey belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "econger_11",
+"in": "base3/econger.webp",
+"prompt": "Turn this drawing into a real photograph of one European conger (Conger conger). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain dark slate grey back, pale grey belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "econger_21",
+"in": "base3/econger.webp",
+"prompt": "Turn this drawing into a real photograph of one European conger (Conger conger). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain dark slate grey back, pale grey belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "cinerco_7",
+"in": "base3/cinerco.webp",
+"prompt": "Turn this drawing into a real photograph of one longfin African conger (Conger cinereus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain greyish brown, dark blotch on the pectoral fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "cinerco_11",
+"in": "base3/cinerco.webp",
+"prompt": "Turn this drawing into a real photograph of one longfin African conger (Conger cinereus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain greyish brown, dark blotch on the pectoral fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "cinerco_21",
+"in": "base3/cinerco.webp",
+"prompt": "Turn this drawing into a real photograph of one longfin African conger (Conger cinereus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain greyish brown, dark blotch on the pectoral fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "lepturus2_7",
+"in": "base3/lepturus2.webp",
+"prompt": "Turn this drawing into a real photograph of one slender conger (Uroconger lepturus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, slender body with a very thin tail, plain light brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "lepturus2_11",
+"in": "base3/lepturus2.webp",
+"prompt": "Turn this drawing into a real photograph of one slender conger (Uroconger lepturus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, slender body with a very thin tail, plain light brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "lepturus2_21",
+"in": "base3/lepturus2.webp",
+"prompt": "Turn this drawing into a real photograph of one slender conger (Uroconger lepturus). Conger eel, long cylindrical snake-like body, blunt snout, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, slender body with a very thin tail, plain light brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "anagoar_7",
+"in": "base3/anagoar.webp",
+"prompt": "Turn this drawing into a real photograph of one silvery conger (Ariosoma anago). Conger eel, long cylindrical snake-like body, blunt snout, very large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain golden brown back, silvery white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "anagoar_11",
+"in": "base3/anagoar.webp",
+"prompt": "Turn this drawing into a real photograph of one silvery conger (Ariosoma anago). Conger eel, long cylindrical snake-like body, blunt snout, very large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain golden brown back, silvery white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "anagoar_21",
+"in": "base3/anagoar.webp",
+"prompt": "Turn this drawing into a real photograph of one silvery conger (Ariosoma anago). Conger eel, long cylindrical snake-like body, blunt snout, very large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a thin black edge, plain golden brown back, silvery white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "cinereus_7",
+"in": "base3/cinereus.webp",
+"prompt": "Turn this drawing into a real photograph of one daggertooth pike conger (Muraenesox cinereus). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, silver grey back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "cinereus_11",
+"in": "base3/cinereus.webp",
+"prompt": "Turn this drawing into a real photograph of one daggertooth pike conger (Muraenesox cinereus). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, silver grey back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "cinereus_21",
+"in": "base3/cinereus.webp",
+"prompt": "Turn this drawing into a real photograph of one daggertooth pike conger (Muraenesox cinereus). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, silver grey back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "bagiomu_7",
+"in": "base3/bagiomu.webp",
+"prompt": "Turn this drawing into a real photograph of one common pike conger (Muraenesox bagio). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, greyish olive silver back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "bagiomu_11",
+"in": "base3/bagiomu.webp",
+"prompt": "Turn this drawing into a real photograph of one common pike conger (Muraenesox bagio). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, greyish olive silver back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "bagiomu_21",
+"in": "base3/bagiomu.webp",
+"prompt": "Turn this drawing into a real photograph of one common pike conger (Muraenesox bagio). Pike conger, long cylindrical snake-like body, long pointed snout with a large mouth full of sharp teeth reaching behind the eye, large eye, one single continuous low fin runs along the back, around the pointed tail and under the belly, small rounded pectoral fin with a black edge, greyish olive silver back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "macrorh_7",
+"in": "base3/macrorh.webp",
+"prompt": "Turn this drawing into a real photograph of one longbill snake eel (Ophisurus macrorhynchos). Very slender snake-like body, long thin beak-like jaws with small sharp teeth, bare pointed tail tip without a fin, low dorsal and anal fin, small pectoral fin, plain light greyish brown back, silvery belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "macrorh_11",
+"in": "base3/macrorh.webp",
+"prompt": "Turn this drawing into a real photograph of one longbill snake eel (Ophisurus macrorhynchos). Very slender snake-like body, long thin beak-like jaws with small sharp teeth, bare pointed tail tip without a fin, low dorsal and anal fin, small pectoral fin, plain light greyish brown back, silvery belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "macrorh_21",
+"in": "base3/macrorh.webp",
+"prompt": "Turn this drawing into a real photograph of one longbill snake eel (Ophisurus macrorhynchos). Very slender snake-like body, long thin beak-like jaws with small sharp teeth, bare pointed tail tip without a fin, low dorsal and anal fin, small pectoral fin, plain light greyish brown back, silvery belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "taenioi_7",
+"in": "base3/taenioi.webp",
+"prompt": "Turn this drawing into a real photograph of one bearded worm goby (Taenioides cirratus). Eel-shaped goby with a long body, short blunt head with an upturned mouth, tiny degenerate eye, short barbels under the chin, one continuous low dorsal fin and anal fin joined with the tail, plain dull reddish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "taenioi_11",
+"in": "base3/taenioi.webp",
+"prompt": "Turn this drawing into a real photograph of one bearded worm goby (Taenioides cirratus). Eel-shaped goby with a long body, short blunt head with an upturned mouth, tiny degenerate eye, short barbels under the chin, one continuous low dorsal fin and anal fin joined with the tail, plain dull reddish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "taenioi_21",
+"in": "base3/taenioi.webp",
+"prompt": "Turn this drawing into a real photograph of one bearded worm goby (Taenioides cirratus). Eel-shaped goby with a long body, short blunt head with an upturned mouth, tiny degenerate eye, short barbels under the chin, one continuous low dorsal fin and anal fin joined with the tail, plain dull reddish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless eel skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "pinkling_7",
+"in": "base3/pinkling.webp",
+"prompt": "Turn this drawing into a real photograph of one pink cusk-eel, pink ling (Genypterus blacodes). Long eel-like body with a thick front, blunt head, two thin barbel-like fins under the chin, one continuous low fin around the pointed tail, pale pinkish body marbled with irregular reddish brown blotches. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "pinkling_11",
+"in": "base3/pinkling.webp",
+"prompt": "Turn this drawing into a real photograph of one pink cusk-eel, pink ling (Genypterus blacodes). Long eel-like body with a thick front, blunt head, two thin barbel-like fins under the chin, one continuous low fin around the pointed tail, pale pinkish body marbled with irregular reddish brown blotches. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "pinkling_21",
+"in": "base3/pinkling.webp",
+"prompt": "Turn this drawing into a real photograph of one pink cusk-eel, pink ling (Genypterus blacodes). Long eel-like body with a thick front, blunt head, two thin barbel-like fins under the chin, one continuous low fin around the pointed tail, pale pinkish body marbled with irregular reddish brown blotches. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "ocpout_7",
+"in": "base3/ocpout.webp",
+"prompt": "Turn this drawing into a real photograph of one ocean pout (Zoarces americanus). Long eel-like body with a thick front, blunt head with thick fleshy lips, large fan-like pectoral fin, one long low dorsal fin along the whole back, long low anal fin joined with the pointed tail, yellowish brown with darker brown mottling. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "ocpout_11",
+"in": "base3/ocpout.webp",
+"prompt": "Turn this drawing into a real photograph of one ocean pout (Zoarces americanus). Long eel-like body with a thick front, blunt head with thick fleshy lips, large fan-like pectoral fin, one long low dorsal fin along the whole back, long low anal fin joined with the pointed tail, yellowish brown with darker brown mottling. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "ocpout_21",
+"in": "base3/ocpout.webp",
+"prompt": "Turn this drawing into a real photograph of one ocean pout (Zoarces americanus). Long eel-like body with a thick front, blunt head with thick fleshy lips, large fan-like pectoral fin, one long low dorsal fin along the whole back, long low anal fin joined with the pointed tail, yellowish brown with darker brown mottling. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "aba_7",
+"in": "base3/aba.webp",
+"prompt": "Turn this drawing into a real photograph of one aba, African knifefish (Gymnarchus niloticus). Long body, one long low wavy dorsal fin along the back, no anal fin, no belly fins, bare finger-like pointed tail tip without a fin, blunt head with a tiny eye, dark greyish brown back mottled with darker spots, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "aba_11",
+"in": "base3/aba.webp",
+"prompt": "Turn this drawing into a real photograph of one aba, African knifefish (Gymnarchus niloticus). Long body, one long low wavy dorsal fin along the back, no anal fin, no belly fins, bare finger-like pointed tail tip without a fin, blunt head with a tiny eye, dark greyish brown back mottled with darker spots, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "aba_21",
+"in": "base3/aba.webp",
+"prompt": "Turn this drawing into a real photograph of one aba, African knifefish (Gymnarchus niloticus). Long body, one long low wavy dorsal fin along the back, no anal fin, no belly fins, bare finger-like pointed tail tip without a fin, blunt head with a tiny eye, dark greyish brown back mottled with darker spots, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 320,
+"seed": 21
+},
+{
+"out": "hairtail_7",
+"in": "base3/hairtail.webp",
+"prompt": "Turn this drawing into a real photograph of one Pacific cutlassfish (Trichiurus japonicus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 7
+},
+{
+"out": "hairtail_11",
+"in": "base3/hairtail.webp",
+"prompt": "Turn this drawing into a real photograph of one Pacific cutlassfish (Trichiurus japonicus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 11
+},
+{
+"out": "hairtail_21",
+"in": "base3/hairtail.webp",
+"prompt": "Turn this drawing into a real photograph of one Pacific cutlassfish (Trichiurus japonicus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 21
+},
+{
+"out": "lepturus_7",
+"in": "base3/lepturus.webp",
+"prompt": "Turn this drawing into a real photograph of one largehead hairtail (Trichiurus lepturus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 7
+},
+{
+"out": "lepturus_11",
+"in": "base3/lepturus.webp",
+"prompt": "Turn this drawing into a real photograph of one largehead hairtail (Trichiurus lepturus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 11
+},
+{
+"out": "lepturus_21",
+"in": "base3/lepturus.webp",
+"prompt": "Turn this drawing into a real photograph of one largehead hairtail (Trichiurus lepturus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver body with a steel blue sheen on the back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 21
+},
+{
+"out": "savala_7",
+"in": "base3/savala.webp",
+"prompt": "Turn this drawing into a real photograph of one Savalai hairtail (Lepturacanthus savala). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver white body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 7
+},
+{
+"out": "savala_11",
+"in": "base3/savala.webp",
+"prompt": "Turn this drawing into a real photograph of one Savalai hairtail (Lepturacanthus savala). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver white body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 11
+},
+{
+"out": "savala_21",
+"in": "base3/savala.webp",
+"prompt": "Turn this drawing into a real photograph of one Savalai hairtail (Lepturacanthus savala). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, bright silver white body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 21
+},
+{
+"out": "benthod_7",
+"in": "base3/benthod.webp",
+"prompt": "Turn this drawing into a real photograph of one slender frostfish (Benthodesmus tenuis). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, with a tiny forked tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, slim bright silver body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 7
+},
+{
+"out": "benthod_11",
+"in": "base3/benthod.webp",
+"prompt": "Turn this drawing into a real photograph of one slender frostfish (Benthodesmus tenuis). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, with a tiny forked tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, slim bright silver body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 11
+},
+{
+"out": "benthod_21",
+"in": "base3/benthod.webp",
+"prompt": "Turn this drawing into a real photograph of one slender frostfish (Benthodesmus tenuis). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, with a tiny forked tail fin, one very low transparent dorsal fin along the whole back, no belly fins, pointed head, projecting lower jaw, large fang-like teeth, big eye, slim bright silver body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 21
+},
+{
+"out": "tentori_7",
+"in": "base3/tentori.webp",
+"prompt": "Turn this drawing into a real photograph of one crested hairtail (Tentoriceps cristatus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, head with a convex rounded forehead, projecting lower jaw, large fang-like teeth, big eye, slim silver grey body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 7
+},
+{
+"out": "tentori_11",
+"in": "base3/tentori.webp",
+"prompt": "Turn this drawing into a real photograph of one crested hairtail (Tentoriceps cristatus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, head with a convex rounded forehead, projecting lower jaw, large fang-like teeth, big eye, slim silver grey body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 11
+},
+{
+"out": "tentori_21",
+"in": "base3/tentori.webp",
+"prompt": "Turn this drawing into a real photograph of one crested hairtail (Tentoriceps cristatus). Very long flat ribbon-like body like a sword blade tapering to a thin thread-like tail, no tail fin, one very low transparent dorsal fin along the whole back, no belly fins, head with a convex rounded forehead, projecting lower jaw, large fang-like teeth, big eye, slim silver grey body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 288,
+"seed": 21
+}
+]
