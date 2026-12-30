@@ -1,0 +1,322 @@
+[
+{
+"out": "nest1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Underwater photo in Taiwan: bundles of green bamboo branches tied to concrete blocks standing on white sand, white finger-shaped squid egg capsules hanging in the branches, four real bigfin reef squids with translucent skin, wide rippling fins and big green eyes hovering above, clear blue water, soft sun rays. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-nest1.webp"
+]
+},
+{
+"out": "nest1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Underwater photo in Taiwan: bundles of green bamboo branches tied to concrete blocks standing on white sand, white finger-shaped squid egg capsules hanging in the branches, four real bigfin reef squids with translucent skin, wide rippling fins and big green eyes hovering above, clear blue water, soft sun rays. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-nest1.webp"
+]
+},
+{
+"out": "nest1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Underwater photo in Taiwan: bundles of green bamboo branches tied to concrete blocks standing on white sand, white finger-shaped squid egg capsules hanging in the branches, four real bigfin reef squids with translucent skin, wide rippling fins and big green eyes hovering above, clear blue water, soft sun rays. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-nest1.webp"
+]
+},
+{
+"out": "nest1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Underwater photo in Taiwan: bundles of green bamboo branches tied to concrete blocks standing on white sand, white finger-shaped squid egg capsules hanging in the branches, four real bigfin reef squids with translucent skin, wide rippling fins and big green eyes hovering above, clear blue water, soft sun rays. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-nest1.webp"
+]
+},
+{
+"out": "ice1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A frozen lake in Japan in winter: a real fisherman in a red down jacket sitting on a blue fish box holding a very short ice fishing rod over one small round drilled hole in the ice, colourful dome tents, pine forest and a snowy mountain, crisp morning light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-ice1.webp"
+]
+},
+{
+"out": "ice1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A frozen lake in Japan in winter: a real fisherman in a red down jacket sitting on a blue fish box holding a very short ice fishing rod over one small round drilled hole in the ice, colourful dome tents, pine forest and a snowy mountain, crisp morning light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-ice1.webp"
+]
+},
+{
+"out": "ice1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A frozen lake in Japan in winter: a real fisherman in a red down jacket sitting on a blue fish box holding a very short ice fishing rod over one small round drilled hole in the ice, colourful dome tents, pine forest and a snowy mountain, crisp morning light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-ice1.webp"
+]
+},
+{
+"out": "ice1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A frozen lake in Japan in winter: a real fisherman in a red down jacket sitting on a blue fish box holding a very short ice fishing rod over one small round drilled hole in the ice, colourful dome tents, pine forest and a snowy mountain, crisp morning light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-ice1.webp"
+]
+},
+{
+"out": "boat-tr1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A small real Taiwanese trolling boat under way on the blue sea, white wooden hull with a blue stripe and red bottom, black tyre fenders, two long bamboo outrigger poles raised to both sides with thin fishing lines trailing behind, white wake, hazy green island behind. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-boat-tr1.webp"
+]
+},
+{
+"out": "boat-tr1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A small real Taiwanese trolling boat under way on the blue sea, white wooden hull with a blue stripe and red bottom, black tyre fenders, two long bamboo outrigger poles raised to both sides with thin fishing lines trailing behind, white wake, hazy green island behind. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-boat-tr1.webp"
+]
+},
+{
+"out": "boat-tr1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A small real Taiwanese trolling boat under way on the blue sea, white wooden hull with a blue stripe and red bottom, black tyre fenders, two long bamboo outrigger poles raised to both sides with thin fishing lines trailing behind, white wake, hazy green island behind. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-boat-tr1.webp"
+]
+},
+{
+"out": "boat-tr1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A small real Taiwanese trolling boat under way on the blue sea, white wooden hull with a blue stripe and red bottom, black tyre fenders, two long bamboo outrigger poles raised to both sides with thin fishing lines trailing behind, white wake, hazy green island behind. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-boat-tr1.webp"
+]
+},
+{
+"out": "elv1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Night photo on a dark sandy beach lit by a headlamp: a white enamel basin with a blue rim holding some water and dozens of tiny glass eels, which are thin transparent colourless worm-like baby eels with a tiny black dot eye, next to a triangular bamboo framed fine mesh hand net. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-elv1.webp"
+]
+},
+{
+"out": "elv1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Night photo on a dark sandy beach lit by a headlamp: a white enamel basin with a blue rim holding some water and dozens of tiny glass eels, which are thin transparent colourless worm-like baby eels with a tiny black dot eye, next to a triangular bamboo framed fine mesh hand net. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-elv1.webp"
+]
+},
+{
+"out": "elv1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Night photo on a dark sandy beach lit by a headlamp: a white enamel basin with a blue rim holding some water and dozens of tiny glass eels, which are thin transparent colourless worm-like baby eels with a tiny black dot eye, next to a triangular bamboo framed fine mesh hand net. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-elv1.webp"
+]
+},
+{
+"out": "elv1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Night photo on a dark sandy beach lit by a headlamp: a white enamel basin with a blue rim holding some water and dozens of tiny glass eels, which are thin transparent colourless worm-like baby eels with a tiny black dot eye, next to a triangular bamboo framed fine mesh hand net. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-elv1.webp"
+]
+},
+{
+"out": "ebi1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Close photo at a fishing port in Donggang Taiwan: a blue plastic crate full of thousands of tiny fresh sakura shrimps, each only four centimetres long, slender, bright translucent pinkish red with very long thin red antennae, wet, on a grey wooden table. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-ebi1.webp"
+]
+},
+{
+"out": "ebi1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Close photo at a fishing port in Donggang Taiwan: a blue plastic crate full of thousands of tiny fresh sakura shrimps, each only four centimetres long, slender, bright translucent pinkish red with very long thin red antennae, wet, on a grey wooden table. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-ebi1.webp"
+]
+},
+{
+"out": "ebi1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Close photo at a fishing port in Donggang Taiwan: a blue plastic crate full of thousands of tiny fresh sakura shrimps, each only four centimetres long, slender, bright translucent pinkish red with very long thin red antennae, wet, on a grey wooden table. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-ebi1.webp"
+]
+},
+{
+"out": "ebi1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. Close photo at a fishing port in Donggang Taiwan: a blue plastic crate full of thousands of tiny fresh sakura shrimps, each only four centimetres long, slender, bright translucent pinkish red with very long thin red antennae, wet, on a grey wooden table. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-ebi1.webp"
+]
+},
+{
+"out": "aq1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real home saltwater reef aquarium in a warm room: two clownfish, one blue tang with a yellow tail, one copperband butterflyfish, live rock with purple coralline algae and soft corals, white sand, green sea grass, blue background, wooden cabinet, soft evening light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-aq1.webp"
+]
+},
+{
+"out": "aq1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real home saltwater reef aquarium in a warm room: two clownfish, one blue tang with a yellow tail, one copperband butterflyfish, live rock with purple coralline algae and soft corals, white sand, green sea grass, blue background, wooden cabinet, soft evening light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-aq1.webp"
+]
+},
+{
+"out": "aq1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real home saltwater reef aquarium in a warm room: two clownfish, one blue tang with a yellow tail, one copperband butterflyfish, live rock with purple coralline algae and soft corals, white sand, green sea grass, blue background, wooden cabinet, soft evening light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-aq1.webp"
+]
+},
+{
+"out": "aq1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real home saltwater reef aquarium in a warm room: two clownfish, one blue tang with a yellow tail, one copperband butterflyfish, live rock with purple coralline algae and soft corals, white sand, green sea grass, blue background, wooden cabinet, soft evening light. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-aq1.webp"
+]
+},
+{
+"out": "task1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real small notebook with a blue cover lying on a pale green table, white page with three hand drawn square boxes, two of them ticked with a red pencil, next to each box only plain grey pencil lines and no words, a yellow pencil beside it, soft leaf shadows. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-task1.webp"
+]
+},
+{
+"out": "task1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real small notebook with a blue cover lying on a pale green table, white page with three hand drawn square boxes, two of them ticked with a red pencil, next to each box only plain grey pencil lines and no words, a yellow pencil beside it, soft leaf shadows. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-task1.webp"
+]
+},
+{
+"out": "task1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real small notebook with a blue cover lying on a pale green table, white page with three hand drawn square boxes, two of them ticked with a red pencil, next to each box only plain grey pencil lines and no words, a yellow pencil beside it, soft leaf shadows. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-task1.webp"
+]
+},
+{
+"out": "task1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real small notebook with a blue cover lying on a pale green table, white page with three hand drawn square boxes, two of them ticked with a red pencil, next to each box only plain grey pencil lines and no words, a yellow pencil beside it, soft leaf shadows. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-task1.webp"
+]
+},
+{
+"out": "brk1__z_1",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real clear turquoise mountain stream in Taiwan with big grey boulders, a small waterfall behind, dense subtropical forest, a fly fisherman seen from behind with a hat, fishing vest and waders casting a rod, soft daylight. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 29,
+"in": [
+"dev/cover/in/z-brk1.webp"
+]
+},
+{
+"out": "brk1__z_2",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real clear turquoise mountain stream in Taiwan with big grey boulders, a small waterfall behind, dense subtropical forest, a fly fisherman seen from behind with a hat, fishing vest and waders casting a rod, soft daylight. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 58,
+"in": [
+"dev/cover/in/z-brk1.webp"
+]
+},
+{
+"out": "brk1__z_3",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real clear turquoise mountain stream in Taiwan with big grey boulders, a small waterfall behind, dense subtropical forest, a fly fisherman seen from behind with a hat, fishing vest and waders casting a rod, soft daylight. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 87,
+"in": [
+"dev/cover/in/z-brk1.webp"
+]
+},
+{
+"out": "brk1__z_4",
+"prompt": "Turn this 3D cartoon render into a real photograph taken with a good camera. Keep the same composition and the same objects in the same places, but make every object, material, texture and light completely real, natural and detailed. A real clear turquoise mountain stream in Taiwan with big grey boulders, a small waterfall behind, dense subtropical forest, a fly fisherman seen from behind with a hat, fishing vest and waders casting a rod, soft daylight. No text, no watermark.",
+"w": 1200,
+"h": 800,
+"seed": 116,
+"in": [
+"dev/cover/in/z-brk1.webp"
+]
+}
+]
