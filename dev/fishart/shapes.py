@@ -135,7 +135,7 @@ def make(i):
     return a.svg(), w, h
 
 
-import shapes2, shapes3
+import shapes2, shapes3, shapes4
 
 if __name__ == '__main__':
     out = HERE / 'base3'
