@@ -1,0 +1,1027 @@
+[
+{
+"out": "lewini_7",
+"in": "base3/lewini.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark (Sphyrna lewini). Wide flat hammer-shaped head with a scalloped front edge and an eye at the end, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "lewini_11",
+"in": "base3/lewini.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark (Sphyrna lewini). Wide flat hammer-shaped head with a scalloped front edge and an eye at the end, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "ghammer_7",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "ghammer_11",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bonneth_7",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bonneth_11",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "pelagic_7",
+"in": "base3/pelagic.webp",
+"prompt": "Turn this drawing into a real photograph of one pelagic thresher shark (Alopias pelagicus). Upper tail lobe as long as the whole body, small mouth, large round eye, deep blue back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 7
+},
+{
+"out": "pelagic_11",
+"in": "base3/pelagic.webp",
+"prompt": "Turn this drawing into a real photograph of one pelagic thresher shark (Alopias pelagicus). Upper tail lobe as long as the whole body, small mouth, large round eye, deep blue back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 11
+},
+{
+"out": "bigthre_7",
+"in": "base3/bigthre.webp",
+"prompt": "Turn this drawing into a real photograph of one bigeye thresher shark (Alopias superciliosus). Upper tail lobe as long as the whole body, enormous eye, deep groove above the eye, purplish brown back and pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 7
+},
+{
+"out": "bigthre_11",
+"in": "base3/bigthre.webp",
+"prompt": "Turn this drawing into a real photograph of one bigeye thresher shark (Alopias superciliosus). Upper tail lobe as long as the whole body, enormous eye, deep groove above the eye, purplish brown back and pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 11
+},
+{
+"out": "sixgill_7",
+"in": "base3/sixgill.webp",
+"prompt": "Turn this drawing into a real photograph of one bluntnose sixgill shark (Hexanchus griseus). One single small dorsal fin far back near the tail, six long gill slits, bright green eye, blunt broad head, greyish brown body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "sixgill_11",
+"in": "base3/sixgill.webp",
+"prompt": "Turn this drawing into a real photograph of one bluntnose sixgill shark (Hexanchus griseus). One single small dorsal fin far back near the tail, six long gill slits, bright green eye, blunt broad head, greyish brown body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "sevengl_7",
+"in": "base3/sevengl.webp",
+"prompt": "Turn this drawing into a real photograph of one broadnose sevengill shark (Notorynchus cepedianus). One single small dorsal fin far back near the tail, seven long gill slits, broad blunt head, grey body with small black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "sevengl_11",
+"in": "base3/sevengl.webp",
+"prompt": "Turn this drawing into a real photograph of one broadnose sevengill shark (Notorynchus cepedianus). One single small dorsal fin far back near the tail, seven long gill slits, broad blunt head, grey body with small black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "frillsh_7",
+"in": "base3/frillsh.webp",
+"prompt": "Turn this drawing into a real photograph of one frilled shark (Chlamydoselachus anguineus). Long eel-shaped shark, six frilly reddish gill slits, mouth at the tip of the snout with needle-like teeth, one small dorsal fin far back, large anal fin, long tail fin, dark chocolate brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "frillsh_11",
+"in": "base3/frillsh.webp",
+"prompt": "Turn this drawing into a real photograph of one frilled shark (Chlamydoselachus anguineus). Long eel-shaped shark, six frilly reddish gill slits, mouth at the tip of the snout with needle-like teeth, one small dorsal fin far back, large anal fin, long tail fin, dark chocolate brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "wobbeg_7",
+"in": "base3/wobbeg.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese wobbegong shark (Orectolobus japonicus). Flattened carpet shark, broad flat head with branching skin fringes along the mouth, two dorsal fins far back, brown saddles and marbled camouflage pattern. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "wobbeg_11",
+"in": "base3/wobbeg.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese wobbegong shark (Orectolobus japonicus). Flattened carpet shark, broad flat head with branching skin fringes along the mouth, two dorsal fins far back, brown saddles and marbled camouflage pattern. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "rhinobat_7",
+"in": "base3/rhinobat.webp",
+"prompt": "Turn this drawing into a real photograph of one brown guitarfish (Rhinobatos schlegelii). Seen from above, wedge-shaped pointed disc that merges into a long thick tail with two small dorsal fins, translucent pointed snout, eyes and breathing holes on top, plain sandy brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "rhinobat_11",
+"in": "base3/rhinobat.webp",
+"prompt": "Turn this drawing into a real photograph of one brown guitarfish (Rhinobatos schlegelii). Seen from above, wedge-shaped pointed disc that merges into a long thick tail with two small dorsal fins, translucent pointed snout, eyes and breathing holes on top, plain sandy brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "bowmout_7",
+"in": "base3/bowmout.webp",
+"prompt": "Turn this drawing into a real photograph of one bowmouth guitarfish, shark ray (Rhina ancylostoma). Broad rounded head, humped back with ridges of large thorns, two tall sickle-shaped dorsal fins, broad triangular pectoral fins, crescent tail, blue grey with white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bowmout_11",
+"in": "base3/bowmout.webp",
+"prompt": "Turn this drawing into a real photograph of one bowmouth guitarfish, shark ray (Rhina ancylostoma). Broad rounded head, humped back with ridges of large thorns, two tall sickle-shaped dorsal fins, broad triangular pectoral fins, crescent tail, blue grey with white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "goblins_7",
+"in": "base3/goblins.webp",
+"prompt": "Turn this drawing into a real photograph of one goblin shark (Mitsukurina owstoni). Long flat blade-like snout, jaws pushed forward under the snout with needle-like teeth, tiny eye, flabby pink body, low rounded fins. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft pinkish thin skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "goblins_11",
+"in": "base3/goblins.webp",
+"prompt": "Turn this drawing into a real photograph of one goblin shark (Mitsukurina owstoni). Long flat blade-like snout, jaws pushed forward under the snout with needle-like teeth, tiny eye, flabby pink body, low rounded fins. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft pinkish thin skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "zebrash_7",
+"in": "base3/zebrash.webp",
+"prompt": "Turn this drawing into a real photograph of one zebra shark (Stegostoma tigrinum). Tail as long as the body, ridges along the body, small barbels at the snout, sandy yellow with dark brown spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "zebrash_11",
+"in": "base3/zebrash.webp",
+"prompt": "Turn this drawing into a real photograph of one zebra shark (Stegostoma tigrinum). Tail as long as the body, ridges along the body, small barbels at the snout, sandy yellow with dark brown spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "cookies_7",
+"in": "base3/cookies.webp",
+"prompt": "Turn this drawing into a real photograph of one cookiecutter shark (Isistius brasiliensis). Small cigar-shaped shark, short blunt snout, large green eye, dark collar around the throat, two tiny dorsal fins far back, dark brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "cookies_11",
+"in": "base3/cookies.webp",
+"prompt": "Turn this drawing into a real photograph of one cookiecutter shark (Isistius brasiliensis). Small cigar-shaped shark, short blunt snout, large green eye, dark collar around the throat, two tiny dorsal fins far back, dark brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "menemac_7",
+"in": "base3/menemac.webp",
+"prompt": "Turn this drawing into a real photograph of one moonfish (Mene maculata). Extremely thin triangular disc-shaped body, almost straight back, sharp deeply curved belly edge, one long ribbon-like pelvic ray, blue back with rows of dark blue spots, bright silver sides. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 896,
+"h": 1024,
+"seed": 7
+},
+{
+"out": "menemac_11",
+"in": "base3/menemac.webp",
+"prompt": "Turn this drawing into a real photograph of one moonfish (Mene maculata). Extremely thin triangular disc-shaped body, almost straight back, sharp deeply curved belly edge, one long ribbon-like pelvic ray, blue back with rows of dark blue spots, bright silver sides. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, mirror-bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 896,
+"h": 1024,
+"seed": 11
+},
+{
+"out": "cubicus_7",
+"in": "base3/cubicus.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow boxfish (Ostracion cubicus). Cube-shaped body, small protruding lips, small single dorsal fin far back, bright yellow with round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "cubicus_11",
+"in": "base3/cubicus.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow boxfish (Ostracion cubicus). Cube-shaped body, small protruding lips, small single dorsal fin far back, bright yellow with round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "meleagr_7",
+"in": "base3/meleagr.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted boxfish (Ostracion meleagris). Box-shaped body, small protruding lips, small single dorsal fin far back, dark blue black with small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "meleagr_11",
+"in": "base3/meleagr.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted boxfish (Ostracion meleagris). Box-shaped body, small protruding lips, small single dorsal fin far back, dark blue black with small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "immacul_7",
+"in": "base3/immacul.webp",
+"prompt": "Turn this drawing into a real photograph of one bluespotted boxfish (Ostracion immaculatus). Box-shaped body, small protruding lips, small single dorsal fin far back, yellowish brown with faint bluish spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "immacul_11",
+"in": "base3/immacul.webp",
+"prompt": "Turn this drawing into a real photograph of one bluespotted boxfish (Ostracion immaculatus). Box-shaped body, small protruding lips, small single dorsal fin far back, yellowish brown with faint bluish spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "cornuta_7",
+"in": "base3/cornuta.webp",
+"prompt": "Turn this drawing into a real photograph of one longhorn cowfish (Lactoria cornuta). Box-shaped body, two long horns in front of the eyes, two spines pointing backwards at the rear bottom, long tail fin, yellow olive with small blue spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "cornuta_11",
+"in": "base3/cornuta.webp",
+"prompt": "Turn this drawing into a real photograph of one longhorn cowfish (Lactoria cornuta). Box-shaped body, two long horns in front of the eyes, two spines pointing backwards at the rear bottom, long tail fin, yellow olive with small blue spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "diaphal_7",
+"in": "base3/diaphal.webp",
+"prompt": "Turn this drawing into a real photograph of one roundbelly cowfish (Lactoria diaphana). Box-shaped body, two short horns in front of the eyes, one spine on the middle of the back, two short spines at the rear bottom, yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "diaphal_11",
+"in": "base3/diaphal.webp",
+"prompt": "Turn this drawing into a real photograph of one roundbelly cowfish (Lactoria diaphana). Box-shaped body, two short horns in front of the eyes, one spine on the middle of the back, two short spines at the rear bottom, yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "tetgibb_7",
+"in": "base3/tetgibb.webp",
+"prompt": "Turn this drawing into a real photograph of one humpback turretfish (Tetrosomus gibbosus). Pyramid-shaped box body with a high ridge and a strong spine on top, small spines along the bottom edge, pale sandy yellow with small bluish spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "tetgibb_11",
+"in": "base3/tetgibb.webp",
+"prompt": "Turn this drawing into a real photograph of one humpback turretfish (Tetrosomus gibbosus). Pyramid-shaped box body with a high ridge and a strong spine on top, small spines along the bottom edge, pale sandy yellow with small bluish spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "kentroc_7",
+"in": "base3/kentroc.webp",
+"prompt": "Turn this drawing into a real photograph of one basketfish boxfish (Kentrocapros aculeatus). Box-shaped body with short spines along the ridges, brown body with dark spots, yellow fins. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "kentroc_11",
+"in": "base3/kentroc.webp",
+"prompt": "Turn this drawing into a real photograph of one basketfish boxfish (Kentrocapros aculeatus). Box-shaped body with short spines along the ridges, brown body with dark spots, yellow fins. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hard bony carapace with a faint pattern of hexagonal plates, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "chitala_7",
+"in": "base3/chitala.webp",
+"prompt": "Turn this drawing into a real photograph of one clown knifefish (Chitala ornata). Knife-shaped silver body, concave forehead and humped back, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail, row of large black round spots ringed with white. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "chitala_11",
+"in": "base3/chitala.webp",
+"prompt": "Turn this drawing into a real photograph of one clown knifefish (Chitala ornata). Knife-shaped silver body, concave forehead and humped back, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail, row of large black round spots ringed with white. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "bronzef_7",
+"in": "base3/bronzef.webp",
+"prompt": "Turn this drawing into a real photograph of one bronze featherback (Notopterus notopterus). Knife-shaped bronze silver body, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "bronzef_11",
+"in": "base3/bronzef.webp",
+"prompt": "Turn this drawing into a real photograph of one bronze featherback (Notopterus notopterus). Knife-shaped bronze silver body, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "flygurn_7",
+"in": "base3/flygurn.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental flying gurnard (Dactyloptena orientalis). Blunt bony armoured head, one long free spine on the neck, enormous fan-like pectoral fin with blue spots, brown spotted back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "flygurn_11",
+"in": "base3/flygurn.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental flying gurnard (Dactyloptena orientalis). Blunt bony armoured head, one long free spine on the neck, enormous fan-like pectoral fin with blue spots, brown spotted back. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "snantai_7",
+"in": "base3/snantai.webp",
+"prompt": "Turn this drawing into a real photograph of one hillstream loach (Sinogastromyzon nantaiensis). Seen from above, flattened body, broad fan-like pectoral and pelvic fins spread flat on both sides, small eyes on top, olive brown with dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "snantai_11",
+"in": "base3/snantai.webp",
+"prompt": "Turn this drawing into a real photograph of one hillstream loach (Sinogastromyzon nantaiensis). Seen from above, flattened body, broad fan-like pectoral and pelvic fins spread flat on both sides, small eyes on top, olive brown with dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "puliens_7",
+"in": "base3/puliens.webp",
+"prompt": "Turn this drawing into a real photograph of one hillstream loach (Sinogastromyzon puliensis). Seen from above, flattened body, broad fan-like pectoral and pelvic fins spread flat on both sides, small eyes on top, brown with dense small dark spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "puliens_11",
+"in": "base3/puliens.webp",
+"prompt": "Turn this drawing into a real photograph of one hillstream loach (Sinogastromyzon puliensis). Seen from above, flattened body, broad fan-like pectoral and pelvic fins spread flat on both sides, small eyes on top, brown with dense small dark spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with tiny scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "molamol_7",
+"in": "base3/molamol.webp",
+"prompt": "Turn this drawing into a real photograph of one ocean sunfish (Mola mola). Huge disc-shaped body, tall pointed dorsal fin and tall pointed anal fin at the rear, low rounded frill at the rear edge, tiny round mouth, silver grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick rough elephant-like grey skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 928,
+"h": 1024,
+"seed": 7
+},
+{
+"out": "molamol_11",
+"in": "base3/molamol.webp",
+"prompt": "Turn this drawing into a real photograph of one ocean sunfish (Mola mola). Huge disc-shaped body, tall pointed dorsal fin and tall pointed anal fin at the rear, low rounded frill at the rear edge, tiny round mouth, silver grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick rough elephant-like grey skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 928,
+"h": 1024,
+"seed": 11
+},
+{
+"out": "lumpf_7",
+"in": "base3/lumpf.webp",
+"prompt": "Turn this drawing into a real photograph of one lumpfish (Cyclopterus lumpus). Stout ball-like body, rows of bony knobs along the sides, high ridge on the back, small eyes, round sucker under the belly, bluish green. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick scaleless skin with small bony knobs, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "lumpf_11",
+"in": "base3/lumpf.webp",
+"prompt": "Turn this drawing into a real photograph of one lumpfish (Cyclopterus lumpus). Stout ball-like body, rows of bony knobs along the sides, high ridge on the back, small eyes, round sucker under the belly, bluish green. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick scaleless skin with small bony knobs, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 11
+},
+{
+"out": "hoki_7",
+"in": "base3/hoki.webp",
+"prompt": "Turn this drawing into a real photograph of one blue grenadier, hoki (Macruronus novaezelandiae). Long blade-like silver blue body tapering to a pointed tail, short tall first dorsal fin, long low second dorsal fin and anal fin that meet at the tail tip, large eye. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thin bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "hoki_11",
+"in": "base3/hoki.webp",
+"prompt": "Turn this drawing into a real photograph of one blue grenadier, hoki (Macruronus novaezelandiae). Long blade-like silver blue body tapering to a pointed tail, short tall first dorsal fin, long low second dorsal fin and anal fin that meet at the tail tip, large eye. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thin bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "kahawai_7",
+"in": "base3/kahawai.webp",
+"prompt": "Turn this drawing into a real photograph of one kahawai, eastern Australian salmon (Arripis trutta). Streamlined body, one long dorsal fin with a higher spiny front part, rows of dark spots on the blue green back, silver belly, yellow pectoral fin, forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "kahawai_11",
+"in": "base3/kahawai.webp",
+"prompt": "Turn this drawing into a real photograph of one kahawai, eastern Australian salmon (Arripis trutta). Streamlined body, one long dorsal fin with a higher spiny front part, rows of dark spots on the blue green back, silver belly, yellow pectoral fin, forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "tommyr_7",
+"in": "base3/tommyr.webp",
+"prompt": "Turn this drawing into a real photograph of one Australian herring, tommy ruff (Arripis georgianus). Streamlined body, one long dorsal fin with a higher spiny front part, rows of golden spots on the green back, silver belly, large eye, black tips on the forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "tommyr_11",
+"in": "base3/tommyr.webp",
+"prompt": "Turn this drawing into a real photograph of one Australian herring, tommy ruff (Arripis georgianus). Streamlined body, one long dorsal fin with a higher spiny front part, rows of golden spots on the green back, silver belly, large eye, black tips on the forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "wasalmo_7",
+"in": "base3/wasalmo.webp",
+"prompt": "Turn this drawing into a real photograph of one Western Australian salmon (Arripis truttaceus). Streamlined body, one long dorsal fin with a higher spiny front part, rows of dark spots on the grey blue back, silver belly, yellow pectoral fin, forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "wasalmo_11",
+"in": "base3/wasalmo.webp",
+"prompt": "Turn this drawing into a real photograph of one Western Australian salmon (Arripis truttaceus). Streamlined body, one long dorsal fin with a higher spiny front part, rows of dark spots on the grey blue back, silver belly, yellow pectoral fin, forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, neat small silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "inimicus_7",
+"in": "base3/inimicus.webp",
+"prompt": "Turn this drawing into a real photograph of one devil stinger (Inimicus japonicus). Ugly concave head with an upturned mouth and raised eyes, long separate ragged dorsal spines along the back, large fan-like pectoral fin with two free finger-like rays, mottled brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, warty scaleless skin with small skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "inimicus_11",
+"in": "base3/inimicus.webp",
+"prompt": "Turn this drawing into a real photograph of one devil stinger (Inimicus japonicus). Ugly concave head with an upturned mouth and raised eyes, long separate ragged dorsal spines along the back, large fan-like pectoral fin with two free finger-like rays, mottled brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, warty scaleless skin with small skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "didacty_7",
+"in": "base3/didacty.webp",
+"prompt": "Turn this drawing into a real photograph of one bearded ghoul (Inimicus didactylus). Ugly concave head with an upturned mouth and raised eyes, long separate ragged dorsal spines along the back, large orange pectoral fin with a black band and two free finger-like rays, mottled brown and yellow. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, warty scaleless skin with small skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "didacty_11",
+"in": "base3/didacty.webp",
+"prompt": "Turn this drawing into a real photograph of one bearded ghoul (Inimicus didactylus). Ugly concave head with an upturned mouth and raised eyes, long separate ragged dorsal spines along the back, large orange pectoral fin with a black band and two free finger-like rays, mottled brown and yellow. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, warty scaleless skin with small skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "searave_7",
+"in": "base3/searave.webp",
+"prompt": "Turn this drawing into a real photograph of one sea raven sculpin (Hemitripterus americanus). Large bony head with fleshy tabs, wide mouth, ragged first dorsal fin with torn-looking separate spines, large fan-like pectoral fin, reddish brown mottled. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough prickly skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "searave_11",
+"in": "base3/searave.webp",
+"prompt": "Turn this drawing into a real photograph of one sea raven sculpin (Hemitripterus americanus). Large bony head with fleshy tabs, wide mouth, ragged first dorsal fin with torn-looking separate spines, large fan-like pectoral fin, reddish brown mottled. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough prickly skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "rhinop_7",
+"in": "base3/rhinop.webp",
+"prompt": "Turn this drawing into a real photograph of one weedy scorpionfish (Rhinopias frondosa). High compressed body, upturned snout, eyes set high, many branching skin tentacles on the head and body, tall separate dorsal spines, red with pale and dark blotches. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with branching skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "rhinop_11",
+"in": "base3/rhinop.webp",
+"prompt": "Turn this drawing into a real photograph of one weedy scorpionfish (Rhinopias frondosa). High compressed body, upturned snout, eyes set high, many branching skin tentacles on the head and body, tall separate dorsal spines, red with pale and dark blotches. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth skin with branching skin flaps, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "litulon_7",
+"in": "base3/litulon.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow goosefish anglerfish (Lophius litulon). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, yellowish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "litulon_11",
+"in": "base3/litulon.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow goosefish anglerfish (Lophius litulon). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, yellowish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "setiger_7",
+"in": "base3/setiger.webp",
+"prompt": "Turn this drawing into a real photograph of one blackmouth goosefish anglerfish (Lophiomus setigerus). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, dark brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "setiger_11",
+"in": "base3/setiger.webp",
+"prompt": "Turn this drawing into a real photograph of one blackmouth goosefish anglerfish (Lophiomus setigerus). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, dark brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "monkf_7",
+"in": "base3/monkf.webp",
+"prompt": "Turn this drawing into a real photograph of one monkfish anglerfish (Lophius piscatorius). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, mottled olive brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "monkf_11",
+"in": "base3/monkf.webp",
+"prompt": "Turn this drawing into a real photograph of one monkfish anglerfish (Lophius piscatorius). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, mottled olive brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "cynoglo_7",
+"in": "base3/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of one red tonguesole (Cynoglossus joyneri). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, three fine lateral lines, reddish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "cynoglo_11",
+"in": "base3/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of one red tonguesole (Cynoglossus joyneri). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, three fine lateral lines, reddish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "puncti2_7",
+"in": "base3/puncti2.webp",
+"prompt": "Turn this drawing into a real photograph of one speckled tonguesole (Cynoglossus puncticeps). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, yellowish brown with irregular dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "puncti2_11",
+"in": "base3/puncti2.webp",
+"prompt": "Turn this drawing into a real photograph of one speckled tonguesole (Cynoglossus puncticeps). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, yellowish brown with irregular dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "pavonin_7",
+"in": "base3/pavonin.webp",
+"prompt": "Turn this drawing into a real photograph of one peacock sole (Pardachirus pavoninus). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe around the body, small separate rounded tail fin, sandy brown with many pale rings outlined in dark brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "pavonin_11",
+"in": "base3/pavonin.webp",
+"prompt": "Turn this drawing into a real photograph of one peacock sole (Pardachirus pavoninus). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe around the body, small separate rounded tail fin, sandy brown with many pale rings outlined in dark brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "orienta2_7",
+"in": "base3/orienta2.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental sole (Brachirus orientalis). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe joined with the tail, dark olive brown with small dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "orienta2_11",
+"in": "base3/orienta2.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental sole (Brachirus orientalis). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe joined with the tail, dark olive brown with small dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "sole2_7",
+"in": "base3/sole2.webp",
+"prompt": "Turn this drawing into a real photograph of one common sole, Dover sole (Solea solea). Oval flatfish seen from above, both small eyes close together near the front, small curved mouth, low fin fringe around the body, small separate rounded tail fin, greyish brown with faint dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "sole2_11",
+"in": "base3/sole2.webp",
+"prompt": "Turn this drawing into a real photograph of one common sole, Dover sole (Solea solea). Oval flatfish seen from above, both small eyes close together near the front, small curved mouth, low fin fringe around the body, small separate rounded tail fin, greyish brown with faint dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "samariu_7",
+"in": "base3/samariu.webp",
+"prompt": "Turn this drawing into a real photograph of one cockatoo righteye flounder (Samaris cristatus). Oval flatfish seen from above, both small eyes close together near the front, a crest of long white thread-like rays above the head, low fin fringe around the body, small rounded tail fin, reddish brown with dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "samariu_11",
+"in": "base3/samariu.webp",
+"prompt": "Turn this drawing into a real photograph of one cockatoo righteye flounder (Samaris cristatus). Oval flatfish seen from above, both small eyes close together near the front, a crest of long white thread-like rays above the head, low fin fringe around the body, small rounded tail fin, reddish brown with dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "aesopia_7",
+"in": "base3/aesopia.webp",
+"prompt": "Turn this drawing into a real photograph of one unicorn sole (Aesopia cornuta). Oval flatfish seen from above, one thick horn-like ray above the head, both small eyes close together near the front, low fin fringe joined with the tail, light brown with dark brown zebra bands, black tail with yellow spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "aesopia_11",
+"in": "base3/aesopia.webp",
+"prompt": "Turn this drawing into a real photograph of one unicorn sole (Aesopia cornuta). Oval flatfish seen from above, one thick horn-like ray above the head, both small eyes close together near the front, low fin fringe joined with the tail, light brown with dark brown zebra bands, black tail with yellow spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "javanicu_7",
+"prompt": "Studio photo of one giant moray eel (Gymnothorax javanicus). Thick muscular snake-like body, open toothy mouth, brown body with rows of large dark leopard-like spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "javanicu_11",
+"prompt": "Studio photo of one giant moray eel (Gymnothorax javanicus). Thick muscular snake-like body, open toothy mouth, brown body with rows of large dark leopard-like spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "javanicu_23",
+"prompt": "Studio photo of one giant moray eel (Gymnothorax javanicus). Thick muscular snake-like body, open toothy mouth, brown body with rows of large dark leopard-like spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 23
+},
+{
+"out": "flavimr_7",
+"prompt": "Studio photo of one yellow-edged moray eel (Gymnothorax flavimarginatus). Thick muscular snake-like body, open toothy mouth, yellowish body densely mottled with fine dark brown speckles, orange eye, bright yellow green edge on the fin near the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "flavimr_11",
+"prompt": "Studio photo of one yellow-edged moray eel (Gymnothorax flavimarginatus). Thick muscular snake-like body, open toothy mouth, yellowish body densely mottled with fine dark brown speckles, orange eye, bright yellow green edge on the fin near the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "flavimr_23",
+"prompt": "Studio photo of one yellow-edged moray eel (Gymnothorax flavimarginatus). Thick muscular snake-like body, open toothy mouth, yellowish body densely mottled with fine dark brown speckles, orange eye, bright yellow green edge on the fin near the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 23
+},
+{
+"out": "echidna_7",
+"prompt": "Studio photo of one snowflake moray eel (Echidna nebulosa). Snake-like body, white with two rows of large black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "echidna_11",
+"prompt": "Studio photo of one snowflake moray eel (Echidna nebulosa). Snake-like body, white with two rows of large black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "echidna_23",
+"prompt": "Studio photo of one snowflake moray eel (Echidna nebulosa). Snake-like body, white with two rows of large black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 23
+},
+{
+"out": "favagin_7",
+"prompt": "Studio photo of one honeycomb moray eel (Gymnothorax favagineus). Thick muscular snake-like body, open toothy mouth, white body with densely packed large black blotches like a honeycomb. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "favagin_11",
+"prompt": "Studio photo of one honeycomb moray eel (Gymnothorax favagineus). Thick muscular snake-like body, open toothy mouth, white body with densely packed large black blotches like a honeycomb. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "favagin_23",
+"prompt": "Studio photo of one honeycomb moray eel (Gymnothorax favagineus). Thick muscular snake-like body, open toothy mouth, white body with densely packed large black blotches like a honeycomb. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 23
+},
+{
+"out": "sathete_7",
+"prompt": "Studio photo of one slender giant moray eel (Strophidon sathete). Extremely long and slender snake-like body, small eye close to the snout, plain greyish brown fading to a pale belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "sathete_11",
+"prompt": "Studio photo of one slender giant moray eel (Strophidon sathete). Extremely long and slender snake-like body, small eye close to the snout, plain greyish brown fading to a pale belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "sathete_23",
+"prompt": "Studio photo of one slender giant moray eel (Strophidon sathete). Extremely long and slender snake-like body, small eye close to the snout, plain greyish brown fading to a pale belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 23
+},
+{
+"out": "rhinomu_7",
+"prompt": "Studio photo of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like eel, electric blue body, bright yellow dorsal fin along the whole back, yellow jaws, leaf-like flared nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "rhinomu_11",
+"prompt": "Studio photo of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like eel, electric blue body, bright yellow dorsal fin along the whole back, yellow jaws, leaf-like flared nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "rhinomu_23",
+"prompt": "Studio photo of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like eel, electric blue body, bright yellow dorsal fin along the whole back, yellow jaws, leaf-like flared nostrils. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 23
+},
+{
+"out": "scutica_7",
+"prompt": "Studio photo of one tiger moray eel (Scuticaria tigrina). Slender cylindrical snake-like body, smooth back, yellowish tan with round dark brown spots of different sizes. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "scutica_11",
+"prompt": "Studio photo of one tiger moray eel (Scuticaria tigrina). Slender cylindrical snake-like body, smooth back, yellowish tan with round dark brown spots of different sizes. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "scutica_23",
+"prompt": "Studio photo of one tiger moray eel (Scuticaria tigrina). Slender cylindrical snake-like body, smooth back, yellowish tan with round dark brown spots of different sizes. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 23
+},
+{
+"out": "enchely_7",
+"prompt": "Studio photo of one viper moray eel (Enchelynassa canina). Thick muscular snake-like body, plain dark brown, strongly curved jaws with many long fang-like teeth visible. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "enchely_11",
+"prompt": "Studio photo of one viper moray eel (Enchelynassa canina). Thick muscular snake-like body, plain dark brown, strongly curved jaws with many long fang-like teeth visible. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "enchely_23",
+"prompt": "Studio photo of one viper moray eel (Enchelynassa canina). Thick muscular snake-like body, plain dark brown, strongly curved jaws with many long fang-like teeth visible. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 23
+},
+{
+"out": "antenna_7",
+"prompt": "Studio photo of one spotfin lionfish (Pterois antennata). Long feathery separate dorsal spines, long free white pectoral rays with dark round spots on the webbing near the base, long banded tentacles above the eyes, reddish body with dark red bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "antenna_11",
+"prompt": "Studio photo of one spotfin lionfish (Pterois antennata). Long feathery separate dorsal spines, long free white pectoral rays with dark round spots on the webbing near the base, long banded tentacles above the eyes, reddish body with dark red bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "antenna_23",
+"prompt": "Studio photo of one spotfin lionfish (Pterois antennata). Long feathery separate dorsal spines, long free white pectoral rays with dark round spots on the webbing near the base, long banded tentacles above the eyes, reddish body with dark red bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 23
+},
+{
+"out": "radiata_7",
+"prompt": "Studio photo of one clearfin lionfish (Pterois radiata). Long feathery separate dorsal spines, long free white pectoral rays, dark reddish brown body with a few broad dark bars separated by thin white lines, two horizontal white lines on the tail base. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "radiata_11",
+"prompt": "Studio photo of one clearfin lionfish (Pterois radiata). Long feathery separate dorsal spines, long free white pectoral rays, dark reddish brown body with a few broad dark bars separated by thin white lines, two horizontal white lines on the tail base. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "radiata_23",
+"prompt": "Studio photo of one clearfin lionfish (Pterois radiata). Long feathery separate dorsal spines, long free white pectoral rays, dark reddish brown body with a few broad dark bars separated by thin white lines, two horizontal white lines on the tail base. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 23
+},
+{
+"out": "dzebra_7",
+"prompt": "Studio photo of one zebra turkeyfish dwarf lionfish (Dendrochirus zebra). Broad rounded fan-like pectoral fins with dark concentric bands, feathery separate dorsal spines, reddish brown and white bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "dzebra_11",
+"prompt": "Studio photo of one zebra turkeyfish dwarf lionfish (Dendrochirus zebra). Broad rounded fan-like pectoral fins with dark concentric bands, feathery separate dorsal spines, reddish brown and white bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "dzebra_23",
+"prompt": "Studio photo of one zebra turkeyfish dwarf lionfish (Dendrochirus zebra). Broad rounded fan-like pectoral fins with dark concentric bands, feathery separate dorsal spines, reddish brown and white bars. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 23
+},
+{
+"out": "luluna_7",
+"prompt": "Studio photo of one luna lionfish (Pterois lunulata). Long feathery separate dorsal spines, large feather-like pectoral fins, many thin reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "luluna_11",
+"prompt": "Studio photo of one luna lionfish (Pterois lunulata). Long feathery separate dorsal spines, large feather-like pectoral fins, many thin reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "luluna_23",
+"prompt": "Studio photo of one luna lionfish (Pterois lunulata). Long feathery separate dorsal spines, large feather-like pectoral fins, many thin reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 23
+},
+{
+"out": "russli_7",
+"prompt": "Studio photo of one plaintail lionfish (Pterois russelii). Long feathery separate dorsal spines, large feather-like pectoral fins, reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "russli_11",
+"prompt": "Studio photo of one plaintail lionfish (Pterois russelii). Long feathery separate dorsal spines, large feather-like pectoral fins, reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "russli_23",
+"prompt": "Studio photo of one plaintail lionfish (Pterois russelii). Long feathery separate dorsal spines, large feather-like pectoral fins, reddish brown bars on a pale body, clear plain tail fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 23
+}
+]

@@ -1,3 +1,5 @@
 pq/
 __pycache__/
 all/
+base3/*.png
+base3/svg.json
