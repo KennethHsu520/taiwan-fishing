@@ -1,0 +1,1012 @@
+[
+{
+"out": "aq1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A clean home saltwater aquarium on a dark wooden cabinet, two clownfish next to an anemone, one blue tang, one yellow butterflyfish, live rock and green sea plants, white sand, soft daylight in a quiet room.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "aq1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A clean home saltwater aquarium on a dark wooden cabinet, two clownfish next to an anemone, one blue tang, one yellow butterflyfish, live rock and green sea plants, white sand, soft daylight in a quiet room.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "aq1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A clean home saltwater aquarium on a dark wooden cabinet, two clownfish next to an anemone, one blue tang, one yellow butterflyfish, live rock and green sea plants, white sand, soft daylight in a quiet room.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "boat1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small fishing harbour in Taiwan in the early morning, several white and green wooden and fibreglass fishing boats moored along a concrete quay, piled fishing nets with orange floats in the foreground, blue plastic crates, low mountains behind, calm water with reflections.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small fishing harbour in Taiwan in the early morning, several white and green wooden and fibreglass fishing boats moored along a concrete quay, piled fishing nets with orange floats in the foreground, blue plastic crates, low mountains behind, calm water with reflections.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small fishing harbour in Taiwan in the early morning, several white and green wooden and fibreglass fishing boats moored along a concrete quay, piled fishing nets with orange floats in the foreground, blue plastic crates, low mountains behind, calm water with reflections.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "boat-tr1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small Taiwanese trolling fishing boat at sea, white hull with red bottom paint and a small wheelhouse, two long bamboo outrigger poles angled out from each side, lines trailing behind the stern, blue sea, green mountains of the coast in the distance, morning light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-tr1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small Taiwanese trolling fishing boat at sea, white hull with red bottom paint and a small wheelhouse, two long bamboo outrigger poles angled out from each side, lines trailing behind the stern, blue sea, green mountains of the coast in the distance, morning light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-tr1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A small Taiwanese trolling fishing boat at sea, white hull with red bottom paint and a small wheelhouse, two long bamboo outrigger poles angled out from each side, lines trailing behind the stern, blue sea, green mountains of the coast in the distance, morning light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "boat-hp1__t_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese swordfish harpoon fishing boat in rough winter sea, white hull with blue stripe, a very long narrow harpoon platform (pulpit) sticking far out from the bow with a low rail, a fisherman standing at the tip holding a long harpoon, waves and spray, overcast light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-hp1__t_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese swordfish harpoon fishing boat in rough winter sea, white hull with blue stripe, a very long narrow harpoon platform (pulpit) sticking far out from the bow with a low rail, a fisherman standing at the tip holding a long harpoon, waves and spray, overcast light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-hp1__r_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese swordfish harpoon fishing boat in rough winter sea, white hull with blue stripe, a very long narrow harpoon platform (pulpit) sticking far out from the bow with a low rail, a fisherman standing at the tip holding a long harpoon, waves and spray, overcast light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/boat-hp1.webp"
+]
+},
+{
+"out": "boat-hp1__r_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese swordfish harpoon fishing boat in rough winter sea, white hull with blue stripe, a very long narrow harpoon platform (pulpit) sticking far out from the bow with a low rail, a fisherman standing at the tip holding a long harpoon, waves and spray, overcast light, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/boat-hp1.webp"
+]
+},
+{
+"out": "boat-ll1__t_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese longline fishing boat at sea, white and green hull with red bottom, black tyres hanging as fenders along the side, wheelhouse at the back, flag buoys with orange and black flags stacked on the stern roof, orange round floats, blue sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-ll1__t_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese longline fishing boat at sea, white and green hull with red bottom, black tyres hanging as fenders along the side, wheelhouse at the back, flag buoys with orange and black flags stacked on the stern roof, orange round floats, blue sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-ll1__r_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese longline fishing boat at sea, white and green hull with red bottom, black tyres hanging as fenders along the side, wheelhouse at the back, flag buoys with orange and black flags stacked on the stern roof, orange round floats, blue sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/boat-ll1.webp"
+]
+},
+{
+"out": "boat-ll1__r_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese longline fishing boat at sea, white and green hull with red bottom, black tyres hanging as fenders along the side, wheelhouse at the back, flag buoys with orange and black flags stacked on the stern roof, orange round floats, blue sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/boat-ll1.webp"
+]
+},
+{
+"out": "boat-sn1__t_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese purse seine fishing boat working at night, rows of bright white fish-attracting lamps above the deck lighting the green water, a big pile of net hanging from a power block on a yellow crane, black sky, reflections on the sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-sn1__t_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese purse seine fishing boat working at night, rows of bright white fish-attracting lamps above the deck lighting the green water, a big pile of net hanging from a power block on a yellow crane, black sky, reflections on the sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-sn1__r_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese purse seine fishing boat working at night, rows of bright white fish-attracting lamps above the deck lighting the green water, a big pile of net hanging from a power block on a yellow crane, black sky, reflections on the sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/boat-sn1.webp"
+]
+},
+{
+"out": "boat-sn1__r_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A Taiwanese purse seine fishing boat working at night, rows of bright white fish-attracting lamps above the deck lighting the green water, a big pile of net hanging from a power block on a yellow crane, black sky, reflections on the sea, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/boat-sn1.webp"
+]
+},
+{
+"out": "boat-tn1__t_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large white tuna purse seiner on the open tropical Pacific ocean, tall mast with crow nest, small helicopter on the roof of the bridge, big dark net pile on the stern with orange floats, deep blue sea, bright sun, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-tn1__t_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large white tuna purse seiner on the open tropical Pacific ocean, tall mast with crow nest, small helicopter on the roof of the bridge, big dark net pile on the stern with orange floats, deep blue sea, bright sun, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-tn1__r_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large white tuna purse seiner on the open tropical Pacific ocean, tall mast with crow nest, small helicopter on the roof of the bridge, big dark net pile on the stern with orange floats, deep blue sea, bright sun, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/boat-tn1.webp"
+]
+},
+{
+"out": "boat-tn1__r_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large white tuna purse seiner on the open tropical Pacific ocean, tall mast with crow nest, small helicopter on the roof of the bridge, big dark net pile on the stern with orange floats, deep blue sea, bright sun, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/boat-tn1.webp"
+]
+},
+{
+"out": "boat-sq1__t_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large squid jigging ship working at night on the open ocean, two long rows of very bright white lamps above the deck along the full length of the ship, jigging machines along the rails, the sea lit turquoise around the hull, black sky, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "boat-sq1__t_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large squid jigging ship working at night on the open ocean, two long rows of very bright white lamps above the deck along the full length of the ship, jigging machines along the rails, the sea lit turquoise around the hull, black sky, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "boat-sq1__r_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large squid jigging ship working at night on the open ocean, two long rows of very bright white lamps above the deck along the full length of the ship, jigging machines along the rails, the sea lit turquoise around the hull, black sky, side view.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/boat-sq1.webp"
+]
+},
+{
+"out": "boat-sq1__r_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A large squid jigging ship working at night on the open ocean, two long rows of very bright white lamps above the deck along the full length of the ship, jigging machines along the rails, the sea lit turquoise around the hull, black sky, side view.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/boat-sq1.webp"
+]
+},
+{
+"out": "brd1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Macro underwater photograph of clownfish eggs attached to a rock, dozens of small transparent orange capsules with silver eyes of the baby fish visible inside, the orange and white parent clownfish out of focus behind, shallow depth of field.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "brd1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Macro underwater photograph of clownfish eggs attached to a rock, dozens of small transparent orange capsules with silver eyes of the baby fish visible inside, the orange and white parent clownfish out of focus behind, shallow depth of field.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "brd1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Macro underwater photograph of clownfish eggs attached to a rock, dozens of small transparent orange capsules with silver eyes of the baby fish visible inside, the orange and white parent clownfish out of focus behind, shallow depth of field.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "cal1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A traditional Taiwanese tear-off daily wall calendar hanging on a light wooden wall, thin white paper with one big red numeral 8 in the middle, slanted window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "cal1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A traditional Taiwanese tear-off daily wall calendar hanging on a light wooden wall, thin white paper with one big red numeral 8 in the middle, slanted window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "cal1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A traditional Taiwanese tear-off daily wall calendar hanging on a light wooden wall, thin white paper with one big red numeral 8 in the middle, slanted window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "cook1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A whole steamed fish on an oval white porcelain plate, covered with thin shredded scallion, ginger and red chili, light soy sauce, a small dish of soy sauce and wooden chopsticks beside it, dark wooden table, window light, food photography, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "cook1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A whole steamed fish on an oval white porcelain plate, covered with thin shredded scallion, ginger and red chili, light soy sauce, a small dish of soy sauce and wooden chopsticks beside it, dark wooden table, window light, food photography, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "cook1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A whole steamed fish on an oval white porcelain plate, covered with thin shredded scallion, ginger and red chili, light soy sauce, a small dish of soy sauce and wooden chopsticks beside it, dark wooden table, window light, food photography, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "ebi1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A blue plastic fish crate filled with freshly caught tiny pink-red sakura shrimp at a Taiwanese fish market, wet concrete floor, morning light, close-up from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "ebi1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A blue plastic fish crate filled with freshly caught tiny pink-red sakura shrimp at a Taiwanese fish market, wet concrete floor, morning light, close-up from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "ebi1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A blue plastic fish crate filled with freshly caught tiny pink-red sakura shrimp at a Taiwanese fish market, wet concrete floor, morning light, close-up from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "elv1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night on a river mouth beach, a white enamel basin with a little water holding many tiny transparent glass eels, lit by a headlamp, dark wet sand, a triangular hand net lying behind it.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "elv1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night on a river mouth beach, a white enamel basin with a little water holding many tiny transparent glass eels, lit by a headlamp, dark wet sand, a triangular hand net lying behind it.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "elv1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night on a river mouth beach, a white enamel basin with a little water holding many tiny transparent glass eels, lit by a headlamp, dark wet sand, a triangular hand net lying behind it.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "fst1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A round wooden table set for a Taiwanese seafood family dinner seen from directly above, steamed fish, boiled shrimp, fried squid, clam soup, stir-fried greens, bowls of rice and chopsticks around the table, warm light.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "fst1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A round wooden table set for a Taiwanese seafood family dinner seen from directly above, steamed fish, boiled shrimp, fried squid, clam soup, stir-fried greens, bowls of rice and chopsticks around the table, warm light.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "fst1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A round wooden table set for a Taiwanese seafood family dinner seen from directly above, steamed fish, boiled shrimp, fried squid, clam soup, stir-fried greens, bowls of rice and chopsticks around the table, warm light.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "hbr2_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A small Taiwanese fishing harbour village on a hillside at dusk: old concrete houses, a small temple with an orange tiled roof, warm lamps, fishing boats along the quay, reflections in the calm water, forested hill and orange clouds.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/hbr2.webp"
+]
+},
+{
+"out": "hbr2_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A small Taiwanese fishing harbour village on a hillside at dusk: old concrete houses, a small temple with an orange tiled roof, warm lamps, fishing boats along the quay, reflections in the calm water, forested hill and orange clouds.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/hbr2.webp"
+]
+},
+{
+"out": "hbr2_3",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A small Taiwanese fishing harbour village on a hillside at dusk: old concrete houses, a small temple with an orange tiled roof, warm lamps, fishing boats along the quay, reflections in the calm water, forested hill and orange clouds.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/scn/hbr2.webp"
+]
+},
+{
+"out": "ice1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Ice fishing on a frozen snow-covered lake, one angler in a red jacket sitting on a small box beside a round hole in the ice holding a very short rod, two small colourful tents behind, snowy volcano mountain and dark pine forest in the distance, clear cold morning.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "ice1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Ice fishing on a frozen snow-covered lake, one angler in a red jacket sitting on a small box beside a round hole in the ice holding a very short rod, two small colourful tents behind, snowy volcano mountain and dark pine forest in the distance, clear cold morning.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "ice1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Ice fishing on a frozen snow-covered lake, one angler in a red jacket sitting on a small box beside a round hole in the ice holding a very short rod, two small colourful tents behind, snowy volcano mountain and dark pine forest in the distance, clear cold morning.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "jny1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. View through an airplane cabin window, the wing over a turquoise tropical coastline with coral reefs and small islands far below, soft morning light on the window frame.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "jny1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. View through an airplane cabin window, the wing over a turquoise tropical coastline with coral reefs and small islands far below, soft morning light on the window frame.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "jny1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. View through an airplane cabin window, the wing over a turquoise tropical coastline with coral reefs and small islands far below, soft morning light on the window frame.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "lby1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night at sea off a volcanic island, seen from inside the bow of a small white and blue wooden fishing boat, several flying fish with wide open fins gliding just above the dark water in the light of a lamp, dark mountain silhouette, stars.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/fish/1/flywht.webp"
+]
+},
+{
+"out": "lby1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night at sea off a volcanic island, seen from inside the bow of a small white and blue wooden fishing boat, several flying fish with wide open fins gliding just above the dark water in the light of a lamp, dark mountain silhouette, stars.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/fish/1/flywht.webp"
+]
+},
+{
+"out": "lby1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Night at sea off a volcanic island, seen from inside the bow of a small white and blue wooden fishing boat, several flying fish with wide open fins gliding just above the dark water in the light of a lamp, dark mountain silhouette, stars.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/fish/1/flywht.webp"
+]
+},
+{
+"out": "mod1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A disassembled spinning fishing reel on a wooden workbench, spool, handle, tiny screws and bearings laid out on white paper, a small wrench, a screwdriver with a red handle and a small bottle of oil, window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "mod1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A disassembled spinning fishing reel on a wooden workbench, spool, handle, tiny screws and bearings laid out on white paper, a small wrench, a screwdriver with a red handle and a small bottle of oil, window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "mod1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A disassembled spinning fishing reel on a wooden workbench, spool, handle, tiny screws and bearings laid out on white paper, a small wrench, a screwdriver with a red handle and a small bottle of oil, window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "nest1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, several bigfin reef squid hovering above bundles of bamboo branches standing on a sandy seabed, white finger-like squid egg capsules hanging from the bamboo, clear blue-green water with sun rays.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/fish/1/lessoni.webp"
+]
+},
+{
+"out": "nest1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, several bigfin reef squid hovering above bundles of bamboo branches standing on a sandy seabed, white finger-like squid egg capsules hanging from the bamboo, clear blue-green water with sun rays.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/fish/1/lessoni.webp"
+]
+},
+{
+"out": "nest1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, several bigfin reef squid hovering above bundles of bamboo branches standing on a sandy seabed, white finger-like squid egg capsules hanging from the bamboo, clear blue-green water with sun rays.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/fish/1/lessoni.webp"
+]
+},
+{
+"out": "pick1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, a red sea bream with small blue spots swimming up to a shrimp on a fishing hook hanging on a thin line, pebbles and sand below, clear green-blue water, sun rays from above.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/fish/1/major.webp"
+]
+},
+{
+"out": "pick1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, a red sea bream with small blue spots swimming up to a shrimp on a fishing hook hanging on a thin line, pebbles and sand below, clear green-blue water, sun rays from above.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/fish/1/major.webp"
+]
+},
+{
+"out": "pick1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph, a red sea bream with small blue spots swimming up to a shrimp on a fishing hook hanging on a thin line, pebbles and sand below, clear green-blue water, sun rays from above.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/fish/1/major.webp"
+]
+},
+{
+"out": "sea1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A white recreational fishing boat at sea off the east coast of Taiwan at sunrise, several anglers in life jackets standing at the rail with fishing rods, blue swell, a turtle-shaped green island on the horizon.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "sea1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A white recreational fishing boat at sea off the east coast of Taiwan at sunrise, several anglers in life jackets standing at the rail with fishing rods, blue swell, a turtle-shaped green island on the horizon.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "sea1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A white recreational fishing boat at sea off the east coast of Taiwan at sunrise, several anglers in life jackets standing at the rail with fishing rods, blue swell, a turtle-shaped green island on the horizon.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "sets1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A shallow wooden collector display box with six square compartments, each holding a small paper card with a watercolour painting of a different fish, two of the cards empty, lying on a wooden table, slanted window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "sets1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A shallow wooden collector display box with six square compartments, each holding a small paper card with a watercolour painting of a different fish, two of the cards empty, lying on a wooden table, slanted window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "sets1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A shallow wooden collector display box with six square compartments, each holding a small paper card with a watercolour painting of a different fish, two of the cards empty, lying on a wooden table, slanted window light, seen from a high angle.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "sho1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A rocky tide pool on the coast of Taiwan at low tide, clear shallow water, black sea urchins, a red-orange rock crab, a small starfish, sea anemones and brown seaweed, morning light, close view from above.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "sho1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A rocky tide pool on the coast of Taiwan at low tide, clear shallow water, black sea urchins, a red-orange rock crab, a small starfish, sea anemones and brown seaweed, morning light, close view from above.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "sho1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A rocky tide pool on the coast of Taiwan at low tide, clear shallow water, black sea urchins, a red-orange rock crab, a small starfish, sea anemones and brown seaweed, morning light, close view from above.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "sho2_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Green net crab pots stacked on the gunwale of a small white fishing boat, one pot being pulled up from the sea on a yellow rope by a small steel davit, orange floats, calm sea and green coast behind, morning.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "sho2_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Green net crab pots stacked on the gunwale of a small white fishing boat, one pot being pulled up from the sea on a yellow rope by a small steel davit, orange floats, calm sea and green coast behind, morning.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "sho2_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Green net crab pots stacked on the gunwale of a small white fishing boat, one pot being pulled up from the sea on a yellow rope by a small steel davit, orange floats, calm sea and green coast behind, morning.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "sho3_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater night photograph, a big colourful spiny lobster with very long antennae coming out of a reef crevice, lit by a round torch beam, orange cup corals and sponges, black water around.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/fish/1/pornat.webp"
+]
+},
+{
+"out": "sho3_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater night photograph, a big colourful spiny lobster with very long antennae coming out of a reef crevice, lit by a round torch beam, orange cup corals and sponges, black water around.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/fish/1/pornat.webp"
+]
+},
+{
+"out": "sho3_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater night photograph, a big colourful spiny lobster with very long antennae coming out of a reef crevice, lit by a round torch beam, orange cup corals and sponges, black water around.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/fish/1/pornat.webp"
+]
+},
+{
+"out": "spot1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A green glass bottle with a cork and a rolled paper map inside floating on the sea at sunset, low sun, distant hills, close to the water surface.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "spot1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A green glass bottle with a cork and a rolled paper map inside floating on the sea at sunset, low sun, distant hills, close to the water surface.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "spot1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A green glass bottle with a cork and a rolled paper map inside floating on the sea at sunset, low sun, distant hills, close to the water surface.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "squad1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Evening at a quiet beach, two surf fishing rods standing in holders in the sand, a blue cooler box with a straw hat on it and two enamel mugs, calm sea, hills and a low golden sun behind.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "squad1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Evening at a quiet beach, two surf fishing rods standing in holders in the sand, a blue cooler box with a straw hat on it and two enamel mugs, calm sea, hills and a low golden sun behind.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "squad1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Evening at a quiet beach, two surf fishing rods standing in holders in the sand, a blue cooler box with a straw hat on it and two enamel mugs, calm sea, hills and a low golden sun behind.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "task1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. An open small paper notebook with a hand-drawn list of three check boxes, two of them ticked in red pencil, lines of illegible pencil strokes, a yellow pencil beside it, on a light wooden desk, soft window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "task1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. An open small paper notebook with a hand-drawn list of three check boxes, two of them ticked in red pencil, lines of illegible pencil strokes, a yellow pencil beside it, on a light wooden desk, soft window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "task1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. An open small paper notebook with a hand-drawn list of three check boxes, two of them ticked in red pencil, lines of illegible pencil strokes, a yellow pencil beside it, on a light wooden desk, soft window light with leaf shadows.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "tn1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A silver-black sea bream lying on a white fish measuring board with a ruler scale, a small golden trophy cup standing behind it, wooden table outdoors by the water, soft daylight.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/fish/1/schlegelii.webp"
+]
+},
+{
+"out": "tn1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A silver-black sea bream lying on a white fish measuring board with a ruler scale, a small golden trophy cup standing behind it, wooden table outdoors by the water, soft daylight.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/fish/1/schlegelii.webp"
+]
+},
+{
+"out": "tn1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. A silver-black sea bream lying on a white fish measuring board with a ruler scale, a small golden trophy cup standing behind it, wooden table outdoors by the water, soft daylight.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/fish/1/schlegelii.webp"
+]
+},
+{
+"out": "trk1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph in a deep murky green lake, the huge dim silhouette of a giant old fish passing slowly between tall water plants, faint light from above, mysterious but realistic.",
+"w": 1200,
+"h": 800,
+"seed": 1
+},
+{
+"out": "trk1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph in a deep murky green lake, the huge dim silhouette of a giant old fish passing slowly between tall water plants, faint light from above, mysterious but realistic.",
+"w": 1200,
+"h": 800,
+"seed": 12
+},
+{
+"out": "trk1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Underwater photograph in a deep murky green lake, the huge dim silhouette of a giant old fish passing slowly between tall water plants, faint light from above, mysterious but realistic.",
+"w": 1200,
+"h": 800,
+"seed": 23
+},
+{
+"out": "weir1_1",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Aerial drone photograph of an old stone tidal fish weir in clear turquoise shallow sea, low walls of dark basalt stones piled by hand forming two hearts joined together with a long curved arm, white sand and reef under the water, bright daylight.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/weir1.webp"
+]
+},
+{
+"out": "weir1_2",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Aerial drone photograph of an old stone tidal fish weir in clear turquoise shallow sea, low walls of dark basalt stones piled by hand forming two hearts joined together with a long curved arm, white sand and reef under the water, bright daylight.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/weir1.webp"
+]
+},
+{
+"out": "weir1_3",
+"prompt": "Real photograph, natural light, realistic materials and textures, true-to-life colours, documentary style, 35mm lens. No text, no watermark, no logo. Aerial drone photograph of an old stone tidal fish weir in clear turquoise shallow sea, low walls of dark basalt stones piled by hand forming two hearts joined together with a long curved arm, white sand and reef under the water, bright daylight.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/scn/weir1.webp"
+]
+},
+{
+"out": "brk-alx_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/alx-2.webp"
+]
+},
+{
+"out": "brk-alx_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/alx-2.webp"
+]
+},
+{
+"out": "brk-bgx_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/bgx-2.webp"
+]
+},
+{
+"out": "brk-bgx_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/bgx-2.webp"
+]
+},
+{
+"out": "brk-bsh_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/bsh-2.webp"
+]
+},
+{
+"out": "brk-bsh_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/bsh-2.webp"
+]
+},
+{
+"out": "brk-fsx_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/fsx-2.webp"
+]
+},
+{
+"out": "brk-fsx_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/fsx-2.webp"
+]
+},
+{
+"out": "brk-gg_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/gg-2.webp"
+]
+},
+{
+"out": "brk-gg_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/gg-2.webp"
+]
+},
+{
+"out": "brk-nsx_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/nsx-2.webp"
+]
+},
+{
+"out": "brk-nsx_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/nsx-2.webp"
+]
+},
+{
+"out": "brk-sbu1_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/sbu1-2.webp"
+]
+},
+{
+"out": "brk-sbu1_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/sbu1-2.webp"
+]
+},
+{
+"out": "brk-wnx_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/wnx-2.webp"
+]
+},
+{
+"out": "brk-wnx_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/wnx-2.webp"
+]
+},
+{
+"out": "brk-xgl_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 1,
+"in": [
+"img/brk/xgl-2.webp"
+]
+},
+{
+"out": "brk-xgl_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A clear mountain stream in Taiwan with natural boulders, gravel, fast water, ferns, silver grass and subtropical forest.",
+"w": 1200,
+"h": 768,
+"seed": 12,
+"in": [
+"img/brk/xgl-2.webp"
+]
+},
+{
+"out": "brk2_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A fly fisherman seen from behind, wearing waders, a vest and a hat, standing knee-deep in a clear green mountain stream in Taiwan, white boulders, forest.",
+"w": 1200,
+"h": 800,
+"seed": 1,
+"in": [
+"img/scn/brk2.webp"
+]
+},
+{
+"out": "brk2_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A fly fisherman seen from behind, wearing waders, a vest and a hat, standing knee-deep in a clear green mountain stream in Taiwan, white boulders, forest.",
+"w": 1200,
+"h": 800,
+"seed": 12,
+"in": [
+"img/scn/brk2.webp"
+]
+},
+{
+"out": "brk2_3",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep the same composition, the same objects and the same viewpoint, but make every surface, light and texture completely realistic. A fly fisherman seen from behind, wearing waders, a vest and a hat, standing knee-deep in a clear green mountain stream in Taiwan, white boulders, forest.",
+"w": 1200,
+"h": 800,
+"seed": 23,
+"in": [
+"img/scn/brk2.webp"
+]
+}
+]

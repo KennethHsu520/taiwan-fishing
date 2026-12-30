@@ -1,0 +1,22 @@
+[
+{
+"out": "x-hp_1",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep exactly the same composition, positions and outlines, but make every surface, light and texture completely realistic. A cutaway side view of a wooden harpoon fishing boat, like a museum model cut in half: galley, wheelhouse, engine room with a green diesel engine, fish hold, bunks.",
+"w": 1488,
+"h": 688,
+"seed": 3,
+"in": [
+"dev/cover/in/hp.webp"
+]
+},
+{
+"out": "x-hp_2",
+"prompt": "Turn this picture into a real photograph taken with a camera. Keep exactly the same composition, positions and outlines, but make every surface, light and texture completely realistic. A cutaway side view of a wooden harpoon fishing boat, like a museum model cut in half: galley, wheelhouse, engine room with a green diesel engine, fish hold, bunks.",
+"w": 1488,
+"h": 688,
+"seed": 20,
+"in": [
+"dev/cover/in/hp.webp"
+]
+}
+]

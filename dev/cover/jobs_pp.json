@@ -1,0 +1,947 @@
+[
+{
+"out": "pp-rv-zhong_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 58 who has fished from sea cliffs for thirty years, tanned, short grey hair, grey stubble, faded grey cap, brick-red life vest, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 100
+},
+{
+"out": "pp-rv-zhong_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 58 who has fished from sea cliffs for thirty years, tanned, short grey hair, grey stubble, faded grey cap, brick-red life vest, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 601
+},
+{
+"out": "pp-rv-hui_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 36, short curly black hair, a small headlamp on his forehead, mustard-yellow T-shirt, talkative cheerful grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 107
+},
+{
+"out": "pp-rv-hui_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 36, short curly black hair, a small headlamp on his forehead, mustard-yellow T-shirt, talkative cheerful grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 608
+},
+{
+"out": "pp-rv-jie_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 33, deeply tanned, black hair tied in a top bun, goatee, dark sunglasses, dark teal long-sleeved rash guard, cool expression, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 114
+},
+{
+"out": "pp-rv-jie_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 33, deeply tanned, black hair tied in a top bun, goatee, dark sunglasses, dark teal long-sleeved rash guard, cool expression, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 615
+},
+{
+"out": "pp-rv-bo_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 74, old fishing boat captain, tanned wrinkled face, thin white hair, white moustache, cream bucket hat, grey-green polo shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 121
+},
+{
+"out": "pp-rv-bo_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 74, old fishing boat captain, tanned wrinkled face, thin white hair, white moustache, cream bucket hat, grey-green polo shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 622
+},
+{
+"out": "pp-rv-qing_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 26, fair skin, brown ponytail, white cap, thin metal glasses, dark green polo shirt, focused look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 128
+},
+{
+"out": "pp-rv-qing_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 26, fair skin, brown ponytail, white cap, thin metal glasses, dark green polo shirt, focused look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 629
+},
+{
+"out": "pp-rv-xiang_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese young man aged 18, black bowl-cut hair, white shirt with a dark blue tie, bright confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 135
+},
+{
+"out": "pp-rv-xiang_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese young man aged 18, black bowl-cut hair, white shirt with a dark blue tie, bright confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 636
+},
+{
+"out": "pp-rv-ling_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 45, reddish-brown bob hair, dark red apron over a shirt, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 142
+},
+{
+"out": "pp-rv-ling_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 45, reddish-brown bob hair, dark red apron over a shirt, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 643
+},
+{
+"out": "pp-rv-xi_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 62, tea farmer, thin grey hair, woven straw hat, faded olive shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 149
+},
+{
+"out": "pp-rv-xi_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 62, tea farmer, thin grey hair, woven straw hat, faded olive shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 650
+},
+{
+"out": "pp-rv-pang_1",
+"prompt": "Real photograph, head and shoulders portrait of a chubby Taiwanese man aged 29, buzz cut black hair, round cheeks, grey-blue T-shirt, happy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 156
+},
+{
+"out": "pp-rv-pang_2",
+"prompt": "Real photograph, head and shoulders portrait of a chubby Taiwanese man aged 29, buzz cut black hair, round cheeks, grey-blue T-shirt, happy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 657
+},
+{
+"out": "pp-rv-hai_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 47, port crane operator, tanned, full black beard, white safety helmet, orange life vest, hearty laugh, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 163
+},
+{
+"out": "pp-rv-hai_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 47, port crane operator, tanned, full black beard, white safety helmet, orange life vest, hearty laugh, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 664
+},
+{
+"out": "pp-rv-sato_1",
+"prompt": "Real photograph, head and shoulders portrait of a Japanese man aged 60, neat side-parted grey hair, round glasses, grey-blue fishing vest over a white shirt and a dark red tie, polite smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 170
+},
+{
+"out": "pp-rv-sato_2",
+"prompt": "Real photograph, head and shoulders portrait of a Japanese man aged 60, neat side-parted grey hair, round glasses, grey-blue fishing vest over a white shirt and a dark red tie, polite smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 671
+},
+{
+"out": "pp-rv-brett_1",
+"prompt": "Real photograph, head and shoulders portrait of an Australian man aged 44, boat captain, sunburnt fair skin, long blond hair, full blond beard, wide-brimmed khaki sun hat, sand-coloured polo shirt, big smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 177
+},
+{
+"out": "pp-rv-brett_2",
+"prompt": "Real photograph, head and shoulders portrait of an Australian man aged 44, boat captain, sunburnt fair skin, long blond hair, full blond beard, wide-brimmed khaki sun hat, sand-coloured polo shirt, big smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 678
+},
+{
+"out": "pp-rv-ingrid_1",
+"prompt": "Real photograph, head and shoulders portrait of a Norwegian woman aged 38, fair skin, blond hair in one side braid, dark blue knitted beanie, cream wool sweater with a dark red zigzag pattern, calm serious face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 184
+},
+{
+"out": "pp-rv-ingrid_2",
+"prompt": "Real photograph, head and shoulders portrait of a Norwegian woman aged 38, fair skin, blond hair in one side braid, dark blue knitted beanie, cream wool sweater with a dark red zigzag pattern, calm serious face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 685
+},
+{
+"out": "pp-rv-mateus_1",
+"prompt": "Real photograph, head and shoulders portrait of a Black Brazilian man aged 31 from the Amazon, big afro hair, green T-shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 191
+},
+{
+"out": "pp-rv-mateus_2",
+"prompt": "Real photograph, head and shoulders portrait of a Black Brazilian man aged 31 from the Amazon, big afro hair, green T-shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 692
+},
+{
+"out": "pp-rv-rosa_1",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican woman aged 43, wavy shoulder-length black hair, red sun visor, gold hoop earrings, cream shirt, confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 198
+},
+{
+"out": "pp-rv-rosa_2",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican woman aged 43, wavy shoulder-length black hair, red sun visor, gold hoop earrings, cream shirt, confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 699
+},
+{
+"out": "pp-cr-shun_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fishing boat captain aged 68, dark weathered skin, short white hair, dark blue cap, pale beige work shirt, serious but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 205
+},
+{
+"out": "pp-cr-shun_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fishing boat captain aged 68, dark weathered skin, short white hair, dark blue cap, pale beige work shirt, serious but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 706
+},
+{
+"out": "pp-cr-yino_1",
+"prompt": "Real photograph, head and shoulders portrait of an Indigenous Amis man from eastern Taiwan aged 34, dark tanned skin, strong features, short black hair, a white and blue striped towel tied around his head, blue T-shirt, quiet look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 212
+},
+{
+"out": "pp-cr-yino_2",
+"prompt": "Real photograph, head and shoulders portrait of an Indigenous Amis man from eastern Taiwan aged 34, dark tanned skin, strong features, short black hair, a white and blue striped towel tied around his head, blue T-shirt, quiet look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 713
+},
+{
+"out": "pp-cr-yi_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 52, tanned, black hair, stubble, khaki bucket hat, sage-green work shirt, loud cheerful character, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 219
+},
+{
+"out": "pp-cr-yi_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 52, tanned, black hair, stubble, khaki bucket hat, sage-green work shirt, loud cheerful character, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 720
+},
+{
+"out": "pp-cr-qin_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 47, fishing boat captain, lightly tanned, black ponytail, rust-red cap, cream work shirt, confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 226
+},
+{
+"out": "pp-cr-qin_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 47, fishing boat captain, lightly tanned, black ponytail, rust-red cap, cream work shirt, confident smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 727
+},
+{
+"out": "pp-cr-agus_1",
+"prompt": "Real photograph, head and shoulders portrait of a Javanese Indonesian man aged 29, brown skin, short black hair, sage-green T-shirt with yellow waterproof bib overalls, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 233
+},
+{
+"out": "pp-cr-agus_2",
+"prompt": "Real photograph, head and shoulders portrait of a Javanese Indonesian man aged 29, brown skin, short black hair, sage-green T-shirt with yellow waterproof bib overalls, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 734
+},
+{
+"out": "pp-cr-yong_1",
+"prompt": "Real photograph, head and shoulders portrait of a Vietnamese man aged 31, tanned, grey-blue knitted beanie, coral-red T-shirt, warm shy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 240
+},
+{
+"out": "pp-cr-yong_2",
+"prompt": "Real photograph, head and shoulders portrait of a Vietnamese man aged 31, tanned, grey-blue knitted beanie, coral-red T-shirt, warm shy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 741
+},
+{
+"out": "pp-cr-guo_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fishing boat captain aged 56, tanned, grey hair, thin-framed glasses, dark green cap, grey-blue work shirt, steady look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 247
+},
+{
+"out": "pp-cr-guo_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fishing boat captain aged 56, tanned, grey hair, thin-framed glasses, dark green cap, grey-blue work shirt, steady look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 748
+},
+{
+"out": "pp-cr-lan_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 61, net mender, grey hair in a bun, terracotta blouse and cream apron, kind smile with wrinkles, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 254
+},
+{
+"out": "pp-cr-lan_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 61, net mender, grey hair in a bun, terracotta blouse and cream apron, kind smile with wrinkles, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 755
+},
+{
+"out": "pp-cr-shui_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 58, tanned weathered face, grey goatee, cream bucket hat, grey-blue work shirt, sharp eyes looking far, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 261
+},
+{
+"out": "pp-cr-shui_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 58, tanned weathered face, grey goatee, cream bucket hat, grey-blue work shirt, sharp eyes looking far, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 762
+},
+{
+"out": "pp-cr-yik_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese ship captain aged 55, grey hair, dark navy cap, cream work shirt, composed look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 268
+},
+{
+"out": "pp-cr-yik_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese ship captain aged 55, grey hair, dark navy cap, cream work shirt, composed look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 769
+},
+{
+"out": "pp-cr-hong_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese machine technician aged 41, yellow safety helmet, dark grey-blue work shirt with dark overalls, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 275
+},
+{
+"out": "pp-cr-hong_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese machine technician aged 41, yellow safety helmet, dark grey-blue work shirt with dark overalls, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 776
+},
+{
+"out": "pp-cr-bing_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 38, pale blue knitted beanie, pale blue wool sweater with a dark red zigzag pattern, relaxed smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 282
+},
+{
+"out": "pp-cr-bing_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 38, pale blue knitted beanie, pale blue wool sweater with a dark red zigzag pattern, relaxed smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 783
+},
+{
+"out": "pp-cr-feng_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 45, tanned, short black hair, teal green cap, cream shirt with dark green waterproof bib overalls, silent serious face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 289
+},
+{
+"out": "pp-cr-feng_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 45, tanned, short black hair, teal green cap, cream shirt with dark green waterproof bib overalls, silent serious face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 790
+},
+{
+"out": "pp-cr-lang_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 45, tanned, short black hair, a white and blue striped towel tied around his head, bright orange T-shirt, talkative big grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 296
+},
+{
+"out": "pp-cr-lang_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese fisherman aged 45, tanned, short black hair, a white and blue striped towel tied around his head, bright orange T-shirt, talkative big grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 797
+},
+{
+"out": "pp-cr-le_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese young man aged 19, curly black hair, warm yellow T-shirt, slightly nervous smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 303
+},
+{
+"out": "pp-cr-le_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese young man aged 19, curly black hair, warm yellow T-shirt, slightly nervous smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 804
+},
+{
+"out": "pp-cr-man_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 63, ship cook, grey bob hair, sage-green blouse with cream apron, warm motherly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 310
+},
+{
+"out": "pp-cr-man_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 63, ship cook, grey bob hair, sage-green blouse with cream apron, warm motherly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 811
+},
+{
+"out": "pp-cr-jun_1",
+"prompt": "Real photograph, head and shoulders portrait of a Filipino man aged 27, brown skin, long straight black hair to the shoulders, mustard shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 317
+},
+{
+"out": "pp-cr-jun_2",
+"prompt": "Real photograph, head and shoulders portrait of a Filipino man aged 27, brown skin, long straight black hair to the shoulders, mustard shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 818
+},
+{
+"out": "pp-cr-pin_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 24, black bob hair, thin glasses, cream cap, blue-grey work shirt, determined look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 324
+},
+{
+"out": "pp-cr-pin_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 24, black bob hair, thin glasses, cream cap, blue-grey work shirt, determined look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 825
+},
+{
+"out": "pp-cr-luo_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 30, marine observer, brown ponytail, sage-green bucket hat, orange life vest over a cream shirt, bright smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 331
+},
+{
+"out": "pp-cr-luo_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 30, marine observer, brown ponytail, sage-green bucket hat, orange life vest over a cream shirt, bright smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 832
+},
+{
+"out": "pp-cr-wu_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 66, bald with white hair on the sides, glasses, radio headset with a microphone, khaki shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 338
+},
+{
+"out": "pp-cr-wu_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese man aged 66, bald with white hair on the sides, glasses, radio headset with a microphone, khaki shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 839
+},
+{
+"out": "pp-cr-ji_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese ship engineer aged 59, grey hair, grey moustache, dark grey cap, dark blue-grey work shirt with grey overalls, tired but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 345
+},
+{
+"out": "pp-cr-ji_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese ship engineer aged 59, grey hair, grey moustache, dark grey cap, dark blue-grey work shirt with grey overalls, tired but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 846
+},
+{
+"out": "pp-gd-1_1",
+"prompt": "Real photograph, head and shoulders portrait of a West African woman from Senegal aged 34, dark skin, big afro hair, gold hoop earrings, terracotta T-shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 352
+},
+{
+"out": "pp-gd-1_2",
+"prompt": "Real photograph, head and shoulders portrait of a West African woman from Senegal aged 34, dark skin, big afro hair, gold hoop earrings, terracotta T-shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 853
+},
+{
+"out": "pp-gd-2_1",
+"prompt": "Real photograph, head and shoulders portrait of an Egyptian Nubian man aged 48, brown skin, short black hair, moustache, off-white jacket, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 359
+},
+{
+"out": "pp-gd-2_2",
+"prompt": "Real photograph, head and shoulders portrait of an Egyptian Nubian man aged 48, brown skin, short black hair, moustache, off-white jacket, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 860
+},
+{
+"out": "pp-gd-3_1",
+"prompt": "Real photograph, head and shoulders portrait of a Panamanian woman aged 37, brown skin, black hair in a top bun, cream sun visor, dark sunglasses, teal rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 366
+},
+{
+"out": "pp-gd-3_2",
+"prompt": "Real photograph, head and shoulders portrait of a Panamanian woman aged 37, brown skin, black hair in a top bun, cream sun visor, dark sunglasses, teal rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 867
+},
+{
+"out": "pp-gd-4_1",
+"prompt": "Real photograph, head and shoulders portrait of an Italian woman aged 39, wavy brown shoulder-length hair, round glasses, brown vest over a white shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 373
+},
+{
+"out": "pp-gd-4_2",
+"prompt": "Real photograph, head and shoulders portrait of an Italian woman aged 39, wavy brown shoulder-length hair, round glasses, brown vest over a white shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 874
+},
+{
+"out": "pp-gd-j_1",
+"prompt": "Real photograph, head and shoulders portrait of a Japanese man aged 57, short grey hair, grey stubble, dark olive cap, sage-green fishing vest, quiet smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 380
+},
+{
+"out": "pp-gd-j_2",
+"prompt": "Real photograph, head and shoulders portrait of a Japanese man aged 57, short grey hair, grey stubble, dark olive cap, sage-green fishing vest, quiet smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 881
+},
+{
+"out": "pp-gd-l_1",
+"prompt": "Real photograph, head and shoulders portrait of a Palauan Pacific Islander man aged 35, brown skin, buzz cut, goatee, blue sun visor, dark sunglasses, pale T-shirt, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 387
+},
+{
+"out": "pp-gd-l_2",
+"prompt": "Real photograph, head and shoulders portrait of a Palauan Pacific Islander man aged 35, brown skin, buzz cut, goatee, blue sun visor, dark sunglasses, pale T-shirt, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 888
+},
+{
+"out": "pp-gd-t_1",
+"prompt": "Real photograph, head and shoulders portrait of a chubby Thai man aged 46, moustache, olive bucket hat, red T-shirt, happy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 394
+},
+{
+"out": "pp-gd-t_2",
+"prompt": "Real photograph, head and shoulders portrait of a chubby Thai man aged 46, moustache, olive bucket hat, red T-shirt, happy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 895
+},
+{
+"out": "pp-gd-r_1",
+"prompt": "Real photograph, head and shoulders portrait of a Maldivian man aged 32, brown skin, curly black hair, full black beard, blue-grey rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 401
+},
+{
+"out": "pp-gd-r_2",
+"prompt": "Real photograph, head and shoulders portrait of a Maldivian man aged 32, brown skin, curly black hair, full black beard, blue-grey rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 902
+},
+{
+"out": "pp-gd-d_1",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Australian man aged 52, sunburnt, navy cap, dark sunglasses, full grey beard, pale life vest, grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 408
+},
+{
+"out": "pp-gd-d_2",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Australian man aged 52, sunburnt, navy cap, dark sunglasses, full grey beard, pale life vest, grin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 909
+},
+{
+"out": "pp-gd-z_1",
+"prompt": "Real photograph, head and shoulders portrait of a Maori woman from New Zealand aged 33, long black hair, dark red knitted beanie, green jacket, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 415
+},
+{
+"out": "pp-gd-z_2",
+"prompt": "Real photograph, head and shoulders portrait of a Maori woman from New Zealand aged 33, long black hair, dark red knitted beanie, green jacket, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 916
+},
+{
+"out": "pp-gd-q_1",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Native Hawaiian man aged 60, thinning grey hair, dark sunglasses, full grey beard, olive green T-shirt, relaxed smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 422
+},
+{
+"out": "pp-gd-q_2",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Native Hawaiian man aged 60, thinning grey hair, dark sunglasses, full grey beard, olive green T-shirt, relaxed smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 923
+},
+{
+"out": "pp-gd-a_1",
+"prompt": "Real photograph, head and shoulders portrait of an American man aged 42 from Alaska, red beard, brown cap, dark red jacket, fair skin, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 429
+},
+{
+"out": "pp-gd-a_2",
+"prompt": "Real photograph, head and shoulders portrait of an American man aged 42 from Alaska, red beard, brown cap, dark red jacket, fair skin, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 930
+},
+{
+"out": "pp-gd-c_1",
+"prompt": "Real photograph, head and shoulders portrait of a Canadian man aged 66, thin grey hair, grey moustache, slate blue cap, rust-orange life vest, kind eyes, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 436
+},
+{
+"out": "pp-gd-c_2",
+"prompt": "Real photograph, head and shoulders portrait of a Canadian man aged 66, thin grey hair, grey moustache, slate blue cap, rust-orange life vest, kind eyes, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 937
+},
+{
+"out": "pp-gd-f_1",
+"prompt": "Real photograph, head and shoulders portrait of an American man aged 68 from Florida, white buzz cut, white stubble, tan sun visor, dark sunglasses, pale aqua rash guard, tanned wrinkled skin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 443
+},
+{
+"out": "pp-gd-f_2",
+"prompt": "Real photograph, head and shoulders portrait of an American man aged 68 from Florida, white buzz cut, white stubble, tan sun visor, dark sunglasses, pale aqua rash guard, tanned wrinkled skin, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 944
+},
+{
+"out": "pp-gd-x_1",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican man aged 40, curly black hair, moustache, cream cap, teal T-shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 450
+},
+{
+"out": "pp-gd-x_2",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican man aged 40, curly black hair, moustache, cream cap, teal T-shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 951
+},
+{
+"out": "pp-gd-h_1",
+"prompt": "Real photograph, head and shoulders portrait of a Costa Rican woman aged 36, black ponytail, green cap, sand-coloured rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 457
+},
+{
+"out": "pp-gd-h_2",
+"prompt": "Real photograph, head and shoulders portrait of a Costa Rican woman aged 36, black ponytail, green cap, sand-coloured rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 958
+},
+{
+"out": "pp-gd-b_1",
+"prompt": "Real photograph, head and shoulders portrait of a Brazilian riverboat man aged 54 from the Amazon, brown skin, stubble, straw hat, cream T-shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 464
+},
+{
+"out": "pp-gd-b_2",
+"prompt": "Real photograph, head and shoulders portrait of a Brazilian riverboat man aged 54 from the Amazon, brown skin, stubble, straw hat, cream T-shirt, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 965
+},
+{
+"out": "pp-gd-v_1",
+"prompt": "Real photograph, head and shoulders portrait of a Zambian man aged 38, dark skin, goatee, wide khaki sun hat, olive vest over a white shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 471
+},
+{
+"out": "pp-gd-v_2",
+"prompt": "Real photograph, head and shoulders portrait of a Zambian man aged 38, dark skin, goatee, wide khaki sun hat, olive vest over a white shirt, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 972
+},
+{
+"out": "pp-gd-o_1",
+"prompt": "Real photograph, head and shoulders portrait of a Norwegian woman aged 45, blond side braid, slate blue knitted beanie, pale grey wool sweater, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 478
+},
+{
+"out": "pp-gd-o_2",
+"prompt": "Real photograph, head and shoulders portrait of a Norwegian woman aged 45, blond side braid, slate blue knitted beanie, pale grey wool sweater, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 979
+},
+{
+"out": "pp-gd-u_1",
+"prompt": "Real photograph, head and shoulders portrait of a Scottish woman aged 55, red hair in a bun with some grey, fair freckled skin, olive tweed vest over a white shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 485
+},
+{
+"out": "pp-gd-u_2",
+"prompt": "Real photograph, head and shoulders portrait of a Scottish woman aged 55, red hair in a bun with some grey, fair freckled skin, olive tweed vest over a white shirt, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 986
+},
+{
+"out": "pp-gd-g_1",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Spanish man aged 58, full grey beard, grey cap, dark green life vest, hearty smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 492
+},
+{
+"out": "pp-gd-g_2",
+"prompt": "Real photograph, head and shoulders portrait of a heavyset Spanish man aged 58, full grey beard, grey cap, dark green life vest, hearty smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 993
+},
+{
+"out": "pp-gd-m_1",
+"prompt": "Real photograph, head and shoulders portrait of a Mongolian man aged 50, tanned windburnt cheeks, moustache, brown knitted hat, dark blue jacket, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 499
+},
+{
+"out": "pp-gd-m_2",
+"prompt": "Real photograph, head and shoulders portrait of a Mongolian man aged 50, tanned windburnt cheeks, moustache, brown knitted hat, dark blue jacket, calm, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1000
+},
+{
+"out": "pp-gd-e_1",
+"prompt": "Real photograph, head and shoulders portrait of a Korean man aged 61, short grey hair, navy sun visor, thin glasses, dark red life vest, serious but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 506
+},
+{
+"out": "pp-gd-e_2",
+"prompt": "Real photograph, head and shoulders portrait of a Korean man aged 61, short grey hair, navy sun visor, thin glasses, dark red life vest, serious but kind, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1007
+},
+{
+"out": "pp-gd-k_1",
+"prompt": "Real photograph, head and shoulders portrait of a Filipino man aged 25, black bowl-cut hair, warm yellow T-shirt, big smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 513
+},
+{
+"out": "pp-gd-k_2",
+"prompt": "Real photograph, head and shoulders portrait of a Filipino man aged 25, black bowl-cut hair, warm yellow T-shirt, big smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1014
+},
+{
+"out": "pp-gd-n_1",
+"prompt": "Real photograph, head and shoulders portrait of an Indonesian man aged 50 from Flores, dark brown skin, curly black hair, stubble, blue T-shirt, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 520
+},
+{
+"out": "pp-gd-n_2",
+"prompt": "Real photograph, head and shoulders portrait of an Indonesian man aged 50 from Flores, dark brown skin, curly black hair, stubble, blue T-shirt, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1021
+},
+{
+"out": "pp-gd-p_1",
+"prompt": "Real photograph, head and shoulders portrait of a Malaysian man aged 41, dark red cap, dark sunglasses, goatee, light beige rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 527
+},
+{
+"out": "pp-gd-p_2",
+"prompt": "Real photograph, head and shoulders portrait of a Malaysian man aged 41, dark red cap, dark sunglasses, goatee, light beige rash guard, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1028
+},
+{
+"out": "pp-gd-s_1",
+"prompt": "Real photograph, head and shoulders portrait of a Black South African man aged 39, mustard-yellow knitted beanie, stubble, dark teal jacket, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 534
+},
+{
+"out": "pp-gd-s_2",
+"prompt": "Real photograph, head and shoulders portrait of a Black South African man aged 39, mustard-yellow knitted beanie, stubble, dark teal jacket, smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1035
+},
+{
+"out": "pp-gd-w_1",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican-American man aged 48, black knitted beanie, moustache, brown canvas jacket, steady look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 541
+},
+{
+"out": "pp-gd-w_2",
+"prompt": "Real photograph, head and shoulders portrait of a Mexican-American man aged 48, black knitted beanie, moustache, brown canvas jacket, steady look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1042
+},
+{
+"out": "pp-gd-y_1",
+"prompt": "Real photograph, head and shoulders portrait of an Argentine man aged 43 from Tierra del Fuego, long brown hair, full brown beard, dark green knitted beanie, brown jacket, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 548
+},
+{
+"out": "pp-gd-y_2",
+"prompt": "Real photograph, head and shoulders portrait of an Argentine man aged 43 from Tierra del Fuego, long brown hair, full brown beard, dark green knitted beanie, brown jacket, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1049
+},
+{
+"out": "pp-gd-i_1",
+"prompt": "Real photograph, head and shoulders portrait of an Icelandic woman aged 36, red hair in a side braid, fair freckled skin, grey Icelandic wool sweater with a patterned yoke, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 555
+},
+{
+"out": "pp-gd-i_2",
+"prompt": "Real photograph, head and shoulders portrait of an Icelandic woman aged 36, red hair in a side braid, fair freckled skin, grey Icelandic wool sweater with a patterned yoke, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1056
+},
+{
+"out": "pp-cr-cat_1",
+"prompt": "Real photograph, head and shoulders portrait of an orange and white short-haired Taiwanese cat, white muzzle and chest, orange patches over both eyes, yellow-green eyes, looking at the camera, calm and a little grumpy, centred, whole head with ears inside the frame, plain warm light-grey wall behind, soft window light, 85mm lens. No text.",
+"w": 640,
+"h": 640,
+"seed": 5
+},
+{
+"out": "pp-cr-cat_2",
+"prompt": "Real photograph, head and shoulders portrait of an orange and white short-haired Taiwanese cat, white muzzle and chest, orange patches over both eyes, yellow-green eyes, looking at the camera, calm and a little grumpy, centred, whole head with ears inside the frame, plain warm light-grey wall behind, soft window light, 85mm lens. No text.",
+"w": 640,
+"h": 640,
+"seed": 36
+},
+{
+"out": "pp-cr-cat_3",
+"prompt": "Real photograph, head and shoulders portrait of an orange and white short-haired Taiwanese cat, white muzzle and chest, orange patches over both eyes, yellow-green eyes, looking at the camera, calm and a little grumpy, centred, whole head with ears inside the frame, plain warm light-grey wall behind, soft window light, 85mm lens. No text.",
+"w": 640,
+"h": 640,
+"seed": 67
+}
+]
