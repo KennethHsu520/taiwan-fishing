@@ -924,6 +924,160 @@
 "seed": 1056
 },
 {
+"out": "pp-bd-capt_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese recreational fishing boat captain aged 67, tanned wrinkled face, short grey hair, grey moustache, navy cap, dark blue jacket, slow calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 562
+},
+{
+"out": "pp-bd-capt_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese recreational fishing boat captain aged 67, tanned wrinkled face, short grey hair, grey moustache, navy cap, dark blue jacket, slow calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1063
+},
+{
+"out": "pp-bd-uncle_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese country uncle aged 71, tanned wrinkled face, thin grey hair, woven straw hat, khaki T-shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 569
+},
+{
+"out": "pp-bd-uncle_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese country uncle aged 71, tanned wrinkled face, thin grey hair, woven straw hat, khaki T-shirt, gentle smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1070
+},
+{
+"out": "pp-bd-iso_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese rock fishing champion aged 35, tanned, short black hair, brick-red cap, dark sunglasses, terracotta life vest, few words, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 576
+},
+{
+"out": "pp-bd-iso_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese rock fishing champion aged 35, tanned, short black hair, brick-red cap, dark sunglasses, terracotta life vest, few words, slight smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1077
+},
+{
+"out": "pp-bd-kai_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese night market vendor aged 30, side-swept black hair, a small headlamp on his forehead, charcoal T-shirt, easy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 583
+},
+{
+"out": "pp-bd-kai_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese night market vendor aged 30, side-swept black hair, a small headlamp on his forehead, charcoal T-shirt, easy smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1084
+},
+{
+"out": "pp-bd-wen_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 28, brown ponytail, pale grey-blue sun visor, steel-blue rash guard, bright smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 590
+},
+{
+"out": "pp-bd-wen_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 28, brown ponytail, pale grey-blue sun visor, steel-blue rash guard, bright smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1091
+},
+{
+"out": "pp-bd-lan_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 40, mountain guesthouse owner, black side braid, olive bucket hat, sage-green outdoor jacket, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 597
+},
+{
+"out": "pp-bd-lan_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 40, mountain guesthouse owner, black side braid, olive bucket hat, sage-green outdoor jacket, calm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1098
+},
+{
+"out": "pp-bd-chen_1",
+"prompt": "Real photograph, head and shoulders portrait of a retired Taiwanese ship engineer aged 69, white buzz cut, white stubble, tanned wrinkles, dark green jacket, quiet look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 604
+},
+{
+"out": "pp-bd-chen_2",
+"prompt": "Real photograph, head and shoulders portrait of a retired Taiwanese ship engineer aged 69, white buzz cut, white stubble, tanned wrinkles, dark green jacket, quiet look, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1105
+},
+{
+"out": "pp-bd-xia_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 52, shrimp fishing pond owner, short curly reddish hair, gold earrings, dusty pink apron over a shirt, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 611
+},
+{
+"out": "pp-bd-xia_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 52, shrimp fishing pond owner, short curly reddish hair, gold earrings, dusty pink apron over a shirt, friendly smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1112
+},
+{
+"out": "pp-bd-zhou_1",
+"prompt": "Real photograph, head and shoulders portrait of a retired Taiwanese physical education teacher aged 61, short grey hair, cream cap, blue-grey polo shirt, energetic smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 618
+},
+{
+"out": "pp-bd-zhou_2",
+"prompt": "Real photograph, head and shoulders portrait of a retired Taiwanese physical education teacher aged 61, short grey hair, cream cap, blue-grey polo shirt, energetic smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1119
+},
+{
+"out": "pp-bd-doc_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese graduate student aged 28, black bowl-cut hair, round glasses, grey-green shirt, absent-minded smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 625
+},
+{
+"out": "pp-bd-doc_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese graduate student aged 28, black bowl-cut hair, round glasses, grey-green shirt, absent-minded smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1126
+},
+{
+"out": "pp-bd-ann_1",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 29, flight attendant, neat black hair bun, pearl earrings, dark navy uniform jacket, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 632
+},
+{
+"out": "pp-bd-ann_2",
+"prompt": "Real photograph, head and shoulders portrait of a Taiwanese woman aged 29, flight attendant, neat black hair bun, pearl earrings, dark navy uniform jacket, warm smile, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 1133
+},
+{
 "out": "pp-cr-cat_1",
 "prompt": "Real photograph, head and shoulders portrait of an orange and white short-haired Taiwanese cat, white muzzle and chest, orange patches over both eyes, yellow-green eyes, looking at the camera, calm and a little grumpy, centred, whole head with ears inside the frame, plain warm light-grey wall behind, soft window light, 85mm lens. No text.",
 "w": 640,
@@ -943,5 +1097,33 @@
 "w": 640,
 "h": 640,
 "seed": 67
+},
+{
+"out": "me-base_1",
+"prompt": "Real photograph, head and shoulders portrait of an androgynous Taiwanese young adult aged 25 with short black hair, bare head, navy blue zip-up windbreaker jacket, relaxed friendly face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 9
+},
+{
+"out": "me-base_2",
+"prompt": "Real photograph, head and shoulders portrait of an androgynous Taiwanese young adult aged 25 with short black hair, bare head, navy blue zip-up windbreaker jacket, relaxed friendly face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 32
+},
+{
+"out": "me-base_3",
+"prompt": "Real photograph, head and shoulders portrait of an androgynous Taiwanese young adult aged 25 with short black hair, bare head, navy blue zip-up windbreaker jacket, relaxed friendly face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 55
+},
+{
+"out": "me-base_4",
+"prompt": "Real photograph, head and shoulders portrait of an androgynous Taiwanese young adult aged 25 with short black hair, bare head, navy blue zip-up windbreaker jacket, relaxed friendly face, looking at the camera, centred, whole head and hat inside the frame, plain warm light-grey wall behind, soft daylight from a window, natural skin with pores and weathering, no makeup look, 85mm lens, realistic documentary portrait. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 78
 }
 ]
