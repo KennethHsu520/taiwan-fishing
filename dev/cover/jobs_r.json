@@ -1,0 +1,462 @@
+[
+{
+"out": "r-hp_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real wooden-decked harpoon fishing boat with a long bow walkway, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1488,
+"h": 704,
+"seed": 17,
+"in": [
+"dev/cover/in/r-hp.webp"
+]
+},
+{
+"out": "r-hp_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real wooden-decked harpoon fishing boat with a long bow walkway, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1488,
+"h": 704,
+"seed": 34,
+"in": [
+"dev/cover/in/r-hp.webp"
+]
+},
+{
+"out": "r-hp_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real wooden-decked harpoon fishing boat with a long bow walkway, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1488,
+"h": 704,
+"seed": 51,
+"in": [
+"dev/cover/in/r-hp.webp"
+]
+},
+{
+"out": "r-ll1_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1216,
+"h": 752,
+"seed": 17,
+"in": [
+"dev/cover/in/r-ll1.webp"
+]
+},
+{
+"out": "r-ll1_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1216,
+"h": 752,
+"seed": 34,
+"in": [
+"dev/cover/in/r-ll1.webp"
+]
+},
+{
+"out": "r-ll1_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1216,
+"h": 752,
+"seed": 51,
+"in": [
+"dev/cover/in/r-ll1.webp"
+]
+},
+{
+"out": "r-ll2_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1440,
+"h": 688,
+"seed": 17,
+"in": [
+"dev/cover/in/r-ll2.webp"
+]
+},
+{
+"out": "r-ll2_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1440,
+"h": 688,
+"seed": 34,
+"in": [
+"dev/cover/in/r-ll2.webp"
+]
+},
+{
+"out": "r-ll2_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real tuna longline fishing boat, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1440,
+"h": 688,
+"seed": 51,
+"in": [
+"dev/cover/in/r-ll2.webp"
+]
+},
+{
+"out": "r-sn1_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1312,
+"h": 704,
+"seed": 17,
+"in": [
+"dev/cover/in/r-sn1.webp"
+]
+},
+{
+"out": "r-sn1_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1312,
+"h": 704,
+"seed": 34,
+"in": [
+"dev/cover/in/r-sn1.webp"
+]
+},
+{
+"out": "r-sn1_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1312,
+"h": 704,
+"seed": 51,
+"in": [
+"dev/cover/in/r-sn1.webp"
+]
+},
+{
+"out": "r-sn2_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real bigger purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1504,
+"h": 656,
+"seed": 17,
+"in": [
+"dev/cover/in/r-sn2.webp"
+]
+},
+{
+"out": "r-sn2_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real bigger purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1504,
+"h": 656,
+"seed": 34,
+"in": [
+"dev/cover/in/r-sn2.webp"
+]
+},
+{
+"out": "r-sn2_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real bigger purse seine fishing boat with a power block on a boom, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1504,
+"h": 656,
+"seed": 51,
+"in": [
+"dev/cover/in/r-sn2.webp"
+]
+},
+{
+"out": "r-sqL_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 17,
+"in": [
+"dev/cover/in/r-sqL.webp"
+]
+},
+{
+"out": "r-sqL_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 34,
+"in": [
+"dev/cover/in/r-sqL.webp"
+]
+},
+{
+"out": "r-sqL_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 51,
+"in": [
+"dev/cover/in/r-sqL.webp"
+]
+},
+{
+"out": "r-sqR_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 17,
+"in": [
+"dev/cover/in/r-sqR.webp"
+]
+},
+{
+"out": "r-sqR_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 34,
+"in": [
+"dev/cover/in/r-sqR.webp"
+]
+},
+{
+"out": "r-sqR_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real squid jigging ship with rows of fishing lamps, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1200,
+"h": 864,
+"seed": 51,
+"in": [
+"dev/cover/in/r-sqR.webp"
+]
+},
+{
+"out": "r-tnL_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 17,
+"in": [
+"dev/cover/in/r-tnL.webp"
+]
+},
+{
+"out": "r-tnL_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 34,
+"in": [
+"dev/cover/in/r-tnL.webp"
+]
+},
+{
+"out": "r-tnL_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 51,
+"in": [
+"dev/cover/in/r-tnL.webp"
+]
+},
+{
+"out": "r-tnR_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 17,
+"in": [
+"dev/cover/in/r-tnR.webp"
+]
+},
+{
+"out": "r-tnR_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 34,
+"in": [
+"dev/cover/in/r-tnR.webp"
+]
+},
+{
+"out": "r-tnR_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real large tuna purse seiner with a red helicopter on the roof, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1232,
+"h": 1072,
+"seed": 51,
+"in": [
+"dev/cover/in/r-tnR.webp"
+]
+},
+{
+"out": "r-tr_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small trolling fishing boat with two bamboo outrigger poles, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1280,
+"h": 672,
+"seed": 17,
+"in": [
+"dev/cover/in/r-tr.webp"
+]
+},
+{
+"out": "r-tr_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small trolling fishing boat with two bamboo outrigger poles, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1280,
+"h": 672,
+"seed": 34,
+"in": [
+"dev/cover/in/r-tr.webp"
+]
+},
+{
+"out": "r-tr_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a cutaway view of a real small trolling fishing boat with two bamboo outrigger poles, sliced open lengthwise so the rooms are visible. The hull, walls, frames, railings and roofs are weathered white painted steel and wood and stay white, the hull bottom is dull red antifouling paint, the cabin panels and bunks are varnished wood, the engine is worn green cast iron, cloth is real cloth. Small rust stains, scratches and dirt, soft daylight and warm lamps in the rooms, plain pale grey background.",
+"w": 1280,
+"h": 672,
+"seed": 51,
+"in": [
+"dev/cover/in/r-tr.webp"
+]
+},
+{
+"out": "r-landL_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 17,
+"in": [
+"dev/cover/in/r-landL.webp"
+]
+},
+{
+"out": "r-landL_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 34,
+"in": [
+"dev/cover/in/r-landL.webp"
+]
+},
+{
+"out": "r-landL_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 51,
+"in": [
+"dev/cover/in/r-landL.webp"
+]
+},
+{
+"out": "r-landR_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 17,
+"in": [
+"dev/cover/in/r-landR.webp"
+]
+},
+{
+"out": "r-landR_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 34,
+"in": [
+"dev/cover/in/r-landR.webp"
+]
+},
+{
+"out": "r-landR_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: an aerial drone photo of a subtropical forested hillside above a small Taiwanese fishing harbour, dense dark green trees, grassy terraces with old concrete and stone retaining walls, a layered sandstone cliff, natural sunlight, plain pale blue background.",
+"w": 1280,
+"h": 544,
+"seed": 51,
+"in": [
+"dev/cover/in/r-landR.webp"
+]
+},
+{
+"out": "r-quayL_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate pieces of weathered harbour concrete breakwaters, stone sea walls with boulders, gravel ground with weeds, concrete quays with old rubber tyres, stained and cracked, laid out on a plain pale blue background, natural sunlight.",
+"w": 1280,
+"h": 752,
+"seed": 17,
+"in": [
+"dev/cover/in/r-quayL.webp"
+]
+},
+{
+"out": "r-quayL_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate pieces of weathered harbour concrete breakwaters, stone sea walls with boulders, gravel ground with weeds, concrete quays with old rubber tyres, stained and cracked, laid out on a plain pale blue background, natural sunlight.",
+"w": 1280,
+"h": 752,
+"seed": 34,
+"in": [
+"dev/cover/in/r-quayL.webp"
+]
+},
+{
+"out": "r-quayR_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate pieces of weathered harbour concrete breakwaters, stone sea walls with boulders, gravel ground with weeds, concrete quays with old rubber tyres, stained and cracked, laid out on a plain pale blue background, natural sunlight.",
+"w": 1280,
+"h": 752,
+"seed": 17,
+"in": [
+"dev/cover/in/r-quayR.webp"
+]
+},
+{
+"out": "r-quayR_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate pieces of weathered harbour concrete breakwaters, stone sea walls with boulders, gravel ground with weeds, concrete quays with old rubber tyres, stained and cracked, laid out on a plain pale blue background, natural sunlight.",
+"w": 1280,
+"h": 752,
+"seed": 34,
+"in": [
+"dev/cover/in/r-quayR.webp"
+]
+},
+{
+"out": "r-townA_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate buildings of a small old Taiwanese fishing village on a plain pale blue background: a colourful temple with curved tile roofs, boat sheds with slipway rails, a fish market, an ice plant, a small white lighthouse, a school with a sports ground, a seafood restaurant. Weathered plaster, real roof tiles, stained concrete, natural sunlight and real shadows.",
+"w": 2048,
+"h": 512,
+"seed": 17,
+"in": [
+"dev/cover/in/r-townA.webp"
+]
+},
+{
+"out": "r-townA_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate buildings of a small old Taiwanese fishing village on a plain pale blue background: a colourful temple with curved tile roofs, boat sheds with slipway rails, a fish market, an ice plant, a small white lighthouse, a school with a sports ground, a seafood restaurant. Weathered plaster, real roof tiles, stained concrete, natural sunlight and real shadows.",
+"w": 2048,
+"h": 512,
+"seed": 34,
+"in": [
+"dev/cover/in/r-townA.webp"
+]
+},
+{
+"out": "r-townA_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate buildings of a small old Taiwanese fishing village on a plain pale blue background: a colourful temple with curved tile roofs, boat sheds with slipway rails, a fish market, an ice plant, a small white lighthouse, a school with a sports ground, a seafood restaurant. Weathered plaster, real roof tiles, stained concrete, natural sunlight and real shadows.",
+"w": 2048,
+"h": 512,
+"seed": 51,
+"in": [
+"dev/cover/in/r-townA.webp"
+]
+},
+{
+"out": "r-townB_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate small things from an old Taiwanese fishing village on a plain pale blue background: stone cottages with tile roofs, shop houses, stalls, ruined walls, small painted fishing boats with lamps, people in white shirts and straw hats, trees, fish crates, concrete tetrapods, nets and a cat. Real materials, natural sunlight and real shadows.",
+"w": 2048,
+"h": 384,
+"seed": 17,
+"in": [
+"dev/cover/in/r-townB.webp"
+]
+},
+{
+"out": "r-townB_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate small things from an old Taiwanese fishing village on a plain pale blue background: stone cottages with tile roofs, shop houses, stalls, ruined walls, small painted fishing boats with lamps, people in white shirts and straw hats, trees, fish crates, concrete tetrapods, nets and a cat. Real materials, natural sunlight and real shadows.",
+"w": 2048,
+"h": 384,
+"seed": 34,
+"in": [
+"dev/cover/in/r-townB.webp"
+]
+},
+{
+"out": "r-townB_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a sheet of separate small things from an old Taiwanese fishing village on a plain pale blue background: stone cottages with tile roofs, shop houses, stalls, ruined walls, small painted fishing boats with lamps, people in white shirts and straw hats, trees, fish crates, concrete tetrapods, nets and a cat. Real materials, natural sunlight and real shadows.",
+"w": 2048,
+"h": 384,
+"seed": 51,
+"in": [
+"dev/cover/in/r-townB.webp"
+]
+}
+]
