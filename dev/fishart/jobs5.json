@@ -894,5 +894,77 @@
 "w": 1024,
 "h": 416,
 "seed": 43
+},
+{
+"out": "cyclost_7",
+"in": "base/cyclost.webp",
+"prompt": "Turn this drawing into a real photograph of the yellow colour phase of the goldsaddle goatfish (Parupeneus cyclostomus), two long chin barbels, two separate dorsal fins, forked tail. The whole body and all fins are plain golden yellow, with a slightly brighter yellow saddle on top of the tail base, a few faint bluish lines around the eye. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "cyclost_11",
+"in": "base/cyclost.webp",
+"prompt": "Turn this drawing into a real photograph of the yellow colour phase of the goldsaddle goatfish (Parupeneus cyclostomus), two long chin barbels, two separate dorsal fins, forked tail. The whole body and all fins are plain golden yellow, with a slightly brighter yellow saddle on top of the tail base, a few faint bluish lines around the eye. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "cyclost_23",
+"in": "base/cyclost.webp",
+"prompt": "Turn this drawing into a real photograph of the yellow colour phase of the goldsaddle goatfish (Parupeneus cyclostomus), two long chin barbels, two separate dorsal fins, forked tail. The whole body and all fins are plain golden yellow, with a slightly brighter yellow saddle on top of the tail base, a few faint bluish lines around the eye. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 23
+},
+{
+"out": "nigrica_7",
+"in": "base3/nigrica.webp",
+"prompt": "Turn this drawing into a real photograph of a whitecheek surgeonfish (Acanthurus nigricans). Oval compressed body, small mouth, blackish grey body, one small white elongated patch directly below the eye, a narrow yellow band along the base of the dorsal fin and of the anal fin that widens towards the tail, yellow spine at the tail base, whitish tail fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 608,
+"seed": 7
+},
+{
+"out": "nigrica_11",
+"in": "base3/nigrica.webp",
+"prompt": "Turn this drawing into a real photograph of a whitecheek surgeonfish (Acanthurus nigricans). Oval compressed body, small mouth, blackish grey body, one small white elongated patch directly below the eye, a narrow yellow band along the base of the dorsal fin and of the anal fin that widens towards the tail, yellow spine at the tail base, whitish tail fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 608,
+"seed": 11
+},
+{
+"out": "nigrica_23",
+"in": "base3/nigrica.webp",
+"prompt": "Turn this drawing into a real photograph of a whitecheek surgeonfish (Acanthurus nigricans). Oval compressed body, small mouth, blackish grey body, one small white elongated patch directly below the eye, a narrow yellow band along the base of the dorsal fin and of the anal fin that widens towards the tail, yellow spine at the tail base, whitish tail fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 608,
+"seed": 23
+},
+{
+"out": "pelodis_7",
+"in": "base/pelodis.webp",
+"prompt": "Turn this drawing into a real photograph of one Chinese softshell turtle (Pelodiscus sinensis) seen from above. One single head with a thin tube-like snout stretched out to the left, round flat leathery olive shell without scutes, exactly four webbed feet, very short tail at the right. Exact top view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth leathery skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "pelodis_11",
+"in": "base/pelodis.webp",
+"prompt": "Turn this drawing into a real photograph of one Chinese softshell turtle (Pelodiscus sinensis) seen from above. One single head with a thin tube-like snout stretched out to the left, round flat leathery olive shell without scutes, exactly four webbed feet, very short tail at the right. Exact top view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth leathery skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "pelodis_23",
+"in": "base/pelodis.webp",
+"prompt": "Turn this drawing into a real photograph of one Chinese softshell turtle (Pelodiscus sinensis) seen from above. One single head with a thin tube-like snout stretched out to the left, round flat leathery olive shell without scutes, exactly four webbed feet, very short tail at the right. Exact top view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth leathery skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 23
 }
 ]

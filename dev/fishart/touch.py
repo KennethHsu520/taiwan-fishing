@@ -1,10 +1,11 @@
-import json
+import json, random
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).parent
 SP = {s['id']: s for s in json.loads((HERE / 'sp.json').read_text(encoding='utf-8'))}
+DOTS = json.loads((HERE / 'dots.json').read_text(encoding='utf-8'))
 RAYS = dict(eleuthero=4, rhadinu=4, sextarius=6, plebeius=5, moi=6, gthread=4, kingthr=5)
 K = 4
 
@@ -92,6 +93,32 @@ def disc(im):
     return im
 
 
+def soft(i, im):
+    W, H = im.size
+    a = np.asarray(im, np.float32)
+    g = np.asarray(im.filter(ImageFilter.GaussianBlur(W / 400)), np.float32)
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    for n, (x, y, r) in enumerate(DOTS[i]):
+        x, y, r = x * W, y * W, r * W
+        q = random.Random(f'{i}{n}')
+        d = np.hypot(xx - x, yy - y) / r
+        t = np.arctan2(yy - y, xx - x)
+        w = np.exp(-((d - 1) / .55) ** 2) * (d < 2.4)
+        v = sum(q.uniform(.5, 1) * f * np.sin(k * t + q.uniform(0, 6.28)) for k, f in ((1, .06), (2, .13), (3, .08), (5, .05), (8, .02), (13, .01)))
+        s = 1 - v * w
+        X, Y = x + (xx - x) * s, y + (yy - y) * s
+        e = np.clip(1.25 - np.minimum(np.abs(d + v - 1), np.abs(d + v - 1.45)) / .16, 0, 1)[..., None] * .85
+        z = a + (g - a) * e
+        x0, y0 = np.clip(np.floor(X), 0, W - 2).astype(int), np.clip(np.floor(Y), 0, H - 2).astype(int)
+        fx, fy = np.clip(X - x0, 0, 1)[..., None], np.clip(Y - y0, 0, 1)[..., None]
+        m = (z[y0, x0] * (1 - fx) + z[y0, x0 + 1] * fx) * (1 - fy) + (z[y0 + 1, x0] * (1 - fx) + z[y0 + 1, x0 + 1] * fx) * fy
+        a = np.where((d < 2.4)[..., None], m, a)
+        g = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA').filter(ImageFilter.GaussianBlur(W / 400)), np.float32)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
 def fix(i, im):
     t = SP[i]['tpl']
+    if i in DOTS:
+        im = soft(i, im)
     return goat(im) if t == 'goat' else disc(im) if t == 'remora' else thread(im, RAYS[i]) if i in RAYS else im

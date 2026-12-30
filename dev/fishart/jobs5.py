@@ -63,5 +63,13 @@ if __name__ == '__main__':
     J += turn('ghammer', 'scalloped hammerhead shark', S['ghammer'][1], SHARK, (7, 11, 31, 32))
     for i in ('chitala', 'bronzef', 'hoki', 'orienta2'):
         J += turn(i, *S[i], (41, 42, 43))
+    M = {j['out']: j for j in json.loads((HERE / 'pq' / 'main.json').read_text(encoding='utf-8'))}
+    tail = ' Exact ' + M['cyclost']['prompt'].split(' Exact ')[1]
+    top = ' Exact ' + M['pelodis']['prompt'].split(' Exact ')[1]
+    for i, src, q in (
+        ('cyclost', 'base/cyclost.webp', 'Turn this drawing into a real photograph of the yellow colour phase of the goldsaddle goatfish (Parupeneus cyclostomus), two long chin barbels, two separate dorsal fins, forked tail. The whole body and all fins are plain golden yellow, with a slightly brighter yellow saddle on top of the tail base, a few faint bluish lines around the eye.' + tail),
+        ('nigrica', 'base3/nigrica.webp', 'Turn this drawing into a real photograph of a whitecheek surgeonfish (Acanthurus nigricans). Oval compressed body, small mouth, blackish grey body, one small white elongated patch directly below the eye, a narrow yellow band along the base of the dorsal fin and of the anal fin that widens towards the tail, yellow spine at the tail base, whitish tail fin.' + tail),
+        ('pelodis', 'base/pelodis.webp', 'Turn this drawing into a real photograph of one Chinese softshell turtle (Pelodiscus sinensis) seen from above. One single head with a thin tube-like snout stretched out to the left, round flat leathery olive shell without scutes, exactly four webbed feet, very short tail at the right.' + top)):
+        J += [{**M[i], 'in': src, 'prompt': q, 'out': f'{i}_{s}', 'seed': s} for s in (7, 11, 23)]
     (HERE / 'jobs5.json').write_text(json.dumps(J, ensure_ascii=False, indent=0), encoding='utf-8')
     print(len(J), J[0]['prompt'])
