@@ -1,0 +1,1392 @@
+[
+{
+"out": "me-0-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-0-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: bare head, no hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-cap-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain navy blue baseball cap, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-bucket-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain beige cotton bucket hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-lamp-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a headlamp with an elastic strap over the bare hair, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-beanie-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a dark grey knitted wool beanie, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-straw-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a natural woven straw sun hat, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-n00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, navy blue zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-n01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, navy blue zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-n10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-n11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, navy blue zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-w00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, white zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-w01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, white zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-w10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-w11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, white zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-k00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, khaki beige zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-k01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, khaki beige zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-k10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-k11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, khaki beige zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-o00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, olive green zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-o01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, olive green zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-o10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-o11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, olive green zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-r00",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, brick red zip-up windbreaker jacket, no vest, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-r01",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, brick red zip-up windbreaker jacket, no vest, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-r10",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, no glasses. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+},
+{
+"out": "me-capr-r11",
+"prompt": "The same person with the same face, same pose, same framing, same plain background and same light as in the reference photo. Only the clothes change: wearing a plain red baseball cap, brick red zip-up windbreaker jacket, a grey-brown fishing vest with many pockets worn over the jacket, dark wraparound polarized fishing sunglasses on the eyes. Real photograph, whole head and hat inside the frame. No text, no logo.",
+"w": 640,
+"h": 640,
+"seed": 7,
+"in": [
+"dev/cover/in/me.webp"
+]
+}
+]
