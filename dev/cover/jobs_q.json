@@ -1,0 +1,792 @@
+[
+{
+"out": "q-turtle_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A green sea turtle swimming to the right, exact side view, front flippers stretched down and back, olive brown shell, scaly head.",
+"w": 1024,
+"h": 704,
+"seed": 31
+},
+{
+"out": "q-turtle_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A green sea turtle swimming to the right, exact side view, front flippers stretched down and back, olive brown shell, scaly head.",
+"w": 1024,
+"h": 704,
+"seed": 88
+},
+{
+"out": "q-turtle_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A green sea turtle swimming to the right, exact side view, front flippers stretched down and back, olive brown shell, scaly head.",
+"w": 1024,
+"h": 704,
+"seed": 145
+},
+{
+"out": "q-turtle_4",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A green sea turtle swimming to the right, exact side view, front flippers stretched down and back, olive brown shell, scaly head.",
+"w": 1024,
+"h": 704,
+"seed": 202
+},
+{
+"out": "q-squid_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A bigfin reef squid swimming, exact side view, body horizontal, head and short tentacles pointing to the left, wide translucent oval fins running along the whole body, pinkish brown tiny spots, big green eye.",
+"w": 1024,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-squid_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A bigfin reef squid swimming, exact side view, body horizontal, head and short tentacles pointing to the left, wide translucent oval fins running along the whole body, pinkish brown tiny spots, big green eye.",
+"w": 1024,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-squid_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A bigfin reef squid swimming, exact side view, body horizontal, head and short tentacles pointing to the left, wide translucent oval fins running along the whole body, pinkish brown tiny spots, big green eye.",
+"w": 1024,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-squid_4",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A bigfin reef squid swimming, exact side view, body horizontal, head and short tentacles pointing to the left, wide translucent oval fins running along the whole body, pinkish brown tiny spots, big green eye.",
+"w": 1024,
+"h": 640,
+"seed": 202
+},
+{
+"out": "q-fan_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A red gorgonian sea fan coral growing upward from its base, flat fan of many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 31
+},
+{
+"out": "q-fan_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A red gorgonian sea fan coral growing upward from its base, flat fan of many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 88
+},
+{
+"out": "q-fan_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A red gorgonian sea fan coral growing upward from its base, flat fan of many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 145
+},
+{
+"out": "q-fanp_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A purple gorgonian sea whip coral growing upward from its base, many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 31
+},
+{
+"out": "q-fanp_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A purple gorgonian sea whip coral growing upward from its base, many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 88
+},
+{
+"out": "q-fanp_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A purple gorgonian sea whip coral growing upward from its base, many fine branches.",
+"w": 768,
+"h": 768,
+"seed": 145
+},
+{
+"out": "q-fany_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A yellow orange soft coral with thick branches growing upward from its base.",
+"w": 768,
+"h": 768,
+"seed": 31
+},
+{
+"out": "q-fany_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A yellow orange soft coral with thick branches growing upward from its base.",
+"w": 768,
+"h": 768,
+"seed": 88
+},
+{
+"out": "q-fany_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A yellow orange soft coral with thick branches growing upward from its base.",
+"w": 768,
+"h": 768,
+"seed": 145
+},
+{
+"out": "q-sponge_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A cluster of purple blue tube sponges growing upward from a base.",
+"w": 768,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-sponge_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A cluster of purple blue tube sponges growing upward from a base.",
+"w": 768,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-block_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A grey concrete cube weight block with a rusty iron ring on top, used as an underwater anchor, light algae stains, seen slightly from above.",
+"w": 640,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-block_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A grey concrete cube weight block with a rusty iron ring on top, used as an underwater anchor, light algae stains, seen slightly from above.",
+"w": 640,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-block_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A grey concrete cube weight block with a rusty iron ring on top, used as an underwater anchor, light algae stains, seen slightly from above.",
+"w": 640,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-potcy_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese crab trap: a truncated cone shaped steel frame, narrow top ring, wide bottom ring, covered with orange nylon netting, a white plastic funnel entrance on top, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-potcy_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese crab trap: a truncated cone shaped steel frame, narrow top ring, wide bottom ring, covered with orange nylon netting, a white plastic funnel entrance on top, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-potcy_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese crab trap: a truncated cone shaped steel frame, narrow top ring, wide bottom ring, covered with orange nylon netting, a white plastic funnel entrance on top, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-potdm_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A traditional wooden lobster trap with a half round arched top, wooden slats and green netting, exact side view of the long side.",
+"w": 768,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-potdm_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A traditional wooden lobster trap with a half round arched top, wooden slats and green netting, exact side view of the long side.",
+"w": 768,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-potdm_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A traditional wooden lobster trap with a half round arched top, wooden slats and green netting, exact side view of the long side.",
+"w": 768,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-potbx_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A large rectangular steel crab pot of welded dark steel bars covered with black netting, Alaskan king crab pot, three quarter view slightly from above.",
+"w": 768,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-potbx_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A large rectangular steel crab pot of welded dark steel bars covered with black netting, Alaskan king crab pot, three quarter view slightly from above.",
+"w": 768,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-potbx_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A large rectangular steel crab pot of welded dark steel bars covered with black netting, Alaskan king crab pot, three quarter view slightly from above.",
+"w": 768,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-pothp_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A round shallow hoop net crab trap, a dark steel ring with a hanging black mesh bag under it, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-pothp_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A round shallow hoop net crab trap, a dark steel ring with a hanging black mesh bag under it, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-pothp_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A round shallow hoop net crab trap, a dark steel ring with a hanging black mesh bag under it, exact side view.",
+"w": 768,
+"h": 640,
+"seed": 145
+},
+{
+"out": "q-mask_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A black diving mask with clear glass, exact side view facing right.",
+"w": 640,
+"h": 640,
+"seed": 31
+},
+{
+"out": "q-mask_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A black diving mask with clear glass, exact side view facing right.",
+"w": 640,
+"h": 640,
+"seed": 88
+},
+{
+"out": "q-tank_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A white painted steel scuba diving cylinder lying horizontally with its black valve on the right end, exact side view.",
+"w": 1024,
+"h": 512,
+"seed": 31
+},
+{
+"out": "q-tank_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A white painted steel scuba diving cylinder lying horizontally with its black valve on the right end, exact side view.",
+"w": 1024,
+"h": 512,
+"seed": 88
+},
+{
+"out": "q-fin_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A single yellow and black scuba diving fin, exact side view, foot pocket on the right, blade pointing to the left.",
+"w": 1024,
+"h": 448,
+"seed": 31
+},
+{
+"out": "q-fin_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A single yellow and black scuba diving fin, exact side view, foot pocket on the right, blade pointing to the left.",
+"w": 1024,
+"h": 448,
+"seed": 88
+},
+{
+"out": "q-net1_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A round hand landing net with a wooden hoop and white knotted mesh, seen from directly above, no handle.",
+"w": 768,
+"h": 768,
+"seed": 31
+},
+{
+"out": "q-net1_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A round hand landing net with a wooden hoop and white knotted mesh, seen from directly above, no handle.",
+"w": 768,
+"h": 768,
+"seed": 88
+},
+{
+"out": "q-fly_1",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A flying fish with silver blue body and large open translucent wing fins, seen from behind and above, flying to the left.",
+"w": 1024,
+"h": 704,
+"seed": 31
+},
+{
+"out": "q-fly_2",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A flying fish with silver blue body and large open translucent wing fins, seen from behind and above, flying to the left.",
+"w": 1024,
+"h": 704,
+"seed": 88
+},
+{
+"out": "q-fly_3",
+"prompt": "Real underwater wildlife photograph, natural colours lit by a diving strobe, sharp focus. One single animal, centred and complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo. A flying fish with silver blue body and large open translucent wing fins, seen from behind and above, flying to the left.",
+"w": 1024,
+"h": 704,
+"seed": 145
+},
+{
+"out": "q-auger_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A hand operated ice auger with a black steel shaft, orange spiral blade at the bottom and a crank handle with wooden grips on top, standing vertically, exact side view.",
+"w": 512,
+"h": 1024,
+"seed": 31
+},
+{
+"out": "q-auger_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A hand operated ice auger with a black steel shaft, orange spiral blade at the bottom and a crank handle with wooden grips on top, standing vertically, exact side view.",
+"w": 512,
+"h": 1024,
+"seed": 88
+},
+{
+"out": "q-auger_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A hand operated ice auger with a black steel shaft, orange spiral blade at the bottom and a crank handle with wooden grips on top, standing vertically, exact side view.",
+"w": 512,
+"h": 1024,
+"seed": 145
+},
+{
+"out": "q-ice0_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in an orange winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 31
+},
+{
+"out": "q-ice0_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in an orange winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 88
+},
+{
+"out": "q-ice0_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in an orange winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 145
+},
+{
+"out": "q-ice1_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in a navy blue winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 31
+},
+{
+"out": "q-ice1_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in a navy blue winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 88
+},
+{
+"out": "q-ice1_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Japanese man in a navy blue winter down jacket, dark trousers, grey knitted hat and black boots, sitting on a small box in exact side view facing right, both hands held forward together at chest height, empty hands.",
+"w": 704,
+"h": 832,
+"seed": 145
+},
+{
+"out": "q-beachF_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, front view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 31
+},
+{
+"out": "q-beachF_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, front view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 88
+},
+{
+"out": "q-beachF_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, front view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 145
+},
+{
+"out": "q-beachB_1",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, back view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 31
+},
+{
+"out": "q-beachB_2",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, back view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 88
+},
+{
+"out": "q-beachB_3",
+"prompt": "Real photograph, true-to-life colours, natural soft daylight, sharp focus, realistic materials. The single object is centred and complete, nothing cropped, isolated on a plain flat pure white background, no shadow on the background. No text, no logo, no other objects. A Taiwanese person in a wide straw hat, white long sleeved shirt, brick red waist belt, grey trousers and dark rubber boots, standing, back view seen slightly from above, carrying a white bucket in one hand.",
+"w": 640,
+"h": 960,
+"seed": 145
+},
+{
+"out": "r-bbA_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white and teal fishing boat with orange netted conical crab traps stacked on deck, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbA.webp"
+]
+},
+{
+"out": "r-bbA_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white and teal fishing boat with orange netted conical crab traps stacked on deck, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbA.webp"
+]
+},
+{
+"out": "r-bbB_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbB.webp"
+]
+},
+{
+"out": "r-bbB_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbB.webp"
+]
+},
+{
+"out": "r-bbC_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white crab boat with orange netted conical crab traps stacked on deck, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbC.webp"
+]
+},
+{
+"out": "r-bbC_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white crab boat with orange netted conical crab traps stacked on deck, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbC.webp"
+]
+},
+{
+"out": "r-bbD_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a bright blue lobster boat with stacked wooden lobster traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbD.webp"
+]
+},
+{
+"out": "r-bbD_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a bright blue lobster boat with stacked wooden lobster traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbD.webp"
+]
+},
+{
+"out": "r-bbE_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white and teal crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbE.webp"
+]
+},
+{
+"out": "r-bbE_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a white and teal crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbE.webp"
+]
+},
+{
+"out": "r-bbF_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue crab boat with orange netted conical crab traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbF.webp"
+]
+},
+{
+"out": "r-bbF_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue crab boat with orange netted conical crab traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbF.webp"
+]
+},
+{
+"out": "r-bbG_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a black crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbG.webp"
+]
+},
+{
+"out": "r-bbG_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a black crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbG.webp"
+]
+},
+{
+"out": "r-bbH_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a grey aluminium crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbH.webp"
+]
+},
+{
+"out": "r-bbH_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a grey aluminium crab boat with stacked steel crab pots, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbH.webp"
+]
+},
+{
+"out": "r-bbI_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a red lobster boat with stacked wooden lobster traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbI.webp"
+]
+},
+{
+"out": "r-bbI_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a red lobster boat with stacked wooden lobster traps, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbI.webp"
+]
+},
+{
+"out": "r-bbJ_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue fishing boat with stacked round hoop nets, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 17,
+"in": [
+"dev/cover/in/r-bbJ.webp"
+]
+},
+{
+"out": "r-bbJ_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the stern half of a navy blue fishing boat with stacked round hoop nets, exact side view, white wheelhouse with two windows, a red and white lifebuoy, a teal plastic fish box, a wooden sorting table, old rubber tyres hanging on ropes, a steel davit, weathered paint with rust streaks, overcast daylight, plain flat pale blue background.",
+"w": 1360,
+"h": 848,
+"seed": 34,
+"in": [
+"dev/cover/in/r-bbJ.webp"
+]
+},
+{
+"out": "r-dome_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the inside of a big heated plastic greenhouse tent for ice fishing on a Japanese lake, cut open to show the inside: curved steel pipe frame with translucent plastic sheet, wooden plank floor, wooden benches, a blue plastic bucket, a white polystyrene fish box, a square fishing hole with a wooden frame, foggy windows. Plain flat pale blue background.",
+"w": 1200,
+"h": 464,
+"seed": 17,
+"in": [
+"dev/cover/in/r-dome.webp"
+]
+},
+{
+"out": "r-dome_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the inside of a big heated plastic greenhouse tent for ice fishing on a Japanese lake, cut open to show the inside: curved steel pipe frame with translucent plastic sheet, wooden plank floor, wooden benches, a blue plastic bucket, a white polystyrene fish box, a square fishing hole with a wooden frame, foggy windows. Plain flat pale blue background.",
+"w": 1200,
+"h": 464,
+"seed": 34,
+"in": [
+"dev/cover/in/r-dome.webp"
+]
+},
+{
+"out": "r-dome_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: the inside of a big heated plastic greenhouse tent for ice fishing on a Japanese lake, cut open to show the inside: curved steel pipe frame with translucent plastic sheet, wooden plank floor, wooden benches, a blue plastic bucket, a white polystyrene fish box, a square fishing hole with a wooden frame, foggy windows. Plain flat pale blue background.",
+"w": 1200,
+"h": 464,
+"seed": 51,
+"in": [
+"dev/cover/in/r-dome.webp"
+]
+},
+{
+"out": "r-ebi_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small Taiwanese shrimp trawler, exact side view, white wheelhouse, dark blue and white wooden hull, yellow steel gallows at the stern, net drum, working lamps, old tyres. Weathered paint, rust streaks, plain flat pale blue background.",
+"w": 912,
+"h": 480,
+"seed": 17,
+"in": [
+"dev/cover/in/r-ebi.webp"
+]
+},
+{
+"out": "r-ebi_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small Taiwanese shrimp trawler, exact side view, white wheelhouse, dark blue and white wooden hull, yellow steel gallows at the stern, net drum, working lamps, old tyres. Weathered paint, rust streaks, plain flat pale blue background.",
+"w": 912,
+"h": 480,
+"seed": 34,
+"in": [
+"dev/cover/in/r-ebi.webp"
+]
+},
+{
+"out": "r-ebi_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small Taiwanese shrimp trawler, exact side view, white wheelhouse, dark blue and white wooden hull, yellow steel gallows at the stern, net drum, working lamps, old tyres. Weathered paint, rust streaks, plain flat pale blue background.",
+"w": 912,
+"h": 480,
+"seed": 51,
+"in": [
+"dev/cover/in/r-ebi.webp"
+]
+},
+{
+"out": "r-nestb_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small white and blue fibreglass dive boat with an outboard engine, exact side view, dark red bottom paint, worn and wet, plain flat pale blue background.",
+"w": 704,
+"h": 224,
+"seed": 17,
+"in": [
+"dev/cover/in/r-nestb.webp"
+]
+},
+{
+"out": "r-nestb_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small white and blue fibreglass dive boat with an outboard engine, exact side view, dark red bottom paint, worn and wet, plain flat pale blue background.",
+"w": 704,
+"h": 224,
+"seed": 34,
+"in": [
+"dev/cover/in/r-nestb.webp"
+]
+},
+{
+"out": "r-nestb_3",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: a small white and blue fibreglass dive boat with an outboard engine, exact side view, dark red bottom paint, worn and wet, plain flat pale blue background.",
+"w": 704,
+"h": 224,
+"seed": 51,
+"in": [
+"dev/cover/in/r-nestb.webp"
+]
+},
+{
+"out": "r-btA_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: three separate fishing vessels, exact side view, weathered white painted steel hulls with rust streaks, red bottom paint, real nets and rubber tyres, plain flat pale blue background.",
+"w": 1200,
+"h": 832,
+"seed": 17,
+"in": [
+"dev/cover/in/r-btA.webp"
+]
+},
+{
+"out": "r-btA_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: three separate fishing vessels, exact side view, weathered white painted steel hulls with rust streaks, red bottom paint, real nets and rubber tyres, plain flat pale blue background.",
+"w": 1200,
+"h": 832,
+"seed": 34,
+"in": [
+"dev/cover/in/r-btA.webp"
+]
+},
+{
+"out": "r-btB_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate cargo ships and fishing vessels, exact side view, weathered painted steel hulls with rust streaks, red bottom paint, an orange helicopter, a pile of brown netting with orange floats, plain flat pale blue background.",
+"w": 1200,
+"h": 1072,
+"seed": 17,
+"in": [
+"dev/cover/in/r-btB.webp"
+]
+},
+{
+"out": "r-btB_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate cargo ships and fishing vessels, exact side view, weathered painted steel hulls with rust streaks, red bottom paint, an orange helicopter, a pile of brown netting with orange floats, plain flat pale blue background.",
+"w": 1200,
+"h": 1072,
+"seed": 34,
+"in": [
+"dev/cover/in/r-btB.webp"
+]
+},
+{
+"out": "r-anA_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate real sea animals: humpback whale tail flukes, a sperm whale tail, an orca, a humpback whale, flying seabirds with real feathers. Wet glossy skin, plain flat pale blue background.",
+"w": 1024,
+"h": 720,
+"seed": 17,
+"in": [
+"dev/cover/in/r-anA.webp"
+]
+},
+{
+"out": "r-anA_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate real sea animals: humpback whale tail flukes, a sperm whale tail, an orca, a humpback whale, flying seabirds with real feathers. Wet glossy skin, plain flat pale blue background.",
+"w": 1024,
+"h": 720,
+"seed": 34,
+"in": [
+"dev/cover/in/r-anA.webp"
+]
+},
+{
+"out": "r-anB_1",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate real sea animals: pilot whale, Risso's dolphin with white scars, dolphins, a sperm whale, flying seabirds with real feathers. Wet glossy skin, plain flat pale blue background.",
+"w": 1024,
+"h": 720,
+"seed": 17,
+"in": [
+"dev/cover/in/r-anB.webp"
+]
+},
+{
+"out": "r-anB_2",
+"prompt": "Turn this 3D render into a real photograph taken with a good camera. Keep exactly the same composition, the same positions, sizes and outlines of every object, and the same colours. Only the materials, textures and light become completely real: separate real sea animals: pilot whale, Risso's dolphin with white scars, dolphins, a sperm whale, flying seabirds with real feathers. Wet glossy skin, plain flat pale blue background.",
+"w": 1024,
+"h": 720,
+"seed": 34,
+"in": [
+"dev/cover/in/r-anB.webp"
+]
+}
+]
