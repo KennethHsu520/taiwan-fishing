@@ -8,6 +8,8 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--steps', type=int, default=4)
 ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--offload', action='store_true', help='8 GB 顯示卡用：先算完所有文字編碼，再分段載入繪圖模型')
+ap.add_argument('--q8', action='store_true', help='繪圖模型用 8 位元，整個放進顯示卡')
+ap.add_argument('--textbatch', type=int, default=8)
 ap.add_argument('--yield-to', default='', help='這個資料夾的程式正在用顯示卡時，先暫停等它')
 ap.add_argument('--model', default='black-forest-labs/FLUX.2-klein-4B')
 a = ap.parse_args()
@@ -71,18 +73,29 @@ if jobs:
     dt, cuda, cpu = torch.bfloat16, torch.device('cuda'), torch.device('cpu')
     emb = {}
     t0 = time.time()
-    if a.offload:
+    if a.offload or a.q8:
         pipe = Flux2KleinPipeline.from_pretrained(a.model, transformer=None, vae=None, torch_dtype=dt)
         apply_group_offloading(pipe.text_encoder, onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
         with torch.no_grad():
-            for p in dict.fromkeys(j['prompt'] for j in jobs):
-                emb[p] = pipe.encode_prompt(prompt=p, device=cuda)[0].cpu()
+            P = list(dict.fromkeys(j['prompt'] for j in jobs))
+            for i in range(0, len(P), a.textbatch):
+                b = P[i:i + a.textbatch]
+                e = pipe.encode_prompt(prompt=b, device=cuda)[0].cpu()
+                emb.update((p, e[k:k + 1].clone()) for k, p in enumerate(b))
         del pipe
         gc.collect()
         torch.cuda.empty_cache()
         print('text', len(emb), round(time.time() - t0, 1), 's', round(torch.cuda.max_memory_allocated() / 1e9, 2), 'GB', flush=True)
-        pipe = Flux2KleinPipeline.from_pretrained(a.model, text_encoder=None, tokenizer=None, torch_dtype=dt)
-        pipe.transformer.enable_group_offload(onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
+        if a.q8:
+            from diffusers import Flux2Transformer2DModel, TorchAoConfig
+            from torchao.quantization import Int8WeightOnlyConfig
+            tr = Flux2Transformer2DModel.from_pretrained(a.model, subfolder='transformer', quantization_config=TorchAoConfig(Int8WeightOnlyConfig()), torch_dtype=dt)
+            pipe = Flux2KleinPipeline.from_pretrained(a.model, transformer=tr, text_encoder=None, tokenizer=None, torch_dtype=dt)
+            pipe.transformer.to(cuda)
+            torch.cuda.set_per_process_memory_fraction(.8)
+        else:
+            pipe = Flux2KleinPipeline.from_pretrained(a.model, text_encoder=None, tokenizer=None, torch_dtype=dt)
+            pipe.transformer.enable_group_offload(onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
         pipe.vae.to(cuda)
     else:
         pipe = Flux2KleinPipeline.from_pretrained(a.model, torch_dtype=dt)
