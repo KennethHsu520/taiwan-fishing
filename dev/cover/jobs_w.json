@@ -1,0 +1,32 @@
+[
+ {
+  "out": "u-dbao_6",
+  "prompt": "Turn this simple flat drawing into a real food photograph taken from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. Keep exactly the same position, size and outline of everything. A round white porcelain plate with four Taiwanese gua bao pork belly buns. Each one is a flat oval steamed bun folded in half into a half-moon, lying on its side: smooth soft matte white steamed dough on top, and along the curved open edge a thick slice of glossy brown braised pork belly, green coriander and pickled mustard greens stick out. A little peanut powder. Plain flat pure white background, no text.",
+  "w": 768,
+  "h": 768,
+  "seed": 186,
+  "in": [
+   "dev/cover/in/u-dbao.webp"
+  ]
+ },
+ {
+  "out": "u-dbao_7",
+  "prompt": "Turn this simple flat drawing into a real food photograph taken from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. Keep exactly the same position, size and outline of everything. A round white porcelain plate with four Taiwanese gua bao pork belly buns. Each one is a flat oval steamed bun folded in half into a half-moon, lying on its side: smooth soft matte white steamed dough on top, and along the curved open edge a thick slice of glossy brown braised pork belly, green coriander and pickled mustard greens stick out. A little peanut powder. Plain flat pure white background, no text.",
+  "w": 768,
+  "h": 768,
+  "seed": 217,
+  "in": [
+   "dev/cover/in/u-dbao.webp"
+  ]
+ },
+ {
+  "out": "u-dbao_8",
+  "prompt": "Turn this simple flat drawing into a real food photograph taken from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. Keep exactly the same position, size and outline of everything. A round white porcelain plate with four Taiwanese gua bao pork belly buns. Each one is a flat oval steamed bun folded in half into a half-moon, lying on its side: smooth soft matte white steamed dough on top, and along the curved open edge a thick slice of glossy brown braised pork belly, green coriander and pickled mustard greens stick out. A little peanut powder. Plain flat pure white background, no text.",
+  "w": 768,
+  "h": 768,
+  "seed": 248,
+  "in": [
+   "dev/cover/in/u-dbao.webp"
+  ]
+ }
+]
