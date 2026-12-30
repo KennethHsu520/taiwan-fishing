@@ -1,4 +1,4 @@
-import argparse, gc, json, os, subprocess, time
+import argparse, gc, hashlib, json, os, subprocess, time
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -10,6 +10,7 @@ ap.add_argument('--limit', type=int, default=0)
 ap.add_argument('--offload', action='store_true', help='8 GB 顯示卡用：先算完所有文字編碼，再分段載入繪圖模型')
 ap.add_argument('--q8', action='store_true', help='繪圖模型用 8 位元，整個放進顯示卡')
 ap.add_argument('--textbatch', type=int, default=8)
+ap.add_argument('--emb', default='', help='文字編碼存到這個資料夾，張數多時省記憶體，重跑不用重算')
 ap.add_argument('--yield-to', default='', help='這個資料夾的程式正在用顯示卡時，先暫停等它')
 ap.add_argument('--model', default='black-forest-labs/FLUX.2-klein-4B')
 a = ap.parse_args()
@@ -33,7 +34,7 @@ def running():
     import psutil
     key = a.yield_to.lower().replace('/', '\\')
     for p in psutil.process_iter(['pid', 'name']):
-        if p.info['pid'] == os.getpid() or not (p.info['name'] or '').lower().startswith(('node', 'python', 'chrome')):
+        if p.info['pid'] in (os.getpid(), os.getppid()) or not (p.info['name'] or '').lower().startswith(('node', 'python', 'chrome')):
             continue
         try:
             if key in ' '.join(p.cmdline()).lower().replace('/', '\\') or key in p.cwd().lower():
@@ -52,9 +53,22 @@ def wait_turn():
     while busy():
         if not said:
             print('顯示卡讓給另一個程式，等待中', flush=True)
+            if a.q8 and pipe is not None:
+                pipe.transformer.to('cpu')
             torch.cuda.empty_cache()
             said = True
         time.sleep(5)
+    if said:
+        if a.q8 and pipe is not None:
+            pipe.transformer.to('cuda')
+        print('繼續', flush=True)
+
+
+def ef(p):
+    return Path(a.emb) / (hashlib.sha1(p.encode('utf-8')).hexdigest() + '.pt')
+
+
+pipe = None
 
 
 if os.name == 'nt':
@@ -74,18 +88,30 @@ if jobs:
     emb = {}
     t0 = time.time()
     if a.offload or a.q8:
-        pipe = Flux2KleinPipeline.from_pretrained(a.model, transformer=None, vae=None, torch_dtype=dt)
-        apply_group_offloading(pipe.text_encoder, onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
-        with torch.no_grad():
-            P = list(dict.fromkeys(j['prompt'] for j in jobs))
-            for i in range(0, len(P), a.textbatch):
-                b = P[i:i + a.textbatch]
-                e = pipe.encode_prompt(prompt=b, device=cuda)[0].cpu()
-                emb.update((p, e[k:k + 1].clone()) for k, p in enumerate(b))
-        del pipe
+        P = list(dict.fromkeys(j['prompt'] for j in jobs))
+        if a.emb:
+            Path(a.emb).mkdir(parents=True, exist_ok=True)
+            P = [p for p in P if not ef(p).exists()]
+        if P:
+            pipe = Flux2KleinPipeline.from_pretrained(a.model, transformer=None, vae=None, torch_dtype=dt)
+            apply_group_offloading(pipe.text_encoder, onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
+            with torch.no_grad():
+                for i in range(0, len(P), a.textbatch):
+                    b = P[i:i + a.textbatch]
+                    e = pipe.encode_prompt(prompt=b, device=cuda)[0].cpu()
+                    for k, p in enumerate(b):
+                        v = e[k:k + 1].clone()
+                        if a.emb:
+                            torch.save(v, str(ef(p)) + '.tmp')
+                            os.replace(str(ef(p)) + '.tmp', ef(p))
+                        else:
+                            emb[p] = v
+                    if i // a.textbatch % 25 == 0:
+                        print('text', i + len(b), '/', len(P), flush=True)
+        pipe = None
         gc.collect()
         torch.cuda.empty_cache()
-        print('text', len(emb), round(time.time() - t0, 1), 's', round(torch.cuda.max_memory_allocated() / 1e9, 2), 'GB', flush=True)
+        print('text', len(P), round(time.time() - t0, 1), 's', round(torch.cuda.max_memory_allocated() / 1e9, 2), 'GB', flush=True)
         if a.q8:
             from diffusers import Flux2Transformer2DModel, TorchAoConfig
             from torchao.quantization import Int8WeightOnlyConfig
@@ -109,8 +135,8 @@ if jobs:
         ref = Image.open(root / j['in']).convert('RGB') if j.get('in') else None
         g = torch.Generator('cpu').manual_seed(j.get('seed', 1))
         kw = dict(width=j['w'], height=j['h'], num_inference_steps=j.get('steps', a.steps), guidance_scale=1.0, generator=g)
-        if emb:
-            kw['prompt_embeds'] = emb[j['prompt']].to(cuda)
+        if a.emb or emb:
+            kw['prompt_embeds'] = (torch.load(ef(j['prompt'])) if a.emb else emb[j['prompt']]).to(cuda)
         else:
             kw['prompt'] = j['prompt']
         if ref is not None:
