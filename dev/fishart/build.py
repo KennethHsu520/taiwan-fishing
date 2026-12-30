@@ -1,12 +1,12 @@
 import sys
 from pathlib import Path
 from PIL import Image
-from final import PICK, load
+from final import PICK, clone, load
 from tone import PULL, pull, tone
 from touch import DOTS, SP, fix
 
 HERE = Path(__file__).parent
-ALT = dict()
+ALT = dict(cyclost='cut5/cyclost_23', nigrica='cut5/nigrica_11', pelodis='cut5/pelodis_23')
 OLD = set()
 FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')} | set(DOTS)
 
@@ -18,7 +18,7 @@ def one(i, dst):
     if i in PICK:
         im = load(i, PICK[i])
     elif raw.exists():
-        src = Image.open(raw).convert('RGBA')
+        src = clone(i, Image.open(raw).convert('RGBA'))
         ref = Image.open(HERE / 'base' / f'{i}.webp')
         im = pull(src, ref, PULL[i]) if i in PULL else tone(src, ref, SP[i]['grp'])
         if im is src and i not in FIX:
