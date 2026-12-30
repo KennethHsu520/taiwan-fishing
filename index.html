@@ -1363,7 +1363,7 @@ main select.sel{border:0;border-bottom:1px solid var(--hl);border-radius:0;backg
 .inp,.code{border-radius:4px;background:rgba(255,253,246,.7);border-color:var(--hl)}
 .metitle{font:400 34px/1.2 var(--fnh);-webkit-text-stroke:.8px currentColor}
 .fk-et b,.fk-et p{position:relative}
-.evhr{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;max-height:40vh;width:calc(100% + 40px);margin:0 -20px 18px;background-color:#d9d6ca;background-position:center;background-size:cover}.evhr img{display:block;width:100%;height:100%;object-fit:cover}
+.evhr{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;max-height:40vh;width:calc(100% + 40px);margin:0 -20px 18px;background-color:#d9d6ca;background-position:center;background-size:cover}.vstp .evhr{width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto}.evhr img{display:block;width:100%;height:100%;object-fit:cover}
 main.elvp{padding-top:0}
 .hd.sub h1.ln{font-size:18px;line-height:1.15;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .bxf .sel,.bx .sel{padding-left:12px}
@@ -21645,7 +21645,7 @@ const VoyUI = (() => {
   function hub() {
     const own = V.owned(), v = V.V0(), t = v.st, f = feat(), b = f || 'tr', m = V.month(), r = f && V.runOf(f), hot = own.length ? D.G.filter(g => own.includes(g.b) && g.seas.length < 12 && V.inSea(g, m) && HOT[g.id] && !V.need(g)).slice(0, 4).map(g => HOT[g.id]) : [];
     const act = r ? (V.isBack(f) ? 'vy:land,' : 'vy:open,') + f : f ? 'vy:ship,' + f : 'vy:shop,tr', gl = t.km / 40075;
-    let h = A.header('出海') + `<main class="flv vyh">${A.seaSeg()}${manual()}<button class="vstp" data-act="${act}" aria-label="${esc(f ? V.name(f) : '曳繩釣漁船')}"><canvas id="vscv" data-b="${b}"></canvas></button>`;
+    let h = A.header('出海') + `<main class="flv vyh">${A.seaSeg()}${manual()}<button class="vstp" data-act="${act}" aria-label="${esc(f ? V.name(f) : '曳繩釣漁船')}">${!f && evHero('boat1', '停在漁港的漁船') || `<canvas id="vscv" data-b="${b}"></canvas>`}</button>`;
     if (!own.length) h += `<h2 class="fh">請人出海</h2><p class="small">買一艘船，船長和船員就會跟著來。船出港以後，大家自己找魚、下網、煮飯、輪班睡覺，船上一天等於現實的一小時。</p><p class="small">你可以隨時上船看他們在忙什麼，也可以去做別的事。船回來會等你，魚不會壞掉。</p>`;
     else h += `<div class="vsq"><p class="small">${quote(b)}</p>${r && !V.isBack(f) ? `<button class="sm" data-act="vy:open,${f}">上船看看</button>` : ''}</div><ul class="vbs">${own.map(row).join('')}</ul>${hot.length ? `<p class="xs mute vht">${CN[m]}月正好：${hot.join('、')}</p>` : ''}`;
     if (own.length) {
@@ -21695,7 +21695,7 @@ const VoyUI = (() => {
   }
   function shop(b) {
     const B = D.BOAT[b], s = S(), up = b === 'tn', p = price(b), rp = needR(b), why = up ? '' : s.rep < rp ? `聲望到 ${rp} 才能買，現在是 ${num(s.rep)}。` : s.money < p ? `還差 ${A.money(p - s.money)}。` : '', dn = B.dn; const g = pickG(b, 1);
-    A.sheet(`<h2>${B.n}</h2><p class="mute small">${{ ll: '20 噸級', sn: tow() ? '25 公尺' : '19 公尺', tn: '遠洋・滿載 700 噸' }[b] || B.sz}</p><canvas class="vbg" data-b="${b}" data-h="${b === 'sn' && tow() ? 'sn2' : DEF[b]}"></canvas><p class="small">${B.d}</p>
+    A.sheet(`<h2>${B.n}</h2><p class="mute small">${{ ll: '20 噸級', sn: tow() ? '25 公尺' : '19 公尺', tn: '遠洋・滿載 700 噸' }[b] || B.sz}</p>${evHero('boat-' + b + '1', B.n)}<canvas class="vbg" data-b="${b}" data-h="${b === 'sn' && tow() ? 'sn2' : DEF[b]}"></canvas><p class="small">${B.d}</p>
       <h3>會跟著來的人</h3>${people(D.CREW.filter(c => c.b === b).map(c => c.id))}
       <ul class="perk vpk"><li><span>一趟</span><b>${dn.slice(0, -1).join('、')}或${dn[dn.length - 1]}</b></li><li><span>能去的漁場</span><b>${D.G.filter(x => x.b === b).length} 個</b></li><li><span>平常一趟淨賺</span><b id="vest">…</b></li>${up ? '' : `<li><span>需要聲望</span><b>${rp}</b></li>`}</ul><p class="xs mute">淨賺是用${esc(gS(g))}${dnN(b, B.days[0], g)}試算的，已經扣掉油錢、薪水和伙食。</p>
       ${up ? `<p class="small">遠洋鮪圍網船要在圍網頁，用扒網船折價換上來。</p>` : why ? `<p class="warn">${why}</p>` : ''}
