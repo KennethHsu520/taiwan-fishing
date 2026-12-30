@@ -1,0 +1,682 @@
+[
+{
+"out": "fistula_7",
+"prompt": "Studio photo of one bluespotted cornetfish (Fistularia commersonii). Extremely long thin stick-like green and silver body, long tubular snout, thread-like filament trailing from the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "fistula_11",
+"prompt": "Studio photo of one bluespotted cornetfish (Fistularia commersonii). Extremely long thin stick-like green and silver body, long tubular snout, thread-like filament trailing from the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "petimba_7",
+"prompt": "Studio photo of one red cornetfish (Fistularia petimba). Extremely long thin stick-like orange red body, long tubular snout, thread-like filament trailing from the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 7
+},
+{
+"out": "petimba_11",
+"prompt": "Studio photo of one red cornetfish (Fistularia petimba). Extremely long thin stick-like orange red body, long tubular snout, thread-like filament trailing from the tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 320,
+"seed": 11
+},
+{
+"out": "aulosto_7",
+"prompt": "Studio photo of one trumpetfish (Aulostomus chinensis). Long straight stick-like brown body with pale bars, long tubular snout, soft dorsal and anal fins close to the small rounded tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 352,
+"seed": 7
+},
+{
+"out": "aulosto_11",
+"prompt": "Studio photo of one trumpetfish (Aulostomus chinensis). Long straight stick-like brown body with pale bars, long tubular snout, soft dorsal and anal fins close to the small rounded tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 352,
+"seed": 11
+},
+{
+"out": "rhinobat_7",
+"prompt": "Studio photo of one brown guitarfish (Rhinobatos schlegelii), photographed from above. Long pointed triangular snout, flat body, thick shark-like tail with two small dorsal fins, plain brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "rhinobat_11",
+"prompt": "Studio photo of one brown guitarfish (Rhinobatos schlegelii), photographed from above. Long pointed triangular snout, flat body, thick shark-like tail with two small dorsal fins, plain brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "bowmout_7",
+"prompt": "Studio photo of one bowmouth guitarfish (Rhina ancylostoma). Broad round blunt head, shark-like body, tall dorsal fins, thorny ridges on the back, white spots on grey. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "bowmout_11",
+"prompt": "Studio photo of one bowmouth guitarfish (Rhina ancylostoma). Broad round blunt head, shark-like body, tall dorsal fins, thorny ridges on the back, white spots on grey. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 448,
+"seed": 11
+},
+{
+"out": "inimicus_7",
+"prompt": "Studio photo of one Japanese stonefish devil stinger (Inimicus japonicus). Brown and red mottled warty skin, raised eyes, concave snout, ragged separate dorsal spines, wing-like pectoral fins. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "inimicus_11",
+"prompt": "Studio photo of one Japanese stonefish devil stinger (Inimicus japonicus). Brown and red mottled warty skin, raised eyes, concave snout, ragged separate dorsal spines, wing-like pectoral fins. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "didacty_7",
+"prompt": "Studio photo of one bearded ghoul (Inimicus didactylus). Brown mottled warty skin, raised eyes, concave snout, ragged separate dorsal spines, wing-like pectoral fins. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "didacty_11",
+"prompt": "Studio photo of one bearded ghoul (Inimicus didactylus). Brown mottled warty skin, raised eyes, concave snout, ragged separate dorsal spines, wing-like pectoral fins. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "rhinop_7",
+"prompt": "Studio photo of one weedy scorpionfish (Rhinopias frondosa). Flat-sided body covered with branched skin flaps, upturned mouth, high eyes, purple brown with pale ringed spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 704,
+"seed": 7
+},
+{
+"out": "rhinop_11",
+"prompt": "Studio photo of one weedy scorpionfish (Rhinopias frondosa). Flat-sided body covered with branched skin flaps, upturned mouth, high eyes, purple brown with pale ringed spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 704,
+"seed": 11
+},
+{
+"out": "snantai_7",
+"prompt": "Studio photo of one hillstream loach (Sinogastromyzon nantaiensis). Small flat body, huge horizontal fan-like pectoral and pelvic fins, olive brown with dark mottling. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "snantai_11",
+"prompt": "Studio photo of one hillstream loach (Sinogastromyzon nantaiensis). Small flat body, huge horizontal fan-like pectoral and pelvic fins, olive brown with dark mottling. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "puliens_7",
+"prompt": "Studio photo of one hillstream loach (Sinogastromyzon puliensis). Small flat body, huge horizontal fan-like pectoral and pelvic fins, brown with dark worm-like mottling. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "puliens_11",
+"prompt": "Studio photo of one hillstream loach (Sinogastromyzon puliensis). Small flat body, huge horizontal fan-like pectoral and pelvic fins, brown with dark worm-like mottling. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "lewini_7",
+"prompt": "Studio photo of one scalloped hammerhead shark (Sphyrna lewini). Hammerhead, wide hammer-shaped head with an eye at each end, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "lewini_11",
+"prompt": "Studio photo of one scalloped hammerhead shark (Sphyrna lewini). Hammerhead, wide hammer-shaped head with an eye at each end, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "ghammer_7",
+"prompt": "Studio photo of one great hammerhead shark (Sphyrna mokarran). Hammerhead, wide straight hammer-shaped head with an eye at each end, very tall curved dorsal fin, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "ghammer_11",
+"prompt": "Studio photo of one great hammerhead shark (Sphyrna mokarran). Hammerhead, wide straight hammer-shaped head with an eye at each end, very tall curved dorsal fin, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "bonneth_7",
+"prompt": "Studio photo of one bonnethead shark (Sphyrna tiburo). Small hammerhead shark with a rounded shovel-shaped head, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "bonneth_11",
+"prompt": "Studio photo of one bonnethead shark (Sphyrna tiburo). Small hammerhead shark with a rounded shovel-shaped head, grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "pelagic_7",
+"prompt": "Studio photo of one pelagic thresher shark (Alopias pelagicus). Extremely long whip-like upper tail lobe as long as the body, large eye, blue grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "pelagic_11",
+"prompt": "Studio photo of one pelagic thresher shark (Alopias pelagicus). Extremely long whip-like upper tail lobe as long as the body, large eye, blue grey back, white belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "bigthre_7",
+"prompt": "Studio photo of one bigeye thresher shark (Alopias superciliosus). Extremely long whip-like upper tail lobe as long as the body, huge eye, groove on the head, purplish grey back. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "bigthre_11",
+"prompt": "Studio photo of one bigeye thresher shark (Alopias superciliosus). Extremely long whip-like upper tail lobe as long as the body, huge eye, groove on the head, purplish grey back. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "goblins_7",
+"prompt": "Studio photo of one goblin shark (Mitsukurina owstoni). Long flat blade-like snout, protruding jaws with needle teeth, pinkish white soft body. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "goblins_11",
+"prompt": "Studio photo of one goblin shark (Mitsukurina owstoni). Long flat blade-like snout, protruding jaws with needle teeth, pinkish white soft body. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "sixgill_7",
+"prompt": "Studio photo of one bluntnose sixgill shark (Hexanchus griseus). Six gill slits, one small dorsal fin near the tail, green eye, dark grey brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "sixgill_11",
+"prompt": "Studio photo of one bluntnose sixgill shark (Hexanchus griseus). Six gill slits, one small dorsal fin near the tail, green eye, dark grey brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "sevengl_7",
+"prompt": "Studio photo of one broadnose sevengill shark (Notorynchus cepedianus). Seven gill slits, one small dorsal fin near the tail, grey with many small black spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "sevengl_11",
+"prompt": "Studio photo of one broadnose sevengill shark (Notorynchus cepedianus). Seven gill slits, one small dorsal fin near the tail, grey with many small black spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "frillsh_7",
+"prompt": "Studio photo of one frilled shark (Chlamydoselachus anguineus). Eel-like dark brown body, frilly gill slits, wide mouth with rows of needle teeth. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 352,
+"seed": 7
+},
+{
+"out": "frillsh_11",
+"prompt": "Studio photo of one frilled shark (Chlamydoselachus anguineus). Eel-like dark brown body, frilly gill slits, wide mouth with rows of needle teeth. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 352,
+"seed": 11
+},
+{
+"out": "zebrash_7",
+"prompt": "Studio photo of one zebra shark (Stegostoma tigrinum). Very long tail, ridges along the body, yellowish with many dark spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "zebrash_11",
+"prompt": "Studio photo of one zebra shark (Stegostoma tigrinum). Very long tail, ridges along the body, yellowish with many dark spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "wobbeg_7",
+"prompt": "Studio photo of one spotted wobbegong shark (Orectolobus maculatus). Flat broad body, fringe of skin flaps around the mouth, brown with pale rings camouflage. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "wobbeg_11",
+"prompt": "Studio photo of one spotted wobbegong shark (Orectolobus maculatus). Flat broad body, fringe of skin flaps around the mouth, brown with pale rings camouflage. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "cookies_7",
+"prompt": "Studio photo of one cookiecutter shark (Isistius brasiliensis). Small cigar-shaped brown body, short round snout, large green eye, tiny fins near the tail, dark collar. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "cookies_11",
+"prompt": "Studio photo of one cookiecutter shark (Isistius brasiliensis). Small cigar-shaped brown body, short round snout, large green eye, tiny fins near the tail, dark collar. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 352,
+"seed": 11
+},
+{
+"out": "litulon_7",
+"prompt": "Studio photo of one yellow goosefish anglerfish (Lophius litulon). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, brown scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "litulon_11",
+"prompt": "Studio photo of one yellow goosefish anglerfish (Lophius litulon). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, brown scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "setiger_7",
+"prompt": "Studio photo of one blackmouth angler (Lophiomus setigerus). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, dark brown scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "setiger_11",
+"prompt": "Studio photo of one blackmouth angler (Lophiomus setigerus). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, dark brown scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "monkf_7",
+"prompt": "Studio photo of one monkfish angler (Lophius piscatorius). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, brown mottled scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "monkf_11",
+"prompt": "Studio photo of one monkfish angler (Lophius piscatorius). Huge flat wide head, enormous mouth full of sharp teeth, thin fishing-rod spine on the head, short tapering tail, brown mottled scaleless skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "chitala_7",
+"prompt": "Studio photo of one clown knifefish (Chitala ornata). Blade-like silver body with a humped back, row of black round spots with white rings near the tail, one very long anal fin along the belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "chitala_11",
+"prompt": "Studio photo of one clown knifefish (Chitala ornata). Blade-like silver body with a humped back, row of black round spots with white rings near the tail, one very long anal fin along the belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "bronzef_7",
+"prompt": "Studio photo of one bronze featherback knifefish (Notopterus notopterus). Blade-like bronze silver body with a humped back, tiny feather-like dorsal fin, one very long anal fin along the belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "bronzef_11",
+"prompt": "Studio photo of one bronze featherback knifefish (Notopterus notopterus). Blade-like bronze silver body with a humped back, tiny feather-like dorsal fin, one very long anal fin along the belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "menemac_7",
+"prompt": "Studio photo of one moonfish (Mene maculata). Razor-thin body with a deep curved belly and straight back, long trailing thread-like pelvic fins, blue back with dark spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 832,
+"seed": 7
+},
+{
+"out": "menemac_11",
+"prompt": "Studio photo of one moonfish (Mene maculata). Razor-thin body with a deep curved belly and straight back, long trailing thread-like pelvic fins, blue back with dark spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 832,
+"seed": 11
+},
+{
+"out": "lumpf_7",
+"prompt": "Studio photo of one lumpfish (Cyclopterus lumpus). Round heavy lumpy body, rows of bony bumps, blue grey or reddish. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 704,
+"seed": 7
+},
+{
+"out": "lumpf_11",
+"prompt": "Studio photo of one lumpfish (Cyclopterus lumpus). Round heavy lumpy body, rows of bony bumps, blue grey or reddish. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 704,
+"seed": 11
+},
+{
+"out": "flygurn_7",
+"prompt": "Studio photo of one flying gurnard (Dactyloptena orientalis). Blunt bony head, enormous round wing-like pectoral fins with dark spots and blue lines, brown spotted body. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "flygurn_11",
+"prompt": "Studio photo of one flying gurnard (Dactyloptena orientalis). Blunt bony head, enormous round wing-like pectoral fins with dark spots and blue lines, brown spotted body. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "hoki_7",
+"prompt": "Studio photo of one hoki blue grenadier (Macruronus novaezelandiae). Long silver blue body tapering to a pointed tail, large eye, short high first dorsal fin, long low second dorsal fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "hoki_11",
+"prompt": "Studio photo of one hoki blue grenadier (Macruronus novaezelandiae). Long silver blue body tapering to a pointed tail, large eye, short high first dorsal fin, long low second dorsal fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 352,
+"seed": 11
+},
+{
+"out": "searave_7",
+"prompt": "Studio photo of one sea raven (Hemitripterus americanus). Ragged spiny dorsal fin, fleshy tabs on the head, big mouth, reddish brown mottled prickly skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "searave_11",
+"prompt": "Studio photo of one sea raven (Hemitripterus americanus). Ragged spiny dorsal fin, fleshy tabs on the head, big mouth, reddish brown mottled prickly skin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 576,
+"seed": 11
+},
+{
+"out": "kahawai_7",
+"prompt": "Studio photo of one kahawai Australian salmon (Arripis trutta). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, deeply forked tail, blue green back with rows of dark spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "kahawai_11",
+"prompt": "Studio photo of one kahawai Australian salmon (Arripis trutta). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, deeply forked tail, blue green back with rows of dark spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "tommyr_7",
+"prompt": "Studio photo of one tommy ruff Australian herring (Arripis georgianus). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, forked tail with black tips, green back with golden spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "tommyr_11",
+"prompt": "Studio photo of one tommy ruff Australian herring (Arripis georgianus). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, forked tail with black tips, green back with golden spots, silver belly. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "wasalmo_7",
+"prompt": "Studio photo of one western Australian salmon (Arripis truttaceus). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, deeply forked tail, dark olive back with spots, silver belly, yellow pectoral fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "wasalmo_11",
+"prompt": "Studio photo of one western Australian salmon (Arripis truttaceus). Streamlined body, low spiny dorsal fin joined to a long low soft dorsal fin, deeply forked tail, dark olive back with spots, silver belly, yellow pectoral fin. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 416,
+"seed": 11
+},
+{
+"out": "molamol_7",
+"prompt": "Studio photo of one ocean sunfish (Mola mola). Huge disc-like grey body that looks cut off at the rear, very tall pointed dorsal fin and anal fin, low rounded frill instead of a tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 1024,
+"seed": 7
+},
+{
+"out": "molamol_11",
+"prompt": "Studio photo of one ocean sunfish (Mola mola). Huge disc-like grey body that looks cut off at the rear, very tall pointed dorsal fin and anal fin, low rounded frill instead of a tail. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 1024,
+"seed": 11
+},
+{
+"out": "pterois_7",
+"prompt": "Studio photo of one red lionfish (Pterois volitans). Long feathery separate dorsal spines, large fan-like striped pectoral fins, red brown and white stripes. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "pterois_11",
+"prompt": "Studio photo of one red lionfish (Pterois volitans). Long feathery separate dorsal spines, large fan-like striped pectoral fins, red brown and white stripes. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "undulat_7",
+"prompt": "Studio photo of one undulated moray eel (Gymnothorax undulatus). Thick snake-like body, open toothy mouth, yellow green head, dark brown body with a net of pale wavy lines. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "undulat_11",
+"prompt": "Studio photo of one undulated moray eel (Gymnothorax undulatus). Thick snake-like body, open toothy mouth, yellow green head, dark brown body with a net of pale wavy lines. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "cubicus_7",
+"prompt": "Studio photo of one yellow boxfish (Ostracion cubicus). Cube-shaped body, tiny pouting lips, small round fins, yellow with black spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "cubicus_11",
+"prompt": "Studio photo of one yellow boxfish (Ostracion cubicus). Cube-shaped body, tiny pouting lips, small round fins, yellow with black spots. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "cynoglo_7",
+"prompt": "Studio photo of one red tongue sole flatfish (Cynoglossus joyneri), seen from above. Flat tongue-shaped leaf-like body tapering to a pointed end, two tiny eyes close together on the upper side, reddish brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "cynoglo_11",
+"prompt": "Studio photo of one red tongue sole flatfish (Cynoglossus joyneri), seen from above. Flat tongue-shaped leaf-like body tapering to a pointed end, two tiny eyes close together on the upper side, reddish brown. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "commerson_c",
+"in": "base/commerson.webp",
+"prompt": "Turn this drawing into a real photograph of Narrow-barred Spanish mackerel (Scomberomorus commerson), a kind of mackerel. Streamlined body, two dorsal fins, row of small finlets behind them, keels on a thin tail base, forked tail. Colour: bluish grey back, light bluish grey sides, white belly, bluish grey fins, thin wavy dark bluish grey lines on the back. Colour of back iridescent blue-grey, sides silver with bluish reflections, marked with numerous thin, wavy vertical bands; number of bars increases from as few as 20 in a 40 cm specimen to as many as 65 at 150 cm; middle third of first dorsal fin white, rest of fin black. 尾柄兩側有隆起的稜，背側有 8～10 個小離鰭。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth metallic skin with tiny scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "albacares_c",
+"in": "base/albacares.webp",
+"prompt": "Turn this drawing into a real photograph of Yellowfin tuna (Thunnus albacares), a kind of tuna. Torpedo-shaped body, dorsal fins folded close together, row of small finlets, strong keel on a thin tail base, crescent tail. Colour: dark steel blue back, bluish grey sides, white belly, yellow fins, a yellow stripe along the side, yellow dorsal fin, yellow anal fin. Colour of back metallic dark blue changing through yellow to silver on belly; dorsal and anal fins, and dorsal and anal finlets bright yellow, the finlets with a narrow black border. 第二背鰭很長，亮黃色，8～10 個小離鰭，臀鰭也拉得很長。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth metallic skin with tiny scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "undulat_c",
+"in": "base/undulat.webp",
+"prompt": "Turn this drawing into a real photograph of Undulated moray (Gymnothorax undulatus), a kind of moray eel. Moray eel, thick muscular snake-like body, bare smooth sides and belly from the throat to the tail, dorsal fin starts behind the head and joins the tail, large mouth with sharp teeth, small round gill hole. Colour: brownish grey back, brownish grey sides, light olive brown belly, brownish grey fins, black worm-like reticulated lines. Distinctive pattern of light undulating lines and speckles on a dark green background; Snout often yellow.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike eye, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "cynoglo_c",
+"in": "base/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of Red tonguesole (Cynoglossus joyneri), a kind of sole flatfish. Tongue sole flatfish seen from above, flat tongue-shaped leaf-like body tapering to a pointed end, both tiny eyes close together on the upper side near the front, tiny curved hook-like mouth, one continuous low fin fringe runs around the whole body to the pointed end. Colour: brownish grey back, brownish grey sides, light brown belly, brownish grey fins.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small scales, lifelike eye, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "lepturus_c",
+"in": "base/lepturus.webp",
+"prompt": "Turn this drawing into a real photograph of Largehead hairtail (Trichiurus lepturus), a kind of ribbon-like fish. Long flat ribbon-shaped silver body like a polished sword blade, one low dorsal fin runs along the whole back from head to tail, bare smooth belly line, the body tapers to a thread-like point, large fang-like teeth in a pointed jaw. Colour: light bluish grey back, pale bluish grey sides, white belly, pale bluish grey fins. 越來越細，背鰭一路到尾。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless mirror-bright silver skin, lifelike eye, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "japonica_c",
+"in": "base/japonica.webp",
+"prompt": "Turn this drawing into a real photograph of Japanese eel (Anguilla japonica), a kind of eel. Snake-like body, long low dorsal fin joined with the tail and anal fin, small rounded pectoral fins. Colour: dark grey back, grey sides, pale brownish grey belly, dark grey fins. Plain-colored. 顏色素淨，背鰭和尾鰭連在一起。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike eye, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "cubicus_c",
+"in": "base/cubicus.webp",
+"prompt": "Turn this drawing into a real photograph of boxfish (Ostracion cubicus). Rigid box-shaped body armour made of fused hexagonal plates, small protruding lips, small dorsal fin set far back. Colour: yellow and light yellow, scattered fine white spots, scattered fine black spots.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, hexagonal bony plates, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "niphobles_c",
+"in": "base/niphobles.webp",
+"prompt": "Turn this drawing into a real photograph of pufferfish with smooth scaleless skin (Takifugu niphobles). Stout rounded body, beak of fused teeth, small gill slit, small single dorsal fin set far back. Colour: green back, green sides, white belly, yellow fins, soft round pale olive brown spots.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth or finely prickly skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "pterois_c",
+"in": "base/pterois.webp",
+"prompt": "Turn this drawing into a real photograph of Red lionfish (Pterois volitans), a kind of lionfish. Lionfish, long separate feather-like venomous dorsal spines with loose membranes, large fan-like pectoral fins, fleshy tabs on the head. Colour: red back, light reddish orange sides, pale brown belly, red fins, many dark red vertical bars. Variable in color, usually in relation to habitat; Coastal species generally darker, sometimes almost black in estuaries; Characterized by head and body having reddish-brown bars and bands.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 704,
+"seed": 7
+},
+{
+"out": "akajei_c",
+"in": "base/akajei.webp",
+"prompt": "Turn this drawing into a real photograph of Whip stingray (Hemitrygon akajei), a kind of ray seen from above. Flat disc seen from above, eyes and breathing holes on top of the disc, slender tail. Colour: brown back, brown sides, pale brown belly, brown fins. Brown dorsally and some with orangish pectoral fin margins, in front of eyes, behind spiracles, on the sides of the tail just anterior to the sting; Ventrum orangish red.  Exact top view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth cartilage-fish skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "nigricans_c",
+"in": "base/nigricans.webp",
+"prompt": "Turn this drawing into a real photograph of Blue marlin (Makaira nigricans), a kind of marlin billfish. Long spear-like bill, high pointed front of the dorsal fin, slender pelvic fins, crescent tail with two keels. Colour: dark blue back, steel blue sides, pale steel blue belly, dark steel blue fins, many blue vertical bars. Body blue-black above and silvery white below, with about 15 rows of pale cobalt-colored stripes; 1st dorsal fin plain blackish or dark blue, other fins brown black with a tinge of dark blue in some specimens; anal fin bases with a tinge of silvery white. 大約 15 列淡藍條紋，上顎長成一把槍。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, narrow embedded scales, smooth metallic skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "hippurus_c",
+"in": "base/hippurus.webp",
+"prompt": "Turn this drawing into a real photograph of Common dolphinfish (Coryphaena hippurus), a kind of dolphinfish. Steep blunt forehead, one dorsal fin from the head to the tail, eye low on the head near the mouth, deeply forked tail. Colour: teal back, green sides, light yellow belly, teal fins, scattered fine dark blue spots, blue dorsal fin. dorsal and anal fins black, the latter with a white edge; pectoral fins pale; caudal fin silvery with a golden sheen. 背鰭從頭頂一路到尾，成熟公魚額頭很高，銀底泛金，有一排排小暗斑。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, tiny scales, brilliant metallic skin, very small dots, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "catfish_c",
+"in": "base/catfish.webp",
+"prompt": "Turn this drawing into a real photograph of Amur catfish (Silurus asotus), a kind of catfish. Flattened head, long barbels around the mouth, long anal fin, small eyes. Colour: dark brownish grey back, brownish grey sides, light brownish grey belly, dark brownish grey fins, dark brownish grey mottling. The side of the dorsal is dark grey; white stomach; with irregular white dots on the side.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "mykiss_c",
+"in": "base/mykiss.webp",
+"prompt": "Turn this drawing into a real photograph of Rainbow trout (Oncorhynchus mykiss), a kind of salmonid. Streamlined body, one soft dorsal fin in the middle of the back, small fleshy adipose fin near the tail. Colour: grey back, silver grey sides, pale olive yellow belly, grey fins, a pinkish red stripe along the side, scattered fine dark grey spots. Colouration varies with habitat, size, and sexual condition; stream residents and spawners darker, colours more intense; lake residents lighter, brighter, and more silvery; wide pink to red stripe from head to caudal base, except in sea-run form; Colouration distinctive, body silvery or light golden with small black spots; dorsal and caudal fins black spotted; adipose fin with black edge and spotes.  Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very fine small scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "carp_c",
+"in": "base/carp.webp",
+"prompt": "Turn this drawing into a real photograph of Common carp (Cyprinus carpio), a kind of carp. One long dorsal fin, small toothless mouth. Colour: dark olive brown back, olive brown sides, pale yellow belly, brown fins, brown tail fin. Fully covered with scales and has similar body colors and shapes as that of the wild strain of common carp; About 10% of the hybrids were golden-red in color. 兩對鬚，鱗片又大又厚。 Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, large neat scales, translucent fins with fine rays, lifelike glossy eye with natural size, natural mouth and gill anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species, and let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 7
+}
+]
