@@ -8,7 +8,7 @@ MARK = dict(
     pterois='d1:.45,.12;anal:.68,.78', antenna='d1:.45,.12;anal:.7,.72', radiata='d1:.42,.14;anal:.68,.74', dzebra='d1:.45,.1;anal:.68,.8', russli='d1:.42,.14;anal:.66,.78',
     luluna='side:.5,.45;pect:.4,.72', fistula='tail:.93,.45;back:.5,.4', cornuta='head:.08,.12;tail:.9,.52;anal:.74,.93', meleagr='d1:.68,.1', tetgibb='d1:.72,.42',
     snantai='d1:.52,.5', setiger='d1:.2,.5', monkf='d1:.2,.5', molamol='d1:.72,.12', kahawai='d1:.42,.08', flygurn='pect:.55,.75;body:.3,.32', rhinop='d1:.42,.12;anal:.68,.88',
-    didacty='d1:.45,.12;anal:.68,.82', diaphal='d1:.67,.12', petimba='d1:.72,.42', samariu='d1:.1,.12', bronzef='d1:.49,.06', hoki='d1:.23,.1')
+    didacty='d1:.45,.12;anal:.68,.82', diaphal='d1:.67,.12', petimba='d1:.72,.42', samariu='d1:.1,.12', bronzef='d1:.49,.06', hoki='d1:.23,.1', cinereus='head:.08,.44;mouth:.06,.62', bagiomu='head:.08,.44;mouth:.06,.62', macrorh='head:.08,.44')
 
 if __name__ == '__main__':
     src, out = Path(sys.argv[1]), Path(sys.argv[2])

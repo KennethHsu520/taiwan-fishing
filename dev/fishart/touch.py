@@ -117,11 +117,13 @@ def soft(i, im):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
 
 
-NOHAIR = {'heptaca'}
+NOHAIR = {'heptaca', 'cyclost'}
 
 
 def fix(i, im, dots=True):
     t = SP[i]['tpl']
+    if i == 'mekong':
+        return hair(im, [(78, 168), (88, 178), (102, 184), (122, 183)], 3, 1.2, (120, 108, 104))
     if dots and i in DOTS:
         im = soft(i, im)
     if i in NOHAIR:
