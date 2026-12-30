@@ -666,5 +666,35 @@
 "w": 1024,
 "h": 1024,
 "seed": 82
+},
+{
+"out": "q-pothp_4",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep the same position, size and outline. The object is a real crab hoop net: one dark steel ring held horizontal, a shallow loose dark green mesh bag hanging below it, and thin rope bridles rising from the ring to one knot above. Real photograph, natural soft daylight, sharp focus, isolated on a plain flat pure white background. No text, no other objects.",
+"w": 1024,
+"h": 832,
+"seed": 94,
+"in": [
+"dev/cover/in/q-pothp.webp"
+]
+},
+{
+"out": "q-pothp_5",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep the same position, size and outline. The object is a real crab hoop net: one dark steel ring held horizontal, a shallow loose dark green mesh bag hanging below it, and thin rope bridles rising from the ring to one knot above. Real photograph, natural soft daylight, sharp focus, isolated on a plain flat pure white background. No text, no other objects.",
+"w": 1024,
+"h": 832,
+"seed": 95,
+"in": [
+"dev/cover/in/q-pothp.webp"
+]
+},
+{
+"out": "q-pothp_6",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep the same position, size and outline. The object is a real crab hoop net: one dark steel ring held horizontal, a shallow loose dark green mesh bag hanging below it, and thin rope bridles rising from the ring to one knot above. Real photograph, natural soft daylight, sharp focus, isolated on a plain flat pure white background. No text, no other objects.",
+"w": 1024,
+"h": 832,
+"seed": 96,
+"in": [
+"dev/cover/in/q-pothp.webp"
+]
 }
 ]
