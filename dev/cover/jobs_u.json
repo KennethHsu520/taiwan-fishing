@@ -1,0 +1,670 @@
+[
+{
+"out": "u-vboard_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a thick maple wood cutting board with visible grain and faint knife marks, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vboard.webp"
+]
+},
+{
+"out": "u-vboard_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a thick maple wood cutting board with visible grain and faint knife marks, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vboard.webp"
+]
+},
+{
+"out": "u-vboard_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a thick maple wood cutting board with visible grain and faint knife marks, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vboard.webp"
+]
+},
+{
+"out": "u-vgrill_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a rectangular black iron charcoal grill seen from above at an angle, a steel bar grate over glowing red-orange charcoal and grey ash, completely empty, no food.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vgrill.webp"
+]
+},
+{
+"out": "u-vgrill_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a rectangular black iron charcoal grill seen from above at an angle, a steel bar grate over glowing red-orange charcoal and grey ash, completely empty, no food.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vgrill.webp"
+]
+},
+{
+"out": "u-vgrill_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a rectangular black iron charcoal grill seen from above at an angle, a steel bar grate over glowing red-orange charcoal and grey ash, completely empty, no food.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vgrill.webp"
+]
+},
+{
+"out": "u-vpan_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a black cast iron frying pan with its handle pointing to the right, a thin shiny film of oil, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vpan.webp"
+]
+},
+{
+"out": "u-vpan_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a black cast iron frying pan with its handle pointing to the right, a thin shiny film of oil, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vpan.webp"
+]
+},
+{
+"out": "u-vpan_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a black cast iron frying pan with its handle pointing to the right, a thin shiny film of oil, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vpan.webp"
+]
+},
+{
+"out": "u-vpot_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a grey clay cooking pot seen from above at an angle, filled with clear pale milky fish broth, a few slices of ginger and rings of spring onion floating, small bubbles, no fish.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vpot.webp"
+]
+},
+{
+"out": "u-vpot_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a grey clay cooking pot seen from above at an angle, filled with clear pale milky fish broth, a few slices of ginger and rings of spring onion floating, small bubbles, no fish.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vpot.webp"
+]
+},
+{
+"out": "u-vpot_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a grey clay cooking pot seen from above at an angle, filled with clear pale milky fish broth, a few slices of ginger and rings of spring onion floating, small bubbles, no fish.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vpot.webp"
+]
+},
+{
+"out": "u-vsteamer_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is an open round bamboo steamer basket seen from above at an angle, woven slatted bamboo bottom, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vsteamer.webp"
+]
+},
+{
+"out": "u-vsteamer_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is an open round bamboo steamer basket seen from above at an angle, woven slatted bamboo bottom, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vsteamer.webp"
+]
+},
+{
+"out": "u-vsteamer_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is an open round bamboo steamer basket seen from above at an angle, woven slatted bamboo bottom, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vsteamer.webp"
+]
+},
+{
+"out": "u-vplate_1",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a large round white porcelain serving plate with a slightly raised rim seen from above at an angle, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 41,
+"in": [
+"dev/cover/in/u-vplate.webp"
+]
+},
+{
+"out": "u-vplate_2",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a large round white porcelain serving plate with a slightly raised rim seen from above at an angle, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 42,
+"in": [
+"dev/cover/in/u-vplate.webp"
+]
+},
+{
+"out": "u-vplate_3",
+"prompt": "Turn this simple flat drawing into a real photograph. Keep exactly the same position, size, outline and viewing angle of the object. Real photograph, true-to-life colours, natural soft daylight from the upper left, sharp focus, realistic materials. isolated on a plain flat pure white background. No text, no logo, no other objects. The object is a large round white porcelain serving plate with a slightly raised rim seen from above at an angle, completely empty.",
+"w": 1024,
+"h": 704,
+"seed": 43,
+"in": [
+"dev/cover/in/u-vplate.webp"
+]
+},
+{
+"out": "u-wman_1",
+"prompt": "Turn this simple flat drawing into a real photograph taken by a drone looking straight down. Keep exactly the same position, size and outline of everything. A fisherman seen from directly above: a round woven straw hat covers the head, dark blue-grey long sleeve shirt on the shoulders, both arms reach to the right and hold a wooden pole with a round bamboo-hooped landing net, a small woven fish basket on the back. Only the top of the hat is visible, no face. Plain flat pure white background, no water, no shadow. No text.",
+"w": 1024,
+"h": 832,
+"seed": 51,
+"in": [
+"dev/cover/in/u-wman.webp"
+]
+},
+{
+"out": "u-wman_2",
+"prompt": "Turn this simple flat drawing into a real photograph taken by a drone looking straight down. Keep exactly the same position, size and outline of everything. A fisherman seen from directly above: a round woven straw hat covers the head, dark blue-grey long sleeve shirt on the shoulders, both arms reach to the right and hold a wooden pole with a round bamboo-hooped landing net, a small woven fish basket on the back. Only the top of the hat is visible, no face. Plain flat pure white background, no water, no shadow. No text.",
+"w": 1024,
+"h": 832,
+"seed": 52,
+"in": [
+"dev/cover/in/u-wman.webp"
+]
+},
+{
+"out": "u-wman_3",
+"prompt": "Turn this simple flat drawing into a real photograph taken by a drone looking straight down. Keep exactly the same position, size and outline of everything. A fisherman seen from directly above: a round woven straw hat covers the head, dark blue-grey long sleeve shirt on the shoulders, both arms reach to the right and hold a wooden pole with a round bamboo-hooped landing net, a small woven fish basket on the back. Only the top of the hat is visible, no face. Plain flat pure white background, no water, no shadow. No text.",
+"w": 1024,
+"h": 832,
+"seed": 53,
+"in": [
+"dev/cover/in/u-wman.webp"
+]
+},
+{
+"out": "u-wman_4",
+"prompt": "Turn this simple flat drawing into a real photograph taken by a drone looking straight down. Keep exactly the same position, size and outline of everything. A fisherman seen from directly above: a round woven straw hat covers the head, dark blue-grey long sleeve shirt on the shoulders, both arms reach to the right and hold a wooden pole with a round bamboo-hooped landing net, a small woven fish basket on the back. Only the top of the hat is visible, no face. Plain flat pure white background, no water, no shadow. No text.",
+"w": 1024,
+"h": 832,
+"seed": 54,
+"in": [
+"dev/cover/in/u-wman.webp"
+]
+},
+{
+"out": "u-counter_1",
+"prompt": "Real photograph, flat lay seen from directly above: an empty kitchen worktop made of oiled light oak planks running horizontally, fine natural wood grain, a few faint scratches, soft morning window light from the upper left fading to the lower right. Nothing on it. The wood fills the whole frame. No text, no objects.",
+"w": 832,
+"h": 1216,
+"seed": 61
+},
+{
+"out": "u-counter_2",
+"prompt": "Real photograph, flat lay seen from directly above: an empty kitchen worktop made of oiled light oak planks running horizontally, fine natural wood grain, a few faint scratches, soft morning window light from the upper left fading to the lower right. Nothing on it. The wood fills the whole frame. No text, no objects.",
+"w": 832,
+"h": 1216,
+"seed": 62
+},
+{
+"out": "u-tile_1",
+"prompt": "Real photograph, straight-on front view of a kitchen wall covered with glossy off-white rectangular subway tiles in a running bond pattern with thin light grey grout, soft daylight from the left, subtle reflections. The tiles fill the whole frame. No text, no objects.",
+"w": 1216,
+"h": 416,
+"seed": 71
+},
+{
+"out": "u-tile_2",
+"prompt": "Real photograph, straight-on front view of a kitchen wall covered with glossy off-white rectangular subway tiles in a running bond pattern with thin light grey grout, soft daylight from the left, subtle reflections. The tiles fill the whole frame. No text, no objects.",
+"w": 1216,
+"h": 416,
+"seed": 72
+},
+{
+"out": "u-dplate_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round white porcelain plate with one thin blue line near the rim.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dplate_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round white porcelain plate with one thin blue line near the rim.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-ddark_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round dark slate-blue stoneware plate.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-ddark_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round dark slate-blue stoneware plate.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dbowle_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round white porcelain soup bowl with a little leftover clear broth.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dbowle_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty round white porcelain soup bowl with a little leftover clear broth.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsoup_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of clear pale fish broth with ginger shreds and spring onion rings floating, no fish visible.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsoup_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of clear pale fish broth with ginger shreds and spring onion rings floating, no fish visible.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dball_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of Taiwanese fish ball soup, seven round white fish balls in clear broth with chopped celery.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dball_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of Taiwanese fish ball soup, seven round white fish balls in clear broth with chopped celery.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsashw_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of white fish sashimi, seven thin translucent pale pink slices fanned in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsashw_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of white fish sashimi, seven thin translucent pale pink slices fanned in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsashr_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of tuna sashimi, seven deep red slices in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsashr_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of tuna sashimi, seven deep red slices in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsasho_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of salmon sashimi, seven orange slices with white lines in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsasho_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of salmon sashimi, seven orange slices with white lines in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsashc_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of squid sashimi, white translucent scored slices in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsashc_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate of squid sashimi, white translucent scored slices in a row, shredded white radish, one green shiso leaf, a small ball of wasabi.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsushi_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate with five pieces of nigiri sushi topped with pale pink white-fish slices.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsushi_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate with five pieces of nigiri sushi topped with pale pink white-fish slices.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsushc_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate with five pieces of nigiri sushi topped with cooked orange-striped shrimp.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsushc_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round dark slate-blue stoneware plate with five pieces of nigiri sushi topped with cooked orange-striped shrimp.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-droe_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one thin blue line near the rim, nine slices of grilled amber-orange dried mullet roe, each slice resting on a thin slice of white radish, green garlic leaves.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-droe_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one thin blue line near the rim, nine slices of grilled amber-orange dried mullet roe, each slice resting on a thin slice of white radish, green garlic leaves.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsmoke_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one thin blue line near the rim, eight brown tea-smoked fish slices with golden skin, shredded cabbage beside them.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsmoke_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one thin blue line near the rim, eight brown tea-smoked fish slices with golden skin, shredded cabbage beside them.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dsanbei_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round black clay pot of Taiwanese three-cup fish, glossy dark brown sauced chunks, whole garlic cloves, ginger slices, plenty of green Thai basil leaves.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dsanbei_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round black clay pot of Taiwanese three-cup fish, glossy dark brown sauced chunks, whole garlic cloves, ginger slices, plenty of green Thai basil leaves.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-drice_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A small round white porcelain bowl filled with steamed white rice.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-drice_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A small round white porcelain bowl filled with steamed white rice.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dricee_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty small round white porcelain rice bowl with a few grains of rice left.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dricee_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. An empty small round white porcelain rice bowl with a few grains of rice left.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dtang_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of sweet tangyuan, seventeen small red and white glutinous rice balls in clear syrup.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dtang_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of sweet tangyuan, seventeen small red and white glutinous rice balls in clear syrup.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dyuan_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of tangyuan, twelve round white glutinous rice balls in clear syrup.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dyuan_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of tangyuan, twelve round white glutinous rice balls in clear syrup.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dtea_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round brown Yixing clay teapot with its lid on, spout to the right, handle to the left.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dtea_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round brown Yixing clay teapot with its lid on, spout to the right, handle to the left.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dlamp_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A lit kerosene hurricane lantern seen from exactly straight above, round dark metal cap, warm glowing glass around it.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dlamp_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A lit kerosene hurricane lantern seen from exactly straight above, round dark metal cap, warm glowing glass around it.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dbao_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with five Taiwanese gua bao pork belly buns arranged in a ring, coriander and peanut powder.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dbao_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with five Taiwanese gua bao pork belly buns arranged in a ring, coriander and peanut powder.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dpot_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round copper charcoal hot pot with a central chimney, broth in the ring around it full of vegetables, tofu, shrimp and meat balls.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dpot_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round copper charcoal hot pot with a central chimney, broth in the ring around it full of vegetables, tofu, shrimp and meat balls.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dzong_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with four Taiwanese zongzi rice dumplings wrapped in bamboo leaves and tied with string.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dzong_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with four Taiwanese zongzi rice dumplings wrapped in bamboo leaves and tied with string.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dfruit_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with two oranges, one red apple, one yellow pear and one green guava, whole fruit.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dfruit_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with two oranges, one red apple, one yellow pear and one green guava, whole fruit.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dpome_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one whole green pomelo and three golden round mooncakes.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dpome_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain plate with one whole green pomelo and three golden round mooncakes.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dmum_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of chrysanthemum tea, two yellow chrysanthemum flowers floating in pale golden tea.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-dmum_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round dish exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round white porcelain bowl of chrysanthemum tea, two yellow chrysanthemum flowers floating in pale golden tea.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-dkaba_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One rectangular black and red lacquer box exactly in the centre, long side horizontal, filled with white rice completely covered by glossy brown grilled eel kabayaki fillets, complete, nothing cropped, isolated on a plain flat pure white background. No text, no chopsticks.",
+"w": 1024,
+"h": 704,
+"seed": 81
+},
+{
+"out": "u-dkaba_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One rectangular black and red lacquer box exactly in the centre, long side horizontal, filled with white rice completely covered by glossy brown grilled eel kabayaki fillets, complete, nothing cropped, isolated on a plain flat pure white background. No text, no chopsticks.",
+"w": 1024,
+"h": 704,
+"seed": 82
+},
+{
+"out": "u-dkabae_1",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One rectangular black and red lacquer bento box exactly in the centre, long side horizontal, almost empty with a little white rice left, complete, nothing cropped, isolated on a plain flat pure white background. No text, no chopsticks.",
+"w": 1024,
+"h": 704,
+"seed": 81
+},
+{
+"out": "u-dkabae_2",
+"prompt": "Real food photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One rectangular black and red lacquer bento box exactly in the centre, long side horizontal, almost empty with a little white rice left, complete, nothing cropped, isolated on a plain flat pure white background. No text, no chopsticks.",
+"w": 1024,
+"h": 704,
+"seed": 82
+},
+{
+"out": "u-stool_1",
+"prompt": "Real photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round wooden stool exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. The round seat of an old wooden stool, worn varnished wood with visible grain.",
+"w": 768,
+"h": 768,
+"seed": 81
+},
+{
+"out": "u-stool_2",
+"prompt": "Real photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single round wooden stool exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. The round seat of an old wooden stool, worn varnished wood with visible grain.",
+"w": 768,
+"h": 768,
+"seed": 82
+},
+{
+"out": "u-red_1",
+"prompt": "Real photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single large round banquet table exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round Taiwanese outdoor banquet table covered with a thin glossy plain red plastic tablecloth with small folds around the edge, completely empty.",
+"w": 1024,
+"h": 1024,
+"seed": 81
+},
+{
+"out": "u-red_2",
+"prompt": "Real photograph, flat lay seen from exactly straight above, true-to-life colours, soft daylight from the upper left, sharp focus. One single large round banquet table exactly in the centre filling most of the frame, complete, nothing cropped, isolated on a plain flat pure white background. No text, no logo, no cutlery, no chopsticks, no hands. A round Taiwanese outdoor banquet table covered with a thin glossy plain red plastic tablecloth with small folds around the edge, completely empty.",
+"w": 1024,
+"h": 1024,
+"seed": 82
+}
+]
