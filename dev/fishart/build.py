@@ -2,24 +2,28 @@ import sys
 from pathlib import Path
 from PIL import Image
 from final import PICK, load
-from touch import SP, fix
+from tone import tone
+from touch import DOTS, SP, fix
 
 HERE = Path(__file__).parent
-FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')}
+FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')} | set(DOTS)
 
 
 def one(i, dst):
     raw = HERE / 'cut' / f'{i}.webp'
-    if i in PICK or i in FIX:
-        if i not in PICK and not raw.exists():
-            return False
-        im = fix(i, load(i, PICK[i]) if i in PICK else Image.open(raw).convert('RGBA'))
-        im.save(dst / f'{i}.webp', 'WEBP', quality=80, method=6, alpha_quality=85)
+    if i in PICK:
+        im = load(i, PICK[i])
     elif raw.exists():
-        im = Image.open(raw).convert('RGBA')
-        (dst / f'{i}.webp').write_bytes(raw.read_bytes())
+        src = Image.open(raw).convert('RGBA')
+        im = tone(src, Image.open(HERE / 'base' / f'{i}.webp'), SP[i]['grp'])
+        if im is src and i not in FIX:
+            (dst / f'{i}.webp').write_bytes(raw.read_bytes())
     else:
         return False
+    out = dst / f'{i}.webp'
+    if i in PICK or im is not src or i in FIX:
+        im = fix(i, im)
+        im.save(out, 'WEBP', quality=80, method=6, alpha_quality=85)
     im.resize((336, round(336 * im.height / im.width)), Image.LANCZOS).save(dst / 's' / f'{i}.webp', 'WEBP', quality=74, method=6, alpha_quality=80)
     return True
 
