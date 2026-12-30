@@ -55,6 +55,10 @@ def wait_turn():
         time.sleep(5)
 
 
+if os.name == 'nt':
+    import ctypes
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+
 root, out = Path(a.root), Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 jobs = json.loads(Path(a.jobs).read_text(encoding='utf-8'))
