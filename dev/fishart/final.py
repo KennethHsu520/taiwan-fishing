@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 from tone import PULL, pull, tone
+from trim import TRIM
 
 HERE = Path(__file__).parent
 NEW = ('cut5', 'cut7', 'cut8')
@@ -22,6 +23,9 @@ PICK = dict(
     pterois='cut4/pterois', fistula='cut4/fistula', petimba='cut4/petimba', aulosto='cut4/aulosto',
 )
 PICK.update({r.rsplit('_', 1)[0]: f'cut5/{r}' for r in '''adiposal_7 aetobat_7 arius_7 armado_7 batraca_11 bayad_7 bluecat_11 bluecata_7 blueray_7 brevian_11 bronzef_42 bubufis_7 bullhead_11 catshar_7 chilopun_7 flatcat_11 gafftop_7 greenls_7 gymnura_11 hardhd_11 hetjapo_7 hetzebr_11 ictalur_7 jaujahu_11 jauzung_11 larnaud_7 liobagr_11 mekong_7 motoro_7 narke_7 nellapl_7 nemurus_7 netuma_7 nurseatl_7 nursesh_7 pangas_7 plagiosum_11 psleep_7 quelen_7 raggie_7 rhincodon_11 semutun_7 silbut_7 spoteag_7 spurdog_7 squeake_11 tangi_11 torpfor_11 wyckio_7'''.split()})
+PICK.update({r.rstrip('*').rsplit('_', 1)[0]: f'cut7/{r}' for r in '''aba_7* abicol_7 aluzon_7 anagoar_7 bagiomu_7* bicolor_7 cinerco_7 cinereus_7* econger_7 eueel_7 japonica_7 lepturus2_7 macrorh_7* marmorata_7 myriast_7 nzlong_7 ocpout_7 pinkling_7 shortfe_7 taenioi_7
+hairtail_21 lepturus_11 savala_11 benthod_11 tentori_21'''.split()})
+PICK.update({r.rsplit('_', 1)[0]: f'cut8/{r}' for r in 'bigskat_11 kenojei_7 kuhlii_21 leopray_21 thornb_7'.split()})
 TINT = dict(cynoglo=(.8, .66, .56))
 CLONE = dict(nigrica=[(166, 262, 40, 36, -70)], ghammer=[(108, 139, 21, 18, 24)], undulat=[(223, 156, 66, 24, 140)], javanicu=[(156, 130, 32, 24, 75)], flavimr=[(164, 125, 30, 24, 70)], enchely=[(216, 152, 72, 26, 150)], favagin=[(200, 152, 62, 24, 130)])
 
@@ -66,6 +70,8 @@ def load(i, ref):
     if ref[:4] in NEW:
         b3 = Image.open(HERE / 'base3' / f'{i}.webp')
         im = pull(im, b3, PULL[i]) if i in PULL else tone(im, b3)
+    if i in TRIM:
+        im = TRIM[i](im)
     if i in TINT:
         a = np.asarray(im).copy()
         a[..., :3] = (a[..., :3] * np.array(TINT[i])).astype(np.uint8)
