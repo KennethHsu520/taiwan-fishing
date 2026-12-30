@@ -14378,7 +14378,7 @@ const Layer = (() => {
 })();
 
 const SCNH = 'elv ebi ice nest lby sho trk brk'.split(' ').map(k => k + 1);
-const evHero = (n, t, cv, d) => SCNH.includes(n) ? `<span class="evhr evt-${n.slice(0, -1)}" role="img" aria-label="${t}"><img src="img/scn/${n}.webp" alt=""></span>` : cv ? `<canvas id="${cv}" aria-label="${t}"${d ? ` data-l="${d}"` : ''}></canvas>` : '';
+const evHero = (n, t, cv, d) => SCNH.includes(n) ? `<span class="evhr evt-${n.slice(0, -1)}" role="img" aria-label="${t}"><img src="img/scn/${n}.webp" alt="" onerror="this.remove()"></span>` : cv ? `<canvas id="${cv}" aria-label="${t}"${d ? ` data-l="${d}"` : ''}></canvas>` : '';
 const Season = (() => {
   const EV = [
     { id: 'mullet', n: '烏魚季', from: [12, 1], to: [2, 15], sp: ['mullet'], reg: 'CSPHK', d: '冬至前後，烏魚成群沿著台灣海峽南下，西部沿海的漁民把牠們叫做「烏金」。這段時間西部、澎湖和金門的烏魚特別多。',
