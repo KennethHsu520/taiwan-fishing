@@ -1,0 +1,898 @@
+[
+{
+"out": "arius_7",
+"in": "base3/arius.webp",
+"prompt": "Turn this drawing into a real photograph of one spotted sea catfish (Arius maculatus). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, grey back with faint dark blotches, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "arius_11",
+"in": "base3/arius.webp",
+"prompt": "Turn this drawing into a real photograph of one spotted sea catfish (Arius maculatus). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, grey back with faint dark blotches, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "netuma_7",
+"in": "base3/netuma.webp",
+"prompt": "Turn this drawing into a real photograph of one giant marine catfish (Netuma thalassina). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, dark grey back, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "netuma_11",
+"in": "base3/netuma.webp",
+"prompt": "Turn this drawing into a real photograph of one giant marine catfish (Netuma thalassina). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, dark grey back, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "nellapl_7",
+"in": "base3/nellapl.webp",
+"prompt": "Turn this drawing into a real photograph of one smooth-headed sea catfish (Plicofollis nella). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, greyish brown back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "nellapl_11",
+"in": "base3/nellapl.webp",
+"prompt": "Turn this drawing into a real photograph of one smooth-headed sea catfish (Plicofollis nella). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, greyish brown back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bluecata_7",
+"in": "base3/bluecata.webp",
+"prompt": "Turn this drawing into a real photograph of one blue salmon catfish (Neoarius graeffei). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, blue grey back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bluecata_11",
+"in": "base3/bluecata.webp",
+"prompt": "Turn this drawing into a real photograph of one blue salmon catfish (Neoarius graeffei). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, blue grey back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "hardhd_7",
+"in": "base3/hardhd.webp",
+"prompt": "Turn this drawing into a real photograph of one hardhead sea catfish (Ariopsis felis). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, grey back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "hardhd_11",
+"in": "base3/hardhd.webp",
+"prompt": "Turn this drawing into a real photograph of one hardhead sea catfish (Ariopsis felis). Thin whisker-like barbels around the mouth, stiff spine at the front of the dorsal fin, small fleshy adipose fin, deeply forked tail, grey back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "gafftop_7",
+"in": "base3/gafftop.webp",
+"prompt": "Turn this drawing into a real photograph of one gafftopsail catfish (Bagre marinus). Very long ribbon-like barbel at the mouth, tall dorsal fin with a very long trailing filament, long filament on the pectoral fin, forked tail, steel blue back, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "gafftop_11",
+"in": "base3/gafftop.webp",
+"prompt": "Turn this drawing into a real photograph of one gafftopsail catfish (Bagre marinus). Very long ribbon-like barbel at the mouth, tall dorsal fin with a very long trailing filament, long filament on the pectoral fin, forked tail, steel blue back, silver white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "ictalur_7",
+"in": "base3/ictalur.webp",
+"prompt": "Turn this drawing into a real photograph of one channel catfish (Ictalurus punctatus). Eight whisker-like barbels around the mouth, small adipose fin, rounded anal fin, deeply forked tail, olive grey with small scattered black spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "ictalur_11",
+"in": "base3/ictalur.webp",
+"prompt": "Turn this drawing into a real photograph of one channel catfish (Ictalurus punctatus). Eight whisker-like barbels around the mouth, small adipose fin, rounded anal fin, deeply forked tail, olive grey with small scattered black spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bluecat_7",
+"in": "base3/bluecat.webp",
+"prompt": "Turn this drawing into a real photograph of one blue catfish (Ictalurus furcatus). Eight whisker-like barbels around the mouth, small adipose fin, long straight-edged anal fin, deeply forked tail, slate blue back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bluecat_11",
+"in": "base3/bluecat.webp",
+"prompt": "Turn this drawing into a real photograph of one blue catfish (Ictalurus furcatus). Eight whisker-like barbels around the mouth, small adipose fin, long straight-edged anal fin, deeply forked tail, slate blue back, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bullhead_7",
+"in": "base3/bullhead.webp",
+"prompt": "Turn this drawing into a real photograph of one brown bullhead catfish (Ameiurus nebulosus). Eight whisker-like barbels around the mouth, chubby body, adipose fin, square tail fin, mottled dark brown, yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bullhead_11",
+"in": "base3/bullhead.webp",
+"prompt": "Turn this drawing into a real photograph of one brown bullhead catfish (Ameiurus nebulosus). Eight whisker-like barbels around the mouth, chubby body, adipose fin, square tail fin, mottled dark brown, yellowish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "flatcat_7",
+"in": "base3/flatcat.webp",
+"prompt": "Turn this drawing into a real photograph of one flathead catfish (Pylodictis olivaris). Very flat broad head, lower jaw longer than the upper jaw, whisker-like barbels, large adipose fin, square tail fin, mottled yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "flatcat_11",
+"in": "base3/flatcat.webp",
+"prompt": "Turn this drawing into a real photograph of one flathead catfish (Pylodictis olivaris). Very flat broad head, lower jaw longer than the upper jaw, whisker-like barbels, large adipose fin, square tail fin, mottled yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "quelen_7",
+"in": "base3/quelen.webp",
+"prompt": "Turn this drawing into a real photograph of one silver catfish, jundia (Rhamdia quelen). Very long whisker-like barbel, very long low adipose fin, forked tail, mottled greyish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "quelen_11",
+"in": "base3/quelen.webp",
+"prompt": "Turn this drawing into a real photograph of one silver catfish, jundia (Rhamdia quelen). Very long whisker-like barbel, very long low adipose fin, forked tail, mottled greyish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "jauzung_7",
+"in": "base3/jauzung.webp",
+"prompt": "Turn this drawing into a real photograph of one gilded catfish, jau (Zungaro zungaro). Broad flat head, whisker-like barbels, adipose fin, massive body, olive yellow with many round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "jauzung_11",
+"in": "base3/jauzung.webp",
+"prompt": "Turn this drawing into a real photograph of one gilded catfish, jau (Zungaro zungaro). Broad flat head, whisker-like barbels, adipose fin, massive body, olive yellow with many round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "jaujahu_7",
+"in": "base3/jaujahu.webp",
+"prompt": "Turn this drawing into a real photograph of one jau catfish (Zungaro jahu). Broad flat head, whisker-like barbels, adipose fin, massive body, dark olive with many round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "jaujahu_11",
+"in": "base3/jaujahu.webp",
+"prompt": "Turn this drawing into a real photograph of one jau catfish (Zungaro jahu). Broad flat head, whisker-like barbels, adipose fin, massive body, dark olive with many round black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "pangas_7",
+"in": "base3/pangas.webp",
+"prompt": "Turn this drawing into a real photograph of one iridescent shark catfish (Pangasianodon hypophthalmus). Two short thin barbels at the mouth, tiny adipose fin, long anal fin, small dorsal fin near the head, deeply forked tail, dark blue grey back, silver belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "pangas_11",
+"in": "base3/pangas.webp",
+"prompt": "Turn this drawing into a real photograph of one iridescent shark catfish (Pangasianodon hypophthalmus). Two short thin barbels at the mouth, tiny adipose fin, long anal fin, small dorsal fin near the head, deeply forked tail, dark blue grey back, silver belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "mekong_7",
+"in": "base3/mekong.webp",
+"prompt": "Turn this drawing into a real photograph of one Mekong giant catfish (Pangasianodon gigas). No barbels, very low-set small eye, massive heavy body, tiny adipose fin, deeply forked tail, plain grey back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "mekong_11",
+"in": "base3/mekong.webp",
+"prompt": "Turn this drawing into a real photograph of one Mekong giant catfish (Pangasianodon gigas). No barbels, very low-set small eye, massive heavy body, tiny adipose fin, deeply forked tail, plain grey back, pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "larnaud_7",
+"in": "base3/larnaud.webp",
+"prompt": "Turn this drawing into a real photograph of one spot pangasius catfish (Pangasius larnaudii). Two short thin barbels at the mouth, one large black spot behind the gill cover, tiny adipose fin, long anal fin, forked tail, silver grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "larnaud_11",
+"in": "base3/larnaud.webp",
+"prompt": "Turn this drawing into a real photograph of one spot pangasius catfish (Pangasius larnaudii). Two short thin barbels at the mouth, one large black spot behind the gill cover, tiny adipose fin, long anal fin, forked tail, silver grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "silbut_7",
+"in": "base3/silbut.webp",
+"prompt": "Turn this drawing into a real photograph of one silver butter catfish (Schilbe intermedius). Short thin barbels, very small dorsal fin near the head, very long low anal fin, forked tail, a dark spot behind the gill cover, silver body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "silbut_11",
+"in": "base3/silbut.webp",
+"prompt": "Turn this drawing into a real photograph of one silver butter catfish (Schilbe intermedius). Short thin barbels, very small dorsal fin near the head, very long low anal fin, forked tail, a dark spot behind the gill cover, silver body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "brevian_7",
+"in": "base3/brevian.webp",
+"prompt": "Turn this drawing into a real photograph of one Taiwanese bagrid catfish (Tachysurus brevianalis). Whisker-like barbels around the mouth, adipose fin, small stream catfish, mottled yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "brevian_11",
+"in": "base3/brevian.webp",
+"prompt": "Turn this drawing into a real photograph of one Taiwanese bagrid catfish (Tachysurus brevianalis). Whisker-like barbels around the mouth, adipose fin, small stream catfish, mottled yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "adiposal_7",
+"in": "base3/adiposal.webp",
+"prompt": "Turn this drawing into a real photograph of one long-fat-finned bagrid catfish (Tachysurus adiposalis). Whisker-like barbels around the mouth, very long low adipose fin, slender small stream catfish, mottled brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "adiposal_11",
+"in": "base3/adiposal.webp",
+"prompt": "Turn this drawing into a real photograph of one long-fat-finned bagrid catfish (Tachysurus adiposalis). Whisker-like barbels around the mouth, very long low adipose fin, slender small stream catfish, mottled brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "liobagr_7",
+"in": "base3/liobagr.webp",
+"prompt": "Turn this drawing into a real photograph of one Formosan torrent catfish (Liobagrus formosanus). Long whisker-like barbels around the mouth, flat head, tiny eye, long low adipose fin, rounded tail fin, plain yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "liobagr_11",
+"in": "base3/liobagr.webp",
+"prompt": "Turn this drawing into a real photograph of one Formosan torrent catfish (Liobagrus formosanus). Long whisker-like barbels around the mouth, flat head, tiny eye, long low adipose fin, rounded tail fin, plain yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "wyckio_7",
+"in": "base3/wyckio.webp",
+"prompt": "Turn this drawing into a real photograph of one Asian redtail catfish (Hemibagrus wyckioides). Extremely long whisker-like barbel, adipose fin, dark grey body, white belly, bright red forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "wyckio_11",
+"in": "base3/wyckio.webp",
+"prompt": "Turn this drawing into a real photograph of one Asian redtail catfish (Hemibagrus wyckioides). Extremely long whisker-like barbel, adipose fin, dark grey body, white belly, bright red forked tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "nemurus_7",
+"in": "base3/nemurus.webp",
+"prompt": "Turn this drawing into a real photograph of one Asian bagrid river catfish (Hemibagrus nemurus). Extremely long whisker-like barbel, long adipose fin, forked tail, greyish olive brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "nemurus_11",
+"in": "base3/nemurus.webp",
+"prompt": "Turn this drawing into a real photograph of one Asian bagrid river catfish (Hemibagrus nemurus). Extremely long whisker-like barbel, long adipose fin, forked tail, greyish olive brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "squeake_7",
+"in": "base3/squeake.webp",
+"prompt": "Turn this drawing into a real photograph of one blackspotted squeaker catfish (Synodontis nigromaculatus). Deep body with a bony shield on the neck, strong tall dorsal spine, branched barbels, very large adipose fin, deeply forked tail, brownish with many small black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "squeake_11",
+"in": "base3/squeake.webp",
+"prompt": "Turn this drawing into a real photograph of one blackspotted squeaker catfish (Synodontis nigromaculatus). Deep body with a bony shield on the neck, strong tall dorsal spine, branched barbels, very large adipose fin, deeply forked tail, brownish with many small black spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "semutun_7",
+"in": "base3/semutun.webp",
+"prompt": "Turn this drawing into a real photograph of one semutundu bagrid catfish (Bagrus docmak). Extremely long whisker-like barbel, very long adipose fin, forked tail, dark grey back, whitish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "semutun_11",
+"in": "base3/semutun.webp",
+"prompt": "Turn this drawing into a real photograph of one semutundu bagrid catfish (Bagrus docmak). Extremely long whisker-like barbel, very long adipose fin, forked tail, dark grey back, whitish belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bayad_7",
+"in": "base3/bayad.webp",
+"prompt": "Turn this drawing into a real photograph of one bayad bagrid catfish (Bagrus bajad). Extremely long whisker-like barbel, very long adipose fin, forked tail with long thread-like tips, dark grey back, silver belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bayad_11",
+"in": "base3/bayad.webp",
+"prompt": "Turn this drawing into a real photograph of one bayad bagrid catfish (Bagrus bajad). Extremely long whisker-like barbel, very long adipose fin, forked tail with long thread-like tips, dark grey back, silver belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "bubufis_7",
+"in": "base3/bubufis.webp",
+"prompt": "Turn this drawing into a real photograph of one giraffe catfish (Auchenoglanis occidentalis). Long pointed snout with short thick barbels, deep body, small eye, large long adipose fin, light brown with many dark spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "bubufis_11",
+"in": "base3/bubufis.webp",
+"prompt": "Turn this drawing into a real photograph of one giraffe catfish (Auchenoglanis occidentalis). Long pointed snout with short thick barbels, deep body, small eye, large long adipose fin, light brown with many dark spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "armado_7",
+"in": "base3/armado.webp",
+"prompt": "Turn this drawing into a real photograph of one granulated thorny catfish (Pterodoras granulosus). Row of pale hooked bony thorns along the side, short barbels, strong dorsal spine, thick dark olive brown body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "armado_11",
+"in": "base3/armado.webp",
+"prompt": "Turn this drawing into a real photograph of one granulated thorny catfish (Pterodoras granulosus). Row of pale hooked bony thorns along the side, short barbels, strong dorsal spine, thick dark olive brown body. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth scaleless slimy skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "hetjapo_7",
+"in": "base3/hetjapo.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese horn shark (Heterodontus japonicus). Blunt pig-like head with a ridge above the eye, two tall dorsal fins each with a white spine at the front, large pectoral fin, brown with broad dark brown bands. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "hetjapo_11",
+"in": "base3/hetjapo.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese horn shark (Heterodontus japonicus). Blunt pig-like head with a ridge above the eye, two tall dorsal fins each with a white spine at the front, large pectoral fin, brown with broad dark brown bands. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "hetzebr_7",
+"in": "base3/hetzebr.webp",
+"prompt": "Turn this drawing into a real photograph of one zebra horn shark (Heterodontus zebra). Blunt pig-like head with a ridge above the eye, two tall dorsal fins each with a white spine at the front, large pectoral fin, cream with many narrow dark brown zebra stripes. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "hetzebr_11",
+"in": "base3/hetzebr.webp",
+"prompt": "Turn this drawing into a real photograph of one zebra horn shark (Heterodontus zebra). Blunt pig-like head with a ridge above the eye, two tall dorsal fins each with a white spine at the front, large pectoral fin, cream with many narrow dark brown zebra stripes. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "plagiosum_7",
+"in": "base3/plagiosum.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted bamboo shark (Chiloscyllium plagiosum). Slender long body, two equal rounded dorsal fins far back, very long low tail, short nasal barbels, brown with dark bands and many small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "plagiosum_11",
+"in": "base3/plagiosum.webp",
+"prompt": "Turn this drawing into a real photograph of one whitespotted bamboo shark (Chiloscyllium plagiosum). Slender long body, two equal rounded dorsal fins far back, very long low tail, short nasal barbels, brown with dark bands and many small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "chilopun_7",
+"in": "base3/chilopun.webp",
+"prompt": "Turn this drawing into a real photograph of one brownbanded bamboo shark (Chiloscyllium punctatum). Slender long body, two equal rounded dorsal fins far back, very long low tail, short nasal barbels, light brown with faint broad brown bands. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "chilopun_11",
+"in": "base3/chilopun.webp",
+"prompt": "Turn this drawing into a real photograph of one brownbanded bamboo shark (Chiloscyllium punctatum). Slender long body, two equal rounded dorsal fins far back, very long low tail, short nasal barbels, light brown with faint broad brown bands. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "nursesh_7",
+"in": "base3/nursesh.webp",
+"prompt": "Turn this drawing into a real photograph of one tawny nurse shark (Nebrius ferrugineus). Two pointed dorsal fins far back, long low tail fin without a lower lobe, short nasal barbels, small mouth and tiny eye, plain tawny brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "nursesh_11",
+"in": "base3/nursesh.webp",
+"prompt": "Turn this drawing into a real photograph of one tawny nurse shark (Nebrius ferrugineus). Two pointed dorsal fins far back, long low tail fin without a lower lobe, short nasal barbels, small mouth and tiny eye, plain tawny brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "nurseatl_7",
+"in": "base3/nurseatl.webp",
+"prompt": "Turn this drawing into a real photograph of one Atlantic nurse shark (Ginglymostoma cirratum). Two rounded dorsal fins far back, long low tail fin without a lower lobe, short nasal barbels, small mouth and tiny eye, plain yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "nurseatl_11",
+"in": "base3/nurseatl.webp",
+"prompt": "Turn this drawing into a real photograph of one Atlantic nurse shark (Ginglymostoma cirratum). Two rounded dorsal fins far back, long low tail fin without a lower lobe, short nasal barbels, small mouth and tiny eye, plain yellowish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "catshar_7",
+"in": "base3/catshar.webp",
+"prompt": "Turn this drawing into a real photograph of one small-spotted catshark (Scyliorhinus canicula). Slender body, two small dorsal fins far back, long low tail, oval cat-like eye, sandy brown with many small dark spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "catshar_11",
+"in": "base3/catshar.webp",
+"prompt": "Turn this drawing into a real photograph of one small-spotted catshark (Scyliorhinus canicula). Slender body, two small dorsal fins far back, long low tail, oval cat-like eye, sandy brown with many small dark spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 11
+},
+{
+"out": "spurdog_7",
+"in": "base3/spurdog.webp",
+"prompt": "Turn this drawing into a real photograph of one spiny dogfish (Squalus acanthias). Slender body, large oval green eye, two dorsal fins each with a sharp spine at the front, no anal fin, grey with a row of small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "spurdog_11",
+"in": "base3/spurdog.webp",
+"prompt": "Turn this drawing into a real photograph of one spiny dogfish (Squalus acanthias). Slender body, large oval green eye, two dorsal fins each with a sharp spine at the front, no anal fin, grey with a row of small white spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "psleep_7",
+"in": "base3/psleep.webp",
+"prompt": "Turn this drawing into a real photograph of one Pacific sleeper shark (Somniosus pacificus). Heavy cylindrical body, blunt round snout, tiny eye, two small low dorsal fins, no anal fin, broad tail, dark grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "psleep_11",
+"in": "base3/psleep.webp",
+"prompt": "Turn this drawing into a real photograph of one Pacific sleeper shark (Somniosus pacificus). Heavy cylindrical body, blunt round snout, tiny eye, two small low dorsal fins, no anal fin, broad tail, dark grey. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "greenls_7",
+"in": "base3/greenls.webp",
+"prompt": "Turn this drawing into a real photograph of one Greenland shark (Somniosus microcephalus). Heavy cylindrical body, blunt round snout, tiny eye, two small low dorsal fins, no anal fin, broad tail, dark greyish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "greenls_11",
+"in": "base3/greenls.webp",
+"prompt": "Turn this drawing into a real photograph of one Greenland shark (Somniosus microcephalus). Heavy cylindrical body, blunt round snout, tiny eye, two small low dorsal fins, no anal fin, broad tail, dark greyish brown. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "raggie_7",
+"in": "base3/raggie.webp",
+"prompt": "Turn this drawing into a real photograph of one sand tiger shark (Carcharias taurus). Pointed snout, long protruding needle-like teeth, two equal-sized dorsal fins, stout body, light brown with scattered reddish brown spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "raggie_11",
+"in": "base3/raggie.webp",
+"prompt": "Turn this drawing into a real photograph of one sand tiger shark (Carcharias taurus). Pointed snout, long protruding needle-like teeth, two equal-sized dorsal fins, stout body, light brown with scattered reddish brown spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "rhincodon_7",
+"in": "base3/rhincodon.webp",
+"prompt": "Turn this drawing into a real photograph of one whale shark (Rhincodon typus). Broad flat head with a very wide mouth at the front, ridges along the back, checkerboard pattern of white spots and thin pale lines on dark blue grey, white belly, tall crescent tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 7
+},
+{
+"out": "rhincodon_11",
+"in": "base3/rhincodon.webp",
+"prompt": "Turn this drawing into a real photograph of one whale shark (Rhincodon typus). Broad flat head with a very wide mouth at the front, ridges along the back, checkerboard pattern of white spots and thin pale lines on dark blue grey, white belly, tall crescent tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 512,
+"seed": 11
+},
+{
+"out": "aetobat_7",
+"in": "base3/aetobat.webp",
+"prompt": "Turn this drawing into a real photograph of one spotted eagle ray (Aetobatus narinari). Seen from above, wide pointed wings, projecting duck-like snout, very long whip-like tail, dark blue black with many white spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "aetobat_11",
+"in": "base3/aetobat.webp",
+"prompt": "Turn this drawing into a real photograph of one spotted eagle ray (Aetobatus narinari). Seen from above, wide pointed wings, projecting duck-like snout, very long whip-like tail, dark blue black with many white spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "spoteag_7",
+"in": "base3/spoteag.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellated eagle ray (Aetobatus ocellatus). Seen from above, wide pointed wings, projecting duck-like snout, very long whip-like tail, dark blue black with many white spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "spoteag_11",
+"in": "base3/spoteag.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellated eagle ray (Aetobatus ocellatus). Seen from above, wide pointed wings, projecting duck-like snout, very long whip-like tail, dark blue black with many white spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "batraca_7",
+"in": "base3/batraca.webp",
+"prompt": "Turn this drawing into a real photograph of one bat eagle ray (Myliobatis californica). Seen from above, wide pointed wings, projecting blunt rounded head, long whip-like tail, plain blackish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 7
+},
+{
+"out": "batraca_11",
+"in": "base3/batraca.webp",
+"prompt": "Turn this drawing into a real photograph of one bat eagle ray (Myliobatis californica). Seen from above, wide pointed wings, projecting blunt rounded head, long whip-like tail, plain blackish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 768,
+"seed": 11
+},
+{
+"out": "gymnura_7",
+"in": "base3/gymnura.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese butterfly ray (Gymnura japonica). Seen from above, extremely wide diamond-shaped disc, very short thin tail with dark bands, greyish brown with fine pale dots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 768,
+"h": 864,
+"seed": 7
+},
+{
+"out": "gymnura_11",
+"in": "base3/gymnura.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese butterfly ray (Gymnura japonica). Seen from above, extremely wide diamond-shaped disc, very short thin tail with dark bands, greyish brown with fine pale dots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 768,
+"h": 864,
+"seed": 11
+},
+{
+"out": "motoro_7",
+"in": "base3/motoro.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellate river stingray (Potamotrygon motoro). Seen from above, round disc, thick tail, brown with orange eye-like spots ringed in black. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "motoro_11",
+"in": "base3/motoro.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellate river stingray (Potamotrygon motoro). Seen from above, round disc, thick tail, brown with orange eye-like spots ringed in black. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 11
+},
+{
+"out": "blueray_7",
+"in": "base3/blueray.webp",
+"prompt": "Turn this drawing into a real photograph of one bluespotted ribbontail ray (Taeniura lymma). Seen from above, oval disc, tail with two bright blue stripes, yellowish olive with bright blue spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "blueray_11",
+"in": "base3/blueray.webp",
+"prompt": "Turn this drawing into a real photograph of one bluespotted ribbontail ray (Taeniura lymma). Seen from above, oval disc, tail with two bright blue stripes, yellowish olive with bright blue spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 576,
+"seed": 11
+},
+{
+"out": "tangi_7",
+"in": "base3/tangi.webp",
+"prompt": "Turn this drawing into a real photograph of one Tang fanray (Platyrhina tangi). Seen from above, rounded heart-shaped disc, thick tail with two small dorsal fins and a tail fin, row of pale orange thorns along the middle, plain brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "tangi_11",
+"in": "base3/tangi.webp",
+"prompt": "Turn this drawing into a real photograph of one Tang fanray (Platyrhina tangi). Seen from above, rounded heart-shaped disc, thick tail with two small dorsal fins and a tail fin, row of pale orange thorns along the middle, plain brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "torpfor_7",
+"in": "base3/torpfor.webp",
+"prompt": "Turn this drawing into a real photograph of one Taiwanese torpedo electric ray (Tetronarce formosa). Seen from above, thick fleshy round disc with a flat front edge, tiny eyes, short thick tail with two small dorsal fins and a large tail fin, plain dark purplish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft flabby smooth skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "torpfor_11",
+"in": "base3/torpfor.webp",
+"prompt": "Turn this drawing into a real photograph of one Taiwanese torpedo electric ray (Tetronarce formosa). Seen from above, thick fleshy round disc with a flat front edge, tiny eyes, short thick tail with two small dorsal fins and a large tail fin, plain dark purplish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft flabby smooth skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "narke_7",
+"in": "base3/narke.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese sleeper electric ray (Narke japonica). Seen from above, thick fleshy round disc, tiny eyes, short thick tail with one small dorsal fin and a large tail fin, plain reddish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft flabby smooth skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 7
+},
+{
+"out": "narke_11",
+"in": "base3/narke.webp",
+"prompt": "Turn this drawing into a real photograph of one Japanese sleeper electric ray (Narke japonica). Seen from above, thick fleshy round disc, tiny eyes, short thick tail with one small dorsal fin and a large tail fin, plain reddish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, soft flabby smooth skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 512,
+"seed": 11
+},
+{
+"out": "ghammer_7",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark. Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "ghammer_11",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark. Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 11
+},
+{
+"out": "ghammer_31",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark. Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 31
+},
+{
+"out": "ghammer_32",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one scalloped hammerhead shark. Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 32
+},
+{
+"out": "chitala_41",
+"in": "base3/chitala.webp",
+"prompt": "Turn this drawing into a real photograph of one clown knifefish (Chitala ornata). Knife-shaped silver body, concave forehead and humped back, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail, row of large black round spots ringed with white. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 41
+},
+{
+"out": "chitala_42",
+"in": "base3/chitala.webp",
+"prompt": "Turn this drawing into a real photograph of one clown knifefish (Chitala ornata). Knife-shaped silver body, concave forehead and humped back, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail, row of large black round spots ringed with white. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 42
+},
+{
+"out": "chitala_43",
+"in": "base3/chitala.webp",
+"prompt": "Turn this drawing into a real photograph of one clown knifefish (Chitala ornata). Knife-shaped silver body, concave forehead and humped back, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail, row of large black round spots ringed with white. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 43
+},
+{
+"out": "bronzef_41",
+"in": "base3/bronzef.webp",
+"prompt": "Turn this drawing into a real photograph of one bronze featherback (Notopterus notopterus). Knife-shaped bronze silver body, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 41
+},
+{
+"out": "bronzef_42",
+"in": "base3/bronzef.webp",
+"prompt": "Turn this drawing into a real photograph of one bronze featherback (Notopterus notopterus). Knife-shaped bronze silver body, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 42
+},
+{
+"out": "bronzef_43",
+"in": "base3/bronzef.webp",
+"prompt": "Turn this drawing into a real photograph of one bronze featherback (Notopterus notopterus). Knife-shaped bronze silver body, tiny feather-like dorsal fin, one very long ribbon-like anal fin joined with the tail. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, very tiny silver scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 448,
+"seed": 43
+},
+{
+"out": "hoki_41",
+"in": "base3/hoki.webp",
+"prompt": "Turn this drawing into a real photograph of one blue grenadier, hoki (Macruronus novaezelandiae). Long blade-like silver blue body tapering to a pointed tail, short tall first dorsal fin, long low second dorsal fin and anal fin that meet at the tail tip, large eye. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thin bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 41
+},
+{
+"out": "hoki_42",
+"in": "base3/hoki.webp",
+"prompt": "Turn this drawing into a real photograph of one blue grenadier, hoki (Macruronus novaezelandiae). Long blade-like silver blue body tapering to a pointed tail, short tall first dorsal fin, long low second dorsal fin and anal fin that meet at the tail tip, large eye. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thin bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 42
+},
+{
+"out": "hoki_43",
+"in": "base3/hoki.webp",
+"prompt": "Turn this drawing into a real photograph of one blue grenadier, hoki (Macruronus novaezelandiae). Long blade-like silver blue body tapering to a pointed tail, short tall first dorsal fin, long low second dorsal fin and anal fin that meet at the tail tip, large eye. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thin bright silver skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 43
+},
+{
+"out": "orienta2_41",
+"in": "base3/orienta2.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental sole (Brachirus orientalis). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe joined with the tail, dark olive brown with small dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 41
+},
+{
+"out": "orienta2_42",
+"in": "base3/orienta2.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental sole (Brachirus orientalis). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe joined with the tail, dark olive brown with small dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 42
+},
+{
+"out": "orienta2_43",
+"in": "base3/orienta2.webp",
+"prompt": "Turn this drawing into a real photograph of one oriental sole (Brachirus orientalis). Oval flatfish seen from above, both small eyes close together near the front, low fin fringe joined with the tail, dark olive brown with small dark blotches. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 43
+}
+]
