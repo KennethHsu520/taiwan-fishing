@@ -289,3 +289,6 @@ GENUS = {
 
 SNAKE = {'ribbon', 'eel', 'conger', 'moray', 'sole', 'swampeel', 'elecEel', 'spinyeel', 'oarfish'}
 CRISP = SNAKE | {'bandfish', 'lungfish', 'eelcat', 'boxfish', 'puffer', 'puffers', 'porcupine', 'mola', 'lion', 'flat', 'flathal', 'ray', 'malap', 'chimaera', 'clam', 'cone', 'octopus', 'squid', 'calamari', 'cuttle', 'bobtail', 'mantis', 'mantisp', 'jelly', 'physalia'}
+HOLD = set('aulosto bigthre bonneth bowmout bronzef chitala cookies cubicus cynoglo didacty fistula flygurn frillsh ghammer goblins hoki inimicus kahawai lewini litulon lumpf menemac molamol monkf pelagic petimba pterois puliens rhinobat rhinop searave setiger sevengl sixgill snantai tommyr undulat wasalmo wobbeg zebrash'.split())
+HOLDT = {'sole', 'moray', 'lion', 'boxfish'}
+LATE = {'tuna', 'tunabig', 'mackerel', 'wahoo', 'gempyl', 'gempyll', 'sailfish', 'marlin', 'swordfish', 'ribbon', 'eel', 'conger', 'puffer', 'puffers'}
