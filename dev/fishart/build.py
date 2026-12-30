@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 from PIL import Image
 from final import PICK, load
-from tone import tone
+from tone import PULL, pull, tone
 from touch import DOTS, SP, fix
 
 HERE = Path(__file__).parent
@@ -19,7 +19,8 @@ def one(i, dst):
         im = load(i, PICK[i])
     elif raw.exists():
         src = Image.open(raw).convert('RGBA')
-        im = tone(src, Image.open(HERE / 'base' / f'{i}.webp'), SP[i]['grp'])
+        ref = Image.open(HERE / 'base' / f'{i}.webp')
+        im = pull(src, ref, PULL[i]) if i in PULL else tone(src, ref, SP[i]['grp'])
         if im is src and i not in FIX:
             (dst / f'{i}.webp').write_bytes(raw.read_bytes())
     else:

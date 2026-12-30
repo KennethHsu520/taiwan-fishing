@@ -1,0 +1,122 @@
+[
+{
+"out": "kenojei_7",
+"in": "base3/kenojei.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellate spot skate (Okamejei kenojei). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, plain brown with many small dark brown spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "kenojei_11",
+"in": "base3/kenojei.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellate spot skate (Okamejei kenojei). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, plain brown with many small dark brown spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "kenojei_21",
+"in": "base3/kenojei.webp",
+"prompt": "Turn this drawing into a real photograph of one ocellate spot skate (Okamejei kenojei). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, plain brown with many small dark brown spots. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 21
+},
+{
+"out": "thornb_7",
+"in": "base3/thornb.webp",
+"prompt": "Turn this drawing into a real photograph of one thornback ray, roker skate (Raja clavata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with dark speckles and pale round blotches, scattered thorns on the back. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "thornb_11",
+"in": "base3/thornb.webp",
+"prompt": "Turn this drawing into a real photograph of one thornback ray, roker skate (Raja clavata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with dark speckles and pale round blotches, scattered thorns on the back. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "thornb_21",
+"in": "base3/thornb.webp",
+"prompt": "Turn this drawing into a real photograph of one thornback ray, roker skate (Raja clavata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with dark speckles and pale round blotches, scattered thorns on the back. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, rough matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 21
+},
+{
+"out": "bigskat_7",
+"in": "base3/bigskat.webp",
+"prompt": "Turn this drawing into a real photograph of one big skate (Beringraja binoculata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with small pale spots and one large dark eye-like spot ringed with a pale halo on each wing. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 7
+},
+{
+"out": "bigskat_11",
+"in": "base3/bigskat.webp",
+"prompt": "Turn this drawing into a real photograph of one big skate (Beringraja binoculata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with small pale spots and one large dark eye-like spot ringed with a pale halo on each wing. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 11
+},
+{
+"out": "bigskat_21",
+"in": "base3/bigskat.webp",
+"prompt": "Turn this drawing into a real photograph of one big skate (Beringraja binoculata). Seen from above, diamond-shaped flat disc with a pointed snout, thick straight tail with a row of small thorns and two small dorsal fins near the tip, greyish brown with small pale spots and one large dark eye-like spot ringed with a pale halo on each wing. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 21
+},
+{
+"out": "kuhlii_7",
+"in": "base3/kuhlii.webp",
+"prompt": "Turn this drawing into a real photograph of one Kuhls maskray, bluespotted stingray (Neotrygon kuhlii). Seen from above, diamond-shaped flat disc, long whip-like tail, light brown with bright blue spots, a dark band across the eyes, tail with black and white rings near the end. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 7
+},
+{
+"out": "kuhlii_11",
+"in": "base3/kuhlii.webp",
+"prompt": "Turn this drawing into a real photograph of one Kuhls maskray, bluespotted stingray (Neotrygon kuhlii). Seen from above, diamond-shaped flat disc, long whip-like tail, light brown with bright blue spots, a dark band across the eyes, tail with black and white rings near the end. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 11
+},
+{
+"out": "kuhlii_21",
+"in": "base3/kuhlii.webp",
+"prompt": "Turn this drawing into a real photograph of one Kuhls maskray, bluespotted stingray (Neotrygon kuhlii). Seen from above, diamond-shaped flat disc, long whip-like tail, light brown with bright blue spots, a dark band across the eyes, tail with black and white rings near the end. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 21
+},
+{
+"out": "leopray_7",
+"in": "base3/leopray.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb whipray (Himantura uarnak). Seen from above, diamond-shaped flat disc, long whip-like tail, sandy yellow densely covered with small dark brown leopard-like spots, very long tail with dark and pale brown rings. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 7
+},
+{
+"out": "leopray_11",
+"in": "base3/leopray.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb whipray (Himantura uarnak). Seen from above, diamond-shaped flat disc, long whip-like tail, sandy yellow densely covered with small dark brown leopard-like spots, very long tail with dark and pale brown rings. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 11
+},
+{
+"out": "leopray_21",
+"in": "base3/leopray.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb whipray (Himantura uarnak). Seen from above, diamond-shaped flat disc, long whip-like tail, sandy yellow densely covered with small dark brown leopard-like spots, very long tail with dark and pale brown rings. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth matte skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1200,
+"h": 576,
+"seed": 21
+}
+]

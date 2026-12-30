@@ -14,6 +14,25 @@ def lab(im):
     return a
 
 
+PULL = dict(zugei=.85, akajei=.6, bennett=.45)
+
+
+def pull(im, base, k):
+    b = base.convert('RGB').resize(im.size)
+    m = (np.asarray(im.getchannel('A')) > 200) & (np.asarray(b).min(2) < 244)
+    x, y = lab(im), lab(b)
+    for c in (1, 2):
+        x[..., c] += (float(y[..., c][m].mean()) - x[..., c]) * k
+    return pack(x, im)
+
+
+def pack(x, im):
+    o = np.stack([np.clip(x[..., 0], 0, 255), np.clip(x[..., 1], -128, 127) % 256, np.clip(x[..., 2], -128, 127) % 256], -1).astype(np.uint8)
+    r = ImageCms.applyTransform(Image.fromarray(o, 'LAB'), BACK)
+    r.putalpha(im.getchannel('A'))
+    return r
+
+
 def tone(im, base, animal='fish'):
     b = base.convert('RGB').resize(im.size)
     m = (np.asarray(im.getchannel('A')) > 200) & (np.asarray(b).min(2) < 244)
@@ -29,7 +48,4 @@ def tone(im, base, animal='fish'):
     elif k > .97:
         return im
     x[..., 1:] *= k
-    o = np.stack([np.clip(x[..., 0], 0, 255), np.clip(x[..., 1], -128, 127) % 256, np.clip(x[..., 2], -128, 127) % 256], -1).astype(np.uint8)
-    r = ImageCms.applyTransform(Image.fromarray(o, 'LAB'), BACK)
-    r.putalpha(im.getchannel('A'))
-    return r
+    return pack(x, im)
