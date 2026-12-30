@@ -1,0 +1,286 @@
+[
+{
+"out": "major_p",
+"in": "in/major.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught red seabream (Pagrus major), deep oval compressed body with steep rounded forehead, one continuous dorsal fin with 12 spines, small mouth with thick lips, large regular scales, reddish pink back fading to silvery pink belly, small bright cobalt-blue dots scattered on the upper body, blue tint above the eye, thin black rear edge on the forked tail and white lower edge. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "major_a",
+"in": "in/major.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a red seabream (Pagrus major), deep oval compressed body with steep rounded forehead, one continuous dorsal fin with 12 spines, small mouth with thick lips, large regular scales, reddish pink back fading to silvery pink belly, small bright cobalt-blue dots scattered on the upper body, blue tint above the eye, thin black rear edge on the forked tail and white lower edge. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "schlegelii_p",
+"in": "in/schlegelii.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught blackhead seabream (Acanthopagrus schlegelii), deep oval body, one continuous dorsal fin with strong spines, silver-grey body with dark metallic grey back, faint vertical dark bars, a small dark spot at the start of the lateral line, dusky fins, strong second anal spine, slightly forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "schlegelii_a",
+"in": "in/schlegelii.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a blackhead seabream (Acanthopagrus schlegelii), deep oval body, one continuous dorsal fin with strong spines, silver-grey body with dark metallic grey back, faint vertical dark bars, a small dark spot at the start of the lateral line, dusky fins, strong second anal spine, slightly forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "jarbua_p",
+"in": "in/jarbua.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught crescent perch (Terapon jarbua), silvery white body with three curved dark brown stripes running down and back along the body, deeply notched dorsal fin with a large black blotch on the spiny part, dark stripes on the tail fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 480,
+"seed": 7
+},
+{
+"out": "jarbua_a",
+"in": "in/jarbua.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a crescent perch (Terapon jarbua), silvery white body with three curved dark brown stripes running down and back along the body, deeply notched dorsal fin with a large black blotch on the spiny part, dark stripes on the tail fin. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 480,
+"seed": 7
+},
+{
+"out": "coioides_p",
+"in": "in/coioides.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught orange-spotted grouper (Epinephelus coioides), robust elongated body, large mouth with protruding lower jaw, thick lips, tiny scales, light brownish grey with small orange-brown spots on head and body, five faint irregular darker oblique bars, rounded tail fin, one continuous dorsal fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "coioides_a",
+"in": "in/coioides.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a orange-spotted grouper (Epinephelus coioides), robust elongated body, large mouth with protruding lower jaw, thick lips, tiny scales, light brownish grey with small orange-brown spots on head and body, five faint irregular darker oblique bars, rounded tail fin, one continuous dorsal fin. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "hippurus_p",
+"in": "in/hippurus.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught mahi-mahi (Coryphaena hippurus), long tapering compressed body, high blunt forehead, single dorsal fin running from the head almost to the tail, metallic green and blue back, golden yellow sides with small dark blue spots, deeply forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "hippurus_a",
+"in": "in/hippurus.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a mahi-mahi (Coryphaena hippurus), long tapering compressed body, high blunt forehead, single dorsal fin running from the head almost to the tail, metallic green and blue back, golden yellow sides with small dark blue spots, deeply forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "mullet_p",
+"in": "in/mullet.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught flathead grey mullet (Mugil cephalus), torpedo shaped body, broad flat head, small mouth, transparent fatty eyelid over the eye, large scales with thin dark horizontal stripes along the rows, olive grey back, silver sides, two well separated short dorsal fins, forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "mullet_a",
+"in": "in/mullet.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a flathead grey mullet (Mugil cephalus), torpedo shaped body, broad flat head, small mouth, transparent fatty eyelid over the eye, large scales with thin dark horizontal stripes along the rows, olive grey back, silver sides, two well separated short dorsal fins, forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 384,
+"seed": 7
+},
+{
+"out": "lepturus_p",
+"in": "in/lepturus.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught largehead hairtail (Trichiurus lepturus), extremely long ribbon-like body, mirror-bright polished silver skin without scales, pointed head with large mouth and fang teeth, large eye, a low transparent dorsal fin along the whole back, body tapering to a thin thread without a tail fin. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "lepturus_a",
+"in": "in/lepturus.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a largehead hairtail (Trichiurus lepturus), extremely long ribbon-like body, mirror-bright polished silver skin without scales, pointed head with large mouth and fang teeth, large eye, a low transparent dorsal fin along the whole back, body tapering to a thin thread without a tail fin. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "dumerili_p",
+"in": "in/dumerili.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught greater amberjack (Seriola dumerili), streamlined robust body with rounded snout, bluish grey olive back, silvery white belly, an amber yellow stripe along the middle of the side, dark oblique band through the eye, low first dorsal fin and long second dorsal fin, deeply forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "dumerili_a",
+"in": "in/dumerili.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a greater amberjack (Seriola dumerili), streamlined robust body with rounded snout, bluish grey olive back, silvery white belly, an amber yellow stripe along the middle of the side, dark oblique band through the eye, low first dorsal fin and long second dorsal fin, deeply forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "ayu_p",
+"in": "in/ayu.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught ayu sweetfish (Plecoglossus altivelis), slender trout-like body with very small scales, olive green back, silvery white belly, a yellow oval patch behind the gill cover, small adipose fin, pale yellow-orange fins, forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "ayu_a",
+"in": "in/ayu.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a ayu sweetfish (Plecoglossus altivelis), slender trout-like body with very small scales, olive green back, silvery white belly, a yellow oval patch behind the gill cover, small adipose fin, pale yellow-orange fins, forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "commerson_p",
+"in": "in/commerson.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught narrow-barred Spanish mackerel (Scomberomorus commerson), long streamlined body, pointed snout with sharp teeth, steel blue back and silver sides with many thin wavy vertical dark bars, finlets behind the dorsal and anal fins, lunate tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "commerson_a",
+"in": "in/commerson.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a narrow-barred Spanish mackerel (Scomberomorus commerson), long streamlined body, pointed snout with sharp teeth, steel blue back and silver sides with many thin wavy vertical dark bars, finlets behind the dorsal and anal fins, lunate tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 352,
+"seed": 7
+},
+{
+"out": "olivaceu_p",
+"in": "in/olivaceu.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught olive flounder (Paralichthys olivaceus), flatfish with both eyes on the upper left side of the head, large mouth, flat oval body, fine scales, brown skin with fine pale and dark mottled spots, long dorsal and anal fins fringing the whole body. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "olivaceu_a",
+"in": "in/olivaceu.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a olive flounder (Paralichthys olivaceus), flatfish with both eyes on the upper left side of the head, large mouth, flat oval body, fine scales, brown skin with fine pale and dark mottled spots, long dorsal and anal fins fringing the whole body. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 576,
+"seed": 7
+},
+{
+"out": "portunus_p",
+"in": "in/portunus.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught blue swimming crab (Portunus pelagicus), top view, wide carapace with a long spine on each side, blue shell with white marbled mottling, long slender blue-purple claws, paddle-shaped rear legs. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 832,
+"seed": 7
+},
+{
+"out": "portunus_a",
+"in": "in/portunus.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a blue swimming crab (Portunus pelagicus), top view, wide carapace with a long spine on each side, blue shell with white marbled mottling, long slender blue-purple claws, paddle-shaped rear legs. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 832,
+"seed": 7
+},
+{
+"out": "haldiv_p",
+"in": "in/haldiv.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught small abalone (Haliotis diversicolor), top view of the oval shell, spiral ribs, reddish brown and green mottled surface, a row of raised round holes along the edge, dark foot fringe around the shell. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 704,
+"seed": 7
+},
+{
+"out": "haldiv_a",
+"in": "in/haldiv.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a small abalone (Haliotis diversicolor), top view of the oval shell, spiral ribs, reddish brown and green mottled surface, a row of raised round holes along the edge, dark foot fringe around the shell. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 704,
+"seed": 7
+},
+{
+"out": "chanos_p",
+"in": "in/chanos.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught milkfish (Chanos chanos), elegant streamlined body, small toothless mouth, large eye with fatty eyelid, single dorsal fin in the middle of the back, bright silver scales with olive-blue back, very large deeply forked tail. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "chanos_a",
+"in": "in/chanos.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a milkfish (Chanos chanos), elegant streamlined body, small toothless mouth, large eye with fatty eyelid, single dorsal fin in the middle of the back, bright silver scales with olive-blue back, very large deeply forked tail. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 416,
+"seed": 7
+},
+{
+"out": "japonica_p",
+"in": "in/japonica.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught Japanese eel (Anguilla japonica), long snake-like smooth slimy body, small head with slightly longer lower jaw, small rounded pectoral fin, dorsal fin starting far behind the head and joined with tail and anal fins, dark olive-grey back and white belly, no spots. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "japonica_a",
+"in": "in/japonica.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a Japanese eel (Anguilla japonica), long snake-like smooth slimy body, small head with slightly longer lower jaw, small rounded pectoral fin, dorsal fin starting far behind the head and joined with tail and anal fins, dark olive-grey back and white belly, no spots. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1280,
+"h": 384,
+"seed": 7
+},
+{
+"out": "virgatu_p",
+"in": "in/virgatu.png",
+"prompt": "Turn this drawing into a real photograph of a freshly caught barhead spinefoot (Siganus virgatus), deep oval compressed body, small rabbit-like mouth, tiny scales, yellow upper body and silver-white lower body, two dark brown oblique bands, one through the eye and one from the dorsal fin to the pectoral base, small blue dots and lines on the head and back, yellow fins. Exact side view of the whole animal, museum specimen photography, macro sharpness, real wet skin, every individual scale visible with natural reflections, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, soft daylight, isolated on a plain pure white background, no shadow, no text. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "virgatu_a",
+"in": "in/virgatu.png",
+"prompt": "Turn this drawing into an extremely detailed scientific natural history painting of a barhead spinefoot (Siganus virgatus), deep oval compressed body, small rabbit-like mouth, tiny scales, yellow upper body and silver-white lower body, two dark brown oblique bands, one through the eye and one from the dorsal fin to the pectoral base, small blue dots and lines on the head and back, yellow fins. Exact side view of the whole animal, masterful realistic watercolor and gouache, every individual scale painted with subtle iridescent highlights, translucent fins with fine soft rays, lifelike glossy eye, natural mouth and gill cover anatomy, isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "major_t",
+"prompt": "A real photograph of a freshly caught red seabream (Pagrus major), deep oval compressed body with steep rounded forehead, one continuous dorsal fin with 12 spines, small mouth with thick lips, large regular scales, reddish pink back fading to silvery pink belly, small bright cobalt-blue dots scattered on the upper body, blue tint above the eye, thin black rear edge on the forked tail and white lower edge. Exact side view facing left, whole fish, museum specimen photography, isolated on a plain pure white background, no shadow, no text.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "coioides_t",
+"prompt": "A real photograph of a freshly caught orange-spotted grouper (Epinephelus coioides), robust elongated body, large mouth with protruding lower jaw, thick lips, tiny scales, light brownish grey with small orange-brown spots on head and body, five faint irregular darker oblique bars, rounded tail fin, one continuous dorsal fin. Exact side view facing left, whole fish, museum specimen photography, isolated on a plain pure white background, no shadow, no text.",
+"w": 1024,
+"h": 448,
+"seed": 7
+},
+{
+"out": "virgatu_t",
+"prompt": "A real photograph of a freshly caught barhead spinefoot (Siganus virgatus), deep oval compressed body, small rabbit-like mouth, tiny scales, yellow upper body and silver-white lower body, two dark brown oblique bands, one through the eye and one from the dorsal fin to the pectoral base, small blue dots and lines on the head and back, yellow fins. Exact side view facing left, whole fish, museum specimen photography, isolated on a plain pure white background, no shadow, no text.",
+"w": 1024,
+"h": 544,
+"seed": 7
+},
+{
+"out": "mullet_t",
+"prompt": "A real photograph of a freshly caught flathead grey mullet (Mugil cephalus), torpedo shaped body, broad flat head, small mouth, transparent fatty eyelid over the eye, large scales with thin dark horizontal stripes along the rows, olive grey back, silver sides, two well separated short dorsal fins, forked tail. Exact side view facing left, whole fish, museum specimen photography, isolated on a plain pure white background, no shadow, no text.",
+"w": 1024,
+"h": 384,
+"seed": 7
+}
+]
