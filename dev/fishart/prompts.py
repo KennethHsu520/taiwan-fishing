@@ -100,7 +100,7 @@ def build(style='a'):
     add = {k: v for k, v in zip(md.Speccode, md.AddChars) if isinstance(v, str)}
     sl = pd.read_parquet(pq / 'slb_species.parquet')
     slb = {f'{g} {p}': v for g, p, v in zip(sl.Genus, sl.Species, sl.FBname) if isinstance(v, str)}
-    M = json.loads((HERE / 'all' / 'meta.json').read_text(encoding='utf-8'))
+    M = {**json.loads((HERE / 'base' / 'meta_all.json').read_text(encoding='utf-8')), **json.loads((HERE / 'base' / 'meta.json').read_text(encoding='utf-8'))}
     J, head, tail = [], *STYLE[style]
     for s in S:
         if s['tpl'] in TRASH or s['id'] not in M:
@@ -124,7 +124,7 @@ def build(style='a'):
             J.append(dict(out=s['id'], prompt=q, w=free[0], h=free[1], seed=7))
             continue
         q += f" Keep the same direction, size, position and colour pattern as the drawing, but correct the anatomy so it looks like the real species{'' if t in OBJ else ', and let the markings blend softly into the skin'}."
-        J.append(dict(out=s['id'], **{'in': f"all/{s['id']}.webp"}, prompt=q, w=M[s['id']]['W'], h=M[s['id']]['H'], seed=7))
+        J.append(dict(out=s['id'], **{'in': f"base/{s['id']}.webp"}, prompt=q, w=M[s['id']]['W'], h=M[s['id']]['H'], seed=7))
     return J
 
 
