@@ -1,4 +1,4 @@
-import argparse, json, os, time
+import argparse, gc, json, os, subprocess, time
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -7,13 +7,54 @@ ap.add_argument('--root', default='.')
 ap.add_argument('--out', required=True)
 ap.add_argument('--steps', type=int, default=4)
 ap.add_argument('--limit', type=int, default=0)
-ap.add_argument('--offload', action='store_true')
+ap.add_argument('--offload', action='store_true', help='8 GB 顯示卡用：先算完所有文字編碼，再分段載入繪圖模型')
+ap.add_argument('--yield-to', default='', help='這個資料夾的程式正在用顯示卡時，先暫停等它')
 ap.add_argument('--model', default='black-forest-labs/FLUX.2-klein-4B')
 a = ap.parse_args()
 
 import torch
 from PIL import Image
 from diffusers import Flux2KleinPipeline
+from diffusers.hooks import apply_group_offloading
+
+
+def gpu_load():
+    v = []
+    for _ in range(3):
+        r = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu', '--format=csv,noheader,nounits'], capture_output=True, text=True)
+        v.append(int(r.stdout.split()[0]))
+        time.sleep(.4)
+    return min(v)
+
+
+def running():
+    import psutil
+    key = a.yield_to.lower().replace('/', '\\')
+    for p in psutil.process_iter(['pid', 'name']):
+        if p.info['pid'] == os.getpid() or not (p.info['name'] or '').lower().startswith(('node', 'python', 'chrome')):
+            continue
+        try:
+            if key in ' '.join(p.cmdline()).lower().replace('/', '\\') or key in p.cwd().lower():
+                return True
+        except (psutil.Error, OSError):
+            pass
+    return False
+
+
+def busy():
+    # 只在兩張圖之間呼叫，這時自己沒在用顯示卡
+    return bool(a.yield_to) and running() and gpu_load() >= 40
+
+
+def wait_turn():
+    said = False
+    while busy():
+        if not said:
+            print('顯示卡讓給另一個程式，等待中', flush=True)
+            torch.cuda.empty_cache()
+            said = True
+        time.sleep(5)
+
 
 root, out = Path(a.root), Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -23,22 +64,46 @@ if a.limit:
     jobs = jobs[:a.limit]
 print('todo', len(jobs), flush=True)
 if jobs:
-    pipe = Flux2KleinPipeline.from_pretrained(a.model, torch_dtype=torch.bfloat16)
-    if a.offload:
-        pipe.enable_model_cpu_offload()
-    else:
-        pipe.to('cuda')
+    wait_turn()
+    dt, cuda, cpu = torch.bfloat16, torch.device('cuda'), torch.device('cpu')
+    emb = {}
     t0 = time.time()
+    if a.offload:
+        pipe = Flux2KleinPipeline.from_pretrained(a.model, transformer=None, vae=None, torch_dtype=dt)
+        apply_group_offloading(pipe.text_encoder, onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
+        with torch.no_grad():
+            for p in dict.fromkeys(j['prompt'] for j in jobs):
+                emb[p] = pipe.encode_prompt(prompt=p, device=cuda)[0].cpu()
+        del pipe
+        gc.collect()
+        torch.cuda.empty_cache()
+        print('text', len(emb), round(time.time() - t0, 1), 's', round(torch.cuda.max_memory_allocated() / 1e9, 2), 'GB', flush=True)
+        pipe = Flux2KleinPipeline.from_pretrained(a.model, text_encoder=None, tokenizer=None, torch_dtype=dt)
+        pipe.transformer.enable_group_offload(onload_device=cuda, offload_device=cpu, offload_type='leaf_level', use_stream=True, low_cpu_mem_usage=True)
+        pipe.vae.to(cuda)
+    else:
+        pipe = Flux2KleinPipeline.from_pretrained(a.model, torch_dtype=dt)
+        pipe.to(cuda)
+    pipe.set_progress_bar_config(disable=True)
+    print('load', round(time.time() - t0, 1), 's', flush=True)
+    spent = 0
     for i, j in enumerate(jobs):
+        wait_turn()
+        t1 = time.time()
         ref = Image.open(root / j['in']).convert('RGB') if j.get('in') else None
         g = torch.Generator('cpu').manual_seed(j.get('seed', 1))
-        kw = dict(prompt=j['prompt'], width=j['w'], height=j['h'], num_inference_steps=j.get('steps', a.steps), guidance_scale=1.0, generator=g)
+        kw = dict(width=j['w'], height=j['h'], num_inference_steps=j.get('steps', a.steps), guidance_scale=1.0, generator=g)
+        if emb:
+            kw['prompt_embeds'] = emb[j['prompt']].to(cuda)
+        else:
+            kw['prompt'] = j['prompt']
         if ref is not None:
             kw['image'] = ref
         im = pipe(**kw).images[0]
         tmp = out / (j['out'] + '.tmp')
         im.save(tmp, 'WEBP', quality=90, method=6)
         os.replace(tmp, out / (j['out'] + '.webp'))
-        if i % 10 == 0 or i == len(jobs) - 1:
-            print(i + 1, '/', len(jobs), round((time.time() - t0) / (i + 1), 2), 's each', round(torch.cuda.max_memory_allocated() / 1e9, 1), 'GB', flush=True)
+        dtm = time.time() - t1
+        spent += dtm
+        print(i + 1, '/', len(jobs), j['out'], round(dtm, 1), 's', '平均', round(spent / (i + 1), 1), 's', '峰值', round(torch.cuda.max_memory_allocated() / 1e9, 2), 'GB', '保留', round(torch.cuda.max_memory_reserved() / 1e9, 2), 'GB', flush=True)
 print('done', flush=True)
