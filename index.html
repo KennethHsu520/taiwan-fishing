@@ -1255,7 +1255,7 @@ button.pvt{text-align:left;background:none;border:0;padding:0;font:inherit;color
 .evt-task{background-image:url(img/act/task1.webp)}
 .evt-spot{background-image:url(img/act/spot1.webp)}
 .bx2.one{grid-template-columns:1fr}
-.icp{display:flex;align-items:center;gap:16px;margin:0 0 14px}.icp img{flex:none;width:64px;height:64px;border-radius:15px}.icp p{margin:0}.hsl li{align-items:flex-start;cursor:default}.hsl li>div{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.hsn{flex:none;width:18px;color:var(--mute);font-size:15px}.hsl .btn.sm{flex:none;min-height:38px;padding:7px 16px;font-size:14px}.intro~.inn{margin:14px 0 0;text-align:center}.inl{padding:12px 4px;color:var(--acc);white-space:nowrap}
+.icnb{display:flex;align-items:center;gap:16px;margin:0 0 14px}.icnb img{flex:none;width:64px;height:64px;border-radius:15px}.icnb p{margin:0}.hsl li{align-items:flex-start;cursor:default}.hsl li>div{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.hsn{flex:none;width:18px;color:var(--mute);font-size:15px}.hsl .btn.sm{flex:none;min-height:38px;padding:7px 16px;font-size:14px}.intro~.inn{margin:14px 0 0;text-align:center}.inl{padding:12px 4px;color:var(--acc);white-space:nowrap}
 .home .daily,.shp,[id^="dx-"]{scroll-margin-top:calc(env(safe-area-inset-top) + 74px)}
 .chleg .ci{background:var(--paper)}.chleg .sq{border-radius:0}
 .row-between>.sm{flex:none}
@@ -28715,7 +28715,7 @@ const App = (() => {
   const icImg = '<img src="icons/app2-192.png" width="64" height="64" alt="新的主畫面圖示：一條上鉤的嘉鱲">';
   function icnSheet() {
     const L = [['用 Safari 打開釣魚誌', '按右邊複製網址，貼到 Safari 的網址列。', '<button class="btn sm" data-act="icurl" id="icu">複製</button>'], ['加入主畫面', '按網址列旁邊的選單，按「分享」，選「加入主畫面」。「打開為網頁 App」要開著，再按「加入」。舊圖示先不要刪。'], ['回到這裡，複製進度', '網址用完再按。', '<button class="btn sm" data-act="hscopy" id="hscp" disabled>複製</button>'], ['打開新圖示，貼上進度', '按「我有備份碼」，再按「貼上」。'], ['看過沒問題，再刪舊圖示', '先確認新圖示裡的錢和圖鑑都對。刪掉舊圖示，它裡面的進度會一起刪掉。']];
-    sheet(`<h2>換成新圖示</h2><div class="icp">${icImg}<p class="mute small">iPhone 不會自己換掉已經放好的圖示。新舊圖示的進度是分開存的，照順序做就不會不見。</p></div><ul class="list hsl">${L.map((x, i) => hsRow(i + 1, x[0], x[1], x[2])).join('')}</ul><div class="btns col"><button class="btn pri" data-act="close">好</button></div>`);
+    sheet(`<h2>換成新圖示</h2><div class="icnb">${icImg}<p class="mute small">iPhone 不會自己換掉已經放好的圖示。新舊圖示的進度是分開存的，照順序做就不會不見。</p></div><ul class="list hsl">${L.map((x, i) => hsRow(i + 1, x[0], x[1], x[2])).join('')}</ul><div class="btns col"><button class="btn pri" data-act="close">好</button></div>`);
     hsSheet.c = ''; Store.exportCode(S).then(c => { hsSheet.c = c; const b = $('#hscp'); if (b) b.disabled = false; }).catch(() => { });
   }
   function icUrl() {
@@ -32396,7 +32396,7 @@ const App = (() => {
   }
   function news654() {
     const o = icOld();
-    sheet(`<p class="mute small">版本 6.54</p><h2>主畫面圖示重新畫過了</h2><div class="icp">${FRM ? '' : icImg}<p class="small">一條上鉤的嘉鱲，背上的藍點和鱗片都照真的魚畫。</p></div><p class="mute small">${o ? 'iPhone 不會自己換掉已經放好的圖示，要重新加一次。以後想換，到「設定」裡找「主畫面圖示」。' : '下次把釣魚誌加到主畫面，就會是新的圖示。'}</p><div class="btns col">${o ? '<button class="btn pri" data-act="icn">看怎麼換</button><button class="btn ghost" data-act="close">先不用</button>' : '<button class="btn pri" data-act="close">知道了</button>'}</div>`);
+    sheet(`<p class="mute small">版本 6.54</p><h2>主畫面圖示重新畫過了</h2><div class="icnb">${FRM ? '' : icImg}<p class="small">一條上鉤的嘉鱲，背上的藍點和鱗片都照真的魚畫。</p></div><p class="mute small">${o ? 'iPhone 不會自己換掉已經放好的圖示，要重新加一次。以後想換，到「設定」裡找「主畫面圖示」。' : '下次把釣魚誌加到主畫面，就會是新的圖示。'}</p><div class="btns col">${o ? '<button class="btn pri" data-act="icn">看怎麼換</button><button class="btn ghost" data-act="close">先不用</button>' : '<button class="btn pri" data-act="close">知道了</button>'}</div>`);
   }
   function news655() {
     const ul = li => `<ul class="steps">${li.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -32517,7 +32517,7 @@ const App = (() => {
       <h2>進度與備份</h2>
       <p class="mute small">進度會自動存在這支手機裡${persisted ? '，並已開啟長期保存' : ''}。換手機、清除瀏覽器資料或想保險一點時，用備份碼搬家。${Store.bad() ? '' : `最後儲存：${S.savedAt ? new Date(S.savedAt).toLocaleString('zh-TW', { hour12: false }) : '尚未儲存'}`}</p>${Store.bad() ? '<p class="warn small">剛才的進度沒有存進去。</p><div class="btns"><button class="btn pri" data-act="nosv">看怎麼辦</button></div>' : ''}
       <div class="btns"><button class="btn" data-act="export">匯出備份碼</button><button class="btn" data-act="import">匯入備份碼</button></div><div class="btns"><button class="btn" data-act="bks">自動備份</button></div>
-      ${icOld() ? `<h2>主畫面圖示</h2><div class="icp">${icImg}<p class="mute small">圖示重新畫過了。iPhone 要重新加一次才會換，進度要自己帶過去，裡面有步驟。</p></div><div class="btns"><button class="btn" data-act="icn">怎麼換</button></div>` : ''}${standalone ? '' : `<h2>放到主畫面</h2>${window.__APP_BUILD && !FRM ? `<p class="mute small">點圖示就能玩，打開是全螢幕，沒有網路也可以。${ENV.ios || ENV.app ? '進度要自己帶過去，裡面有步驟。' : ''}</p><div class="btns"><button class="btn" data-act="hs">怎麼放</button></div>` : `<p class="mute small">在 Claude 裡打開時，加入主畫面的圖示會是 Claude 的圖示，進度也可能在清除瀏覽器資料後消失。請改用台灣釣魚誌的獨立網址版，再放到主畫面。</p>`}`}
+      ${icOld() ? `<h2>主畫面圖示</h2><div class="icnb">${icImg}<p class="mute small">圖示重新畫過了。iPhone 要重新加一次才會換，進度要自己帶過去，裡面有步驟。</p></div><div class="btns"><button class="btn" data-act="icn">怎麼換</button></div>` : ''}${standalone ? '' : `<h2>放到主畫面</h2>${window.__APP_BUILD && !FRM ? `<p class="mute small">點圖示就能玩，打開是全螢幕，沒有網路也可以。${ENV.ios || ENV.app ? '進度要自己帶過去，裡面有步驟。' : ''}</p><div class="btns"><button class="btn" data-act="hs">怎麼放</button></div>` : `<p class="mute small">在 Claude 裡打開時，加入主畫面的圖示會是 Claude 的圖示，進度也可能在清除瀏覽器資料後消失。請改用台灣釣魚誌的獨立網址版，再放到主畫面。</p>`}`}
       <h2>聲望與等級</h2><p class="mute small">放流魚會累積聲望。聲望提高釣手等級，等級越高，釣具店折扣越多，也會解鎖出海船釣、外海、離島與深場。</p><div class="btns"><button class="btn" data-act="rep">看我的等級</button></div>
       <h2>資料來源</h2><p class="small mute">魚種名稱與學名參考中央研究院臺灣魚類資料庫；釣點參考農業部漁業署「全國漁港垂釣資訊」、海洋委員會海洋保育署「全臺開放釣點」與各縣市公告。遊戲中的機率、價格與魚的大小分布為簡化設計，不代表實際漁況。保育類（鯨鯊、曲紋唇魚、隆頭鸚哥魚）依法禁止捕捉。</p><p class="small mute">環境錄音：海浪 Luftrum、雨聲 alex36917（freesound.org，創用 CC 姓名標示，經剪輯與循環處理）；船邊水聲 Falcet、溪水 gluckose（freesound.org，CC0）；蟲鳴 Lisa Redfern、人聲 stephan（soundbible.com，公眾領域）。鳥叫、蛙鳴、夜鷹與釣魚音效是照真實聲音的音高和節奏合成的，不是錄音。</p>
       ${window.__APP_BUILD ? `<h2>版本</h2><p class="mute small">有新版本時，畫面下方會出現「更新」，點一下就會換成新版，進度不會不見。</p><div class="btns"><button class="btn" data-act="updchk">檢查更新</button></div>` : ''}
