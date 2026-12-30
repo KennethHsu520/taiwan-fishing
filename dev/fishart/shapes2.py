@@ -2,6 +2,11 @@ import math
 from __main__ import shape, dk, mix, Art, curve, SP
 
 
+def fade(a, k, x0, x1):
+    a.d.append(f'<linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="{x0}" x2="{x1}" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="0" y="0" width="{a.w}" height="{a.h}"><rect width="{a.w}" height="{a.h}" fill="url(#fg)"/></mask>')
+    a.e.append(f'<g mask="url(#fm)">{a.e[k]}</g>')
+
+
 def shark_tail(a, x, y, up=130, lo=60, ln=150, n=0):
     a.fin([(x - 20, y - 16), (x + ln * .55, y - up * .62), (x + ln, y - up, 1), (x + ln * .99, y - up * .72, 1), (x + ln * .9, y - up * .74, 1), (x + ln * .62, y - up * .2), (x + ln * .46, y + lo * .1), (x + ln * .5, y + lo, 1), (x + ln * .2, y + lo * .5), (x - 20, y + 16)])
 
@@ -18,11 +23,13 @@ def hammer(a, i):
     else:
         a.fin([(338, 128), (384, 62), (430, 40, 1), (420, 88), (436, 130)])
     a.body([(96, 188), (170, 160), (270, 132), (380, 122), (520, 132), (680, 158), (860, 176), (872, 200), (740, 230), (600, 250), (440, 266), (300, 262), (190, 232), (120, 210)])
+    k = len(a.e) - 1
     if g:
         head = [(66, 52, 1), (96, 46), (112, 90), (128, 150), (140, 200), (132, 262), (116, 330), (84, 338, 1), (72, 300), (70, 212), (80, 196), (68, 178), (64, 110)]
     else:
         head = [(98, 58, 1), (124, 56), (134, 100), (146, 150), (152, 200), (142, 262), (126, 322), (98, 326, 1), (78, 288), (70, 238), (58, 212), (72, 192), (56, 170), (70, 134), (82, 92)]
     a.body(head, (a.c[0], mix(a.c[0], a.c[1], .5), mix(a.c[0], a.c[1], .8)))
+    fade(a, k, 116, 200)
     a.eye(100, 326 if g else 314, 11, 'd8d0a8')
     a.gills([212, 228, 244, 260, 276], 172, 232)
     a.fin([(276, 236), (300, 300), (352, 356, 1), (366, 296), (352, 250)])
@@ -37,8 +44,12 @@ def bonnet(a, i):
     a.fin([(556, 250), (578, 284), (612, 288, 1), (604, 262), (616, 244)])
     a.fin([(352, 128), (392, 62), (436, 44, 1), (426, 90), (440, 130)])
     a.body([(96, 188), (170, 160), (270, 132), (380, 122), (520, 132), (680, 158), (860, 176), (872, 200), (740, 230), (600, 250), (440, 262), (300, 258), (190, 236), (120, 216)])
-    a.spots(26, '3a3c34', 3, 5, (200, 130, 820, 200), .8)
+    k = len(a.e) - 1
+    b = a.clip
     a.body([(58, 200), (66, 148), (96, 112), (134, 104), (160, 122), (176, 160), (180, 214), (170, 262), (146, 292), (108, 290), (74, 258)], (a.c[0], mix(a.c[0], a.c[1], .5), mix(a.c[0], a.c[1], .8)))
+    fade(a, k, 130, 200)
+    a.clip = b
+    a.spots(26, '3a3c34', 3, 5, (200, 130, 820, 200), .8)
     a.eye(140, 284, 11, 'd8d0a8')
     a.gills([212, 226, 240, 254, 268], 172, 230)
     a.fin([(270, 236), (294, 298), (342, 346, 1), (356, 292), (344, 248)])
@@ -572,3 +583,82 @@ def sole(a, i):
     sx = 0 if i in ('cynoglo', 'puncti2') else 6
     a.eye(118 + sx, c - 34, 8 + sx * .5, 'c8b070').eye(138 + sx, c - 8, 8 + sx * .5, 'c8b070')
     a.line([(74, c + 16), (92, c + 30), (112, c + 26), (118, c + 14)], w=5)
+
+
+@shape('undulat', 'javanicu', 'flavimr', 'echidna', 'favagin', 'enchely', 'sathete', 'scutica', 'rhinomu', w=1280)
+def moray(a, i):
+    slim = {'sathete': .58, 'scutica': .62, 'rhinomu': .4}.get(i, 1)
+    N = 40
+    wave = lambda t: 196 + 26 * math.sin((t - .1) * 5.4) * min(1, t * 3) * (1 if slim == 1 else .8)
+    half = lambda t: slim * (82 * min(1, .52 + t * 4.2) if t < .115 else 82) * (1 - max(0, t - .2) ** 1.5 * 1.02) * (1 - t ** 14 * .8)
+    X = lambda t: 46 + 1190 * t
+    T = [k / N for k in range(N + 1)]
+    fin = i != 'scutica'
+    fc = 'f0d020' if i == 'rhinomu' else a.c[3]
+    up = lambda t: -14 if t < .1 else 26 * (.7 + .3 * slim) * min(1, (t - .1) * 9) * (1 - t ** 10)
+    lo = lambda t: -14 if t < .52 else 15 * min(1, (t - .52) * 9) * (1 - t ** 10)
+    body = [(X(t), wave(t) - half(t)) for t in T[1:]] + [(X(t), wave(t) + half(t)) for t in T[::-1][:-1]]
+    out = [(X(t) + (16 if t == 1 else 0), wave(t) - half(t) - up(t)) for t in T[4:]] + [(X(t) + (16 if t == 1 else 0), wave(t) + half(t) + lo(t)) for t in T[::-1][:-4]]
+    if fin:
+        a.fin(out, fc, 90, ((60, 60), (1240, 60)), ((90, 330), (1270, 330)))
+        a.clip, a.box = f'f{a.n}', (170, 60, 1260, 320)
+        if i == 'javanicu':
+            a.spots(170, '2a2018', 10, 18, None, .85, None, 1.25)
+        elif i == 'favagin':
+            a.spots(400, '1a1612', 11, 17, None, .95, None, 1.12)
+        elif i == 'flavimr':
+            a.spots(800, '4a3818', 3, 6, None, .6, None, 1.15)
+        elif i == 'undulat':
+            a.spots(300, '3a2c18', 8, 14, None, .6, None, 1.1)
+    y = wave(.01)
+    s = .55 + .45 * slim
+    if i == 'rhinomu':
+        head = [(28, y - 4), (60, y - 16), (90, y - 26)]
+        jaw = [(100, y + 26), (60, y + 20), (34, y + 12), (70, y + 4)]
+    elif i in ('echidna', 'scutica', 'sathete'):
+        head = [(34, y - 10 * s), (56, y - 34 * s), (90, y - 52 * s)]
+        jaw = [(100, y + 50 * s), (62, y + 36 * s), (38, y + 14 * s), (30, y + 2)]
+    else:
+        head = [(24, y - 20), (56, y - 44), (92, y - 62)]
+        jaw = [(110, y + 66), (66, y + 56), (34, y + 38), (70, y + 24), (130, y + 14), (66, y - 2), (28, y - 6)]
+    body = head + body[2:-2] + jaw
+    a.body(body, stops=(0, .25, .55, .95))
+    if i in ('undulat', 'javanicu', 'flavimr', 'favagin', 'enchely'):
+        a.patch([(40, y), (90, y + 6), (138, y + 14), (90, y + 20), (46, y + 34)], '6a2a24', .85)
+        for k in range(8):
+            a.fin([(38 + k * 10, y - 4 + k * 1.6), (43 + k * 10, y + 9 + k * 1.4, 1), (46 + k * 10, y - 2 + k * 1.6)], 'f4f0e0')
+            if i == 'enchely':
+                a.fin([(44 + k * 10, y + 32 - k * 1.8), (48 + k * 10, y + 14 - k, 1), (52 + k * 10, y + 31 - k * 1.8)], 'f4f0e0')
+    elif i != 'rhinomu':
+        a.line([(34, y + 6), (80, y + 14 * s), (130, y + 16 * s)], w=4)
+    if i == 'javanicu':
+        a.spots(150, '2a2018', 11, 21, None, .85, None, 1.25)
+    elif i == 'favagin':
+        a.spots(330, '1a1612', 12, 19, None, .95, None, 1.12)
+    elif i == 'flavimr':
+        a.spots(700, '4a3818', 3, 7, None, .75, None, 1.15)
+    elif i == 'scutica':
+        a.spots(90, '4a2a18', 8, 17, None, .92, None, 1.4)
+    elif i == 'undulat':
+        a.mott(190, 'e0d49a', 5, 12, .85)
+        a.spots(260, '3a2c18', 8, 15, None, .6, None, 1.1)
+        a.patch([(20, y - 30), (90, y - 70), (170, y - 90), (190, y + 60), (100, y + 70), (30, y + 40)], '9aa030', .45)
+    elif i == 'echidna':
+        for r in range(2):
+            for k in range(13):
+                t = .16 + k * .065 + r * .03
+                cx, cy = X(t), wave(t) + (-.42 if r == 0 else .4) * half(t)
+                R = 23 * (1 - t * .55)
+                for z in range(9):
+                    q = z / 9 * math.tau + k
+                    a.e.append(f'<path d="M{cx:.0f} {cy:.0f}L{cx + R * 1.3 * math.cos(q):.0f} {cy + R * 1.1 * math.sin(q):.0f}" stroke="#16120e" stroke-width="{7 * (1 - t * .5):.1f}" stroke-linecap="round" clip-path="url(#{a.clip})"/>')
+                a.dot(round(cx), round(cy), round(R * .6), '16120e').dot(round(cx), round(cy), max(2, round(R * .22)), 'f0c830')
+        a.spots(40, '2a221a', 2, 4, (40, 110, 230, 280), .8)
+    elif i == 'rhinomu':
+        a.patch([(20, y - 20), (60, y - 22), (100, y - 8), (112, y + 8), (100, y + 34), (30, y + 26)], 'f0d020', .95)
+        a.line([(40, y + 4), (80, y + 8), (110, y + 6)], '6a5a10', 4)
+        a.fin([(34, y - 6), (18, y - 34), (30, y - 40), (44, y - 16)], 'f0d020')
+    ex, ey = (100, y - 12) if i == 'rhinomu' else (96, y - 36 * s)
+    a.eye(ex, ey, 9 if slim < 1 else 11, 'e0802a' if i == 'flavimr' else 'd8c890')
+    gx = X(.155)
+    a.e.append(f'<ellipse cx="{gx:.0f}" cy="{wave(.155) + 8:.0f}" rx="{9 * s:.0f}" ry="{12 * s:.0f}" fill="#120c08"/>')

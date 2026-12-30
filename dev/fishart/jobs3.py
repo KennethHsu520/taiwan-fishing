@@ -71,18 +71,44 @@ TXT = dict(
     russli=('plaintail lionfish (Pterois russelii)', 'Long feathery separate dorsal spines, large feather-like pectoral fins, reddish brown bars on a pale body, clear plain tail fin', 768),
 )
 
+MOR = 'thick leathery scaleless skin'
+EEL = 'moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail'
+S4 = dict(
+    ghammer=S['ghammer'], bonneth=S['bonneth'],
+    litulon=('goosefish anglerfish (Lophius litulon)', S['litulon'][1].replace('yellowish brown', 'sandy brown and greyish brown camouflage colour like the sea floor'), S['litulon'][2]),
+    monkf=('monkfish anglerfish (Lophius piscatorius)', S['monkf'][1].replace('mottled olive brown', 'mottled dark brown and greyish brown camouflage colour like the sea floor'), S['monkf'][2]),
+    cynoglo=('tonguesole (Cynoglossus joyneri)', S['cynoglo'][1].replace('reddish brown', 'light pinkish brown'), S['cynoglo'][2]),
+    undulat=('undulated moray eel (Gymnothorax undulatus)', EEL + ', yellow green head, dark brown body with a net of pale wavy lines', MOR),
+    javanicu=('giant moray eel (Gymnothorax javanicus)', EEL + ', brown body with large dark leopard-like spots', MOR),
+    flavimr=('yellow-edged moray eel (Gymnothorax flavimarginatus)', EEL + ', yellowish body densely mottled with fine dark brown speckles, orange eye, yellow green edge on the fin', MOR),
+    echidna=('snowflake moray eel (Echidna nebulosa)', EEL + ', white body with two rows of black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils', MOR),
+    favagin=('honeycomb moray eel (Gymnothorax favagineus)', EEL + ', white body with densely packed large black blotches like a honeycomb', MOR),
+    enchely=('viper moray eel (Enchelynassa canina)', EEL + ', plain dark brown body, strongly curved jaws with many long fang-like teeth', MOR),
+    sathete=('slender giant moray eel (Strophidon sathete)', EEL + ', extremely long and slender, plain greyish brown fading to a pale belly', MOR),
+    scutica=('tiger moray eel (Scuticaria tigrina)', 'moray eel with a smooth slender cylindrical snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, yellowish tan with round dark brown spots of different sizes', MOR),
+    rhinomu=('ribbon eel (Rhinomuraena quaesita)', 'very slender ribbon-like moray eel, the head merges straight into the bare smooth body, electric blue body, bright yellow dorsal fin from the head to the pointed tail, yellow jaws, leaf-like flared yellow nostrils', MOR),
+)
+
+
+def turn(i, name, an, skin, seeds):
+    im = Image.open(HERE / 'base3' / f'{i}.png').convert('RGB')
+    im.filter(ImageFilter.GaussianBlur(1.6)).save(HERE / 'base3' / f'{i}.webp', quality=88)
+    top = 'seen from above' in an.lower()
+    fin = '' if skin == MOR else ', natural fins with fine detail'
+    q = f"Turn this drawing into a real photograph of one {name}. {an[:1].upper() + an[1:]}. Exact {'top view, seen straight from above,' if top else 'side view'} of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, {skin}, lifelike glossy eye with natural size{fin}, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin."
+    return [{'out': f'{i}_{s}', 'in': f'base3/{i}.webp', 'prompt': q, 'w': im.width, 'h': im.height, 'seed': s} for s in seeds]
+
+
 if __name__ == '__main__':
     J = []
-    for i, (name, an, skin) in S.items():
-        im = Image.open(HERE / 'base3' / f'{i}.png').convert('RGB')
-        im.filter(ImageFilter.GaussianBlur(1.6)).save(HERE / 'base3' / f'{i}.webp', quality=88)
-        top = 'seen from above' in an.lower()
-        q = f"Turn this drawing into a real photograph of one {name}. {an}. Exact {'top view, seen straight from above,' if top else 'side view'} of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, {skin}, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin."
-        for s in (7, 11):
-            J.append({'out': f'{i}_{s}', 'in': f'base3/{i}.webp', 'prompt': q, 'w': im.width, 'h': im.height, 'seed': s})
+    for i, v in S.items():
+        J += turn(i, *v, (7, 11))
     for i, (name, an, h) in TXT.items():
         q = f'Studio photo of one {name}. {an}. Full body side profile, head pointing to the left, tail to the right, exact lateral view, natural history museum photograph, sharp detailed skin texture, soft even light, isolated on a plain pure white background.'
-        for s in (7, 11, 23):
-            J.append({'out': f'{i}_{s}', 'prompt': q, 'w': 1024 if h > 600 else 1280, 'h': h, 'seed': s})
-    (HERE / 'jobs3.json').write_text(json.dumps(J, ensure_ascii=False, indent=0), encoding='utf-8')
-    print(len(J))
+        J += [{'out': f'{i}_{s}', 'prompt': q, 'w': 1024 if h > 600 else 1280, 'h': h, 'seed': s} for s in (7, 11, 23)]
+    J4 = []
+    for i, v in S4.items():
+        J4 += turn(i, *v, (31, 32, 33, 34) if i in ('ghammer', 'bonneth') else (31, 32, 33))
+    for n, j in ((3, J), (4, J4)):
+        (HERE / f'jobs{n}.json').write_text(json.dumps(j, ensure_ascii=False, indent=0), encoding='utf-8')
+        print(n, len(j))

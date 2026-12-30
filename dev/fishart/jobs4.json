@@ -1,0 +1,354 @@
+[
+{
+"out": "ghammer_31",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 31
+},
+{
+"out": "ghammer_32",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 32
+},
+{
+"out": "ghammer_33",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 33
+},
+{
+"out": "ghammer_34",
+"in": "base3/ghammer.webp",
+"prompt": "Turn this drawing into a real photograph of one great hammerhead shark (Sphyrna mokarran). Very wide flat hammer-shaped head with a straight front edge and an eye at the end, very tall sickle-shaped dorsal fin, five gill slits, grey back and white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 34
+},
+{
+"out": "bonneth_31",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 31
+},
+{
+"out": "bonneth_32",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 32
+},
+{
+"out": "bonneth_33",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 33
+},
+{
+"out": "bonneth_34",
+"in": "base3/bonneth.webp",
+"prompt": "Turn this drawing into a real photograph of one bonnethead shark (Sphyrna tiburo). Flat rounded shovel-shaped head with an eye at the edge, five gill slits, grey back with small dark spots, white belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, matte sandpaper-like shark skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 384,
+"seed": 34
+},
+{
+"out": "litulon_31",
+"in": "base3/litulon.webp",
+"prompt": "Turn this drawing into a real photograph of one goosefish anglerfish (Lophius litulon). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, sandy brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 31
+},
+{
+"out": "litulon_32",
+"in": "base3/litulon.webp",
+"prompt": "Turn this drawing into a real photograph of one goosefish anglerfish (Lophius litulon). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, sandy brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 32
+},
+{
+"out": "litulon_33",
+"in": "base3/litulon.webp",
+"prompt": "Turn this drawing into a real photograph of one goosefish anglerfish (Lophius litulon). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, sandy brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 33
+},
+{
+"out": "monkf_31",
+"in": "base3/monkf.webp",
+"prompt": "Turn this drawing into a real photograph of one monkfish anglerfish (Lophius piscatorius). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, mottled dark brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 31
+},
+{
+"out": "monkf_32",
+"in": "base3/monkf.webp",
+"prompt": "Turn this drawing into a real photograph of one monkfish anglerfish (Lophius piscatorius). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, mottled dark brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 32
+},
+{
+"out": "monkf_33",
+"in": "base3/monkf.webp",
+"prompt": "Turn this drawing into a real photograph of one monkfish anglerfish (Lophius piscatorius). Seen from above, huge flat round head, extremely wide mouth with rows of needle-like teeth, fringe of small skin flaps around the edge, thin fishing-rod spine, body tapering to a small tail, mottled dark brown and greyish brown camouflage colour like the sea floor. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, smooth slimy scaleless skin, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 640,
+"seed": 33
+},
+{
+"out": "cynoglo_31",
+"in": "base3/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of one tonguesole (Cynoglossus joyneri). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, three fine lateral lines, light pinkish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 31
+},
+{
+"out": "cynoglo_32",
+"in": "base3/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of one tonguesole (Cynoglossus joyneri). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, three fine lateral lines, light pinkish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 32
+},
+{
+"out": "cynoglo_33",
+"in": "base3/cynoglo.webp",
+"prompt": "Turn this drawing into a real photograph of one tonguesole (Cynoglossus joyneri). Flat tongue-shaped flatfish seen from above, both tiny eyes close together near the front, small hooked mouth, one continuous low fin fringe around the body to the pointed end, three fine lateral lines, light pinkish brown. Exact top view, seen straight from above, of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, small neat scales, lifelike glossy eye with natural size, natural fins with fine detail, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1024,
+"h": 416,
+"seed": 33
+},
+{
+"out": "undulat_31",
+"in": "base3/undulat.webp",
+"prompt": "Turn this drawing into a real photograph of one undulated moray eel (Gymnothorax undulatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellow green head, dark brown body with a net of pale wavy lines. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "undulat_32",
+"in": "base3/undulat.webp",
+"prompt": "Turn this drawing into a real photograph of one undulated moray eel (Gymnothorax undulatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellow green head, dark brown body with a net of pale wavy lines. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "undulat_33",
+"in": "base3/undulat.webp",
+"prompt": "Turn this drawing into a real photograph of one undulated moray eel (Gymnothorax undulatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellow green head, dark brown body with a net of pale wavy lines. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "javanicu_31",
+"in": "base3/javanicu.webp",
+"prompt": "Turn this drawing into a real photograph of one giant moray eel (Gymnothorax javanicus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, brown body with large dark leopard-like spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "javanicu_32",
+"in": "base3/javanicu.webp",
+"prompt": "Turn this drawing into a real photograph of one giant moray eel (Gymnothorax javanicus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, brown body with large dark leopard-like spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "javanicu_33",
+"in": "base3/javanicu.webp",
+"prompt": "Turn this drawing into a real photograph of one giant moray eel (Gymnothorax javanicus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, brown body with large dark leopard-like spots. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "flavimr_31",
+"in": "base3/flavimr.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow-edged moray eel (Gymnothorax flavimarginatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellowish body densely mottled with fine dark brown speckles, orange eye, yellow green edge on the fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "flavimr_32",
+"in": "base3/flavimr.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow-edged moray eel (Gymnothorax flavimarginatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellowish body densely mottled with fine dark brown speckles, orange eye, yellow green edge on the fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "flavimr_33",
+"in": "base3/flavimr.webp",
+"prompt": "Turn this drawing into a real photograph of one yellow-edged moray eel (Gymnothorax flavimarginatus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, yellowish body densely mottled with fine dark brown speckles, orange eye, yellow green edge on the fin. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "echidna_31",
+"in": "base3/echidna.webp",
+"prompt": "Turn this drawing into a real photograph of one snowflake moray eel (Echidna nebulosa). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with two rows of black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "echidna_32",
+"in": "base3/echidna.webp",
+"prompt": "Turn this drawing into a real photograph of one snowflake moray eel (Echidna nebulosa). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with two rows of black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "echidna_33",
+"in": "base3/echidna.webp",
+"prompt": "Turn this drawing into a real photograph of one snowflake moray eel (Echidna nebulosa). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with two rows of black branching snowflake-shaped blotches with yellow centres, white snout with yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "favagin_31",
+"in": "base3/favagin.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb moray eel (Gymnothorax favagineus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with densely packed large black blotches like a honeycomb. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "favagin_32",
+"in": "base3/favagin.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb moray eel (Gymnothorax favagineus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with densely packed large black blotches like a honeycomb. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "favagin_33",
+"in": "base3/favagin.webp",
+"prompt": "Turn this drawing into a real photograph of one honeycomb moray eel (Gymnothorax favagineus). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, white body with densely packed large black blotches like a honeycomb. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "enchely_31",
+"in": "base3/enchely.webp",
+"prompt": "Turn this drawing into a real photograph of one viper moray eel (Enchelynassa canina). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, plain dark brown body, strongly curved jaws with many long fang-like teeth. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "enchely_32",
+"in": "base3/enchely.webp",
+"prompt": "Turn this drawing into a real photograph of one viper moray eel (Enchelynassa canina). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, plain dark brown body, strongly curved jaws with many long fang-like teeth. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "enchely_33",
+"in": "base3/enchely.webp",
+"prompt": "Turn this drawing into a real photograph of one viper moray eel (Enchelynassa canina). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, plain dark brown body, strongly curved jaws with many long fang-like teeth. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "sathete_31",
+"in": "base3/sathete.webp",
+"prompt": "Turn this drawing into a real photograph of one slender giant moray eel (Strophidon sathete). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, extremely long and slender, plain greyish brown fading to a pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "sathete_32",
+"in": "base3/sathete.webp",
+"prompt": "Turn this drawing into a real photograph of one slender giant moray eel (Strophidon sathete). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, extremely long and slender, plain greyish brown fading to a pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "sathete_33",
+"in": "base3/sathete.webp",
+"prompt": "Turn this drawing into a real photograph of one slender giant moray eel (Strophidon sathete). Moray eel with a smooth snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, one low dorsal fin runs from behind the head to the pointed tail, extremely long and slender, plain greyish brown fading to a pale belly. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "scutica_31",
+"in": "base3/scutica.webp",
+"prompt": "Turn this drawing into a real photograph of one tiger moray eel (Scuticaria tigrina). Moray eel with a smooth slender cylindrical snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, yellowish tan with round dark brown spots of different sizes. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "scutica_32",
+"in": "base3/scutica.webp",
+"prompt": "Turn this drawing into a real photograph of one tiger moray eel (Scuticaria tigrina). Moray eel with a smooth slender cylindrical snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, yellowish tan with round dark brown spots of different sizes. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "scutica_33",
+"in": "base3/scutica.webp",
+"prompt": "Turn this drawing into a real photograph of one tiger moray eel (Scuticaria tigrina). Moray eel with a smooth slender cylindrical snake-like body, the head merges straight into the bare smooth body, one small round black gill hole behind the head, yellowish tan with round dark brown spots of different sizes. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+},
+{
+"out": "rhinomu_31",
+"in": "base3/rhinomu.webp",
+"prompt": "Turn this drawing into a real photograph of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like moray eel, the head merges straight into the bare smooth body, electric blue body, bright yellow dorsal fin from the head to the pointed tail, yellow jaws, leaf-like flared yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 31
+},
+{
+"out": "rhinomu_32",
+"in": "base3/rhinomu.webp",
+"prompt": "Turn this drawing into a real photograph of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like moray eel, the head merges straight into the bare smooth body, electric blue body, bright yellow dorsal fin from the head to the pointed tail, yellow jaws, leaf-like flared yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 32
+},
+{
+"out": "rhinomu_33",
+"in": "base3/rhinomu.webp",
+"prompt": "Turn this drawing into a real photograph of one ribbon eel (Rhinomuraena quaesita). Very slender ribbon-like moray eel, the head merges straight into the bare smooth body, electric blue body, bright yellow dorsal fin from the head to the pointed tail, yellow jaws, leaf-like flared yellow nostrils. Exact side view of the whole animal, head on the left, museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight, thick leathery scaleless skin, lifelike glossy eye with natural size, isolated on a plain pure white background, no shadow, no text, no border. Keep exactly the same outline, direction, size, position and colour pattern as the drawing, let the markings blend softly into the skin.",
+"w": 1280,
+"h": 384,
+"seed": 33
+}
+]
