@@ -117,8 +117,13 @@ def soft(i, im):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
 
 
-def fix(i, im):
+NOHAIR = {'heptaca'}
+
+
+def fix(i, im, dots=True):
     t = SP[i]['tpl']
-    if i in DOTS:
+    if dots and i in DOTS:
         im = soft(i, im)
+    if i in NOHAIR:
+        return im
     return goat(im) if t == 'goat' else disc(im) if t == 'remora' else thread(im, RAYS[i]) if i in RAYS else im

@@ -6,11 +6,15 @@ from tone import tone
 from touch import DOTS, SP, fix
 
 HERE = Path(__file__).parent
+ALT = dict()
+OLD = set()
 FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')} | set(DOTS)
 
 
 def one(i, dst):
-    raw = HERE / 'cut' / f'{i}.webp'
+    raw = HERE / f'{ALT[i]}.webp' if i in ALT else HERE / 'cut6' / f'{i}.webp'
+    if i in OLD or not raw.exists():
+        raw = HERE / 'cut' / f'{i}.webp'
     if i in PICK:
         im = load(i, PICK[i])
     elif raw.exists():
@@ -22,7 +26,7 @@ def one(i, dst):
         return False
     out = dst / f'{i}.webp'
     if i in PICK or im is not src or i in FIX:
-        im = fix(i, im)
+        im = fix(i, im, i not in PICK)
         im.save(out, 'WEBP', quality=80, method=6, alpha_quality=85)
     im.resize((336, round(336 * im.height / im.width)), Image.LANCZOS).save(dst / 's' / f'{i}.webp', 'WEBP', quality=74, method=6, alpha_quality=80)
     return True
