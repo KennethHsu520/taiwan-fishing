@@ -82,8 +82,8 @@ def fbtext(t):
 
 
 STYLE = dict(
-    p=('a real photograph of a freshly caught', 'museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight'),
-    a=('an extremely detailed scientific natural history painting of a', 'masterful realistic watercolor and gouache, subtle iridescent highlights'))
+    p=('a real photograph of', 'museum specimen photography, macro sharpness, real wet skin, natural reflections, soft daylight'),
+    a=('an extremely detailed scientific natural history painting of', 'masterful realistic watercolor and gouache, subtle iridescent highlights'))
 NOFISH = {'spiny', 'prawn', 'swimcrab', 'roundcrab', 'rockcrab', 'octopus', 'squid', 'calamari', 'cuttle', 'turban', 'abalone', 'limpet', 'urchinn', 'slipper', 'slipper2'}
 
 
@@ -97,27 +97,28 @@ def build(style='a'):
     code = dict(zip(sp.sci, sp.SpecCode))
     eng = {k: v for k, v in zip(sp.sci, sp.FBname) if isinstance(v, str)}
     add = {k: v for k, v in zip(md.Speccode, md.AddChars) if isinstance(v, str)}
-    M = json.loads((HERE / 'in' / 'meta.json').read_text(encoding='utf-8'))
+    sl = pd.read_parquet(pq / 'slb_species.parquet')
+    slb = {f'{g} {p}': v for g, p, v in zip(sl.Genus, sl.Species, sl.FBname) if isinstance(v, str)}
+    M = json.loads((HERE / 'all' / 'meta.json').read_text(encoding='utf-8'))
     J, head, tail = [], *STYLE[style]
     for s in S:
         if s['tpl'] in TRASH or s['id'] not in M:
             continue
-        nf = s['grp'] not in (None, '', 'f') and s['sci'] not in code
         c = s['col']
         fam = FAM.get(s['tpl'], s['tpl'])
-        name = eng.get(s['sci'], fam)
+        name = eng.get(s['sci']) or slb.get(s['sci']) or fam
         col = fbtext(add.get(code.get(s['sci'])))
         own = f'{cname(c[0])} back, {cname(c[1])} sides, {cname(c[2])} belly, {cname(c[3])} fins' if s['sci'] in code else f'{cname(c[0])} and {cname(c[1])}'
         pt = pats(s['pat'])
-        det = '，'.join(v for _, v in N.get(s['id'], []))
-        q = f"Turn this drawing into {head} {name} ({s['sci']}), a {fam}. Colour: {own}{', ' + pt if pt else ''}. {col + '. ' if col else ''}{det + '。' if det else ''}"
+        det = '，'.join(v for _, v in N.get(s['id'], []) if not re.search(r'硬棘.*[0-9]|軟條|[0-9]+ ?根|枚|還在查|鰓耙', v))
+        q = f"Turn this drawing into {head} {name} ({s['sci']}){'' if fam == name else ', a kind of ' + fam}. Colour: {own}{', ' + pt if pt else ''}. {col + '. ' if col else ''}{det + '。' if det else ''}"
         if s['sci'] in code:
             q += ' Exact side view of the whole animal' if s['tpl'] not in FLATV else ' Exact top view of the whole animal'
             q += f', {tail}, every individual scale and fin ray visible, translucent fins, lifelike glossy eye, natural mouth and gill cover anatomy'
         else:
             q += f' Whole animal, {tail}, natural surface texture'
         q += ', isolated on a plain pure white background, no shadow, no text, no border. Keep the same direction, size, position and colour markings as the drawing, but correct the anatomy so it looks like the real species.'
-        J.append(dict(out=s['id'], **{'in': f"in/{s['id']}.png"}, prompt=q, w=M[s['id']]['W'], h=M[s['id']]['H'], seed=7))
+        J.append(dict(out=s['id'], **{'in': f"all/{s['id']}.webp"}, prompt=q, w=M[s['id']]['W'], h=M[s['id']]['H'], seed=7))
     return J
 
 
