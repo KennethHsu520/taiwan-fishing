@@ -6,9 +6,9 @@ from tone import PULL, pull, tone
 from touch import DOTS, SP, fix
 
 HERE = Path(__file__).parent
-ALT = dict(cyclost='cut5/cyclost_23', nigrica='cut5/nigrica_11', pelodis='cut5/pelodis_23')
+ALT = dict(cyclost='cut5/cyclost_23', nigrica='cut5/nigrica_11', pelodis='cut5/pelodis_23', euprym='cut9/euprym_11', grapsus='cut9/grapsus_11', calapp='cut9/calapp_11', cypmon='cut9/cypmon_21')
 OLD = set('hdiscu birgus psangu oratosq clarkii pandal rosenb monodon metaca menipp nerita'.split())
-FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')} | set(DOTS)
+FIX = {i for i, s in SP.items() if s['tpl'] in ('goat', 'threadf', 'remora')} | {'calapp', 'cypmon'} | set(DOTS)
 
 
 def one(i, dst):

@@ -6,7 +6,7 @@ from tone import PULL, pull, tone
 from trim import TRIM
 
 HERE = Path(__file__).parent
-NEW = ('cut5', 'cut7', 'cut8')
+NEW = ('cut5', 'cut7', 'cut8', 'cut9')
 PICK = dict(
     lewini='cut3/lewini_11', pelagic='cut3/pelagic_7', bigthre='cut3/bigthre_7', sixgill='cut3/sixgill_7*', sevengl='cut3/sevengl_7*',
     frillsh='cut3/frillsh_7', wobbeg='cut3/wobbeg_7', rhinobat='cut3/rhinobat_11', bowmout='cut3/bowmout_7', goblins='cut3/goblins_11',
@@ -26,6 +26,7 @@ PICK.update({r.rsplit('_', 1)[0]: f'cut5/{r}' for r in '''adiposal_7 aetobat_7 a
 PICK.update({r.rstrip('*').rsplit('_', 1)[0]: f'cut7/{r}' for r in '''aba_7* abicol_7 aluzon_7 anagoar_7 bagiomu_7* bicolor_7 cinerco_7 cinereus_7* econger_7 eueel_7 japonica_7 lepturus2_7 macrorh_7* marmorata_7 myriast_7 nzlong_7 ocpout_7 pinkling_7 shortfe_7 taenioi_7
 hairtail_21 lepturus_11 savala_11 benthod_11 tentori_21'''.split()})
 PICK.update({r.rsplit('_', 1)[0]: f'cut8/{r}' for r in 'bigskat_11 kenojei_7 kuhlii_21 leopray_21 thornb_7'.split()})
+PICK['hymeno'] = 'cut9/hymeno_11'
 TINT = dict(cynoglo=(.8, .66, .56))
 CLONE = dict(nigrica=[(166, 262, 40, 36, -70)], ghammer=[(108, 139, 21, 18, 24)], undulat=[(223, 156, 66, 24, 140)], javanicu=[(156, 130, 32, 24, 75)], flavimr=[(164, 125, 30, 24, 70)], enchely=[(216, 152, 72, 26, 150)], favagin=[(200, 152, 62, 24, 130)])
 

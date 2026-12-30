@@ -117,11 +117,80 @@ def soft(i, im):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
 
 
+EYES = ((334, 74), (387, 74))
+CAL = (150, 130, 570, 300)
 NOHAIR = {'heptaca', 'cyclost'}
+
+
+def smooth(z, s):
+    r = max(1, int(s * 3))
+    w = np.exp(-.5 * (np.arange(-r, r + 1) / s) ** 2)
+    w /= w.sum()
+    for ax in (0, 1):
+        p = np.pad(z, [(r, r) if e == ax else (0, 0) for e in (0, 1)], mode='edge')
+        c = np.zeros_like(z, dtype=np.float32)
+        for e, v in enumerate(w):
+            c += v * np.take(p, range(e, e + z.shape[ax]), axis=ax)
+        z = c
+    return z
+
+
+def plain(im, box, t=5, r=6):
+    a = np.asarray(im, np.float32).copy()
+    x0, y0, x1, y1 = box
+    c = a[y0:y1, x0:x1, :3]
+    g = c.mean(2)
+    m = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
+    d = np.abs(np.asarray(m.filter(ImageFilter.MedianFilter(25)), np.float32) - g) > t
+    k = np.asarray(Image.fromarray((d * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * (r // 2) + 1)), np.float32) / 255
+    yy, xx = np.mgrid[:c.shape[0], :c.shape[1]]
+    k = k * (np.hypot((xx / c.shape[1] - .5) * 2, (yy / c.shape[0] - .5) * 2) < 1)
+    q = c.copy()
+    for _ in range(1):
+        w = 1 - k
+        n = np.maximum(smooth(w, 10), 1e-3)
+        q = np.dstack([smooth(c[..., e] * w, 10) / n for e in range(3)])
+    s = np.asarray(Image.fromarray((k * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), np.float32)[..., None] / 255
+    q += np.random.default_rng(3).normal(0, 2.2, q.shape[:2])[..., None]
+    a[y0:y1, x0:x1, :3] = c + (q - c) * np.clip(s * 1.3, 0, 1)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def ring(im, eyes=EYES, r=19, w=8, col=(138, 34, 36)):
+    a = np.asarray(im, np.float32).copy()
+    yy, xx = np.mgrid[:a.shape[0], :a.shape[1]]
+    q = np.random.default_rng(5)
+    for x, y in eyes:
+        t = np.arctan2(yy - y, xx - x)
+        d = np.hypot(xx - x, (yy - y) * .92) + 1.4 * np.sin(3 * t + q.uniform(0, 6)) + .9 * np.sin(7 * t + q.uniform(0, 6))
+        e = np.clip(1 - np.abs(d - r) / w, 0, 1) ** .6 * .95 * np.clip((yy - y + 6) / 8, 0, 1)
+        l = a[..., :3].mean(2, keepdims=True) / 170
+        a[..., :3] += (np.array(col) * np.clip(l, .5, 1.5) - a[..., :3]) * e[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
+def glaze(im, r=13, k=.55):
+    a = np.asarray(im, np.float32).copy()
+    al = a[..., 3] / 255
+    b = lambda z, s: smooth(z * al, s) / np.maximum(smooth(al, s), .02)
+    g = a[..., :3].mean(2)
+    hi = np.clip((g - b(g, r)) / 30, 0, 1) * (g > 232)
+    lo = np.dstack([b(a[..., e], r) for e in range(3)])
+    mid = np.dstack([b(a[..., e], 2.2) for e in range(3)])
+    o = lo * k + mid * (1 - k)
+    o = o + (a[..., :3] - o) * hi[..., None]
+    m = o[al > .8].mean(0)
+    o = m + (o - m) * .8
+    o = o * np.array([.985, .955, .94])
+    return Image.fromarray(np.dstack([np.clip(o, 0, 255), a[..., 3]]).astype(np.uint8), 'RGBA')
 
 
 def fix(i, im, dots=True):
     t = SP[i]['tpl']
+    if i == 'calapp':
+        return ring(plain(im, CAL))
+    if i == 'cypmon':
+        return glaze(im)
     if i == 'mekong':
         return hair(im, [(78, 168), (88, 178), (102, 184), (122, 183)], 3, 1.2, (120, 108, 104))
     if dots and i in DOTS:
